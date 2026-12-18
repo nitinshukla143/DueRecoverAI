@@ -1,0 +1,18 @@
+@extends('layouts.workspace')
+@section('title', 'Invoices')
+@section('workspace')
+<div class="d-flex flex-wrap align-items-center gap-3 mb-4">
+    <h1 class="me-auto">Invoices</h1>
+    <a href="{{ route('imports') }}">Import</a>
+    <a href="{{ route('invoices.create') }}" class="btn btn-primary">+ New invoice</a>
+</div>
+<section class="panel p-4">
+    <h2 class="h5">All invoices · {{ $invoices->total() }}</h2>
+    @forelse($invoices as $invoice)
+        @include('invoice-row')
+    @empty
+        <p>No invoices yet. Create one or import a spreadsheet.</p>
+    @endforelse
+    {{ $invoices->links('pagination::simple-bootstrap-5') }}
+</section>
+@endsection

@@ -22,13 +22,6 @@ class WorkspaceController extends Controller
         return DB::table('workspaces')->where('owner_id', $request->user()->id);
     }
 
-    public function dashboard(Request $request): RedirectResponse|View
-    {
-        $workspace = $this->owned($request)->orderBy('id')->first();
-
-        return $workspace ? view('dashboard', compact('workspace')) : to_route('onboarding');
-    }
-
     public function create(Request $request): RedirectResponse|View
     {
         return $this->owned($request)->exists() ? to_route('dashboard') : $this->form();

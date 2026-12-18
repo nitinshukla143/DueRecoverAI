@@ -1,0 +1,139 @@
+<?php
+
+namespace App\Services;
+
+use Illuminate\Database\Query\Builder;
+use Illuminate\Http\Exceptions\HttpResponseException;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
+
+class Ledger
+{
+    public readonly object $workspace;
+
+    public readonly string $today;
+
+    public function __construct(Request $request)
+    {
+        $this->workspace = DB::table('workspaces')->where('owner_id', $request->user()->id)->orderBy('id')->first()
+            ?? throw new HttpResponseException(to_route('onboarding'));
+        $this->today = now($this->workspace->timezone)->toDateString();
+    }
+
+    public function customers(): Builder
+    {
+        return DB::table('workspace_customers')->where('workspace_id', $this->workspace->id);
+    }
+
+    public function invoices(): Builder
+    {
+        return DB::table('workspace_invoices')->where('workspace_id', $this->workspace->id);
+    }
+
+    public function balances(): Builder
+    {
+        $receipts = DB::table('workspace_payments')->whereIn('invoice_id', $this->invoices()->select('id'))->selectRaw('invoice_id, sum(amount) as received, count(*) as receipts')->groupBy('invoice_id');
+
+        return DB::table('workspace_invoices as i')->join('workspace_customers as c', 'c.id', '=', 'i.customer_id')
+            ->where('i.workspace_id', $this->workspace->id)->whereColumn('c.workspace_id', 'i.workspace_id')
+            ->leftJoinSub($receipts, 'p', 'p.invoice_id', '=', 'i.id')
+            ->select('i.*', 'c.name as customer', 'c.email')
+            ->selectRaw('coalesce(p.received,0) as paid, coalesce(p.receipts,0) as receipts, i.total - coalesce(p.received,0) as balance');
+    }
+
+    public function summary(): array
+    {
+        $rows = DB::query()->fromSub($this->balances(), 'b');
+        $cutoff = fn (int $days): string => now($this->workspace->timezone)->subDays($days)->toDateString();
+        $stats = (clone $rows)->selectRaw('currency, sum(balance) as outstanding, sum(paid) as paid, sum(receipts) as receipts,
+            sum(case when balance > 0 then 1 else 0 end) as open_count,
+            sum(case when due_on < ? then balance else 0 end) as overdue,
+            sum(case when due_on < ? and balance > 0 then 1 else 0 end) as late_count', [$this->today, $this->today])
+            ->selectRaw('sum(case when due_on >= ? and due_on < ? then balance else 0 end) as recent,
+                sum(case when due_on >= ? and due_on < ? then balance else 0 end) as middle,
+                sum(case when due_on < ? then balance else 0 end) as oldest',
+                [$cutoff(30), $this->today, $cutoff(60), $cutoff(30), $cutoff(60)])
+            ->groupBy('currency')->orderBy('currency')->get();
+        $pending = $rows->where('balance', '>', 0)->orderBy('due_on')->limit(6)->get();
+
+        return compact('stats', 'pending');
+    }
+
+    private static function whole(string $currency): bool
+    {
+        return in_array($currency, ['JPY', 'KRW'], true);
+    }
+
+    public static function minor(string $amount, string $currency): int
+    {
+        $pattern = self::whole($currency) ? '/^\d{1,12}$/D' : '/^\d{1,12}(\.\d{1,2})?$/D';
+        if (! preg_match($pattern, $amount) || ! preg_match('/[1-9]/', $amount)) {
+            throw ValidationException::withMessages(['amount' => "Enter a positive $currency amount with up to 12 whole digits and ".(self::whole($currency) ? 'no decimals.' : 'at most two decimals.')]);
+        }
+        [$major,$fraction] = array_pad(explode('.', $amount), 2, '');
+
+        return self::whole($currency) ? (int) $major : (int) $major * 100 + (int) str_pad($fraction, 2, '0');
+    }
+
+    public static function format(int|string $minor, string $currency, bool $group = true): string
+    {
+        $value = str_pad((string) $minor, 3, '0', STR_PAD_LEFT);
+        $major = self::whole($currency) ? (string) $minor : substr($value, 0, -2);
+        $suffix = self::whole($currency) ? '' : '.'.substr($value, -2);
+
+        return ($group ? preg_replace('/\B(?=(\d{3})+(?!\d))/', ',', $major) : $major).$suffix;
+    }
+
+    public function saveInvoice(array $input, ?int $id = null): int
+    {
+        return DB::transaction(function () use ($input, $id) {
+            $existing = $id === null ? null : $this->invoices()->lockForUpdate()->find($id);
+            abort_if($id !== null && ! $existing, 404);
+            if ($existing && DB::table('workspace_payments')->where('invoice_id', $id)->exists()) {
+                throw ValidationException::withMessages(['invoice' => 'Invoices with receipts are locked.']);
+            }
+            $scope = $this->workspace->id;
+            $values = Validator::make($input, [
+                'customer_id' => ['required', 'integer', Rule::exists('workspace_customers', 'id')->where('workspace_id', $scope)],
+                'number' => ['required', 'string', 'max:50', 'regex:/^[a-zA-Z0-9_-]+$/D', Rule::unique('workspace_invoices', 'number')->where('workspace_id', $scope)->ignore($id)],
+                'description' => ['required', 'string', 'max:255'],
+                'issued_on' => ['required', 'date_format:Y-m-d', 'before_or_equal:'.$this->today],
+                'due_on' => ['required', 'date_format:Y-m-d', 'after_or_equal:issued_on'],
+                'amount' => ['required', 'string'],
+            ])->validate();
+            $values['currency'] = $existing?->currency ?? $this->workspace->currency;
+            $values['total'] = self::minor($values['amount'], $values['currency']);
+            unset($values['amount']);
+            $values['updated_at'] = now();
+            if ($existing) {
+                $this->invoices()->where('id', $id)->update($values);
+
+                return $id;
+            }
+
+            return DB::table('workspace_invoices')->insertGetId($values + ['workspace_id' => $scope, 'created_at' => now()]);
+        });
+    }
+
+    public function receive(int $id, array $input): void
+    {
+        DB::transaction(function () use ($id, $input) {
+            $invoice = $this->invoices()->lockForUpdate()->find($id);
+            abort_unless($invoice, 404);
+            $values = Validator::make($input, [
+                'reference' => ['required', 'string', 'max:80', Rule::unique('workspace_payments')->where('invoice_id', $id)],
+                'paid_on' => ['required', 'date_format:Y-m-d', 'after_or_equal:'.$invoice->issued_on, 'before_or_equal:'.$this->today],
+                'amount' => ['required', 'string'],
+            ])->validate();
+            $values['amount'] = self::minor($values['amount'], $invoice->currency);
+            $paid = DB::table('workspace_payments')->where('invoice_id', $id)->sum('amount');
+            if ($values['amount'] > $invoice->total - $paid) {
+                throw ValidationException::withMessages(['amount' => 'Payment exceeds the remaining balance.']);
+            }
+            DB::table('workspace_payments')->insert($values + ['invoice_id' => $id, 'created_at' => now(), 'updated_at' => now()]);
+        });
+    }
+}

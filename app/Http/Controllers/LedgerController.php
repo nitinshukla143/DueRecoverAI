@@ -1,0 +1,135 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Services\InvoiceImport;
+use App\Services\Ledger;
+use Dompdf\Dompdf;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Http\Response;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
+use Illuminate\View\View;
+
+class LedgerController extends Controller
+{
+    private function page(Ledger $ledger, string $view, array $data = []): View
+    {
+        return view($view, $data + ['workspace' => $ledger->workspace, 'today' => $ledger->today]);
+    }
+
+    public function dashboard(Ledger $ledger): View
+    {
+        return $this->page($ledger, 'dashboard', $ledger->summary());
+    }
+
+    public function customers(Ledger $ledger, ?int $customer = null): View
+    {
+        $editing = $customer === null ? null : $ledger->customers()->find($customer);
+        abort_if($customer !== null && ! $editing, 404);
+        $customers = $ledger->customers()->orderBy('name')->paginate(15);
+
+        return $this->page($ledger, 'customers', compact('editing', 'customers'));
+    }
+
+    public function saveCustomer(Request $request, Ledger $ledger, ?int $customer = null): RedirectResponse
+    {
+        $scope = $ledger->workspace->id;
+        abort_if($customer !== null && ! $ledger->customers()->find($customer), 404);
+        if (is_string($request->input('email'))) {
+            $request->merge(['email' => strtolower($request->input('email'))]);
+        }
+        $data = $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => ['required', 'email', 'max:255', Rule::unique('workspace_customers')->where('workspace_id', $scope)->ignore($customer)],
+            'phone' => 'nullable|string|max:40',
+        ]);
+        $data['updated_at'] = now();
+        if ($customer === null) {
+            DB::table('workspace_customers')->insert($data + ['workspace_id' => $scope, 'created_at' => now()]);
+        } else {
+            $ledger->customers()->where('id', $customer)->update($data);
+        }
+
+        return to_route('customers')->with('status', 'Customer saved.');
+    }
+
+    public function deleteCustomer(Ledger $ledger, int $customer): RedirectResponse
+    {
+        abort_unless($ledger->customers()->find($customer), 404);
+        if ($ledger->invoices()->where('customer_id', $customer)->exists()) {
+            return back()->withErrors(['customer' => 'Keep customers with invoice history.']);
+        }
+        $ledger->customers()->where('id', $customer)->delete();
+
+        return to_route('customers')->with('status', 'Customer deleted.');
+    }
+
+    public function invoices(Ledger $ledger): View
+    {
+        return $this->page($ledger, 'invoices', ['invoices' => $ledger->balances()->orderByDesc('i.id')->paginate(15)]);
+    }
+
+    public function form(Ledger $ledger, ?int $invoice = null): View
+    {
+        $record = $invoice === null ? null : $ledger->invoices()->find($invoice);
+        abort_if($invoice !== null && ! $record, 404);
+
+        return $this->page($ledger, 'invoice-form', ['invoice' => $record, 'customers' => $ledger->customers()->orderBy('name')->get()]);
+    }
+
+    public function save(Request $request, Ledger $ledger, ?int $invoice = null): RedirectResponse
+    {
+        return to_route('invoices.show', $ledger->saveInvoice($request->all(), $invoice))->with('status', 'Invoice saved.');
+    }
+
+    private function details(Ledger $ledger, int $invoice): array
+    {
+        $record = $ledger->balances()->where('i.id', $invoice)->first();
+        abort_unless($record, 404);
+
+        return ['invoice' => $record, 'payments' => DB::table('workspace_payments')->where('invoice_id', $invoice)->orderByDesc('paid_on')->get()];
+    }
+
+    public function show(Ledger $ledger, int $invoice): View
+    {
+        return $this->page($ledger, 'invoice', $this->details($ledger, $invoice));
+    }
+
+    public function pdf(Ledger $ledger, int $invoice): Response
+    {
+        $data = $this->details($ledger, $invoice);
+        $pdf = new Dompdf;
+        $pdf->loadHtml($this->page($ledger, 'pdf', $data)->render(), 'UTF-8');
+        $pdf->setPaper('A4');
+        $pdf->render();
+
+        return response($pdf->output(), 200, ['Content-Type' => 'application/pdf', 'Content-Disposition' => 'attachment; filename="invoice-'.$data['invoice']->number.'.pdf"', 'Cache-Control' => 'private, no-store']);
+    }
+
+    public function payment(Request $request, Ledger $ledger, int $invoice): RedirectResponse
+    {
+        $ledger->receive($invoice, $request->all());
+
+        return to_route('invoices.show', $invoice)->with('status', 'Payment recorded.');
+    }
+
+    public function imports(Ledger $ledger): View
+    {
+        return $this->page($ledger, 'imports');
+    }
+
+    public function template(): Response
+    {
+        return response(implode(',', InvoiceImport::HEADER)."\r\n", 200, ['Content-Type' => 'text/csv', 'Content-Disposition' => 'attachment; filename="invoices.csv"']);
+    }
+
+    public function upload(Request $request, Ledger $ledger, InvoiceImport $import): RedirectResponse
+    {
+        $request->validate(['file' => 'required|file|extensions:csv,xlsx|max:2048']);
+        $count = $import->run($request->file('file'), $ledger);
+
+        return to_route('invoices')->with('status', "Imported $count invoices.");
+    }
+}

@@ -1,0 +1,49 @@
+@extends('layouts.workspace')
+@section('title', 'Invoice '.$invoice->number)
+@section('workspace')
+@php($money = fn($value) => $invoice->currency.' '.App\Services\Ledger::format($value,$invoice->currency))
+<div class="d-flex align-items-center flex-wrap gap-3 mb-4">
+    <h1 class="me-auto text-break">{{ $invoice->number }}</h1>
+    @if(!$invoice->paid)<a href="{{ route('invoices.edit',$invoice->id) }}">Edit</a>@endif
+    <a class="btn btn-primary" href="{{ route('invoices.pdf',$invoice->id) }}">Download PDF ↓</a>
+</div>
+<section class="panel p-4 mb-4 text-break">
+    <div class="d-flex justify-content-between flex-wrap gap-2">
+        <div><h2 class="h5">{{ $invoice->customer }}</h2>{{ $invoice->email }}</div>
+        <div>Issued {{ $invoice->issued_on }}<br>Due {{ $invoice->due_on }}</div>
+    </div>
+    <p class="py-3 border-bottom">{{ $invoice->description }}</p>
+    <div class="row gy-3">
+        @foreach(['Invoice total'=>$invoice->total,'Received'=>$invoice->paid,'Balance due'=>$invoice->balance] as $label=>$value)
+            <div class="col-sm-4"><small class="text-body-secondary">{{ $label }}</small><div class="fs-5 fw-bold">{{ $money($value) }}</div></div>
+        @endforeach
+    </div>
+    <div class="mt-3">
+        @if($invoice->balance && $invoice->due_on < $today)<span class="badge text-bg-danger">Overdue</span>@endif
+        <span class="badge {{ $invoice->balance ? 'text-bg-light' : 'text-bg-success' }}">{{ !$invoice->balance ? 'Paid' : ($invoice->paid ? 'Partially paid' : 'Unpaid') }}</span>
+    </div>
+</section>
+@if($invoice->balance)
+<form method="post" action="{{ route('payments.store',$invoice->id) }}" class="panel row g-3 mx-0 p-3 pb-4 mb-4">
+    @csrf
+    <h2 class="h5">Record a verified payment</h2>
+    <label class="col-md-4">Amount ({{ $invoice->currency }})<input class="form-control" name="amount" inputmode="decimal" value="{{ old('amount') }}" required></label>
+    <label class="col-md-4">Payment date<input class="form-control" name="paid_on" type="date" required min="{{ $invoice->issued_on }}" max="{{ $today }}" value="{{ old('paid_on',$today) }}"></label>
+    <label class="col-md-4">Receipt reference<input class="form-control" name="reference" maxlength="80" value="{{ old('reference') }}" required></label>
+    <div class="small text-body-secondary">Only record money received. Saving a receipt locks the invoice and cannot be undone here.</div>
+    <div><button class="btn btn-primary">Record payment</button></div>
+</form>
+@endif
+<section class="panel p-4">
+    <h2 class="h5">Payment history</h2>
+    @forelse($payments as $payment)
+        <div class="border-top py-3 d-flex gap-3 flex-wrap">
+            <span>{{ $payment->paid_on }}</span>
+            <span class="me-auto text-break">{{ $payment->reference }}</span>
+            <strong>{{ $money($payment->amount) }}</strong>
+        </div>
+    @empty
+        <p>No payments recorded.</p>
+    @endforelse
+</section>
+@endsection

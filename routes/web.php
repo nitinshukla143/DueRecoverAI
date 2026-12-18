@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\LedgerController;
 use App\Http\Controllers\WorkspaceController;
 use Illuminate\Support\Facades\Route;
 
@@ -20,9 +21,25 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware(['auth', 'auth.session'])->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
-    Route::get('/dashboard', [WorkspaceController::class, 'dashboard'])->name('dashboard');
+    Route::get('/dashboard', [LedgerController::class, 'dashboard'])->name('dashboard');
     Route::get('/onboarding', [WorkspaceController::class, 'create'])->name('onboarding');
     Route::post('/onboarding', [WorkspaceController::class, 'store'])->name('workspaces.store');
     Route::get('/workspaces/{workspace}/edit', [WorkspaceController::class, 'edit'])->whereNumber('workspace')->name('workspaces.edit');
     Route::put('/workspaces/{workspace}', [WorkspaceController::class, 'update'])->whereNumber('workspace')->name('workspaces.update');
+    Route::get('/customers', [LedgerController::class, 'customers'])->name('customers');
+    Route::post('/customers', [LedgerController::class, 'saveCustomer'])->name('customers.store');
+    Route::get('/customers/{customer}/edit', [LedgerController::class, 'customers'])->whereNumber('customer')->name('customers.edit');
+    Route::put('/customers/{customer}', [LedgerController::class, 'saveCustomer'])->whereNumber('customer')->name('customers.update');
+    Route::delete('/customers/{customer}', [LedgerController::class, 'deleteCustomer'])->whereNumber('customer')->name('customers.destroy');
+    Route::get('/invoices', [LedgerController::class, 'invoices'])->name('invoices');
+    Route::get('/invoices/create', [LedgerController::class, 'form'])->name('invoices.create');
+    Route::post('/invoices', [LedgerController::class, 'save'])->name('invoices.store');
+    Route::get('/invoices/{invoice}', [LedgerController::class, 'show'])->whereNumber('invoice')->name('invoices.show');
+    Route::get('/invoices/{invoice}/edit', [LedgerController::class, 'form'])->whereNumber('invoice')->name('invoices.edit');
+    Route::put('/invoices/{invoice}', [LedgerController::class, 'save'])->whereNumber('invoice')->name('invoices.update');
+    Route::get('/invoices/{invoice}/pdf', [LedgerController::class, 'pdf'])->whereNumber('invoice')->name('invoices.pdf');
+    Route::post('/invoices/{invoice}/payments', [LedgerController::class, 'payment'])->whereNumber('invoice')->name('payments.store');
+    Route::get('/imports', [LedgerController::class, 'imports'])->name('imports');
+    Route::get('/imports/template', [LedgerController::class, 'template'])->name('imports.template');
+    Route::post('/imports', [LedgerController::class, 'upload'])->middleware('throttle:5,1,upload')->name('imports.store');
 });
