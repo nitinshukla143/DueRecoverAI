@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Services\InvoiceImport;
 use App\Services\Ledger;
+use App\Services\Subscriptions;
 use Dompdf\Dompdf;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -52,7 +53,11 @@ class LedgerController extends Controller
         }
         $data['updated_at'] = now();
         if ($customer === null) {
-            DB::table('workspace_customers')->insert($data + ['workspace_id' => $scope, 'created_at' => now()]);
+            DB::transaction(function () use ($ledger, $scope, $data) {
+                Subscriptions::lock($scope);
+                Subscriptions::check($ledger->workspace, 'customers');
+                DB::table('workspace_customers')->insert($data + ['workspace_id' => $scope, 'created_at' => now()]);
+            });
         } else {
             $ledger->customers()->where('id', $customer)->update($data);
         }

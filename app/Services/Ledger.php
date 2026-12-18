@@ -99,6 +99,10 @@ class Ledger
     public function saveInvoice(array $input, ?int $id = null): int
     {
         return DB::transaction(function () use ($input, $id) {
+            if ($id === null) {
+                Subscriptions::lock($this->workspace->id);
+                Subscriptions::check($this->workspace, 'invoices');
+            }
             $existing = $id === null ? null : $this->invoices()->lockForUpdate()->find($id);
             abort_if($id !== null && ! $existing, 404);
             if ($existing && DB::table('workspace_payments')->where('invoice_id', $id)->exists()) {

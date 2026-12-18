@@ -2,9 +2,11 @@
 
 use App\Http\Controllers\AnalyticsController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BillingController;
 use App\Http\Controllers\CommunicationController;
 use App\Http\Controllers\LedgerController;
 use App\Http\Controllers\RecoveryController;
+use App\Http\Controllers\SuperAdminController;
 use App\Http\Controllers\WorkspaceController;
 use Illuminate\Support\Facades\Route;
 
@@ -23,6 +25,10 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware(['auth', 'auth.session'])->group(function () {
+    Route::get('/admin', SuperAdminController::class)->middleware('can:super-admin')->name('admin');
+    Route::get('/billing', [BillingController::class, 'index'])->name('billing');
+    Route::post('/billing/checkout', [BillingController::class, 'checkout'])->middleware('throttle:5,1,billing')->name('billing.checkout');
+    Route::post('/billing/cancel', [BillingController::class, 'cancel'])->middleware('throttle:3,1,cancel')->name('billing.cancel');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::get('/dashboard', [LedgerController::class, 'dashboard'])->name('dashboard');
     Route::get('/onboarding', [WorkspaceController::class, 'create'])->name('onboarding');

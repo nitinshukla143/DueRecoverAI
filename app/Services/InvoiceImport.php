@@ -75,6 +75,7 @@ class InvoiceImport
         }
 
         return DB::transaction(function () use ($rows, $ledger) {
+            Subscriptions::lock($ledger->workspace->id);
             foreach ($rows as $line => $data) {
                 try {
                     Validator::make($data, ['customer' => 'required|string|max:255', 'email' => 'required|email|max:255'])->validate();
@@ -82,6 +83,9 @@ class InvoiceImport
                     $customer = $ledger->customers()->where('email', $email)->first();
                     if ($customer && $customer->name !== $data['customer']) {
                         throw ValidationException::withMessages(['customer' => 'The name conflicts with this customer email.']);
+                    }
+                    if (! $customer) {
+                        Subscriptions::check($ledger->workspace, 'customers');
                     }
                     $data['customer_id'] = $customer?->id ?? DB::table('workspace_customers')->insertGetId([
                         'workspace_id' => $ledger->workspace->id, 'name' => $data['customer'], 'email' => $email, 'created_at' => now(), 'updated_at' => now(),

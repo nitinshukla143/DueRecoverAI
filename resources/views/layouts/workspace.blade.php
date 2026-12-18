@@ -16,9 +16,10 @@
                     <strong class="d-block text-break">{{ $workspace->name }}</strong>
                     <hr>
                     <nav class="nav nav-pills flex-column gap-1">
-                        @foreach(['dashboard'=>'Overview','analytics'=>'Analytics','customers'=>'Customers','invoices'=>'Invoices','recovery'=>'Recovery','communications'=>'Communications','imports'=>'Import invoices'] as $key=>$text)
+                        @foreach(['dashboard'=>'Overview','analytics'=>'Analytics','customers'=>'Customers','invoices'=>'Invoices','recovery'=>'Recovery','communications'=>'Communications','imports'=>'Import invoices','billing'=>'Billing'] as $key=>$text)
                             <a class="nav-link {{ request()->routeIs($key,$key.'.*') ? 'active' : '' }}" href="{{ route($key) }}">{{ $text }}</a>
                         @endforeach
+                        @can('super-admin')<a class="nav-link" href="{{ route('admin') }}">Super admin</a>@endcan
                         <a class="nav-link" href="{{ $settings }}">Business settings</a>
                     </nav>
                     <hr>

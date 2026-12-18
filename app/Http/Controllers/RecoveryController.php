@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Services\Ledger;
 use App\Services\RecoveryAssistant;
+use App\Services\Subscriptions;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -61,9 +62,15 @@ class RecoveryController extends Controller
         if ($kind === 'reminder') {
             $this->check($this->canRemind($bill), 'Reminders are paused for a dispute or settled invoice.');
             $locale = $request->validate(['locale' => ['required', Rule::in(array_keys(RecoveryAssistant::LANGUAGES))]])['locale'];
+            if (config('services.openai.key')) {
+                Subscriptions::reserveAI($ledger->workspace);
+            }
             $data = $assistant->draft($bill, $locale, $ledger->today) + ['locale' => $locale];
         } else {
             $data = $request->validate(['body' => 'required|string|max:4000', 'received_on' => 'required|date_format:Y-m-d|after_or_equal:'.$bill->issued_on.'|before_or_equal:'.$ledger->today]);
+            if (config('services.openai.key') && ! $request->boolean('manual')) {
+                Subscriptions::reserveAI($ledger->workspace);
+            }
             $data += $request->boolean('manual') ? ['source' => 'Manual'] : $assistant->analyze($bill, $data['body'], $data['received_on'], $ledger->workspace->timezone);
         }
 
@@ -118,6 +125,6 @@ class RecoveryController extends Controller
             $query->update($changes + ['updated_at' => now()]);
         });
 
-        return to_route('recovery.invoice',$invoice)->with('status','Review saved. No message sent.');
+        return to_route('recovery.invoice', $invoice)->with('status', 'Review saved. No message sent.');
     }
 }
