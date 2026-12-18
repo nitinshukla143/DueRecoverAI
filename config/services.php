@@ -1,6 +1,15 @@
 <?php
 
 return [
+    'reminders' => [
+        'email' => env('REMINDER_EMAIL_LIVE', false),
+        'whatsapp' => env('REMINDER_WHATSAPP_LIVE', false),
+        'phone_id' => env('WHATSAPP_PHONE_ID'),
+        'token' => env('WHATSAPP_TOKEN'),
+        'version' => env('WHATSAPP_VERSION', 'v27.0'),
+        'template' => env('WHATSAPP_TEMPLATE', 'invoice_reminder'),
+    ],
+
     'openai' => [
         'key' => env('OPENAI_API_KEY'),
         'model' => env('OPENAI_MODEL', 'gpt-4.1-mini'),

@@ -146,6 +146,10 @@ class Ledger
                 throw ValidationException::withMessages(['amount' => 'Payment exceeds the remaining balance.']);
             }
             DB::table('workspace_payments')->insert($values + ['invoice_id' => $id, 'created_at' => now(), 'updated_at' => now()]);
+            DB::table('workspace_communications')
+                ->whereIn('recovery_id', DB::table('workspace_recovery')->where('invoice_id', $id)->select('id'))
+                ->where('status', 'scheduled')->update(['status' => 'cancelled', 'updated_at' => now(),
+                    'reason' => $values['amount'] == $invoice->total - $paid ? 'Invoice settled' : 'Balance changed. Approve a new draft.']);
         });
     }
 }

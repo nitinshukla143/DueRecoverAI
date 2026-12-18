@@ -11,7 +11,7 @@ class RecoveryAssistant
 {
     public const LANGUAGES = ['en' => 'English', 'es' => 'Spanish', 'fr' => 'French', 'de' => 'German', 'pt-BR' => 'Portuguese (Brazil)', 'hi' => 'Hindi', 'ar' => 'Arabic', 'ja' => 'Japanese'];
 
-    private const TEMPLATES = [
+    public const TEMPLATES = [
         'en' => 'Hello, invoice :id has an outstanding balance of :sum. Due date: :due. Could you confirm the expected payment date? Thank you.',
         'es' => 'Hola, la factura :id tiene un saldo pendiente de :sum. Vencimiento: :due. ¿Podría confirmar la fecha prevista de pago? Gracias.',
         'fr' => 'Bonjour, le solde de la facture :id est de :sum. Échéance : :due. Pourriez-vous confirmer la date prévue du règlement ? Merci.',

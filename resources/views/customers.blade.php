@@ -9,6 +9,7 @@
     <label class="col-md-4">Customer name<input class="form-control" name="name" required value="{{ old('name',$editing?->name) }}"></label>
     <label class="col-md-5">Email<input class="form-control" type="email" name="email" required value="{{ old('email',$editing?->email) }}"></label>
     <label class="col-md-3">Phone (optional)<input class="form-control" name="phone" type="tel" value="{{ old('phone',$editing?->phone) }}"></label>
+    <label class="col-12"><input class="form-check-input" type="checkbox" name="whatsapp_opt_in" value="1" @checked(old('whatsapp_opt_in',$editing?->whatsapp_opt_in))> Customer consented to WhatsApp invoice reminders at this number (include + and country code).</label>
     <div class="d-flex gap-3 align-items-center">
         <button class="btn btn-primary">Save customer</button>
         @if($editing)<a href="{{ route('customers') }}">Cancel</a>@endif

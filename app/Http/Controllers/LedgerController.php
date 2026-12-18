@@ -43,8 +43,13 @@ class LedgerController extends Controller
         $data = $request->validate([
             'name' => 'required|string|max:255',
             'email' => ['required', 'email', 'max:255', Rule::unique('workspace_customers')->where('workspace_id', $scope)->ignore($customer)],
-            'phone' => 'nullable|string|max:40',
+            'phone' => ['nullable', 'string', 'max:40', 'required_if:whatsapp_opt_in,1'],
+            'whatsapp_opt_in' => 'sometimes|boolean',
         ]);
+        $data['whatsapp_opt_in'] = $request->boolean('whatsapp_opt_in');
+        if ($data['whatsapp_opt_in']) {
+            $request->validate(['phone' => ['required', 'string', 'regex:/^\+[1-9][0-9]{7,14}$/D']]);
+        }
         $data['updated_at'] = now();
         if ($customer === null) {
             DB::table('workspace_customers')->insert($data + ['workspace_id' => $scope, 'created_at' => now()]);

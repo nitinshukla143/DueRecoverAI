@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CommunicationController;
 use App\Http\Controllers\LedgerController;
 use App\Http\Controllers\RecoveryController;
 use App\Http\Controllers\WorkspaceController;
@@ -47,4 +48,8 @@ Route::middleware(['auth', 'auth.session'])->group(function () {
     Route::get('/invoices/{invoice}/recovery', [RecoveryController::class, 'index'])->whereNumber('invoice')->name('recovery.invoice');
     Route::post('/invoices/{invoice}/recovery', [RecoveryController::class, 'store'])->whereNumber('invoice')->middleware('throttle:12,1,recovery')->name('recovery.store');
     Route::patch('/invoices/{invoice}/recovery/{entry}', [RecoveryController::class, 'review'])->whereNumber(['invoice', 'entry'])->name('recovery.review');
+    Route::get('/communications', [CommunicationController::class, 'index'])->name('communications');
+    Route::get('/communications/schedule/{entry}', [CommunicationController::class, 'create'])->whereNumber('entry')->name('communications.create');
+    Route::post('/communications/schedule/{entry}', [CommunicationController::class, 'store'])->whereNumber('entry')->middleware('throttle:10,1,communications')->name('communications.store');
+    Route::delete('/communications/{delivery}', [CommunicationController::class, 'cancel'])->whereNumber('delivery')->name('communications.cancel');
 });
