@@ -10,3 +10,22 @@ for (const button of scenarios) {
         }
     });
 }
+
+import 'bootstrap/js/dist/offcanvas';
+
+const root = document.documentElement;
+const theme = document.querySelector('#theme');
+theme.setAttribute('aria-pressed', String(root.dataset.bsTheme === 'dark'));
+theme.addEventListener('click', () => {
+    root.dataset.bsTheme = root.dataset.bsTheme === 'dark' ? 'light' : 'dark';
+    theme.setAttribute('aria-pressed', String(root.dataset.bsTheme === 'dark'));
+    try { localStorage.setItem('theme', root.dataset.bsTheme); } catch {}
+});
+
+const timezone = document.querySelector('[data-detect-zone]');
+if (timezone) {
+    const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    if (Array.from(timezone.options).some(option => option.value === zone)) {
+        timezone.value = zone;
+    }
+}

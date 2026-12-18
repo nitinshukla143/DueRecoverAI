@@ -6,10 +6,10 @@
         <p class="eyebrow">ACCOUNTS RECEIVABLE</p>
         <h1 class="fw-bold">Keep track of <span>every promise.</span></h1>
         <p class="lead text-secondary my-4">See what a customer promised, what they paid and when to follow up across currencies and time zones.</p>
-        <a class="btn btn-primary rounded-pill px-4 py-3" href="#example">Explore a sample invoice ↓</a>
+        <a class="btn btn-primary rounded-pill px-4 py-3" href="{{ auth()->check() ? route('dashboard') : route('register') }}">{{ auth()->check() ? 'Open dashboard' : 'Create your workspace' }} →</a>
     </section>
     <section id="example" class="col-lg-6" aria-label="Sample invoice">
-        <div class="preview bg-white rounded-5 p-4 p-sm-5">
+        <div class="preview bg-body rounded-5 p-4 p-sm-5">
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <strong>Invoice #1042</strong>
                 <span class="badge rounded-pill text-bg-light p-2">Sample data</span>

@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ config('app.name') }} · @yield('title')</title>
+    <script>try { document.documentElement.dataset.bsTheme = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light' } catch {}</script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
@@ -15,8 +16,31 @@
             </svg>
             {{ config('app.name') }}
         </a>
-        <span class="small text-secondary">Product preview</span>
+        <nav class="d-flex gap-2 align-items-center" aria-label="Account">
+            <button id="theme" aria-label="Toggle dark mode" class="btn border rounded-circle" type="button">◐</button>
+            @guest
+                @unless(request()->routeIs('login'))
+                    <a class="btn btn-link" href="{{ route('login') }}">Sign in</a>
+                @endunless
+            @else
+                @if(request()->routeIs('home'))
+                    <a class="btn btn-primary" href="{{ route('dashboard') }}">Dashboard</a>
+                @else
+                    <form method="post" action="{{ route('logout') }}">@csrf<button class="btn border">Sign out</button></form>
+                @endif
+            @endguest
+        </nav>
     </header>
-    <main class="container">@yield('content')</main>
+    <main class="container pb-5">
+        @if(session('status'))
+            <div class="alert alert-success" role="status">{{ session('status') }}</div>
+        @endif
+        @if($errors->any())
+            <div class="alert alert-danger" role="alert">
+                @foreach($errors->all() as $error)<div>{{ $error }}</div>@endforeach
+            </div>
+        @endif
+        @yield('content')
+    </main>
 </body>
 </html>

@@ -1,5 +1,28 @@
 <?php
 
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\WorkspaceController;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome')->name('home');
+
+Route::middleware('guest')->group(function () {
+    Route::view('/login', 'auth', ['mode' => 'login'])->name('login');
+    Route::view('/register', 'auth', ['mode' => 'register'])->name('register');
+    Route::view('/forgot-password', 'auth', ['mode' => 'forgot'])->name('password.request');
+    Route::view('/reset-password/{token}', 'auth', ['mode' => 'reset'])->name('password.reset');
+
+    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:8,1,login')->name('login.store');
+    Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:5,1,register')->name('register.store');
+    Route::post('/forgot-password', [AuthController::class, 'email'])->middleware('throttle:4,1,email')->name('password.email');
+    Route::post('/reset-password', [AuthController::class, 'reset'])->middleware('throttle:6,1,reset')->name('password.update');
+});
+
+Route::middleware(['auth', 'auth.session'])->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+    Route::get('/dashboard', [WorkspaceController::class, 'dashboard'])->name('dashboard');
+    Route::get('/onboarding', [WorkspaceController::class, 'create'])->name('onboarding');
+    Route::post('/onboarding', [WorkspaceController::class, 'store'])->name('workspaces.store');
+    Route::get('/workspaces/{workspace}/edit', [WorkspaceController::class, 'edit'])->whereNumber('workspace')->name('workspaces.edit');
+    Route::put('/workspaces/{workspace}', [WorkspaceController::class, 'update'])->whereNumber('workspace')->name('workspaces.update');
+});
