@@ -47,6 +47,12 @@ php artisan queue:work database --tries=1 --timeout=60
 
 Approve a draft under **Recovery**, then open **Schedule follow-ups**. Review the recipient, channel and message, choose a future local time and confirm the simulation. Check **Communications** for scheduled dates, cancellations and outcomes. WhatsApp requires a customer with an international number and recorded consent. Read the [delivery guide](docs/communications.md) before enabling either provider.
 
+## Phase 6 analytics
+
+Run `npm ci` and `npm run build` when updating an existing checkout. No additional migrations are required. Choose **Analytics** from the workspace menu or **View analytics** on Overview. Select a currency, activity period and forecast horizon, then choose **Update report**. The PDF and Excel buttons use the applied filters.
+
+See [forecast and score definitions](docs/analytics.md) and [Phase 6 evidence](codex-evidence/phase-06.md). The report estimates incoming invoice payments. Expenses, bank balances and currency conversion are outside its scope.
+
 ## Verify
 
 Run `php artisan test --compact` with the default in-memory SQLite test settings. Keep test databases separate from development and production. Check MySQL with `php artisan migrate:status`. Run `composer audit` and `npm audit` when updating dependencies.

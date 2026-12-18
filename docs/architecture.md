@@ -38,12 +38,18 @@ CommunicationController authorizes a schedule for a workspace-owned approved dra
 
 The minute scheduler finds due rows. Unique database queue jobs carry only the row ID. A transaction locks the invoice and scheduled row, rechecks eligibility and commits the sending state before provider I/O. This prevents duplicate claims. A later cancellation cannot recall an in-flight request. An unconfirmed outcome needs provider reconciliation before another attempt. See [operations](communications.md).
 
+## Phase 6 analytics
+
+AnalyticsController validates filters against the authenticated workspace and loads ReceivablesReport inside a database transaction. The report uses Ledger balances, receipt dates and unresolved review entries. The same report supplies Chart.js data, accessible HTML tables, a Dompdf report and five PhpSpreadsheet worksheets. Only the analytics view dynamically loads Chart.js. All calculations use the workspace calendar and one invoice currency per report.
+
+GET /analytics and GET /analytics/export/{format} require a signed-in owner with a workspace. Export formats are pdf and xlsx. Downloads use private no-store headers and a ten-per-minute throttle. Reports are generated synchronously on request. No new tables, background tasks or provider credentials are required. See [analytics](analytics.md).
+
 ## Next milestones and acceptance checks
 
 1. Add membership policies before supporting shared businesses.
 2. Design auditable corrections for receipts and snapshots for issued documents.
 3. Add provider callbacks for delivery receipts and bounces, and inbound opt-out handling.
-4. Add analytics, billing and deployment after testing with fictional data. Record pilot results only with permission.
+4. Add billing and deployment after testing with fictional data. Record pilot results only with permission.
 
 ## Operations
 

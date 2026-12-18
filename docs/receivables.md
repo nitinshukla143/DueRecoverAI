@@ -31,3 +31,7 @@ PDFs are regenerated from current contact and business details and payment histo
 Opening the recovery screen does not change the invoice. Saving a reminder or reply locks invoice edits even if later dismissed. Confirm terms before starting. Record receipts on the invoice separately. See [recovery](recovery.md).
 
 Recording a partial or full receipt cancels all still-scheduled reminders for that invoice. Approve fresh wording for a remaining balance. See [communications](communications.md).
+
+## Analytics
+
+Overview shows all-time receipts and groups balances older than 60 days together. [Analytics](analytics.md) filters receipts by activity month and splits older balances into 61–90 and 91+ days. Outstanding and overdue totals use the same ledger on both screens. Confirmed promises influence expected timing only.
