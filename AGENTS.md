@@ -135,3 +135,7 @@ Before relying on a package's API, confirm its installed version:
 - Run `vendor/bin/phpunit` to call the test runner directly. It accepts the same file path and `--filter=testName` arguments.
 
 </laravel-boost-guidelines>
+
+## DueRecover AI project conventions
+
+Use MySQL, plain Laravel Blade, Bootstrap and vanilla JavaScript. Keep payment promises separate from confirmed receipts. Update README.md and docs when behavior or setup changes. For each implementation session update codex-evidence/README.md and its dated evidence log with actual model information, checks, limitations and commit references. Never publish credentials or customer data.
