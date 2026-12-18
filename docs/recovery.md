@@ -13,7 +13,7 @@ For OpenAI, place a project API key in the server's private environment as OPENA
 
 ## Review workflow
 
-1. Choose a real workspace invoice with an open balance. Saving any draft or reply locks invoice edits. Review drafts for accuracy and tone before approving. Approval saves wording only. Outbound delivery is outside this phase.
+1. Choose a real workspace invoice with an open balance. Saving any draft or reply locks invoice edits. Review drafts for accuracy and tone before approving. Approval saves wording only. Scheduling requires separate authorization. See [delivery rules](communications.md).
 2. Paste a reply, specify the date in the workspace time zone, and choose analysis or manual review. AI summaries are in English. The model is asked for the first explicit commitment only. Confirm or correct the suggested fields. Leave both amount and date blank for non-commitments.
 3. Confirm a dispute to keep reminders paused. Pending dispute flags also block new drafts and approvals. Dismiss incorrect flags or clear the checkbox before confirming. Existing approved text is historical and may be stale.
 4. Only one promise may remain open per invoice. When the due date passes, the app compares the confirmed amount with the reduction in balance since confirmation. This measures receipts entered later, including backdated entries. It does not verify whether payment arrived on time. Verify the history before contacting a customer.

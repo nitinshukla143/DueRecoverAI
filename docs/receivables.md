@@ -29,3 +29,5 @@ PDFs are regenerated from current contact and business details and payment histo
 ## Follow-ups
 
 Opening the recovery screen does not change the invoice. Saving a reminder or reply locks invoice edits even if later dismissed. Confirm terms before starting. Record receipts on the invoice separately. See [recovery](recovery.md).
+
+Recording a partial or full receipt cancels all still-scheduled reminders for that invoice. Approve fresh wording for a remaining balance. See [communications](communications.md).

@@ -32,11 +32,17 @@ RecoveryController scopes the invoice through Ledger and checks entry ownership 
 
 A draft transitions from pending to approved or dismissed. A reply can be dismissed, reviewed without action or confirmed with a promise, dispute or both. A confirmed entry closes with an outcome note. Ledger computes missed counts from confirmed amounts, local dates and subsequent reductions in balance. No assistant operation writes payments. [Recovery rules and limitations](recovery.md) describe the remaining manual steps.
 
+## Phase 5 communications
+
+CommunicationController authorizes a schedule for a workspace-owned approved draft. FollowUps computes the recipient, wording and channel mode server-side. An HMAC binds the displayed snapshot to the submitted form. One row per step in workspace_communications records the authorizing owner, recipient, message, UTC schedule, local zone and current outcome. A unique key covers draft, channel and step. Rolling back this migration removes history and the customer WhatsApp preference.
+
+The minute scheduler finds due rows. Unique database queue jobs carry only the row ID. A transaction locks the invoice and scheduled row, rechecks eligibility and commits the sending state before provider I/O. This prevents duplicate claims. A later cancellation cannot recall an in-flight request. An unconfirmed outcome needs provider reconciliation before another attempt. See [operations](communications.md).
+
 ## Next milestones and acceptance checks
 
 1. Add membership policies before supporting shared businesses.
 2. Design auditable corrections for receipts and snapshots for issued documents.
-3. Require explicit delivery authorization. Resolve local business times before scheduling in UTC. Recheck balances before dispatch and suppress duplicates.
+3. Add provider callbacks for delivery receipts and bounces, and inbound opt-out handling.
 4. Add analytics, billing and deployment after testing with fictional data. Record pilot results only with permission.
 
 ## Operations
