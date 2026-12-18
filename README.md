@@ -1,6 +1,6 @@
 # DueRecover AI
 
-A payment follow-up tool for businesses working across currencies and time zones. Phase 3 includes customers, invoice PDFs, spreadsheet imports, partial receipts and a currency-specific dashboard. Select either scenario to see how a promise differs from a verified receipt. The sample is fictional and changes nothing in the database.
+A payment follow-up tool for businesses working across currencies and time zones. Phase 4 connects invoices and verified receipts to multilingual drafts, customer reply review, promises and disputes. Select either scenario to see how a promise differs from a verified receipt. The sample is fictional and changes nothing in the database.
 
 ## Run locally
 
@@ -30,8 +30,14 @@ For an existing checkout run `composer install`, `php artisan migrate` and `npm 
 4. Choose **Download PDF** for the current statement. Return to **Overview** to see totals, ageing and the six earliest open invoices.
 5. For bulk entry open **Import invoices**. Download the template or see [the import guide](docs/receivables.md).
 
+## Phase 4 walkthrough
+
+For existing checkouts run `php artisan migrate`. Open **Invoices → an invoice → Recovery assistant**. Draft a reminder or paste a fictional reply. Review the suggestion and confirm the promised amount, date or dispute. Use **Recovery** to see activity across invoices. No message is sent.
+
+Without a key the application uses eight local templates, basic dispute keywords and manual promise entry. To enable model-backed requests set `OPENAI_API_KEY` in the private .env file and run `php artisan config:clear`. The default `OPENAI_MODEL` is `gpt-4.1-mini`. Keep the key out of screenshots and Git. Read the [recovery guide](docs/recovery.md) for data handling, review rules and a provider smoke test.
+
 ## Verify
 
 Run `php artisan test --compact` with the default in-memory SQLite test settings. Keep test databases separate from development and production. Check MySQL with `php artisan migrate:status`. Run `composer audit` and `npm audit` when updating dependencies.
 
-See [architecture and roadmap](docs/architecture.md) and the [Codex evidence pack](codex-evidence/README.md). Customer messaging, payment gateway reconciliation and AI inference are pending.
+See [architecture and roadmap](docs/architecture.md) and the [Codex evidence pack](codex-evidence/README.md). Outbound delivery and payment gateway reconciliation are pending.

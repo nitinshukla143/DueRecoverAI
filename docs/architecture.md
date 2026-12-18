@@ -26,11 +26,17 @@ The migration creates workspace_customers, workspace_invoices and workspace_paym
 
 Invoices store positive integer minor units and a currency fixed at creation. Payments inherit the invoice currency. Under a transaction, payment entry locks the invoice, checks the reference and remaining balance, and appends a receipt. Editing an invoice takes the same lock. Dashboard queries aggregate receipts per invoice before grouping balances by currency. Local calendar dates decide whether an unpaid balance is overdue. See [receivables](receivables.md) for operational limits.
 
+## Phase 4 recovery
+
+RecoveryController scopes the invoice through Ledger and checks entry ownership through invoice_id. RecoveryAssistant uses Laravel HTTP with bounded timeouts, strict JSON schemas and local validation. External calls happen outside database transactions. Saving rechecks invoice terms and balance under the same row lock used by receipt entry. Review updates are serialized under the invoice lock. The migration adds workspace_recovery and leaves all existing invoice and payment rows intact. Rolling it back destroys the review history.
+
+A draft transitions from pending to approved or dismissed. A reply can be dismissed, reviewed without action or confirmed with a promise, dispute or both. A confirmed entry closes with an outcome note. Ledger computes missed counts from confirmed amounts, local dates and subsequent reductions in balance. No assistant operation writes payments. [Recovery rules and limitations](recovery.md) describe the remaining manual steps.
+
 ## Next milestones and acceptance checks
 
 1. Add membership policies before supporting shared businesses.
 2. Design auditable corrections for receipts and snapshots for issued documents.
-3. Extract suggested commitments from replies. Require review for uncertain amounts and dates. Resolve local business times before scheduling in UTC. Recheck balances before dispatch and suppress duplicates.
+3. Require explicit delivery authorization. Resolve local business times before scheduling in UTC. Recheck balances before dispatch and suppress duplicates.
 4. Add analytics, billing and deployment after testing with fictional data. Record pilot results only with permission.
 
 ## Operations

@@ -25,3 +25,7 @@ Record only money confirmed by the operator, never a customer promise. Use the r
 Outstanding equals original total less recorded receipts. Overdue includes only positive balances due before the local date. Ageing groups those balances by days past due. Verified receipts are all-time totals. Different currencies are never added together.
 
 PDFs are regenerated from current contact and business details and payment history. Save a copy for historical records. The bundled font has limited script coverage. Test representative names before distributing invoices.
+
+## Follow-ups
+
+Opening the recovery screen does not change the invoice. Saving a reminder or reply locks invoice edits even if later dismissed. Confirm terms before starting. Record receipts on the invoice separately. See [recovery](recovery.md).
