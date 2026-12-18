@@ -44,12 +44,18 @@ AnalyticsController validates filters against the authenticated workspace and lo
 
 GET /analytics and GET /analytics/export/{format} require a signed-in owner with a workspace. Export formats are pdf and xlsx. Downloads use private no-store headers and a ten-per-minute throttle. Reports are generated synchronously on request. No new tables, background tasks or provider credentials are required. See [analytics](analytics.md).
 
+## Phase 7 subscription billing
+
+Subscriptions resolves effective access from workspace_subscriptions. Checkout reserves a reference under a workspace lock. BillingGateway verifies the configured provider price, starts hosted checkout and supports cancellation at period end. Provider requests run outside database transactions. Webhooks use stateless POST routes outside the session middleware. A signed event is matched to a provider and local subscription before a locked transaction records the event and adjusts access. Unique event and payment references suppress duplicates. Terminal cancellations prevent late payment events from reopening a cancelled subscription.
+
+Customer creation, invoice creation and spreadsheet import check quotas under a workspace lock. OpenAI calls reserve an attempt in workspace_ai_usage before network I/O. Billing history is scoped to the workspace. A Laravel Gate protects the read-only platform dashboard. The billing migration is additive. Rolling it back removes charge history, provider mappings and AI usage without cancelling remote renewals. See [billing operations](billing.md).
+
 ## Next milestones and acceptance checks
 
 1. Add membership policies before supporting shared businesses.
 2. Design auditable corrections for receipts and snapshots for issued documents.
 3. Add provider callbacks for delivery receipts and bounces, and inbound opt-out handling.
-4. Add billing and deployment after testing with fictional data. Record pilot results only with permission.
+4. Test provider sandboxes, renewals and webhook failures before deployment. Record pilot results only with permission.
 
 ## Operations
 

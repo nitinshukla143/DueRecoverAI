@@ -35,3 +35,7 @@ Recording a partial or full receipt cancels all still-scheduled reminders for th
 ## Analytics
 
 Overview shows all-time receipts and groups balances older than 60 days together. [Analytics](analytics.md) filters receipts by activity month and splits older balances into 61–90 and 91+ days. Outstanding and overdue totals use the same ledger on both screens. Confirmed promises influence expected timing only.
+
+## Subscription limits
+
+Imports share customer and monthly invoice quotas with manual entry. A row that exceeds either quota rolls back the batch. Existing customers matched by email do not consume an additional slot. See [billing](billing.md) for the reset rules.

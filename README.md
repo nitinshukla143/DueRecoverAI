@@ -53,8 +53,14 @@ Run `npm ci` and `npm run build` when updating an existing checkout. No addition
 
 See [forecast and score definitions](docs/analytics.md) and [Phase 6 evidence](codex-evidence/phase-06.md). The report estimates incoming invoice payments. Expenses, bank balances and currency conversion are outside its scope.
 
+## Phase 7 subscriptions
+
+Run `php artisan migrate` after updating. Sign in and open **Billing** for current limits, plan options, renewal controls and payment history. Free is the default, including for existing workspaces without a verified subscription. Setting up a paid plan requires provider credentials, matching monthly catalog entries and registered webhook endpoints. The administrator dashboard at `/admin` requires a trusted user ID explicitly included in SUPER_ADMIN_IDS. No administrator is assigned by default.
+
+See [billing and admin setup](docs/billing.md) and [Phase 7 evidence](codex-evidence/phase-07.md). The application bills businesses for DueRecover AI subscriptions. Their own customer receipts remain separate.
+
 ## Verify
 
 Run `php artisan test --compact` with the default in-memory SQLite test settings. Keep test databases separate from development and production. Check MySQL with `php artisan migrate:status`. Run `composer audit` and `npm audit` when updating dependencies.
 
-See [architecture and roadmap](docs/architecture.md) and the [Codex evidence pack](codex-evidence/README.md). Live delivery requires provider setup. Payment gateway reconciliation remains pending.
+See [architecture and roadmap](docs/architecture.md) and the [Codex evidence pack](codex-evidence/README.md). Live delivery requires provider setup. Customer invoice reconciliation with a bank or gateway remains pending.

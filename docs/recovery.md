@@ -24,3 +24,7 @@ For OpenAI, place a project API key in the server's private environment as OPENA
 Use fictional data only. Create a USD invoice for 100.50 and request a Spanish draft. Check that the invoice number, balance and date match the ledger. Analyze “I will pay USD 30 tomorrow. Please check the duplicate charge.” with an explicit received date. Check the suggested amount, next calendar day, and dispute flag before confirming. Confirm the balance remains 100.50. Provider behavior may vary.
 
 If a request fails, check credentials, access to the model, billing and connectivity privately. The app rejects incomplete or invalid responses. Use manual review for replies. Leaving the key blank enables local templates.
+
+## Plan usage
+
+The [billing page](billing.md) counts model attempts before the provider call, including attempts that fail. Manual reply review and local templates do not use the AI allowance. Token counts on successful entries are separate from plan request counts.
