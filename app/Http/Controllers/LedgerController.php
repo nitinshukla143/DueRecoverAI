@@ -94,7 +94,7 @@ class LedgerController extends Controller
 
     public function show(Ledger $ledger, int $invoice): View
     {
-        return $this->page($ledger, 'invoice', $this->details($ledger, $invoice));
+        return $this->page($ledger, 'invoice', $this->details($ledger, $invoice) + ['hasRecovery' => DB::table('workspace_recovery')->where('invoice_id', $invoice)->exists()]);
     }
 
     public function pdf(Ledger $ledger, int $invoice): Response

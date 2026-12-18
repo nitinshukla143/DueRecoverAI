@@ -4,7 +4,8 @@
 @php($money = fn($value) => $invoice->currency.' '.App\Services\Ledger::format($value,$invoice->currency))
 <div class="d-flex align-items-center flex-wrap gap-3 mb-4">
     <h1 class="me-auto text-break">{{ $invoice->number }}</h1>
-    @if(!$invoice->paid)<a href="{{ route('invoices.edit',$invoice->id) }}">Edit</a>@endif
+    <a class="btn btn-outline-primary" href="{{ route('recovery.invoice',$invoice->id) }}">Recovery assistant</a>
+    @if(!$invoice->paid && !$hasRecovery)<a href="{{ route('invoices.edit',$invoice->id) }}">Edit</a>@endif
     <a class="btn btn-primary" href="{{ route('invoices.pdf',$invoice->id) }}">Download PDF ↓</a>
 </div>
 <section class="panel p-4 mb-4 text-break">

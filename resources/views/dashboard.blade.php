@@ -15,6 +15,14 @@
         <a class="btn btn-primary" href="{{ route('invoices.create') }}">+ New invoice</a>
         <a class="btn border" href="{{ route('customers') }}">Add customer</a>
     </div>
+    @if($recovery->awaiting || $recovery->disputes || $recovery->missed)
+        <a href="{{ route('recovery') }}" class="panel d-flex align-items-center gap-3 flex-wrap p-3 mb-4 text-decoration-none">
+            <strong class="me-auto">Recovery review →</strong>
+            <span class="text-body">{{ $recovery->awaiting }} pending</span>
+            <span class="text-danger">{{ $recovery->missed }} missed</span>
+            <span class="text-body">{{ $recovery->disputes }} dispute flags</span>
+        </a>
+    @endif
     @foreach($stats as $stat)
         <div class="row g-3 mb-4">
             @foreach([['Outstanding',$stat->outstanding,$stat->open_count.' open'],['Overdue',$stat->overdue,$stat->late_count.' past due'],['Verified receipts',$stat->paid,$stat->receipts.' '.Str::plural('payment',(int)$stat->receipts)]] as [$label,$amount,$note])

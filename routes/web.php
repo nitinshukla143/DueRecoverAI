@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\LedgerController;
+use App\Http\Controllers\RecoveryController;
 use App\Http\Controllers\WorkspaceController;
 use Illuminate\Support\Facades\Route;
 
@@ -42,4 +43,8 @@ Route::middleware(['auth', 'auth.session'])->group(function () {
     Route::get('/imports', [LedgerController::class, 'imports'])->name('imports');
     Route::get('/imports/template', [LedgerController::class, 'template'])->name('imports.template');
     Route::post('/imports', [LedgerController::class, 'upload'])->middleware('throttle:5,1,upload')->name('imports.store');
+    Route::get('/recovery', [RecoveryController::class, 'index'])->name('recovery');
+    Route::get('/invoices/{invoice}/recovery', [RecoveryController::class, 'index'])->whereNumber('invoice')->name('recovery.invoice');
+    Route::post('/invoices/{invoice}/recovery', [RecoveryController::class, 'store'])->whereNumber('invoice')->middleware('throttle:12,1,recovery')->name('recovery.store');
+    Route::patch('/invoices/{invoice}/recovery/{entry}', [RecoveryController::class, 'review'])->whereNumber(['invoice', 'entry'])->name('recovery.review');
 });

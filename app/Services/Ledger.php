@@ -59,7 +59,16 @@ class Ledger
             ->groupBy('currency')->orderBy('currency')->get();
         $pending = $rows->where('balance', '>', 0)->orderBy('due_on')->limit(6)->get();
 
-        return compact('stats', 'pending');
+        $recovery = DB::table('workspace_recovery as r')
+            ->joinSub($this->balances(), 'b', 'b.id', '=', 'r.invoice_id')
+            ->whereNull('r.resolved_at')->whereIn('r.state', ['pending', 'confirmed'])
+            ->selectRaw("sum(case when r.state = 'pending' then 1 else 0 end) as awaiting,
+                sum(case when r.disputed = 1 then 1 else 0 end) as disputes,
+                sum(case when r.state = 'confirmed' and r.promised_on < ?
+                    and r.balance - b.balance < r.amount then 1 else 0 end) as missed", [$this->today])
+            ->first();
+
+        return compact('stats', 'pending', 'recovery');
     }
 
     private static function whole(string $currency): bool
@@ -94,6 +103,9 @@ class Ledger
             abort_if($id !== null && ! $existing, 404);
             if ($existing && DB::table('workspace_payments')->where('invoice_id', $id)->exists()) {
                 throw ValidationException::withMessages(['invoice' => 'Invoices with receipts are locked.']);
+            }
+            if ($existing && DB::table('workspace_recovery')->where('invoice_id', $id)->exists()) {
+                throw ValidationException::withMessages(['invoice' => 'Invoices with recovery history are locked.']);
             }
             $scope = $this->workspace->id;
             $values = Validator::make($input, [
