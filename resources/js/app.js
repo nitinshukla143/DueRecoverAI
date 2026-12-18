@@ -29,3 +29,8 @@ if (timezone) {
         timezone.value = zone;
     }
 }
+
+const analytics = document.querySelector('#analytics');
+if (analytics) {
+    import('./analytics').then(({ renderAnalytics }) => renderAnalytics(analytics));
+}

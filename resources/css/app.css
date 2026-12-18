@@ -33,3 +33,12 @@ label { font-size: .93rem; font-weight: 550; }
     header .btn { padding-inline: .45rem; }
     .hero .btn-outline-primary { font-size: .85rem; padding-inline: .4rem; }
 }
+
+@media (max-width: 767.98px) {
+    .score-table thead { position: absolute; clip-path: inset(50%); }
+    .score-table tbody, .score-table tr { display: block; }
+    .score-table tr { padding-block: .75rem; border-top: 1px solid var(--bs-border-color); }
+    .score-table th, .score-table td { display: flex; border: 0; padding: .22rem 0; }
+    .score-table td { justify-content: space-between; gap: .5rem; }
+    .score-table td::before { content: attr(data-label); color: var(--bs-secondary-color); }
+}

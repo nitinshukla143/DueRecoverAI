@@ -14,6 +14,7 @@
     <div class="d-flex flex-wrap gap-2 mb-4">
         <a class="btn btn-primary" href="{{ route('invoices.create') }}">+ New invoice</a>
         <a class="btn border" href="{{ route('customers') }}">Add customer</a>
+        <a class="btn border" href="{{ route('analytics') }}">View analytics →</a>
     </div>
     @if($recovery->awaiting || $recovery->disputes || $recovery->missed)
         <a href="{{ route('recovery') }}" class="panel d-flex align-items-center gap-3 flex-wrap p-3 mb-4 text-decoration-none">
