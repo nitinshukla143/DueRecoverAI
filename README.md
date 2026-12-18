@@ -1,10 +1,10 @@
 # DueRecover AI
 
-A payment follow-up tool for businesses working across currencies and time zones. Phase 2 adds accounts, business onboarding and an owner-only dashboard to the MySQL and Blade foundation. Select either scenario to see how a promise differs from a verified receipt. The sample is fictional and changes nothing in the database.
+A payment follow-up tool for businesses working across currencies and time zones. Phase 3 includes customers, invoice PDFs, spreadsheet imports, partial receipts and a currency-specific dashboard. Select either scenario to see how a promise differs from a verified receipt. The sample is fictional and changes nothing in the database.
 
 ## Run locally
 
-Use PHP 8.4 with PDO MySQL and SQLite, Composer 2, MySQL 8 and a current Node.js with npm. This build was tested with Node 26.
+Use PHP 8.4 with PDO MySQL, SQLite, GD, ZIP, XML and mbstring, Composer 2, MySQL 8 and a current Node.js with npm. This build was tested with Node 26.
 
 1. Run `composer install`. For a new checkout only, copy `.env.example` to `.env` and run `php artisan key:generate`. Preserve existing keys.
 2. Create an empty MySQL database with `CREATE DATABASE due_recover CHARACTER SET utf8mb4;` if it does not already exist. Configure DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME and DB_PASSWORD in .env for a local account with access to that schema. Switching drivers does not transfer SQLite data.
@@ -20,8 +20,18 @@ Use PHP 8.4 with PDO MySQL and SQLite, Composer 2, MySQL 8 and a current Node.js
 
 For password recovery, set APP_URL to the exact origin you open, for example `http://127.0.0.1:8000`. Run `php artisan config:clear` after changing cached settings. With MAIL_MAILER=log, the reset notification appears in the private Laravel log. Use the link locally and never include it in evidence. Configure a real mail transport and HTTPS origin before public use.
 
+## Phase 3 walkthrough
+
+For an existing checkout run `composer install`, `php artisan migrate` and `npm run build`. Use an isolated workspace for demos. Existing organization-based data is untouched and excluded.
+
+1. Open **Customers** and save a name and email. Choose **New invoice** next to the customer.
+2. Enter a unique number, description, dates and total. The invoice keeps the workspace currency used when created.
+3. Open the invoice and record only confirmed receipts. Each needs its own reference. A partial receipt leaves the rest outstanding. The first receipt locks invoice edits. There is no reversal screen.
+4. Choose **Download PDF** for the current statement. Return to **Overview** to see totals, ageing and the six earliest open invoices.
+5. For bulk entry open **Import invoices**. Download the template or see [the import guide](docs/receivables.md).
+
 ## Verify
 
 Run `php artisan test --compact` with the default in-memory SQLite test settings. Keep test databases separate from development and production. Check MySQL with `php artisan migrate:status`. Run `composer audit` and `npm audit` when updating dependencies.
 
-See [architecture and roadmap](docs/architecture.md) and the [Codex evidence pack](codex-evidence/README.md). Live invoices, customer messaging and AI inference are pending.
+See [architecture and roadmap](docs/architecture.md) and the [Codex evidence pack](codex-evidence/README.md). Customer messaging, payment gateway reconciliation and AI inference are pending.

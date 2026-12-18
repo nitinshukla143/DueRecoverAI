@@ -1,0 +1,27 @@
+# Receivables guide
+
+Customers are unique by email within the workspace. You can edit their contact details or delete contacts without invoices. An invoice has one description and one total. Use the final amount owed. Tax calculations, multiple line items and bank verification are outside this version.
+
+## CSV and Excel
+
+Download the blank CSV header in **Import invoices**. For Excel use one .xlsx sheet. For CSV use comma-separated UTF-8. Keep the exact column order shown here. These example records are fictional.
+
+```csv
+customer,email,number,description,issued_on,due_on,amount
+Maple Studio,billing@example.test,INV-001,Design,2025-01-01,2025-02-01,1250
+Maple Studio,billing@example.test,INV-002,Support,2025-02-01,2025-03-01,300
+```
+
+- Up to 500 invoice rows per file, 2 MB uploaded and 8 MB expanded for XLSX. Use values instead of formulas. Legacy .xls is unsupported.
+- Enter dates as YYYY-MM-DD or Excel dates. Issue dates must be today or earlier in the business time zone. Due dates must be on or after issue.
+- Invoice numbers accept up to 50 ASCII letters, digits, underscores or hyphens. Keep leading zeros using text cells. Use a new number for each invoice.
+- Confirm the workspace currency before uploading. Enter positive plain amounts up to 12 whole digits. JPY and KRW require integers. Other supported currencies allow up to two decimal places.
+- New customer emails create contacts. Existing emails must match the saved customer name. Any invalid invoice rolls back the entire batch. Correct the indicated row before retrying.
+
+## Balance rules
+
+Record only money confirmed by the operator, never a customer promise. Use the receipt date and a unique reference per invoice. Payment dates must fall between issue and today. Duplicate references and overpayments are rejected. Receipts cannot be changed through the UI.
+
+Outstanding equals original total less recorded receipts. Overdue includes only positive balances due before the local date. Ageing groups those balances by days past due. Verified receipts are all-time totals. Different currencies are never added together.
+
+PDFs are regenerated from current contact and business details and payment history. Save a copy for historical records. The bundled font has limited script coverage. Test representative names before distributing invoices.

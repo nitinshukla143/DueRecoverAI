@@ -18,10 +18,18 @@ The dashboard requires authentication. An account with no workspace goes to onbo
 
 Business settings support 32 currency codes, ten language preferences and PHP’s IANA zone list. Browser time zone detection only suggests an initial value. The dashboard renders the local date on the server. Sample mode uses fixed fictional values with the selected currency label and performs no conversion or invoice writes. Bootstrap Offcanvas handles narrow screens. The theme is stored in browser local storage.
 
+## Phase 3 receivables
+
+Ledger resolves the signed-in owner’s first workspace. Its queries scope customer and invoice IDs to that workspace, including PDF and payment requests. InvoiceImport reuses the invoice validator. LedgerController renders Bootstrap Blade pages, including a shared workspace menu and invoice rows.
+
+The migration creates workspace_customers, workspace_invoices and workspace_payments. These coexist with legacy organization tables. No organization ownership mapping was inferred. Rolling back this migration drops the three new tables and all their rows. Never use migrate:fresh on a shared database.
+
+Invoices store positive integer minor units and a currency fixed at creation. Payments inherit the invoice currency. Under a transaction, payment entry locks the invoice, checks the reference and remaining balance, and appends a receipt. Editing an invoice takes the same lock. Dashboard queries aggregate receipts per invoice before grouping balances by currency. Local calendar dates decide whether an unpaid balance is overdue. See [receivables](receivables.md) for operational limits.
+
 ## Next milestones and acceptance checks
 
-1. Extend owner isolation tests to each new resource. Add membership policies before supporting shared businesses.
-2. Scope customers and invoices by workspace. Keep integer minor units with an explicit currency and appropriate decimal scale. Aggregate each currency separately. Record confirmed payments once and preserve a separate promise history.
+1. Add membership policies before supporting shared businesses.
+2. Design auditable corrections for receipts and snapshots for issued documents.
 3. Extract suggested commitments from replies. Require review for uncertain amounts and dates. Resolve local business times before scheduling in UTC. Recheck balances before dispatch and suppress duplicates.
 4. Add analytics, billing and deployment after testing with fictional data. Record pilot results only with permission.
 
