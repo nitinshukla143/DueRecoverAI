@@ -1,4 +1,4 @@
-# Phase 1 design
+# DueRecover AI architecture
 
 ## User problem
 
@@ -10,9 +10,17 @@ GET / renders a named Blade view inside layouts.app. Vite bundles Bootstrap CSS 
 
 One user can own many workspaces. Each workspace has a name, required three-character currency, locale (default en), IANA time zone field (default UTC) and timestamps. The owner foreign key prevents accidental deletion. Ownership transfer requires a future workflow. The table alone does not enforce request-level tenant isolation.
 
+## Phase 2 accounts and access
+
+Guest routes handle registration, session sign-in, reset requests and password changes. POST actions use CSRF protection and separate IP throttle buckets. Laravel hashes passwords, rotates sessions on authentication and invalidates them on logout. The password broker creates single-use links anchored to APP_URL. Reset responses for known and unknown email addresses share the same message.
+
+The dashboard requires authentication. An account with no workspace goes to onboarding. The creation transaction locks the owner row in MySQL before checking for an existing workspace. The schema allows multiple businesses, but this UI creates one and opens the oldest by ID. Owner-scoped database queries constrain reads and updates, returning 404 for another owner’s ID. No client-supplied owner ID is accepted.
+
+Business settings support 32 currency codes, ten language preferences and PHP’s IANA zone list. Browser time zone detection only suggests an initial value. The dashboard renders the local date on the server. Sample mode uses fixed fictional values with the selected currency label and performs no conversion or invoice writes. Bootstrap Offcanvas handles narrow screens. The theme is stored in browser local storage.
+
 ## Next milestones and acceptance checks
 
-1. Add authentication, workspace creation and policies. Validate ISO 4217 codes, locales and IANA zones before writes. Test two owners against every read and write route.
+1. Extend owner isolation tests to each new resource. Add membership policies before supporting shared businesses.
 2. Scope customers and invoices by workspace. Keep integer minor units with an explicit currency and appropriate decimal scale. Aggregate each currency separately. Record confirmed payments once and preserve a separate promise history.
 3. Extract suggested commitments from replies. Require review for uncertain amounts and dates. Resolve local business times before scheduling in UTC. Recheck balances before dispatch and suppress duplicates.
 4. Add analytics, billing and deployment after testing with fictional data. Record pilot results only with permission.
