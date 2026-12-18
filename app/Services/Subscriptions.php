@@ -48,13 +48,13 @@ class Subscriptions
         return $query->count();
     }
 
-    public static function check(object $workspace, string $resource): void
+    public static function check(object $workspace, string $resource, int $adding = 1): void
     {
         $plan = self::current($workspace->id)?->plan ?? 'free';
         $limit = config("billing.plans.$plan.$resource");
-        if (self::usage($workspace, $resource) >= $limit) {
+        if (self::usage($workspace, $resource) + $adding > $limit) {
             $label = ['customers' => 'customer', 'invoices' => 'monthly invoice', 'ai' => 'monthly AI request'][$resource];
-            throw ValidationException::withMessages(['plan' => "Your $plan plan has reached its $label limit ($limit). Review Billing for options."]);
+            throw ValidationException::withMessages(['plan' => "Your $plan plan would exceed its $label limit ($limit). Review Billing for options."]);
         }
     }
 

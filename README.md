@@ -59,6 +59,12 @@ Run `php artisan migrate` after updating. Sign in and open **Billing** for curre
 
 See [billing and admin setup](docs/billing.md) and [Phase 7 evidence](codex-evidence/phase-07.md). The application bills businesses for DueRecover AI subscriptions. Their own customer receipts remain separate.
 
+## Phase 8 demo and deployment
+
+After building assets, stop Vite and run `bash scripts/demo.sh`. Use the temporary local login it prints. Explore the fictional studio’s overdue invoices, partial payment, promise and dispute. The launcher keeps demo data separate from MySQL.
+
+See [security review and release guide](docs/production.md), [GitHub Actions](.github/workflows/release.yml) and [Phase 8 evidence](codex-evidence/phase-08.md). Production deployment requires manual dispatch and a configured host.
+
 ## Verify
 
 Run `php artisan test --compact` with the default in-memory SQLite test settings. Keep test databases separate from development and production. Check MySQL with `php artisan migrate:status`. Run `composer audit` and `npm audit` when updating dependencies.

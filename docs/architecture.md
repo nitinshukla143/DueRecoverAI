@@ -50,6 +50,12 @@ Subscriptions resolves effective access from workspace_subscriptions. Checkout r
 
 Customer creation, invoice creation and spreadsheet import check quotas under a workspace lock. OpenAI calls reserve an attempt in workspace_ai_usage before network I/O. Billing history is scoped to the workspace. A Laravel Gate protects the read-only platform dashboard. The billing migration is additive. Rolling it back removes charge history, provider mappings and AI usage without cancelling remote renewals. See [billing operations](billing.md).
 
+## Phase 8 performance and deployment
+
+Imports parse up to 500 rows before entering the workspace transaction. The importer checks batch quotas, fetches tenant contacts and existing invoice numbers in sets, validates invoice fields through Ledger and inserts in bounded chunks. The transaction rolls back as a unit. Indexes support monthly workspace invoice counts, currency filters and subscription expiry scans. The 100-invoice regression test permits 20 SQL statements. Query counts measure database round trips only. Review real query plans as data grows.
+
+See the [production guide](production.md) for the deployment boundary and isolated demo.
+
 ## Next milestones and acceptance checks
 
 1. Add membership policies before supporting shared businesses.

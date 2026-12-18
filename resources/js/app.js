@@ -34,3 +34,8 @@ const analytics = document.querySelector('#analytics');
 if (analytics) {
     import('./analytics').then(({ renderAnalytics }) => renderAnalytics(analytics));
 }
+
+document.addEventListener('submit', event => {
+    const message = event.target.dataset.confirm;
+    if (message && !window.confirm(message)) event.preventDefault();
+});

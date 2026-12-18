@@ -22,7 +22,7 @@
             <div class="me-auto text-break"><strong>{{ $customer->name }}</strong><div class="small text-body-secondary">{{ $customer->email }} {{ $customer->phone }}</div></div>
             <a href="{{ route('invoices.create',['customer'=>$customer->id]) }}">New invoice</a>
             <a href="{{ route('customers.edit',$customer->id) }}">Edit</a>
-            <form action="{{ route('customers.destroy',$customer->id) }}" method="post" onsubmit="return confirm('Delete this customer?')">
+            <form action="{{ route('customers.destroy',$customer->id) }}" method="post" data-confirm="Delete this customer?">
                 @csrf @method('DELETE')
                 <button class="btn btn-sm btn-outline-danger">Delete</button>
             </form>

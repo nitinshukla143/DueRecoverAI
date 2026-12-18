@@ -75,25 +75,53 @@ class InvoiceImport
         }
 
         return DB::transaction(function () use ($rows, $ledger) {
-            Subscriptions::lock($ledger->workspace->id);
+            $workspace = $ledger->workspace;
+            Subscriptions::lock($workspace->id);
+            Subscriptions::check($workspace, 'invoices', count($rows));
+            $emails = array_unique(array_map('strtolower', array_column($rows, 'email')));
+            $contacts = $ledger->customers()->whereIn('email', $emails)->get(['email', 'name'])->pluck('name', 'email')->all();
+            $existing = $ledger->invoices()->whereIn('number', array_column($rows, 'number'))->pluck('number');
+            $seen = array_fill_keys(array_map('strtolower', $existing->all()), true);
+            $new = [];
+            $bills = [];
+            $common = ['workspace_id' => $workspace->id, 'created_at' => now()];
             foreach ($rows as $line => $data) {
                 try {
                     Validator::make($data, ['customer' => 'required|string|max:255', 'email' => 'required|email|max:255'])->validate();
                     $email = strtolower($data['email']);
-                    $customer = $ledger->customers()->where('email', $email)->first();
-                    if ($customer && $customer->name !== $data['customer']) {
+                    if (isset($contacts[$email]) && $contacts[$email] !== $data['customer']) {
                         throw ValidationException::withMessages(['customer' => 'The name conflicts with this customer email.']);
                     }
-                    if (! $customer) {
-                        Subscriptions::check($ledger->workspace, 'customers');
+                    if (! isset($contacts[$email])) {
+                        $contacts[$email] = $data['customer'];
+                        $new[] = $common + ['email' => $email, 'name' => $data['customer'], 'updated_at' => now()];
                     }
-                    $data['customer_id'] = $customer?->id ?? DB::table('workspace_customers')->insertGetId([
-                        'workspace_id' => $ledger->workspace->id, 'name' => $data['customer'], 'email' => $email, 'created_at' => now(), 'updated_at' => now(),
-                    ]);
-                    $ledger->saveInvoice($data);
+                    $number = strtolower($data['number']);
+                    if (isset($seen[$number])) {
+                        throw ValidationException::withMessages(['number' => 'Duplicate invoice number.']);
+                    }
+                    $seen[$number] = true;
+                    $bills[$line] = $common + $ledger->invoiceFields($data, $workspace->currency);
                 } catch (ValidationException $e) {
                     throw ValidationException::withMessages(['file' => "Row $line: ".$e->validator->errors()->first().' Nothing imported.']);
                 }
+            }
+            if ($new) {
+                try {
+                    Subscriptions::check($workspace, 'customers', count($new));
+                } catch (ValidationException $e) {
+                    throw ValidationException::withMessages(['file' => $e->validator->errors()->first().' Nothing imported.']);
+                }
+                foreach (array_chunk($new, 100) as $chunk) {
+                    DB::table('workspace_customers')->insert($chunk);
+                }
+            }
+            $ids = $ledger->customers()->whereIn('email', $emails)->pluck('id', 'email');
+            foreach ($bills as $line => $bill) {
+                $bills[$line]['customer_id'] = $ids[strtolower($rows[$line]['email'])];
+            }
+            foreach (array_chunk($bills, 80) as $chunk) {
+                DB::table('workspace_invoices')->insert($chunk);
             }
 
             return count($rows);

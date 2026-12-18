@@ -96,6 +96,23 @@ class Ledger
         return ($group ? preg_replace('/\B(?=(\d{3})+(?!\d))/', ',', $major) : $major).$suffix;
     }
 
+    public function invoiceFields(array $input, string $currency): array
+    {
+        $values = Validator::make($input, [
+            'number' => ['required', 'string', 'max:50', 'regex:/^[a-zA-Z0-9_-]+$/D'],
+            'description' => ['required', 'string', 'max:255'],
+            'issued_on' => ['required', 'date_format:Y-m-d', 'before_or_equal:'.$this->today],
+            'due_on' => ['required', 'date_format:Y-m-d', 'after_or_equal:issued_on'],
+            'amount' => ['required', 'string'],
+        ])->validate();
+        $values['currency'] = $currency;
+        $values['total'] = self::minor($values['amount'], $currency);
+        unset($values['amount']);
+        $values['updated_at'] = now();
+
+        return $values;
+    }
+
     public function saveInvoice(array $input, ?int $id = null): int
     {
         return DB::transaction(function () use ($input, $id) {
@@ -112,18 +129,12 @@ class Ledger
                 throw ValidationException::withMessages(['invoice' => 'Invoices with recovery history are locked.']);
             }
             $scope = $this->workspace->id;
-            $values = Validator::make($input, [
+            $values = $this->invoiceFields($input, $existing?->currency ?? $this->workspace->currency);
+            $links = Validator::make($input, [
                 'customer_id' => ['required', 'integer', Rule::exists('workspace_customers', 'id')->where('workspace_id', $scope)],
-                'number' => ['required', 'string', 'max:50', 'regex:/^[a-zA-Z0-9_-]+$/D', Rule::unique('workspace_invoices', 'number')->where('workspace_id', $scope)->ignore($id)],
-                'description' => ['required', 'string', 'max:255'],
-                'issued_on' => ['required', 'date_format:Y-m-d', 'before_or_equal:'.$this->today],
-                'due_on' => ['required', 'date_format:Y-m-d', 'after_or_equal:issued_on'],
-                'amount' => ['required', 'string'],
+                'number' => [Rule::unique('workspace_invoices', 'number')->where('workspace_id', $scope)->ignore($id)],
             ])->validate();
-            $values['currency'] = $existing?->currency ?? $this->workspace->currency;
-            $values['total'] = self::minor($values['amount'], $values['currency']);
-            unset($values['amount']);
-            $values['updated_at'] = now();
+            $values['customer_id'] = $links['customer_id'];
             if ($existing) {
                 $this->invoices()->where('id', $id)->update($values);
 

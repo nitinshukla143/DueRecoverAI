@@ -1,0 +1,42 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\User;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
+use RuntimeException;
+
+class ChallengeDemoSeeder extends Seeder
+{
+    public function run(): void
+    {
+        $demo = app()->environment('demo') && DB::getDriverName() === 'sqlite' && basename(DB::getDatabaseName()) === 'demo.sqlite' && getenv('DEMO_PASSWORD');
+        if ((! app()->runningUnitTests() && ! $demo) || User::query()->exists()) {
+            throw new RuntimeException('Use an empty isolated demo database.');
+        }
+        DB::transaction(function () use ($demo) {
+            $user = User::create(['name' => 'Mira Patel', 'email' => 'mira@example.test', 'password' => $demo ? getenv('DEMO_PASSWORD') : Str::random(32)]);
+            $timestamps = ['created_at' => now()->subMonths(6), 'updated_at' => now()];
+            $workspace = DB::table('workspaces')->insertGetId(['owner_id' => $user->id, 'name' => 'Harbor Design Studio', 'currency' => 'USD', 'timezone' => 'UTC', 'locale' => 'en'] + $timestamps);
+            $customers = [];
+            foreach (['Juniper Books', 'North Pier', 'Blue Peak', 'Cedar Labs'] as $i => $name) {
+                $customers[] = DB::table('workspace_customers')->insertGetId(['workspace_id' => $workspace, 'name' => $name, 'email' => "accounts$i@example.test"] + $timestamps);
+            }
+            foreach ([-145, -110, -80, -52, -32, -18, -8, 5, 16] as $i => $days) {
+                $due = today()->addDays($days);
+                $issued = $due->copy()->subDays(21);
+                $total = 65000 + $i * 12500;
+                $invoice = DB::table('workspace_invoices')->insertGetId(['workspace_id' => $workspace, 'customer_id' => $customers[$i % 4], 'number' => 'DR-'.(101 + $i), 'description' => 'Design services', 'issued_on' => $issued->toDateString(), 'due_on' => $due->toDateString(), 'currency' => 'USD', 'total' => $total, 'created_at' => $issued, 'updated_at' => now()]);
+                if ($i <= 4) {
+                    DB::table('workspace_payments')->insert(['invoice_id' => $invoice, 'amount' => $i === 4 ? 40000 : $total, 'paid_on' => $due->copy()->addDays($i * 2)->toDateString(), 'reference' => 'Receipt-'.($i + 1), 'created_at' => $due, 'updated_at' => now()]);
+                }
+                if ($i === 5 || $i === 6) {
+                    $dispute = $i === 6;
+                    DB::table('workspace_recovery')->insert(['invoice_id' => $invoice, 'kind' => 'reply', 'state' => 'confirmed', 'balance' => $total, 'disputed' => $dispute, 'amount' => $dispute ? null : $total, 'promised_on' => $dispute ? null : today()->addDays(3)->toDateString(), 'body' => $dispute ? 'Please review the duplicate design charge.' : 'We will pay the balance in three days.', 'received_on' => today()->toDateString(), 'source' => 'Demo', 'created_at' => now(), 'updated_at' => now()]);
+                }
+            }
+        });
+    }
+}

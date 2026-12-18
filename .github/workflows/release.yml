@@ -1,0 +1,110 @@
+name: Verify and release
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: Deploy the selected main commit to production after verification
+        type: boolean
+        default: false
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        database: [sqlite, mysql]
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_DATABASE: duerecover_test
+          MYSQL_USER: due_test
+          MYSQL_PASSWORD: ephemeral-ci
+          MYSQL_RANDOM_ROOT_PASSWORD: 'yes'
+        ports:
+          - 3306/tcp
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@5f1304b0609e3fa262f44beac993bd4bafd5ce26 # v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, dom, gd, zip, intl, pdo_mysql, pdo_sqlite
+          coverage: none
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - name: Install and audit
+        run: |
+          cp .env.example .env
+          composer validate --strict
+          composer install --prefer-dist --no-interaction
+          composer audit --locked
+          php artisan key:generate
+          npm ci --ignore-scripts
+          npm audit
+          npm run build
+          bash -n scripts/deploy.sh
+          bash -n scripts/demo.sh
+      - name: Feature and unit tests
+        env:
+          DB_CONNECTION: ${{ matrix.database }}
+          DB_DATABASE: ${{ matrix.database == 'mysql' && 'duerecover_test' || ':memory:' }}
+          DB_HOST: 127.0.0.1
+          DB_PORT: ${{ job.services.mysql.ports[3306] }}
+          DB_USERNAME: due_test
+          DB_PASSWORD: ephemeral-ci
+          DUERECOVER_MYSQL_TEST: '1'
+        run: vendor/bin/phpunit
+      - name: Verify production configuration and cache compilation
+        if: matrix.database == 'mysql'
+        env:
+          APP_ENV: production
+          APP_URL: https://example.test
+          DB_DATABASE: duerecover_test
+          DB_HOST: 127.0.0.1
+          DB_PORT: ${{ job.services.mysql.ports[3306] }}
+          DB_USERNAME: due_test
+          DB_PASSWORD: ephemeral-ci
+        run: |
+          php artisan optimize
+          php artisan app:production-check
+  deploy:
+    if: github.event_name == 'workflow_dispatch' && inputs.deploy && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-24.04
+    environment: production
+    concurrency: production
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - run: npm ci --ignore-scripts && npm run build
+      - name: Transfer release to the pinned host
+        env:
+          KEY: ${{ secrets.DEPLOY_KEY }}
+          HOST_KEYS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          TARGET: ${{ vars.DEPLOY_TARGET }}
+        shell: bash
+        run: |
+          umask 077
+          [[ "$TARGET" =~ ^[a-z_][a-z0-9_-]*@[a-zA-Z0-9.-]+$ ]]
+          printf '%s\n' "$KEY" > "$RUNNER_TEMP/key"
+          printf '%s\n' "$HOST_KEYS" > "$RUNNER_TEMP/hosts"
+          git archive --format=tar HEAD app artisan bootstrap config composer.json composer.lock database/migrations public resources routes > "$RUNNER_TEMP/app.tar"
+          tar -rf "$RUNNER_TEMP/app.tar" public/build
+          gzip -c "$RUNNER_TEMP/app.tar" | ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$RUNNER_TEMP/hosts" -i "$RUNNER_TEMP/key" "$TARGET" "/var/www/duerecover/deploy.sh $GITHUB_SHA-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
