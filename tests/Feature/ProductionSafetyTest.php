@@ -49,7 +49,8 @@ class ProductionSafetyTest extends TestCase
         $this->assertDatabaseCount('workspace_invoices', 9);
         $this->assertDatabaseCount('workspace_payments', 5);
         $this->assertDatabaseCount('workspace_recovery', 2);
-        $this->actingAs(User::firstOrFail())->get('/dashboard')->assertOk()->assertSee('Harbor Design Studio');
+        $this->actingAs(User::firstOrFail())->get('/dashboard')->assertOk()->assertSee('Harbor Design Studio')
+            ->assertSee('51.9% overdue')->assertSee('1 dispute flag')->assertSee('aria-current="page"', false);
         $this->get('/analytics')->assertOk();
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage('Use an empty isolated demo database.');

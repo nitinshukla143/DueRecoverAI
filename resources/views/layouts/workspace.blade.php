@@ -6,7 +6,7 @@
     $settings = route('workspaces.edit', $workspace->id);
 @endphp
 <div class="row g-4 align-items-start">
-    <div class="col-lg-3">
+    <div class="col-lg-3 workspace-menu">
         <button class="btn border d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#menu" aria-controls="menu">☰ Workspace menu</button>
         <aside class="offcanvas-lg offcanvas-start" tabindex="-1" id="menu" aria-label="Workspace navigation">
             <div class="offcanvas-header"><button class="btn-close ms-auto" data-bs-dismiss="offcanvas" data-bs-target="#menu" aria-label="Close"></button></div>
@@ -17,10 +17,10 @@
                     <hr>
                     <nav class="nav nav-pills flex-column gap-1">
                         @foreach(['dashboard'=>'Overview','analytics'=>'Analytics','customers'=>'Customers','invoices'=>'Invoices','recovery'=>'Recovery','communications'=>'Communications','imports'=>'Import invoices','billing'=>'Billing'] as $key=>$text)
-                            <a class="nav-link {{ request()->routeIs($key,$key.'.*') ? 'active' : '' }}" href="{{ route($key) }}">{{ $text }}</a>
+                            <a @if(request()->routeIs($key,$key.'.*')) aria-current="page" @endif class="nav-link {{ request()->routeIs($key,$key.'.*') ? 'active' : '' }}" href="{{ route($key) }}">{{ $text }}</a>
                         @endforeach
                         @can('super-admin')<a class="nav-link" href="{{ route('admin') }}">Super admin</a>@endcan
-                        <a class="nav-link" href="{{ $settings }}">Business settings</a>
+                        <a class="nav-link {{ request()->routeIs('workspaces.*') ? 'active' : '' }}" @if(request()->routeIs('workspaces.*')) aria-current="page" @endif href="{{ $settings }}">Business settings</a>
                     </nav>
                     <hr>
                     <span class="small text-break">{{ auth()->user()->email }}</span>
@@ -28,7 +28,7 @@
             </div>
         </aside>
     </div>
-    <div class="col-lg-9">
+    <div class="col-lg-9" id="workspace">
         @yield('workspace')
     </div>
 </div>

@@ -20,8 +20,8 @@
         <a href="{{ route('recovery') }}" class="panel d-flex align-items-center gap-3 flex-wrap p-3 mb-4 text-decoration-none">
             <strong class="me-auto">Recovery review →</strong>
             <span class="text-body">{{ $recovery->awaiting }} pending</span>
-            <span class="text-danger">{{ $recovery->missed }} missed</span>
-            <span class="text-body">{{ $recovery->disputes }} dispute flags</span>
+            @if($recovery->missed)<span class="text-danger">{{ $recovery->missed }} missed</span>@endif
+            <span class="text-body">{{ $recovery->disputes }} {{ Str::plural('dispute flag', (int) $recovery->disputes) }}</span>
         </a>
     @endif
     @foreach($stats as $stat)
@@ -32,6 +32,12 @@
                         <div>{{ $label }}</div>
                         <div class="fs-4 fw-bold text-break my-2">{{ $stat->currency }} {{ App\Services\Ledger::format($amount,$stat->currency) }}</div>
                         <small>{{ $note }}</small>
+                        @if($label === 'Outstanding' && $stat->outstanding > 0)
+                            <div class="mt-2 small">
+                                <progress class="w-100" aria-label="Overdue share of outstanding balance" value="{{ $stat->overdue }}" max="{{ $stat->outstanding }}"></progress>
+                                {{ number_format(100 * $stat->overdue / $stat->outstanding, 1) }}% overdue
+                            </div>
+                        @endif
                     </div>
                 </div>
             @endforeach

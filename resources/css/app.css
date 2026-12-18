@@ -3,7 +3,7 @@
 :root, [data-bs-theme=light] { --bs-body-color: #101935; }
 body { background: #f7f8fe; }
 .brand { color: inherit; font-size: 1.15rem; font-weight: 750; text-decoration: none; }
-.hero { padding-block: clamp(3rem, 12vh, 10rem); }
+.hero { padding-block: clamp(2rem, 7vh, 6rem); }
 .hero h1 { font-size: clamp(3rem, 5.6vw, 5.5rem); line-height: 1.03; letter-spacing: -.055em; }
 h1 span, .eyebrow { color: #4f46e5; }
 .eyebrow { font-size: .75rem; font-weight: 750; letter-spacing: .15em; }
@@ -41,4 +41,27 @@ label { font-size: .93rem; font-weight: 550; }
     .score-table th, .score-table td { display: flex; border: 0; padding: .22rem 0; }
     .score-table td { justify-content: space-between; gap: .5rem; }
     .score-table td::before { content: attr(data-label); color: var(--bs-secondary-color); }
+}
+
+:focus-visible { outline: 3px solid var(--bs-emphasis-color); outline-offset: 4px; }
+.preview { border-top: 4px solid #665cea; }
+.scenario-result { min-height: 8.5rem; }
+progress { height: .55rem; display: block; border: 0; border-radius: 1rem; overflow: hidden; accent-color: #178569; }
+progress::-webkit-progress-bar { background: var(--bs-secondary-bg); }
+progress::-webkit-progress-value { background: #178569; border-radius: 1rem; }
+.featured progress { accent-color: white; margin-bottom: .4rem; }
+.featured progress::-webkit-progress-bar { background: #ffffff38; }
+.featured progress::-webkit-progress-value { background: white; }
+.nav-pills .nav-link:not(.active):hover, .invoice-link:hover { background: var(--bs-tertiary-bg); color: var(--bs-emphasis-color); }
+.invoice-link:hover .amount { text-decoration: underline; text-underline-offset: .25em; }
+.amount, .panel .fs-4 { font-variant-numeric: tabular-nums; }
+@media (min-width: 992px) and (min-height: 760px) {
+    .workspace-menu { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; }
+}
+@media (max-width: 575.98px) {
+    .invoice-link > div { flex-basis: 100%; }
+    .invoice-link .amount { margin-inline-start: auto; }
+    .hero .btn { width: 100%; }
+    .nav-link, .btn { min-height: 44px; }
+    .hero h1 { font-size: clamp(2.4rem, 11vw, 3.2rem); }
 }

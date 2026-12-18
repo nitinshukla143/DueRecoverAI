@@ -2,6 +2,12 @@
 
 A payment follow-up tool for businesses working across currencies and time zones. Schedule reviewed multilingual invoice follow-ups by email or WhatsApp, track promises and disputes, and reconcile verified receipts. Select either scenario to see how a promise differs from a verified receipt. The sample is fictional and changes nothing in the database.
 
+## Phase 9 walkthrough
+
+[Watch the captioned demo](codex-evidence/duerecover-demo.mp4) or follow the [judge walkthrough and pitch](docs/submission.md). See the [Phase 9 record](codex-evidence/phase-09.md). The desktop and mobile layouts show overdue share by currency, keyboard focus and the active workspace page. Public deployment is on hold.
+
+Run `bash scripts/demo.sh` after installing dependencies and building assets for a temporary seeded workspace. For release builds, run `bash scripts/release.sh` from a clean committed checkout with Node, npm, zip and Git. It builds assets from the commit and prints a local ZIP path and SHA-256 digest. Composer dependencies install on first setup.
+
 ## Run locally
 
 Use PHP 8.4 with PDO MySQL, SQLite, GD, ZIP, XML and mbstring, Composer 2, MySQL 8 and a current Node.js with npm. This build was tested with Node 26.
@@ -9,7 +15,7 @@ Use PHP 8.4 with PDO MySQL, SQLite, GD, ZIP, XML and mbstring, Composer 2, MySQL
 1. Run `composer install`. For a new checkout only, copy `.env.example` to `.env` and run `php artisan key:generate`. Preserve existing keys.
 2. Create an empty MySQL database with `CREATE DATABASE due_recover CHARACTER SET utf8mb4;` if it does not already exist. Configure DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME and DB_PASSWORD in .env for a local account with access to that schema. Switching drivers does not transfer SQLite data.
 3. Run `php artisan migrate`, then `npm ci` and `npm run build`.
-4. Run `php artisan serve` and visit [the preview](http://127.0.0.1:8000). For asset changes run `npm run dev` in another terminal.
+4. Set APP_URL to http://127.0.0.1:8190 in your local environment. Run `bash scripts/local.sh` and visit [the application](http://127.0.0.1:8190/register). Sign in if you already have an account. This starts the web server with live reminders disabled. Background processing requires the separate [worker and scheduler](docs/communications.md). For asset changes run `npm run dev` in another terminal.
 
 ## Try the account flow
 

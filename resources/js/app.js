@@ -2,6 +2,9 @@ const scenarios = document.querySelectorAll('[data-scenario]');
 
 for (const button of scenarios) {
     button.addEventListener('click', () => {
+        const paid = button.dataset.scenario === 'paid';
+        document.querySelector('#sample-balance').textContent = paid ? 'GBP 2,000' : 'GBP 3,000';
+        document.querySelector('#sample-progress').value = paid ? 1000 : 0;
         for (const option of scenarios) {
             const selected = option === button;
             option.classList.toggle('active', selected);

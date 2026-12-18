@@ -8,6 +8,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
+    <a href="#main" class="visually-hidden-focusable btn btn-primary position-absolute top-0 start-0 z-3">Skip to content</a>
     <header class="container py-4 d-flex justify-content-between align-items-center">
         <a class="brand d-flex align-items-center gap-2" href="{{ route('home') }}">
             <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
@@ -31,7 +32,7 @@
             @endguest
         </nav>
     </header>
-    <main class="container pb-5">
+    <main id="main" tabindex="-1" class="container pb-5">
         @if(session('status'))
             <div class="alert alert-success" role="status">{{ session('status') }}</div>
         @endif

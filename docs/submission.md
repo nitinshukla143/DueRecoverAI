@@ -1,0 +1,37 @@
+# DueRecover AI challenge submission draft
+
+## Project summary
+
+A client promises to pay on Friday. Another questions a charge. A third sends part of the balance. A small studio needs a different next step for each invoice. DueRecover AI connects those replies to the original invoice and keeps the balance open until the owner records a receipt.
+
+The owner can import invoices, review suggested payment promises and schedule multilingual reminders in the business time zone. A dispute pauses reminders. OpenAI can draft messages and analyze replies when configured. The offline walkthrough uses local templates and manual review.
+
+## Reproduce the demo
+
+Use the release ZIP on macOS or Linux with Bash, PHP 8.4, Composer 2, PDO SQLite, GD, ZIP, XML and mbstring. Extract it into a new folder, open a terminal there and run the following commands. The archive includes compiled assets. For a source checkout build them first with `npm ci && npm run build`.
+
+```sh
+composer install --prefer-dist --no-interaction
+bash scripts/demo.sh
+```
+
+Use the login printed in the terminal at [the local demo](http://127.0.0.1:8176). Stop with Ctrl+C. For a persistent workspace follow the [MySQL setup](../README.md#run-locally).
+
+1. On the home page select Payment verified. The sample balance falls from GBP 3,000 to GBP 2,000.
+2. Sign in and open Recovery. DR-106 has a promise. DR-107 has a dispute and blocks reminders.
+3. Open DR-105 in Invoices. Record USD 250 using a unique fictional reference. The remaining balance falls to USD 500. Choose Spanish in Recovery assistant and draft a reminder. Leave it pending.
+4. Review Analytics and Overview. The overdue total falls from USD 3,425 to USD 3,175. The promise still awaits verification.
+
+[Watch the 55-second captioned walkthrough](../codex-evidence/duerecover-demo.mp4). All records are fictional. No external messages, provider charges or real bank transfers occur.
+
+## Business case
+
+Start with small design studios and agencies that invoice across borders. Recruit five studios through bookkeeper referrals for a proposed four-week pilot. Measure minutes spent per overdue invoice against the prior four weeks, check for reminders sent during disputes and ask whether owners would pay $9 per month. The free tier supports 10 invoices per month. Starter supports 100. These are configured offers. Pilot results, paying customers and recovery improvements remain unverified.
+
+## Codex and engineering evidence
+
+Use the [lifecycle index](../codex-evidence/README.md), [project instructions](../AGENTS.md) and [architecture](architecture.md). A reproducible example of Codex iteration is the import regression test. It started at 705 SQL statements for 100 invoices and measured 12 after batching. Model entries report only available session information. The workshop's intermediate stage names require confirmation.
+
+## Before submitting
+
+The [challenge brief](https://www.geeksforgeeks.org/build-with-codex-access-code) permits a runnable release or a live URL and also requires public history with AGENTS.md and Codex evidence. The [repository](https://github.com/nitinshukla143/DueRecoverAI) is behind this local build. Keep this draft private until the owner chooses to publish. Verify the final commit, evidence, video and release link as a signed-out visitor. Check the one-month workshop deadline privately. Open the [submission form](https://docs.google.com/forms/d/e/1FAIpQLScmhNGybHj5MBDIqfYy_u_bZWBR7xec9_VbiInaSVbRYESVjg/viewform) and confirm its current fields before submitting. No entry has been sent.
