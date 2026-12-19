@@ -96,6 +96,16 @@ class RecoveryAssistant
         return ['first' => $allowed[$result['first']], 'alternative' => $allowed[$result['alternative']]];
     }
 
+    public function negotiate(array $signals, array $choices): string
+    {
+        $result = $this->generate('Choose one allowed installment schedule. Each key gives cadence and count. The first due date is in seven days. Prefer the requested terms when feasible. For customers without a request, balance smaller installments with timely recovery. Never change the balance or grant discounts.', $signals, ['schedule' => ['type' => 'string', 'enum' => $choices]]);
+        if (! in_array($result['schedule'], $choices, true)) {
+            $this->invalid();
+        }
+
+        return $result['schedule'];
+    }
+
     private function invalid(): never
     {
         throw ValidationException::withMessages(['assistant' => 'Could not verify the assistant response. Retry or use manual review.']);

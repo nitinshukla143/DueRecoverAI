@@ -140,6 +140,7 @@ class AccountingSync
             $this->requireMatch($invoice && $invoice->customer_id === $customer->id && $invoice->number === $fields['number'] && $invoice->currency === $fields['currency'], 'Invoice identity changed');
             $existing = DB::table('workspace_payments')->where('invoice_id', $id)->lockForUpdate()->get();
             if ($invoice->total != $fields['total'] || $invoice->issued_on !== $fields['issued_on'] || $invoice->due_on !== $fields['due_on']) {
+                $this->requireMatch(! PaymentPlans::current($id), 'Review existing payment plan');
                 $this->requireMatch($existing->isEmpty(), 'Paid document changed');
                 foreach (['team_events', 'workspace_recovery', 'invoice_portals', 'invoice_checkouts'] as $table) {
                     $this->requireMatch(! DB::table($table)->where('invoice_id', $id)->lockForUpdate()->first(), 'Document with activity changed');

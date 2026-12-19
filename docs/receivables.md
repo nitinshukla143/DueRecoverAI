@@ -22,7 +22,7 @@ Maple Studio,billing@example.test,INV-002,Support,2025-02-01,2025-03-01,300
 
 Record only money confirmed by the operator, never a customer promise. Use the receipt date and a unique reference per invoice. Payment dates must fall between issue and today. Duplicate references and overpayments are rejected. Receipts cannot be changed through the UI.
 
-Outstanding equals original total less recorded receipts. Overdue includes only positive balances due before the local date. Ageing groups those balances by days past due. Verified receipts are all-time totals. Different currencies are never added together.
+Outstanding equals original total less accepted settlement credits and recorded receipts. Only receipts count as cash received. Overdue includes only positive balances due before the local date. Ageing groups those balances by days past due. Verified receipts are all-time totals. Different currencies are never added together.
 
 PDFs are regenerated from current contact and business details and payment history. Save a copy for historical records. The bundled font has limited script coverage. Test representative names before distributing invoices.
 

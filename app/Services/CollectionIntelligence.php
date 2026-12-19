@@ -52,6 +52,9 @@ class CollectionIntelligence
                 $promise = $data['promises'][$id] ?? null;
                 $promised = $promise ? ReceivablesReport::outstandingPromise($promise, (int) $bill->balance) : 0;
                 $signal = $signals[$id] ?? [];
+                if ($bill->active_plan_id) {
+                    $signal['plan'] = true;
+                }
                 $dispute = isset($data['holds'][$id]);
                 $pending = isset($data['pending'][$id]);
                 $decision = $this->decision($signal, $dispute, $pending, $promise, $promised, $late, $ledger->today, (bool) $bill->paid);
@@ -67,7 +70,7 @@ class CollectionIntelligence
                 if ($late >= 30 || $facts['missed_promise']) {
                     $choices[] = 'instalments';
                 }
-                $forecastable = ! $dispute && ! isset($signal['payment_review']) && ! isset($signal['checkout']);
+                $forecastable = ! $bill->active_plan_id && ! $dispute && ! isset($signal['payment_review']) && ! isset($signal['checkout']);
                 $rows[$id] = $decision + [
                     'id' => $id, 'customer' => $bill->customer, 'number' => $bill->number, 'balance' => (int) $bill->balance, 'due' => $bill->due_on,
                     'days' => $late, 'facts' => $facts, 'choices' => $choices, 'expected' => $forecastable ? $expected : null,
@@ -128,6 +131,7 @@ class CollectionIntelligence
         [$group,$rank,$reason,$advice,$route] = match (true) {
             $dispute => ['review', 20, 'Open dispute', 'Investigate the disputed charge before contacting the customer.', 'recovery.invoice'],
             isset($signal['payment_review']) => ['review', 21, 'Check provider', 'Match the provider payment against receipts before requesting money.', 'invoices.show'],
+            isset($signal['plan']) => ['review', 22, 'Installment plan', 'Check installment dates before any contact.', 'invoices.show'],
             $pending => ['review', 22, 'Pending review', 'Review the existing reply or draft before starting another follow-up.', 'recovery.invoice'],
             isset($signal['email_blocked']) => ['review', 23, 'Email opted out', 'Do not email this address. Check communication preferences before any follow-up.', 'invoices.show'],
             isset($signal['unknown']) => ['review', 23, 'Delivery uncertain', 'Check the provider for an earlier delivery before retrying.', 'communications'],

@@ -35,3 +35,7 @@ Run `php artisan migrate --no-interaction` after reviewing the migration. Check 
 - Simulation evaluates one rule against current data. It shows up to 100 matches, prioritizing proposed changes. It reserves no agents or balances. The live result can differ after another rule, a receipt, reassignment or a change of day.
 - Each workflow can assign and escalate a given invoice once per action. Manual unassignment does not rearm the same rule. A separate rule has its own history. To change settings, pause the old workflow, preview it, adjust the form and save a new rule.
 - The team audit log identifies automation by rule ID, name and the authorizing owner. The workflow page shows recent actions and last successful run time. Failed rules roll back independently. Check application logs and the command exit status. Back up before rollback, which removes rule definitions and duplicate protection while leaving case changes in place.
+
+## Payment plans
+
+Active plans skip regular overdue, partial and missed-promise rules. Dispute rules can still run. Review overdue installments in Payment plans. See [negotiation controls](negotiations.md).

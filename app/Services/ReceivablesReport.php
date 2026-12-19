@@ -64,6 +64,7 @@ class ReceivablesReport
         }
 
         ['invoices' => $invoices,'received' => $received,'holds' => $holds,'promises' => $promises,'last' => $last] = $this->snapshot($ledger, $currency);
+        $plans = DB::table('payment_plans')->whereIn('id', $invoices->pluck('active_plan_id')->filter())->get()->keyBy('id');
         foreach ($trend as $month => $values) {
             $trend[$month]['received'] = $received[$month] ?? 0;
         }
@@ -119,6 +120,15 @@ class ReceivablesReport
                 continue;
             }
             $remaining = (int) $bill->balance;
+            if ($plan = $plans->get($bill->active_plan_id)) {
+                foreach (PaymentPlans::timeline($plan, $remaining, $ledger->today) as $part) {
+                    if ($part['remaining']) {
+                        $this->allocate($weeks, $totals, $today, $days, $part['due'], $part['remaining'], 'promise');
+                    }
+                }
+
+                continue;
+            }
             $promise = $promises[$bill->id] ?? null;
             if ($promise) {
                 $amount = self::outstandingPromise($promise, $remaining);

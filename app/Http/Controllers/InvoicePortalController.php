@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Services\InvoiceCheckout;
 use App\Services\Ledger;
+use App\Services\PaymentPlans;
 use Dompdf\Dompdf;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -49,7 +50,7 @@ class InvoicePortalController extends Controller
         }
         $invoice->customer = DB::table('workspace_customers')->where('workspace_id', $invoice->workspace_id)->where('id', $invoice->customer_id)->value('name');
         $invoice->paid = (int) DB::table('workspace_payments')->where('invoice_id', $id)->sum('amount');
-        $invoice->balance = $invoice->total - $invoice->paid;
+        $invoice->balance = $invoice->total - $invoice->settlement_credit - $invoice->paid;
 
         return $invoice;
     }
@@ -58,7 +59,7 @@ class InvoicePortalController extends Controller
     {
         return DB::transaction(function () use ($token) {
             $invoice = $this->invoice($token);
-            $workspace = DB::table('workspaces')->select('name', 'timezone')->find($invoice->workspace_id);
+            $workspace = DB::table('workspaces')->select('name', 'owner_id', 'timezone', 'term_limit', 'plan_limit')->find($invoice->workspace_id);
             $payments = DB::table('workspace_payments')->where('invoice_id', $invoice->id)->orderByDesc('paid_on')->get(['id', 'paid_on', 'amount']);
 
             return compact('invoice', 'workspace', 'payments', 'token');
@@ -70,7 +71,15 @@ class InvoicePortalController extends Controller
         $data = $this->details($token);
         $invoice = $data['invoice'];
 
-        return view('portal', $data + ['providers' => InvoiceCheckout::providers($invoice), 'active' => InvoiceCheckout::active($invoice->id)]);
+        $plan = PaymentPlans::current($invoice->id);
+        $privateDraft = $plan?->state === 'draft';
+        if ($privateDraft) {
+            $plan = null;
+        }
+        $today = now($data['workspace']->timezone)->toDateString();
+        $timeline = $plan ? PaymentPlans::timeline($plan, $invoice->balance, $today) : collect();
+
+        return view('portal', $data + compact('plan', 'timeline', 'today', 'privateDraft') + ['providers' => InvoiceCheckout::providers($invoice), 'active' => InvoiceCheckout::active($invoice->id)]);
     }
 
     public function pdf(string $token, ?int $receipt = null): Response
@@ -100,6 +109,23 @@ class InvoicePortalController extends Controller
         }
 
         return redirect()->away($checkout->redirectUrl($order), 303);
+    }
+
+    public function plan(Request $request, string $token): RedirectResponse
+    {
+        $data = $request->validate(['action' => 'required|in:request,accept,decline', 'previous' => 'required|integer|min:0']);
+        DB::transaction(function () use ($token, $request, $data): void {
+            $invoice = $this->invoice($token, true);
+            $workspace = DB::table('workspaces')->lockForUpdate()->find($invoice->workspace_id);
+            abort_if($request->user()?->id === $workspace->owner_id, 403);
+            if ($data['action'] === 'request') {
+                PaymentPlans::propose($workspace, $invoice, $request->only(['parts', 'first_due', 'cadence', 'previous']) + ['discount' => 0], 'Customer');
+            } else {
+                PaymentPlans::decide($workspace, $invoice, (int) $data['previous'], $data['action']);
+            }
+        }, 3);
+
+        return to_route('portal.show', $token)->with('status', 'Response saved. No payment was taken.');
     }
 
     public function reply(Request $request, string $token): RedirectResponse

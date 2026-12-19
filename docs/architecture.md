@@ -80,6 +80,10 @@ WorkflowController uses the authenticated owner ledger. WorkflowEngine shares th
 
 AccountingController scopes the page and imports through the owner's Ledger. SyncAccounting runs the same service on a configured workspace. AccountingClient refreshes tokens and reads fixed provider hosts. TallyImport converts local vouchers to the same invoice and payment structure. AccountingSync locks each source, records page progress and performs separate workspace and invoice transactions. The link table keeps a unique local invoice and source-specific remote key. Receipt posting reuses Ledger. See [accounting controls](accounting.md).
 
+## Phase 16 settlement and installment tracking
+
+NegotiationController scopes owner actions through Ledger. InvoicePortalController rechecks the token and locks the invoice for each customer decision. PaymentPlans validates terms against workspace policy and tracks proposal versions, owner approval and customer acceptance. A single active plan pointer and separate settlement credit keep balance calculations consistent across checkout, reconciliation, statements and analytics. The receipt path invalidates stale proposals and closes fully covered agreements. See [plan states and limits](negotiations.md).
+
 ## Next milestones and acceptance checks
 
 1. Evaluate verified email invitations, external escalation notifications and delegated messaging permissions.

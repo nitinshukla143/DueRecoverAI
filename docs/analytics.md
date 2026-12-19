@@ -11,8 +11,8 @@ Open **Analytics** in the workspace menu. The default view uses six calendar mon
 
 ## Allocation order
 
-1. Start with the current invoice total less verified payments. A pending dispute flag or unresolved confirmed dispute puts the full remaining balance on hold.
-2. For an open confirmed promise, subtract the reduction in balance since confirmation from the promised amount. Limit the result to the range from zero through the current balance. Allocate this amount to the promised date.
+1. Start with the original invoice total less accepted settlement credits and verified payments. A pending dispute flag or unresolved confirmed dispute puts the full remaining balance on hold.
+2. For an active [installment plan](negotiations.md), allocate unpaid installments to their scheduled dates in the promised series. Otherwise, for an open confirmed promise, subtract the reduction in balance since confirmation from the promised amount. Limit the result to the range from zero through the current balance. Allocate this amount to the promised date.
 3. Allocate the rest to the due date plus the customer's median nonnegative settlement delay. Use zero additional days until three fully paid, undisputed invoices in this currency are available. Early payments count as zero days. Round half days up.
 4. Keep past expected dates and dates beyond the selected horizon separate. A missed date needs review and is never automatically moved to today.
 

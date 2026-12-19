@@ -84,6 +84,7 @@ class WorkflowEngine
                 continue;
             }
             $reason = match (true) {
+                $bill->active_plan_id && $rule->signal !== 'dispute' => 'Active installment plan',
                 $bill->stage === 'resolved' => 'Already resolved',
                 $rule->signal !== 'dispute' && $disputed => 'Use a dispute rule',
                 $rule->signal !== 'dispute' && $promise && $promise->promised_on >= $today->toDateString() => 'Active promise',

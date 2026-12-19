@@ -97,7 +97,7 @@ class Inbox
         $text = $message->subject."\n".$message->body;
         preg_match_all('/[A-Za-z0-9_-]+/', $text, $tokens);
         $numbers = array_unique(array_map('strtoupper', $tokens[0]));
-        $candidates = $bills->select('id', 'number', 'total')->selectSub(DB::table('workspace_payments')->selectRaw('sum(amount)')->whereColumn('invoice_id', 'workspace_invoices.id'), 'paid')->get();
+        $candidates = $bills->select('id', 'number', 'total', 'settlement_credit')->selectSub(DB::table('workspace_payments')->selectRaw('sum(amount)')->whereColumn('invoice_id', 'workspace_invoices.id'), 'paid')->get();
         $references = $candidates->filter(fn (object $bill): bool => in_array(strtoupper($bill->number), $numbers, true)
             && (preg_match('/[0-9]/', $bill->number) && preg_match('/[a-z_-]/i', $bill->number)
             || preg_match('/\binvoice\s*[:#-]?\s*'.preg_quote($bill->number, '/').'(?![a-z0-9_-])/i', $text)));
@@ -121,7 +121,7 @@ class Inbox
         if ($references->count() === 1) {
             return [$references->first()->id, 'Invoice number'];
         }
-        $open = $candidates->filter(fn (object $bill): bool => $bill->total > (int) $bill->paid);
+        $open = $candidates->filter(fn (object $bill): bool => $bill->total - $bill->settlement_credit > (int) $bill->paid);
 
         return $open->count() === 1 ? [$open->first()->id, 'Only open invoice'] : [null, 'Check invoices'];
     }
@@ -134,7 +134,7 @@ class Inbox
             throw ValidationException::withMessages(['invoice' => 'This message cannot be linked again.']);
         }
         $zone = DB::table('workspaces')->where('id', $message->workspace_id)->value('timezone');
-        $balance = $bill->total - DB::table('workspace_payments')->where('invoice_id', $invoice)->sum('amount');
+        $balance = $bill->total - $bill->settlement_credit - DB::table('workspace_payments')->where('invoice_id', $invoice)->sum('amount');
         $entry = DB::table('workspace_recovery')->insertGetId(['invoice_id' => $invoice, 'kind' => 'reply', 'body' => $message->body,
             'received_on' => CarbonImmutable::parse($message->received_at, 'UTC')->setTimezone($zone)->toDateString(),
             'balance' => $balance, 'source' => $message->channel === 'email' ? 'Inbox email' : 'Inbox WhatsApp', 'disputed' => $message->category === 'dispute',

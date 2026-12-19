@@ -41,3 +41,7 @@ Check the 15-minute workflows:run entry after migration. Monitor the scheduler e
 ## Accounting sync
 
 Keep the workspace binding unset until provider grants, storage encryption and the target company are verified. Review the [accounting runbook](accounting.md) for scheduler and exception handling. Back up the application key and source records before rollback. Dropping the integration tables removes token rotation, links and run history while imported invoices and payments remain.
+
+## Payment plans
+
+The migration changes invoice balance calculations. Deploy the application and worker updates together. Review policy limits before allowing discounts. Restore a consistent backup if rollback is necessary. See [negotiation controls](negotiations.md).

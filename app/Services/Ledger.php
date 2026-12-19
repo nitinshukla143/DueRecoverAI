@@ -46,7 +46,7 @@ class Ledger
             ->where('i.workspace_id', $workspace)->whereColumn('c.workspace_id', 'i.workspace_id')
             ->leftJoinSub($receipts, 'p', 'p.invoice_id', '=', 'i.id')
             ->select('i.*', 'c.name as customer', 'c.email')
-            ->selectRaw('coalesce(p.received,0) as paid, coalesce(p.receipts,0) as receipts, i.total - coalesce(p.received,0) as balance');
+            ->selectRaw('coalesce(p.received,0) as paid, coalesce(p.receipts,0) as receipts, i.total - i.settlement_credit - coalesce(p.received,0) as balance');
     }
 
     public function summary(): array
@@ -132,6 +132,9 @@ class Ledger
             }
             $existing = $id === null ? null : $this->invoices()->lockForUpdate()->find($id);
             abort_if($id !== null && ! $existing, 404);
+            if ($existing && PaymentPlans::current($id)) {
+                throw ValidationException::withMessages(['invoice' => 'Close the payment proposal before editing.']);
+            }
             if ($existing && DB::table('accounting_links')->where('invoice_id', $id)->exists()) {
                 throw ValidationException::withMessages(['invoice' => 'Manage linked invoices in the accounting system.']);
             }
@@ -177,7 +180,7 @@ class Ledger
             ])->validate();
             $values['amount'] = self::minor($values['amount'], $invoice->currency);
             $paid = DB::table('workspace_payments')->where('invoice_id', $id)->sum('amount');
-            if ($values['amount'] > $invoice->total - $paid) {
+            if ($values['amount'] > $invoice->total - $invoice->settlement_credit - $paid) {
                 throw ValidationException::withMessages(['amount' => 'Payment exceeds the remaining balance.']);
             }
             self::postReceipt($invoice, $values, $paid);
@@ -189,9 +192,10 @@ class Ledger
     {
         $id = $invoice->id;
         DB::table('workspace_payments')->insert($values + ['invoice_id' => $id, 'created_at' => now(), 'updated_at' => now()]);
+        PaymentPlans::receipt($invoice, $invoice->total - $invoice->settlement_credit - $paid - $values['amount']);
         DB::table('workspace_communications')
             ->whereIn('recovery_id', DB::table('workspace_recovery')->where('invoice_id', $id)->select('id'))
             ->where('status', 'scheduled')->update(['status' => 'cancelled', 'updated_at' => now(),
-                'reason' => $values['amount'] == $invoice->total - $paid ? 'Invoice settled' : 'Balance changed. Approve a new draft.']);
+                'reason' => $values['amount'] == $invoice->total - $invoice->settlement_credit - $paid ? 'Invoice settled' : 'Balance changed. Approve a new draft.']);
     }
 }

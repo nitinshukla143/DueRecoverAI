@@ -4,6 +4,7 @@
 @php($money = fn($value) => $invoice->currency.' '.App\Services\Ledger::format($value,$invoice->currency))
 <div class="d-flex align-items-center flex-wrap gap-3 mb-4">
     <h1 class="me-auto text-break">{{ $invoice->number }}</h1>
+    <a class="btn border" href="{{ route('negotiations',['invoice'=>$invoice->id]) }}">Payment plan</a>
     <a class="btn border" href="{{ route('team.board',[$workspace->id,'invoice'=>$invoice->id]) }}">Team case</a>
     <a class="btn border" href="{{ route('inbox',['invoice'=>$invoice->id]) }}">Conversation</a>
     <a class="btn btn-outline-primary" href="{{ route('recovery.invoice',$invoice->id) }}">Recovery assistant</a>
@@ -22,6 +23,7 @@
             <div class="col-sm-4"><small class="text-body-secondary">{{ $label }}</small><div class="fs-5 fw-bold">{{ $money($value) }}</div></div>
         @endforeach
     </div>
+    @if($invoice->settlement_credit)<p>Settlement credit · {{ $money($invoice->settlement_credit) }}</p>@endif
     <div class="mt-3">
         @if($invoice->balance && $invoice->due_on < $today)<span class="badge text-bg-danger">Overdue</span>@endif
         <span class="badge {{ $invoice->balance ? 'text-bg-light' : 'text-bg-success' }}">{{ !$invoice->balance ? 'Paid' : ($invoice->paid ? 'Partially paid' : 'Unpaid') }}</span>
@@ -40,7 +42,7 @@
 @endif
 <section class="panel p-4 mb-4">
     <h2 class="h5">Customer payment portal</h2>
-    <p class="text-body-secondary">Anyone with this link can see this invoice and its payment history. Share it privately. Creating a new link replaces the previous one.</p>
+    <p class="text-body-secondary">Anyone with this link can view this invoice and its receipts, request installments and accept or decline an approved offer. Share it privately. Creating a new link replaces the previous one.</p>
     @if($expires)
         <p>Active until {{ $expires }} UTC. Editing this invoice revokes the link.</p>
         @if(session('portal_link_'.$invoice->id))
@@ -49,8 +51,7 @@
             </label>
             <div class="d-flex gap-2 mb-3">
                 <button type="button" class="btn btn-primary" id="copy-portal">Copy link</button>
-                <a class="btn border" href="{{ route('team.board',[$workspace->id,'invoice'=>$invoice->id]) }}">Team case</a>
-    <a class="btn border" href="{{ session('portal_link_'.$invoice->id) }}" target="_blank" rel="noreferrer">Preview invoice ↗</a>
+                <a class="btn border" href="{{ session('portal_link_'.$invoice->id) }}" target="_blank" rel="noreferrer">Preview invoice ↗</a>
             </div>
         @endif
     @endif

@@ -33,6 +33,7 @@ th { background: #eef0ff; }
 <p>{{ $invoice->description }}</p>
 <table>
 <tr><td>Invoice total</td><td class="right">{{ $money($invoice->total) }}</td></tr>
+@if($invoice->settlement_credit)<tr><td>Settlement credit</td><td class="right">{{ $money($invoice->settlement_credit) }}</td></tr>@endif
 <tr><td>Received</td><td class="right">{{ $money($invoice->paid) }}</td></tr>
 <tr class="total"><td>Balance due</td><td class="right">{{ $money($invoice->balance) }}</td></tr>
 </table>

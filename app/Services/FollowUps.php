@@ -18,7 +18,7 @@ class FollowUps
             ->join('workspaces as w', 'w.id', '=', 'i.workspace_id')
             ->where('i.workspace_id', $workspace)->whereColumn('c.workspace_id', 'i.workspace_id')
             ->where('r.id', $entry)->where('r.kind', 'reminder')->where('r.state', 'approved')
-            ->select('r.*', 'i.number', 'i.workspace_id', 'i.due_on', 'i.total', 'i.currency', 'c.name', 'c.email', 'c.phone', 'c.whatsapp_opt_in', 'w.owner_id', 'w.timezone')->first();
+            ->select('r.*', 'i.number', 'i.workspace_id', 'i.due_on', 'i.total', 'i.active_plan_id', 'i.settlement_credit', 'i.currency', 'c.name', 'c.email', 'c.phone', 'c.whatsapp_opt_in', 'w.owner_id', 'w.timezone')->first();
         abort_unless($row, 404);
 
         return $row;
@@ -57,10 +57,13 @@ class FollowUps
             return 'The live inbox belongs to another workspace';
         }
         $paid = DB::table('workspace_payments')->where('invoice_id', $row->invoice_id)->sum('amount');
-        if ($paid >= $row->total) {
+        if ($row->active_plan_id) {
+            return 'Active installment plan';
+        }
+        if ($paid >= $row->total - $row->settlement_credit) {
             return 'Invoice settled';
         }
-        if ($row->total - $paid != $row->balance) {
+        if ($row->total - $row->settlement_credit - $paid != $row->balance) {
             return 'Balance changed. Approve a new draft.';
         }
         if ($channel === 'whatsapp' && (! $row->whatsapp_opt_in || ! preg_match('/^\+[1-9][0-9]{7,14}$/D', (string) $row->phone))) {

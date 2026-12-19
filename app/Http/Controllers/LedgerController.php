@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Services\InvoiceImport;
 use App\Services\Ledger;
+use App\Services\PaymentPlans;
 use App\Services\Subscriptions;
 use Dompdf\Dompdf;
 use Illuminate\Http\RedirectResponse;
@@ -24,7 +25,10 @@ class LedgerController extends Controller
     {
         $alerts = DB::table('team_cases')->whereIn('invoice_id', $ledger->invoices()->select('id'))->where('stage', 'escalated')->selectRaw('count(*) as waiting, sum(case when review_by < ? then 1 else 0 end) as late', [now()])->first();
 
-        return $this->page($ledger, 'dashboard', $ledger->summary() + compact('alerts'));
+        $latePlans = PaymentPlans::missed($ledger)->count();
+        $requests = DB::table('payment_plans')->whereIn('invoice_id', $ledger->invoices()->select('id'))->where('state', 'requested')->count();
+
+        return $this->page($ledger, 'dashboard', $ledger->summary() + compact('alerts', 'latePlans', 'requests'));
     }
 
     public function customers(Ledger $ledger, ?int $customer = null): View
@@ -108,7 +112,7 @@ class LedgerController extends Controller
     {
         return $this->page($ledger, 'invoice', $this->details($ledger, $invoice) + [
             'linked' => DB::table('accounting_links')->where('invoice_id', $invoice)->exists(),
-            'hasRecovery' => DB::table('workspace_recovery')->where('invoice_id', $invoice)->exists(),
+            'hasRecovery' => PaymentPlans::current($invoice) !== null || DB::table('workspace_recovery')->where('invoice_id', $invoice)->exists(),
             'expires' => DB::table('invoice_portals')->where('invoice_id', $invoice)->where('expires_at', '>', now())->value('expires_at'),
             'checkouts' => DB::table('invoice_checkouts')->where('invoice_id', $invoice)->latest('id')->get(),
         ]);

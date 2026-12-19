@@ -49,7 +49,7 @@ class InvoiceWebhookController extends Controller
             $zone = DB::table('workspaces')->where('id', $invoice->workspace_id)->value('timezone');
             $date = Carbon::createFromTimestampUTC($created)->setTimezone($zone)->toDateString();
             $paid = (int) DB::table('workspace_payments')->where('invoice_id', $invoice->id)->sum('amount');
-            $review = $row->amount > $invoice->total - $paid || $date < $invoice->issued_on || $date > now($zone)->toDateString();
+            $review = $row->amount > $invoice->total - $invoice->settlement_credit - $paid || $date < $invoice->issued_on || $date > now($zone)->toDateString();
             $query->update(['status' => $review ? 'review' : 'paid', 'payment_id' => $data['payment'], 'provider_id' => $data['id'], 'checkout_url' => null, 'updated_at' => now()]);
             if (! $review) {
                 Ledger::postReceipt($invoice, ['amount' => $row->amount, 'reference' => 'Online-'.$row->reference, 'paid_on' => $date], $paid);

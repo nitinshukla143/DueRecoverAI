@@ -15,7 +15,8 @@
             <div><div>{{ $invoice->balance ? 'Balance due' : 'Paid in full' }}</div><strong class="fs-2 amount">{{ $money($invoice->balance) }}</strong></div>
             <div>Due {{ $invoice->due_on }}</div>
         </div>
-        <progress class="w-100 mt-3" aria-label="Amount received" max="{{ $invoice->total }}" value="{{ $invoice->paid }}"></progress>
+        @if($invoice->settlement_credit)<div>Settlement credit · {{ $money($invoice->settlement_credit) }}</div>@endif
+        <progress class="w-100 mt-3" aria-label="Amount received" max="{{ $invoice->total-$invoice->settlement_credit }}" value="{{ $invoice->paid }}"></progress>
         <small>{{ $money($invoice->paid) }} received of {{ $money($invoice->total) }}</small>
     </section>
     <section class="panel p-4 mb-3">
@@ -31,6 +32,7 @@
         @endforeach
     </section>
     @if($invoice->balance)
+        @unless($privateDraft) @include('portal-plan') @endunless
         <section class="panel p-4 mb-3">
             <h2 class="h5">Make a payment</h2>
             @if(!$providers)
@@ -50,7 +52,7 @@
                 <form method="post" action="{{ route('portal.checkout',$token) }}">
                     @csrf
                     <label class="w-100">Amount in {{ $invoice->currency }}
-                        <input class="form-control" name="amount" inputmode="decimal" maxlength="16" required value="{{ App\Services\Ledger::format($invoice->balance,$invoice->currency,false) }}">
+                        <input class="form-control" name="amount" inputmode="decimal" maxlength="16" required value="{{ App\Services\Ledger::format($plan?->state==='active' ? $timeline->firstWhere('remaining','>',0)['remaining'] : $invoice->balance,$invoice->currency,false) }}">
                     </label>
                     <p class="small text-body-secondary mt-2">Pay in full or enter a smaller amount.
                         @if(isset($providers['simulation'])) Demo only. No money will move.

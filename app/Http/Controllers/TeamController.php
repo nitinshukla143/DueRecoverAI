@@ -162,7 +162,7 @@ class TeamController extends Controller
         }
         $stats = (clone $base)->selectRaw("t.agent_id, count(*) as invoices, sum(case when t.stage='escalated' then 1 else 0 end) as waiting, sum(case when t.stage='reviewing' then 1 else 0 end) as reviewing, sum(case when t.stage='resolved' then 1 else 0 end) as resolved, sum(case when t.review_by < ? then 1 else 0 end) as late", [now()])->groupBy('t.agent_id')->get();
         $cases = $base->select('i.id', 'i.number', 'c.name', 'i.currency', 'i.due_on', 't.stage', 't.review_by', 't.agent_id')
-            ->selectRaw('i.total - coalesce((select sum(amount) from workspace_payments where invoice_id=i.id),0) as balance');
+            ->selectRaw('i.total - i.settlement_credit - coalesce((select sum(amount) from workspace_payments where invoice_id=i.id),0) as balance');
         $audit = DB::table('team_events as e')->join('users as u', 'u.id', '=', 'e.actor_id')->leftJoin('workspace_invoices as b', 'b.id', '=', 'e.invoice_id')->where('e.workspace_id', $workspace)->select('e.*', 'u.name as actor', 'b.number')->orderByDesc('e.id');
         $case = null;
         $history = null;

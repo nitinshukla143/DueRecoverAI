@@ -32,3 +32,7 @@ The [billing page](billing.md) counts model attempts before the provider call, i
 ## Choosing which invoices to review
 
 [Collection priorities](intelligence.md) recommends a next step and links to the relevant record. Optional AI tactic selection uses the same monthly allowance. It cannot issue payment instructions or send messages.
+
+## Payment plans
+
+Active plans pause standard reminders and prevent confirming a parallel promise. Existing promises and disputes require review before approval. See [negotiation controls](negotiations.md).

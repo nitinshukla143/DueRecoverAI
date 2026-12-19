@@ -37,7 +37,7 @@ class RecoveryController extends Controller
 
     private function canRemind(object $bill): bool
     {
-        return $bill->balance > 0 && ! $this->entries($bill->id)->where('disputed', true)->whereIn('state', ['pending', 'confirmed'])->whereNull('resolved_at')->exists();
+        return ! $bill->active_plan_id && $bill->balance > 0 && ! $this->entries($bill->id)->where('disputed', true)->whereIn('state', ['pending', 'confirmed'])->whereNull('resolved_at')->exists();
     }
 
     public function index(Ledger $ledger, ?int $invoice = null): View
@@ -114,6 +114,7 @@ class RecoveryController extends Controller
                     ]);
                     $amount = isset($fields['amount']) ? Ledger::minor($fields['amount'], $bill->currency) : null;
                     if ($amount !== null) {
+                        $this->check(! $bill->active_plan_id, 'An active installment plan already exists.');
                         $this->check($amount <= $bill->balance, 'Promise exceeds the current balance.');
                         $this->check(! $this->entries($invoice)->where('state', 'confirmed')->whereNotNull('amount')->whereNull('resolved_at')->exists(), 'Close the existing promise first.');
                     }

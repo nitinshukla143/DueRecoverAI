@@ -17,6 +17,12 @@
         <a class="btn btn-outline-primary" href="{{ route('intelligence') }}">Collection priorities</a>
         <a class="btn border" href="{{ route('analytics') }}">View analytics →</a>
     </div>
+    @if($latePlans)
+        <a class="alert alert-warning d-block" href="{{ route('negotiations',['filter'=>'missed']) }}">{{ $latePlans }} {{ Str::plural('plan',$latePlans) }} with missed installments →</a>
+    @endif
+    @if($requests)
+        <a class="alert alert-info d-block" href="{{ route('negotiations',['filter'=>'requested']) }}">{{ $requests }} payment {{ Str::plural('request',$requests) }} awaiting review →</a>
+    @endif
     @if($alerts->waiting)
         <a class="alert alert-warning d-block" href="{{ route('team.board',[$workspace->id,'filter'=>'escalated']) }}">{{ $alerts->waiting }} awaiting escalation review · {{ $alerts->late }} past deadline →</a>
     @endif

@@ -49,3 +49,7 @@ On a dedicated staging database, bind a fictional workspace and test merchant. U
 - A browser redirect cannot create a receipt. A signed paid event must match the local order, currency and minor-unit amount. A provider ID is checked when already known. An uncertain creation can be matched using the unique reference. The event timestamp determines the business-local receipt date. Signed duplicates are idempotent.
 - A confirmed amount exceeding the current balance or an invalid accounting date puts the checkout in **Review** on the invoice. Compare the provider payment ID against existing receipts and investigate any refund with the merchant. Never manually re-enter an online payment while awaiting its callback. An unrelated manual entry cannot be matched automatically to a gateway transaction.
 - Automatic reconciliation covers invoice receipts only. Refunds, chargebacks, payout matching, processor fees, bank reconciliation and automated recovery from permanently missed events require separate work. There is no in-app reversal or review clearance yet. Back up checkout history before any rollback.
+
+## Payment plans
+
+Portal links allow installment requests and acceptance of approved offers. Treat them as private credentials. Active plans prefill the earliest remaining installment. Credits reduce the amount available for checkout. See [negotiation controls](negotiations.md).
