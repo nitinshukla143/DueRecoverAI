@@ -3,6 +3,7 @@
 @section('content')
 @php($money = fn($value) => $invoice->currency.' '.App\Services\Regional::money($value,$invoice->currency))
 <div class="portal mx-auto text-break">
+    @if($workspace->brand_email)<a class="d-block mb-3" href="mailto:{{ $workspace->brand_email }}">{{ $workspace->brand_email }}</a>@endif
     <div class="d-flex flex-wrap gap-3 align-items-center justify-content-between mb-4">
         <div>
             <p class="eyebrow mb-2">{{ $workspace->name }}</p>

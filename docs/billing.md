@@ -10,13 +10,17 @@ The following prices and quotas are configurable product assumptions. Stripe use
 | Starter | 9 | 799 | 50 | 100 | 100 |
 | Professional | 29 | 2,499 | 250 | 500 | 500 |
 | Business | 79 | 6,499 | 1,000 | 2,000 | 2,000 |
+| Reseller | 149 | 11,999 | 250 | 500 | 500 |
+| Enterprise | 399 | 32,999 | 1,000 | 2,000 | 2,000 |
 
-All workspaces start on Free. Customer slots count existing customers. Monthly limits use the workspace calendar, from local midnight on the first day through the start of the next month. Invoices count by creation time, including imports. Changing the issue date does not change usage. AI attempts count from this migration forward, including failures. Existing customers and invoices still count. A downgrade preserves records and blocks new usage above the limit. Payments, edits permitted by the ledger and manual review remain available.
+Reseller includes up to ten workspaces. Enterprise includes up to fifty. Shown usage limits apply per covered business. Configure STRIPE_RESELLER_PRICE, STRIPE_ENTERPRISE_PRICE, RAZORPAY_RESELLER_PLAN and RAZORPAY_ENTERPRISE_PLAN for the relevant provider. See [agency coverage and expiry](agency.md).
+
+A workspace defaults to Free unless covered by the billing home or its own active subscription. Customer slots count existing customers. Monthly limits use the workspace calendar, from local midnight on the first day through the start of the next month. Invoices count by creation time, including imports. Changing the issue date does not change usage. AI attempts count from this migration forward, including failures. Existing customers and invoices still count. A downgrade preserves records and blocks new usage above the limit. Payments, edits permitted by the ledger and manual review remain available.
 
 ## Initial setup
 
 1. Run `php artisan migrate`. Set APP_URL to the application origin. Use a separate test deployment and HTTPS endpoint for provider sandbox checks. Store credentials in the private environment only.
-2. Create matching fixed monthly products for the three paid tiers. Only a provider with the tier ID, API credentials and webhook signing secret configured is selectable. Before redirecting, the app checks the actual catalog price, currency and monthly interval. A mismatch stops checkout.
+2. Create matching fixed monthly products for the five paid tiers. Only a provider with the tier ID, API credentials and webhook signing secret configured is selectable. Before redirecting, the app checks the actual catalog price, currency and monthly interval. A mismatch stops checkout.
 3. Configure the provider-specific variables below. Run `php artisan config:clear` locally or rebuild the configuration cache during deployment. Keep test and live credentials, databases and webhook endpoints separate.
 4. Visit /billing. Test one provider at a time in its test environment. Verify the hosted price, complete a test payment and wait for a signed charge event. Refresh Billing and check the payment reference, paid-through date and limits. Replay the same event in the provider console and confirm that only one charge appears.
 5. Exercise a failed renewal, subsequent successful payment, cancellation and expiry. Compare provider records and gross totals. Only enable production credentials after verifying these flows.

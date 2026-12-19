@@ -77,6 +77,9 @@ class LedgerController extends Controller
             if ($old?->voice_opt_in && $old->phone !== ($data['phone'] ?? null)) {
                 VoiceAgent::withdraw($old, 'Phone changed', auth()->id());
             }
+            if ($old && ($old->email !== $data['email'] || $old->name !== $data['name'])) {
+                DB::table('client_portals')->where('workspace_id', $scope)->where('customer_id', $customer)->delete();
+            }
             if ($old && $old->email !== $data['email']) {
                 $data['email_opt_in'] = false;
             }

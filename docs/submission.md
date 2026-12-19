@@ -6,6 +6,10 @@ A client promises to pay on Friday. Another questions a charge. A third sends pa
 
 The owner can import invoices, review suggested payment promises and schedule multilingual reminders in the business time zone. A dispute pauses reminders. OpenAI can draft messages and analyze replies when configured. The offline walkthrough uses local templates and manual review.
 
+## Agency walkthrough
+
+Use fictional records. Add a second business in **Agency & workspaces**, show the empty EUR ledger, and switch back to the original USD workspace. Set a display name and accent. From Customers, create a seven-day customer link and preview it privately. Hide the URL and show only the scoped statement. Revoke access and verify the old link returns 404. The demo uses the app host. Domain mapping and subscription activation were tested with fixtures. [Portfolio](../codex-evidence/agency-1440.png) · [Mobile statement](../codex-evidence/client-390.png)
+
 ## Financial copilot walkthrough
 
 In the fictional USD workspace, ask “How much is overdue?” and show USD 3,425 overdue out of USD 6,600 outstanding. Contrast the partial receipt on DR-105 with the dispute on DR-107. Ask “How much does Juniper Books owe?” locally and show USD 2,400 outstanding with USD 750 overdue. Download the executive summary. The local demo uses deterministic figures. AI commentary was tested separately with simulated responses. [Desktop](../codex-evidence/copilot-1440.png) · [Mobile](../codex-evidence/copilot-390.png) · [Sample PDF](../codex-evidence/copilot-summary.pdf)

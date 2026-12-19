@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AccountingController;
+use App\Http\Controllers\AgencyController;
 use App\Http\Controllers\AnalyticsController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BillingController;
@@ -46,6 +47,12 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware(['auth', 'auth.session'])->group(function () {
+    Route::get('/agency', [AgencyController::class, 'index'])->name('agency');
+    Route::post('/agency/businesses', [AgencyController::class, 'create'])->middleware('throttle:10,1,agency')->name('agency.create');
+    Route::post('/agency/switch/{workspace}', [AgencyController::class, 'activate'])->whereNumber('workspace')->name('agency.activate');
+    Route::put('/agency/settings', [AgencyController::class, 'settings'])->name('agency.settings');
+    Route::post('/agency/links', [AgencyController::class, 'issue'])->middleware('throttle:20,1,agency-links')->name('agency.issue');
+    Route::delete('/agency/links/{link}', [AgencyController::class, 'revoke'])->whereNumber('link')->name('agency.revoke');
     Route::get('/negotiations', [NegotiationController::class, 'index'])->name('negotiations');
     Route::post('/negotiations/rules', [NegotiationController::class, 'rules'])->name('negotiations.rules');
     Route::post('/negotiations/{invoice}', [NegotiationController::class, 'change'])->whereNumber('invoice')->middleware('throttle:15,1,negotiations')->name('negotiations.change');

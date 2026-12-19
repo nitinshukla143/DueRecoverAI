@@ -50,7 +50,7 @@ class Subscriptions
 
     public static function check(object $workspace, string $resource, int $adding = 1): void
     {
-        $plan = self::current($workspace->id)?->plan ?? 'free';
+        $plan = Agency::effectivePlan($workspace);
         $limit = config("billing.plans.$plan.$resource");
         if (self::usage($workspace, $resource) + $adding > $limit) {
             $label = ['customers' => 'customer', 'invoices' => 'monthly invoice', 'ai' => 'monthly AI request'][$resource];

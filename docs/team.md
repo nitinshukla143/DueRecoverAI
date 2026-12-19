@@ -31,3 +31,5 @@ A fresh disposable demo from `bash scripts/demo.sh` includes one fictional agent
 ## Automatic assignments and alerts
 
 Owners can configure [workflows](workflows.md) to assign joined agents and request review. The board shows in-app alerts to managers and owners. Starting review clears the waiting alert. Automated events use the rule name and ID.
+
+Agency switching is limited to owned businesses. Team invites and case permissions remain workspace-specific. See [agency operations](agency.md).

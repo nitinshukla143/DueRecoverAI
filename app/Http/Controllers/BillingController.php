@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\Agency;
 use App\Services\BillingGateway;
 use App\Services\Ledger;
 use App\Services\Subscriptions;
@@ -27,14 +28,20 @@ class BillingController extends Controller
             ->where('s.workspace_id', $workspace->id)->select('e.*', 's.plan')->orderByDesc('e.occurred_at')->paginate(15);
         $renewal = Subscriptions::renewal($workspace->id);
 
-        return view('billing', compact('workspace', 'current', 'pending', 'usage', 'history', 'renewal'));
+        $primary = Agency::primary($workspace->owner_id);
+        $plan = Agency::effectivePlan($workspace);
+
+        return view('billing', compact('primary', 'plan', 'workspace', 'current', 'pending', 'usage', 'history', 'renewal'));
     }
 
     public function checkout(Request $request, Ledger $ledger, BillingGateway $gateway): RedirectResponse
     {
-        $data = $request->validate(['plan' => 'required|in:starter,professional,business', 'provider' => 'required|in:stripe,razorpay']);
+        $data = $request->validate(['plan' => 'required|in:starter,professional,business,reseller,enterprise', 'provider' => 'required|in:stripe,razorpay']);
         $provider = $data['provider'];
         $plan = $data['plan'];
+        if (Agency::primary($ledger->workspace->owner_id) !== $ledger->workspace->id && (isset(config('billing.plans')[$plan]['workspaces']) || Agency::effectivePlan($ledger->workspace) !== 'free')) {
+            throw ValidationException::withMessages(['billing' => 'Manage agency subscriptions in the primary workspace.']);
+        }
         if (! BillingGateway::configured($provider, $plan)) {
             throw ValidationException::withMessages(['billing' => 'This payment option is not configured.']);
         }
@@ -68,6 +75,6 @@ class BillingController extends Controller
             DB::table('workspace_subscriptions')->where('id', $order->id)->update(['cancel_requested' => true, 'updated_at' => now()]);
         }
 
-        return to_route('billing')->with('status','Cancellation requested for the end of the billing period.');
+        return to_route('billing')->with('status', 'Cancellation requested for the end of the billing period.');
     }
 }

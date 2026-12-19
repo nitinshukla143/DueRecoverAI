@@ -14,7 +14,7 @@ use Illuminate\View\View;
 
 class WorkspaceController extends Controller
 {
-    private const LOCALES = ['en' => 'English', 'en-GB' => 'English (UK)', 'en-IN' => 'English (India)', 'fr' => 'French', 'de' => 'German', 'es' => 'Spanish', 'pt-BR' => 'Portuguese (Brazil)', 'hi' => 'Hindi', 'ar' => 'Arabic', 'ja' => 'Japanese'];
+    public const LOCALES = ['en' => 'English', 'en-GB' => 'English (UK)', 'en-IN' => 'English (India)', 'fr' => 'French', 'de' => 'German', 'es' => 'Spanish', 'pt-BR' => 'Portuguese (Brazil)', 'hi' => 'Hindi', 'ar' => 'Arabic', 'ja' => 'Japanese'];
 
     private function owned(Request $request): Builder
     {

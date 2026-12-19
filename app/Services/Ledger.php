@@ -18,7 +18,9 @@ class Ledger
 
     public function __construct(Request $request)
     {
-        $this->workspace = DB::table('workspaces')->where('owner_id', $request->user()->id)->orderBy('id')->first()
+        $owned = DB::table('workspaces')->where('owner_id', $request->user()->id);
+        $active = $request->session()->get('active_workspace');
+        $this->workspace = ($active ? (clone $owned)->find($active) : null) ?? $owned->orderBy('id')->first()
             ?? throw new HttpResponseException(to_route('onboarding'));
         app()->setLocale($this->workspace->locale);
         $this->today = now($this->workspace->timezone)->toDateString();

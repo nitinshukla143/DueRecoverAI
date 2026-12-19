@@ -20,6 +20,7 @@
     @forelse($customers as $customer)
         <div class="d-flex gap-3 align-items-center flex-wrap border-top py-3">
             <div class="me-auto text-break"><strong>{{ $customer->name }}</strong><div class="small text-body-secondary">{{ $customer->email }} {{ $customer->phone }}</div></div>
+            <a href="{{ route('agency',['customer'=>$customer->id]) }}">{{ __('Client portal') }}</a>
             <a href="{{ route('regional',['customer'=>$customer->id]) }}">{{ __('Consent') }}</a>
             <a href="{{ route('invoices.create',['customer'=>$customer->id]) }}">{{ __('New invoice') }}</a>
             <a href="{{ route('customers.edit',$customer->id) }}">{{ __('Edit') }}</a>

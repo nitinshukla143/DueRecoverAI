@@ -20,7 +20,7 @@ Business settings support 32 currency codes, ten language preferences and PHP’
 
 ## Phase 3 receivables
 
-Ledger resolves the signed-in owner’s first workspace. Its queries scope customer and invoice IDs to that workspace, including PDF and payment requests. InvoiceImport reuses the invoice validator. LedgerController renders Bootstrap Blade pages, including a shared workspace menu and invoice rows.
+Ledger resolves the selected workspace against the signed-in owner and defaults to their oldest business. Its queries scope customer and invoice IDs to that workspace, including PDF and payment requests. InvoiceImport reuses the invoice validator. LedgerController renders Bootstrap Blade pages, including a shared workspace menu and invoice rows.
 
 The migration creates workspace_customers, workspace_invoices and workspace_payments. These coexist with legacy organization tables. No organization ownership mapping was inferred. Rolling back this migration drops the three new tables and all their rows. Never use migrate:fresh on a shared database.
 
@@ -87,6 +87,10 @@ NegotiationController scopes owner actions through Ledger. InvoicePortalControll
 ## Phase 17 · Regional controls
 
 Ledger resolves the owner workspace and locale. Regional calculates integer invoice taxes and decimal conversion estimates separately. Only gross invoice totals enter receivables. Workspace rates are keyed by base, source and effective date. Consent events store a keyed destination digest alongside the evidence reference. Delivery still checks destination blocks and channel permission. The portal resolves the contact from the invoice token. See [regional controls](regional.md).
+
+## Phase 20 · Ownership and client access
+
+Agency uses existing workspace ownership. The oldest workspace anchors plan capacity. Creation locks the owner and switches rotate the session form token. The client endpoint runs outside web sessions, verifies the token digest, expiry, host and current domain entitlement, then reads scoped ledger balances. Only the customer variant lists invoices. Private reference and fee fields are excluded. [Agency operations](agency.md) covers lifecycle and deployment.
 
 ## Phase 19 · Financial copilot
 

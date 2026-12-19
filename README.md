@@ -2,6 +2,10 @@
 
 A payment follow-up tool for businesses working across currencies and time zones. Schedule reviewed multilingual invoice follow-ups by email or WhatsApp, track promises and disputes, and reconcile verified receipts. Select either scenario to see how a promise differs from a verified receipt. The sample is fictional and changes nothing in the database.
 
+## Phase 20 · Agency and enterprise
+
+Run `php artisan migrate --no-interaction` and open **Agency & workspaces** under the current business. Owners can switch ledgers, track monthly client fees by currency, customize branding and issue revocable read-only business or customer portals. Reseller and Enterprise add portfolio capacity and operator-approved custom domains. See the [agency guide](docs/agency.md) and [billing setup](docs/billing.md).
+
 ## Phase 19 · Financial copilot
 
 Open **Financial copilot** to ask read-only receivables questions, check risk alerts, review collection priorities and download an executive PDF. Local mode works without credentials. Optional AI interpretation and executive commentary use the existing privacy and quota controls. See the [copilot guide](docs/copilot.md).

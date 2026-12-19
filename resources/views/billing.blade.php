@@ -3,13 +3,14 @@
 @section('workspace')
 @php
     $plans=config('billing.plans');
-    $plan=$current?->plan ?? 'free';
+    $covered=!$current && $plan!=='free';
     $labels=['customers'=>'Customers','invoices'=>'Invoices / month','ai'=>'AI requests / month'];
 @endphp
 <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
     <h1 class="me-auto">Billing &amp; usage</h1>
     <a class="btn border" href="#history">Billing history ↓</a>
 </div>
+@if($covered)<p class="alert alert-info">Included in the primary workspace subscription. <a href="{{ route('agency') }}">Agency overview</a></p>@endif
 <section class="panel p-4 mb-4">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
         <div><p class="eyebrow mb-1">CURRENT PLAN</p><h2 class="h3 fw-bold">{{ ucfirst($plan) }}</h2></div>
@@ -59,16 +60,18 @@
 <p class="small text-body-secondary">Stripe bills in USD. Razorpay bills in INR. Both options renew monthly. Choose one provider. Plan changes are available after the current subscription ends.</p>
 <div class="row g-3 mb-4">
     @foreach($plans as $key=>$option)
+        @continue(isset($option['workspaces']) && $primary!==$workspace->id && !$covered)
         <div class="col-sm-6">
             <section class="panel h-100 p-4 {{ $plan===$key?'border-primary':'' }}">
                 <div class="d-flex align-items-center gap-2 flex-wrap"><h3 class="h5 mb-0 fw-bold">{{ ucfirst($key) }}</h3>
                     @if($plan===$key)<span class="badge text-bg-primary">Current</span>@endif
                 </div>
                 <p class="fs-4 my-3 fw-semibold">${{ $option['usd'] }} <small class="fs-6 text-body-secondary">/ month @if($key!=='free') · ₹{{ number_format($option['inr']) }} / month @endif</small></p>
+                @isset($option['workspaces'])<p>Up to {{ $option['workspaces'] }} businesses · limits per workspace · custom client domains</p>@endisset
                 @foreach($labels as $resource=>$label)
                     <div class="d-flex justify-content-between gap-2 small border-top py-2"><span>{{ $label }}</span><strong>{{ number_format($option[$resource]) }}</strong></div>
                 @endforeach
-                @if($key!=='free' && !$pending && !$renewal)
+                @if($key!=='free' && !$pending && !$renewal && !$covered)
                     <form method="post" action="{{ route('billing.checkout') }}" class="d-flex flex-wrap gap-2 mt-3">
                         @csrf
                         <input type="hidden" name="plan" value="{{ $key }}">

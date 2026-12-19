@@ -14,6 +14,7 @@
                 <div class="panel w-100 p-3">
                     <p class="small text-body-secondary mb-1">{{ __('Workspace') }}</p>
                     <strong class="d-block text-break">{{ $workspace->name }}</strong>
+                    <a class="small" href="{{ route('agency') }}">{{ __('Agency & workspaces') }} ↗</a>
                     <hr>
                     <nav class="nav nav-pills flex-column gap-1">
                         @foreach(['dashboard'=>'Overview','copilot'=>'Financial copilot','intelligence'=>'Collection priorities','analytics'=>'Analytics','customers'=>'Customers','invoices'=>'Invoices','recovery'=>'Recovery','negotiations'=>'Payment plans','inbox'=>'Inbox','team'=>'Team','workflows'=>'Workflows','communications'=>'Communications','voice'=>'Voice agent','accounting'=>'Accounting','imports'=>'Import invoices','billing'=>'Billing','regional'=>'Region & privacy'] as $key=>$text)

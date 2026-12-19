@@ -1,10 +1,13 @@
 <?php
 
+use App\Http\Controllers\AgencyController;
 use App\Http\Controllers\BillingWebhookController;
 use App\Http\Controllers\InboxWebhookController;
 use App\Http\Controllers\InvoiceWebhookController;
 use App\Http\Controllers\VoiceController;
+use App\Http\Middleware\PortalHost;
 use App\Http\Middleware\SecurityHeaders;
+use App\Services\Agency;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -16,6 +19,7 @@ return Application::configure(basePath: dirname(__DIR__))
         web: __DIR__.'/../routes/web.php',
         commands: __DIR__.'/../routes/console.php',
         then: function (): void {
+            Route::get('/client/{token}', [AgencyController::class, 'client'])->where('token', '[a-f0-9]{64}')->middleware('throttle:60,1,client')->name('client.show');
             Route::post('/webhooks/voice/{call}/{step}', [VoiceController::class, 'callback'])->whereNumber('call')->whereIn('step', ['answer', 'choice', 'speech', 'status'])->name('voice.callback');
             Route::get('/webhooks/inbox/whatsapp', [InboxWebhookController::class, 'verify']);
             Route::post('/webhooks/inbox/whatsapp', [InboxWebhookController::class, 'whatsapp']);
@@ -30,7 +34,8 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->trimStrings(except: [fn (Request $request): bool => $request->is('webhooks/voice/*')]);
         $middleware->convertEmptyStringsToNull(except: [fn (Request $request): bool => $request->is('webhooks/voice/*')]);
-        $middleware->trustHosts(subdomains: false);
+        $middleware->trustHosts(at: fn (): array => array_map(fn (string $host): string => '^'.preg_quote($host, '/').'$', [Agency::mainHost(), ...array_keys(Agency::domains())]), subdomains: false);
+        $middleware->append(PortalHost::class);
         $middleware->append(SecurityHeaders::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
