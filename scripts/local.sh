@@ -7,4 +7,4 @@ cd "$(dirname "$0")/.."
 }
 export APP_URL=http://127.0.0.1:8190 SESSION_COOKIE=duerecover_local_8190
 export REMINDER_EMAIL_LIVE=false REMINDER_WHATSAPP_LIVE=false
-exec php artisan serve --host=127.0.0.1 --port=8190 --tries=1 --no-reload
+exec php artisan serve --host=127.0.0.1 --port=8190 --tries=1 --no-reload --no-interaction

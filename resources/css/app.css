@@ -1,6 +1,6 @@
 @import 'bootstrap/dist/css/bootstrap.min.css';
 
-:root, [data-bs-theme=light] { --bs-body-color: #101935; }
+:root:not([data-bs-theme=dark]), [data-bs-theme=light] { --bs-body-color: #101935; --bs-body-color-rgb: 16,25,53; }
 body { background: #f7f8fe; }
 .brand { color: inherit; font-size: 1.15rem; font-weight: 750; text-decoration: none; }
 .hero { padding-block: clamp(2rem, 7vh, 6rem); }
@@ -24,7 +24,7 @@ label { font-size: .93rem; font-weight: 550; }
 .featured { color: white; background: linear-gradient(120deg,#4338ca,#6256e8); border-color: transparent; }
 .nav-pills { --bs-nav-pills-link-active-bg: #4f46e5; --bs-nav-link-color: var(--bs-body-color); }
 [data-bs-theme=dark] body { background: #101425; }
-[data-bs-theme=dark] { --bs-body-bg: #1a2034; --bs-secondary-color: #abb5cb; --bs-secondary-rgb: 171,181,203; }
+[data-bs-theme=dark] { --bs-body-color: #eef2ff; --bs-body-color-rgb: 238,242,255; --bs-body-bg-rgb: 26,32,52; --bs-body-bg: #1a2034; --bs-secondary-color: #abb5cb; --bs-secondary-rgb: 171,181,203; }
 [data-bs-theme=dark] :is(h1 span,.eyebrow) { color: #aba5ff; }
 [data-bs-theme=dark] .btn-outline-primary { --bs-btn-color: #bbb6ff; --bs-btn-border-color: #9089ff; }
 [data-bs-theme=dark] .preview { border-color: #343c58; }

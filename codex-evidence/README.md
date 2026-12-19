@@ -1,18 +1,18 @@
 # Codex evidence pack
 
-[Challenge brief](https://www.geeksforgeeks.org/build-with-codex-access-code) · [Day one](day-01.md) · [Phase 2](phase-02.md) · [Phase 3](phase-03.md) · [Phase 4](phase-04.md) · [Phase 5](phase-05.md) · [Phase 6](phase-06.md) · [Phase 7](phase-07.md) · [Phase 8](phase-08.md) · [Design decisions](../docs/architecture.md)
+[Challenge brief](https://www.geeksforgeeks.org/build-with-codex-access-code) · [Day one](day-01.md) · [Phase 2](phase-02.md) · [Phase 3](phase-03.md) · [Phase 4](phase-04.md) · [Phase 5](phase-05.md) · [Phase 6](phase-06.md) · [Phase 7](phase-07.md) · [Phase 8](phase-08.md) · [Phase 9](phase-09.md) · [Design decisions](../docs/architecture.md)
 
 Use the workshop labels when confirmed. The intermediate labels here are a working index. The deadline depends on the participant’s workshop date.
 
 | Stage | Evidence so far |
 | --- | --- |
 | Understand | Problem and proposed interview questions in the design document |
-| Plan | Phase 1–7 boundaries and acceptance checks |
+| Plan | Phase 1–9 boundaries and acceptance checks |
 | Design | Workspace isolation, integer money, imports, receipt locking, human review, forecasts and subscription checks |
-| Build | a16e21f, 6054549, 05ded55, d51c81d, 936a588, cc8e95f, defe958 and de898c8 |
+| Build | a16e21f, 6054549, 05ded55, d51c81d, 936a588, cc8e95f, defe958, de898c8, 2d070e8 and 2ec796d |
 | Test | PHPUnit, MySQL schema and receipt checks, simulated API responses, desktop and mobile Chrome flows, PDF and Excel reconciliation, billing signatures and quotas |
 | Review | Dependency fixes, owner isolation, PDF inspection, duplicate receipts, atomic imports, stale drafts and dispute holds |
-| Ship | Disposable demo and manual deployment workflow recorded. Public release pending |
+| Ship | Local ZIP and captioned walkthrough tested. Owner deferred publication |
 | Automate | Minute scheduler, unique queue jobs, simulation and cancellation tested. CI configured, hosted run pending |
 
 For each session add a dated entry with the user goal, model and visible effort setting, selection rationale, Codex actions, rejected approaches, human decisions, relevant commits, checks and unresolved limitations. Link it here. Preserve actual failures and fixes. Redact secrets and personal data. Before submission verify the public Git history, AGENTS.md, evidence and live URL or runnable release.

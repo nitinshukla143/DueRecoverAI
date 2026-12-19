@@ -4,6 +4,8 @@ A payment follow-up tool for businesses working across currencies and time zones
 
 ## Phase 9 walkthrough
 
+On macOS after setup, double-click `scripts/Start-DueRecover.command` for your [persistent workspace](http://127.0.0.1:8190) or `scripts/Start-Demo.command` for the [fictional studio](http://127.0.0.1:8176/login). Each launcher runs in Terminal. Keep its window open while reviewing the app. The demo window prints a temporary login. Press Control+C to stop each server.
+
 [Watch the captioned demo](codex-evidence/duerecover-demo.mp4) or follow the [judge walkthrough and pitch](docs/submission.md). See the [Phase 9 record](codex-evidence/phase-09.md). The desktop and mobile layouts show overdue share by currency, keyboard focus and the active workspace page. Public deployment is on hold.
 
 Run `bash scripts/demo.sh` after installing dependencies and building assets for a temporary seeded workspace. For release builds, run `bash scripts/release.sh` from a clean committed checkout with Node, npm, zip and Git. It builds assets from the commit and prints a local ZIP path and SHA-256 digest. Composer dependencies install on first setup.
