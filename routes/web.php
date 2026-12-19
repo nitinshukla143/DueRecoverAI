@@ -4,6 +4,7 @@ use App\Http\Controllers\AnalyticsController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BillingController;
 use App\Http\Controllers\CommunicationController;
+use App\Http\Controllers\InvoicePortalController;
 use App\Http\Controllers\LedgerController;
 use App\Http\Controllers\RecoveryController;
 use App\Http\Controllers\SuperAdminController;
@@ -11,6 +12,15 @@ use App\Http\Controllers\WorkspaceController;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome')->name('home');
+
+Route::view('/payment-return', 'payment-return')->name('portal.return');
+Route::prefix('pay/{token}')->where(['token' => '[a-f0-9]{64}'])->middleware('throttle:40,1,portal')->group(function (): void {
+    Route::get('/', [InvoicePortalController::class, 'show'])->name('portal.show');
+    Route::get('/pdf', [InvoicePortalController::class, 'pdf'])->name('portal.pdf');
+    Route::get('/receipts/{receipt}', [InvoicePortalController::class, 'pdf'])->whereNumber('receipt')->name('portal.receipt');
+    Route::post('/checkout', [InvoicePortalController::class, 'checkout'])->middleware('throttle:8,1,checkout')->name('portal.checkout');
+    Route::post('/reply', [InvoicePortalController::class, 'reply'])->middleware('throttle:5,1,portal-reply')->name('portal.reply');
+});
 
 Route::middleware('guest')->group(function () {
     Route::view('/login', 'auth', ['mode' => 'login'])->name('login');
@@ -47,6 +57,8 @@ Route::middleware(['auth', 'auth.session'])->group(function () {
     Route::get('/invoices/{invoice}/edit', [LedgerController::class, 'form'])->whereNumber('invoice')->name('invoices.edit');
     Route::put('/invoices/{invoice}', [LedgerController::class, 'save'])->whereNumber('invoice')->name('invoices.update');
     Route::get('/invoices/{invoice}/pdf', [LedgerController::class, 'pdf'])->whereNumber('invoice')->name('invoices.pdf');
+    Route::post('/invoices/{invoice}/portal', [InvoicePortalController::class, 'issue'])->whereNumber('invoice')->name('portal.issue');
+    Route::delete('/invoices/{invoice}/portal', [InvoicePortalController::class, 'revoke'])->whereNumber('invoice')->name('portal.revoke');
     Route::post('/invoices/{invoice}/payments', [LedgerController::class, 'payment'])->whereNumber('invoice')->name('payments.store');
     Route::get('/imports', [LedgerController::class, 'imports'])->name('imports');
     Route::get('/imports/template', [LedgerController::class, 'template'])->name('imports.template');

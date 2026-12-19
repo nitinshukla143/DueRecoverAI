@@ -8,6 +8,7 @@ trap 'unlink "$dir/demo.sqlite" 2>/dev/null || true; rmdir "$dir" 2>/dev/null ||
 export APP_ENV=demo APP_DEBUG=false APP_URL=http://127.0.0.1:8176 APP_CONFIG_CACHE="$dir/config.php" APP_ROUTES_CACHE="$dir/routes.php"
 export APP_KEY="base64:$(php -r 'echo base64_encode(random_bytes(32));')" DEMO_PASSWORD="$(php -r 'echo bin2hex(random_bytes(12));')"
 export DB_URL='' DB_CONNECTION=sqlite DB_DATABASE="$dir/demo.sqlite" SESSION_DRIVER=database SESSION_COOKIE=duerecover_demo SESSION_SECURE_COOKIE=false CACHE_STORE=database QUEUE_CONNECTION=database
+export INVOICE_WORKSPACE_ID='' INVOICE_STRIPE_SECRET='' INVOICE_STRIPE_WEBHOOK_SECRET='' INVOICE_RAZORPAY_KEY_SECRET='' INVOICE_RAZORPAY_WEBHOOK_SECRET=''
 export MAIL_MAILER=array OPENAI_API_KEY='' SUPER_ADMIN_IDS='' STRIPE_SECRET='' STRIPE_WEBHOOK_SECRET='' RAZORPAY_KEY_SECRET='' RAZORPAY_WEBHOOK_SECRET='' WHATSAPP_TOKEN='' REMINDER_EMAIL_LIVE=false REMINDER_WHATSAPP_LIVE=false
 touch "$DB_DATABASE"
 php artisan migrate -n

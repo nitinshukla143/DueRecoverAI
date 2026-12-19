@@ -65,3 +65,5 @@ progress::-webkit-progress-value { background: #178569; border-radius: 1rem; }
     .nav-link, .btn { min-height: 44px; }
     .hero h1 { font-size: clamp(2.4rem, 11vw, 3.2rem); }
 }
+
+.portal { max-width: 720px; }

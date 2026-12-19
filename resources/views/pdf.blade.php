@@ -18,8 +18,17 @@ th { background: #eef0ff; }
 <body>
 @php($money = fn($value) => $invoice->currency.' '.App\Services\Ledger::format($value,$invoice->currency))
 <h2>{{ $workspace->name }}</h2>
+@if(app()->environment('demo'))<p>Demonstration only. All payments are fictional.</p>@endif
+@isset($receipt)
+<h1>Payment receipt #{{ $receipt->id }}</h1>
+<p>Invoice {{ $invoice->number }} · {{ $invoice->customer }}</p>
+<table>
+<tr><td>Payment date</td><td class="right">{{ $receipt->paid_on }}</td></tr>
+<tr class="total"><td>Amount received</td><td class="right">{{ $money($receipt->amount) }}</td></tr>
+</table>
+@else
 <h1>Invoice {{ $invoice->number }}</h1>
-<table><tr><td>Bill to<br><strong>{{ $invoice->customer }}</strong><br>{{ $invoice->email }}</td>
+<table><tr><td>Bill to<br><strong>{{ $invoice->customer }}</strong>@isset($invoice->email)<br>{{ $invoice->email }}@endisset</td>
 <td class="right">Issued {{ $invoice->issued_on }}<br>Due {{ $invoice->due_on }}</td></tr></table>
 <p>{{ $invoice->description }}</p>
 <table>
@@ -29,12 +38,13 @@ th { background: #eef0ff; }
 </table>
 @if($payments->isNotEmpty())
 <h2>Payment history</h2>
-<table><thead><tr><th>Date</th><th>Reference</th><th class="right">Amount</th></tr></thead>
+<table><thead><tr><th>Date</th>@unless(isset($token))<th>Reference</th>@endunless<th class="right">Amount</th></tr></thead>
 <tbody>
 @foreach($payments as $payment)
-<tr><td>{{ $payment->paid_on }}</td><td>{{ $payment->reference }}</td><td class="right">{{ $money($payment->amount) }}</td></tr>
+<tr><td>{{ $payment->paid_on }}</td>@unless(isset($token))<td>{{ $payment->reference }}</td>@endunless<td class="right">{{ $money($payment->amount) }}</td></tr>
 @endforeach
 </tbody></table>
 @endif
+@endisset
 </body>
 </html>

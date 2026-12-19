@@ -50,3 +50,7 @@ See [plan lookup](https://razorpay.com/docs/api/payments/subscriptions/fetch-a-p
 Access is read-only. An operator must verify the intended existing user's identity and database ID. Set SUPER_ADMIN_IDS in the server environment to those numeric IDs separated by commas, then refresh configuration. Never grant by registration order or reuse IDs across environments. Clear the setting to revoke all platform access. Confirm that a different account receives HTTP 403 on /admin.
 
 The dashboard displays workspace counts, plan status, owner emails, customer and invoice counts, failed payment events and gross subscription payments grouped by currency. Treat screenshots as sensitive unless they use fictional test accounts.
+
+## Customer invoice payments
+
+See [the customer portal guide](invoice-payments.md) for separate merchant credentials, signed callbacks, partial receipts and review exceptions. Invoice checkout history locks edits. Keep customer receipts separate from SaaS subscription payments.

@@ -42,3 +42,29 @@ document.addEventListener('submit', event => {
     const message = event.target.dataset.confirm;
     if (message && !window.confirm(message)) event.preventDefault();
 });
+
+const copyPortal = document.querySelector('#copy-portal');
+copyPortal?.addEventListener('click', async () => {
+    const link = document.querySelector('#portal-link');
+    try {
+        await navigator.clipboard.writeText(link.value);
+        copyPortal.textContent = 'Copied';
+    } catch {
+        link.select();
+        copyPortal.textContent = 'Select and copy';
+    }
+});
+
+const reason = document.querySelector('#portal-kind');
+if (reason) {
+    const fields = document.querySelector('#promise-fields');
+    const togglePromise = () => {
+        fields.hidden = reason.value !== 'promise';
+        for (const input of fields.querySelectorAll('input')) {
+            input.disabled = fields.hidden;
+            input.required = !fields.hidden;
+        }
+    };
+    reason.addEventListener('change', togglePromise);
+    togglePromise();
+}

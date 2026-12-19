@@ -39,3 +39,7 @@ Overview shows all-time receipts and groups balances older than 60 days together
 ## Subscription limits
 
 Imports share customer and monthly invoice quotas with manual entry. A row that exceeds either quota rolls back the batch. Existing customers matched by email do not consume an additional slot. See [billing](billing.md) for the reset rules.
+
+## Customer invoice payments
+
+See [the customer portal guide](invoice-payments.md) for separate merchant credentials, signed callbacks, partial receipts and review exceptions. Invoice checkout history locks edits. Keep customer receipts separate from SaaS subscription payments.

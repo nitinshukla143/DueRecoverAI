@@ -19,6 +19,7 @@
         </a>
         <nav class="d-flex gap-2 align-items-center" aria-label="Account">
             <button id="theme" aria-label="Toggle dark mode" class="btn border rounded-circle" type="button">◐</button>
+            @unless(request()->routeIs('portal.*'))
             @guest
                 @unless(request()->routeIs('login'))
                     <a class="btn btn-link" href="{{ route('login') }}">Sign in</a>
@@ -30,6 +31,7 @@
                     <form method="post" action="{{ route('logout') }}">@csrf<button class="btn border">Sign out</button></form>
                 @endif
             @endguest
+            @endunless
         </nav>
     </header>
     <main id="main" tabindex="-1" class="container pb-5">

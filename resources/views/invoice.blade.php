@@ -5,7 +5,7 @@
 <div class="d-flex align-items-center flex-wrap gap-3 mb-4">
     <h1 class="me-auto text-break">{{ $invoice->number }}</h1>
     <a class="btn btn-outline-primary" href="{{ route('recovery.invoice',$invoice->id) }}">Recovery assistant</a>
-    @if(!$invoice->paid && !$hasRecovery)<a href="{{ route('invoices.edit',$invoice->id) }}">Edit</a>@endif
+    @if(!$invoice->paid && !$hasRecovery && $checkouts->isEmpty())<a href="{{ route('invoices.edit',$invoice->id) }}">Edit</a>@endif
     <a class="btn btn-primary" href="{{ route('invoices.pdf',$invoice->id) }}">Download PDF ↓</a>
 </div>
 <section class="panel p-4 mb-4 text-break">
@@ -35,6 +35,49 @@
     <div><button class="btn btn-primary">Record payment</button></div>
 </form>
 @endif
+<section class="panel p-4 mb-4">
+    <h2 class="h5">Customer payment portal</h2>
+    <p class="text-body-secondary">Anyone with this link can see this invoice and its payment history. Share it privately. Creating a new link replaces the previous one.</p>
+    @if($expires)
+        <p>Active until {{ $expires }} UTC. Editing this invoice revokes the link.</p>
+        @if(session('portal_link_'.$invoice->id))
+            <label class="w-100 mb-3">Copy this link now. It appears only once.
+                <input readonly class="form-control" value="{{ session('portal_link_'.$invoice->id) }}" id="portal-link">
+            </label>
+            <div class="d-flex gap-2 mb-3">
+                <button type="button" class="btn btn-primary" id="copy-portal">Copy link</button>
+                <a class="btn border" href="{{ session('portal_link_'.$invoice->id) }}" target="_blank" rel="noreferrer">Preview invoice ↗</a>
+            </div>
+        @endif
+    @endif
+    <div class="d-flex gap-2 flex-wrap">
+        <form method="post" action="{{ route('portal.issue',$invoice->id) }}" @if($expires) data-confirm="Replace the current customer link?" @endif>
+            @csrf<button class="btn btn-outline-primary">{{ $expires ? 'Replace link' : 'Create 14-day link' }}</button>
+        </form>
+        @if($expires)
+            <form method="post" action="{{ route('portal.revoke',$invoice->id) }}">
+                @csrf @method('DELETE')<button class="btn border">Revoke link</button>
+            </form>
+        @endif
+    </div>
+    @if($checkouts->isNotEmpty())
+        <h3 class="h6 mt-4">Online payments</h3>
+        <p class="small">Check the provider before recording a manual payment. Revoking a portal link leaves existing checkouts open until they expire.</p>
+        @foreach($checkouts as $order)
+            <div class="py-2 border-top text-break">
+                <strong>{{ ucfirst($order->provider) }} · {{ $money($order->amount) }}</strong>
+                @if($order->status === 'review')
+                    <div class="text-danger">Review required. The provider confirmed payment but it could not be applied. Check the provider and existing receipts before resolving.</div>
+                @elseif(in_array($order->status,['opening','unknown','pending']) && now()->gt($order->expires_at))
+                    · Checkout window ended. Verify provider status.
+                @else
+                    · {{ ucfirst($order->status) }}
+                @endif
+                <div class="small text-body-secondary">{{ $order->created_at }} UTC · {{ $order->provider === 'simulation' ? 'Demo-' : 'Online-' }}{{ $order->reference }} {{ $order->payment_id }}</div>
+            </div>
+        @endforeach
+    @endif
+</section>
 <section class="panel p-4">
     <h2 class="h5">Payment history</h2>
     @forelse($payments as $payment)

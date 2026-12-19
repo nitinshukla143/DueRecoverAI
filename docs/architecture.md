@@ -56,6 +56,10 @@ Imports parse up to 500 rows before entering the workspace transaction. The impo
 
 See the [production guide](production.md) for the deployment boundary and isolated demo.
 
+## Phase 10 invoice collection
+
+Each owner can issue one expiring, revocable capability per invoice. The guest controller resolves its hash and scopes guest PDFs and replies to that invoice. Payment setup locks the invoice before reserving an amount. Network calls occur outside the lock. Orders have unique references, provider checkout IDs and payment IDs. The webhook controller validates the signature, locks the invoice and checkout in that order, verifies the payment and posts the receipt in one transaction. Manual and online receipts share Ledger::postReceipt and its cancellation rules. Subscription records remain independent. See [invoice payment operations](invoice-payments.md).
+
 ## Next milestones and acceptance checks
 
 1. Add membership policies before supporting shared businesses.

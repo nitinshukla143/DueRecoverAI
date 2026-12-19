@@ -128,6 +128,9 @@ class Ledger
             if ($existing && DB::table('workspace_recovery')->where('invoice_id', $id)->exists()) {
                 throw ValidationException::withMessages(['invoice' => 'Invoices with recovery history are locked.']);
             }
+            if ($existing && DB::table('invoice_checkouts')->where('invoice_id', $id)->exists()) {
+                throw ValidationException::withMessages(['invoice' => 'Invoices with online checkout history are locked.']);
+            }
             $scope = $this->workspace->id;
             $values = $this->invoiceFields($input, $existing?->currency ?? $this->workspace->currency);
             $links = Validator::make($input, [
@@ -136,6 +139,7 @@ class Ledger
             ])->validate();
             $values['customer_id'] = $links['customer_id'];
             if ($existing) {
+                DB::table('invoice_portals')->where('invoice_id', $id)->delete();
                 $this->invoices()->where('id', $id)->update($values);
 
                 return $id;
@@ -151,7 +155,7 @@ class Ledger
             $invoice = $this->invoices()->lockForUpdate()->find($id);
             abort_unless($invoice, 404);
             $values = Validator::make($input, [
-                'reference' => ['required', 'string', 'max:80', Rule::unique('workspace_payments')->where('invoice_id', $id)],
+                'reference' => ['required', 'string', 'max:80', 'not_regex:/^online-/i', Rule::unique('workspace_payments')->where('invoice_id', $id)],
                 'paid_on' => ['required', 'date_format:Y-m-d', 'after_or_equal:'.$invoice->issued_on, 'before_or_equal:'.$this->today],
                 'amount' => ['required', 'string'],
             ])->validate();
@@ -160,11 +164,18 @@ class Ledger
             if ($values['amount'] > $invoice->total - $paid) {
                 throw ValidationException::withMessages(['amount' => 'Payment exceeds the remaining balance.']);
             }
-            DB::table('workspace_payments')->insert($values + ['invoice_id' => $id, 'created_at' => now(), 'updated_at' => now()]);
-            DB::table('workspace_communications')
-                ->whereIn('recovery_id', DB::table('workspace_recovery')->where('invoice_id', $id)->select('id'))
-                ->where('status', 'scheduled')->update(['status' => 'cancelled', 'updated_at' => now(),
-                    'reason' => $values['amount'] == $invoice->total - $paid ? 'Invoice settled' : 'Balance changed. Approve a new draft.']);
+            self::postReceipt($invoice, $values, $paid);
         });
+    }
+
+    /** @param array{amount:int,paid_on:string,reference:string} $values */
+    public static function postReceipt(object $invoice, array $values, int $paid): void
+    {
+        $id = $invoice->id;
+        DB::table('workspace_payments')->insert($values + ['invoice_id' => $id, 'created_at' => now(), 'updated_at' => now()]);
+        DB::table('workspace_communications')
+            ->whereIn('recovery_id', DB::table('workspace_recovery')->where('invoice_id', $id)->select('id'))
+            ->where('status', 'scheduled')->update(['status' => 'cancelled', 'updated_at' => now(),
+                'reason' => $values['amount'] == $invoice->total - $paid ? 'Invoice settled' : 'Balance changed. Approve a new draft.']);
     }
 }

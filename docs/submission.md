@@ -24,6 +24,10 @@ Use the login printed in the terminal at [the local demo](http://127.0.0.1:8176)
 
 [Watch the 55-second captioned walkthrough](../codex-evidence/duerecover-demo.mp4). All records are fictional. No external messages, provider charges or real bank transfers occur.
 
+## Additional customer demonstration
+
+In a fresh disposable demo, use the [Phase 10 walkthrough](invoice-payments.md#try-the-customer-flow) to let a customer pay part of DR-105 and submit a promise for the rest. The existing video demonstrates the earlier owner workflow. [Desktop portal](../codex-evidence/portal-1366.png) and [mobile portal](../codex-evidence/portal-390.png) show the additional experience. The demo simulates payments and the integration tests use signed provider fixtures.
+
 ## Business case
 
 Start with small design studios and agencies that invoice across borders. Recruit five studios through bookkeeper referrals for a proposed four-week pilot. Measure minutes spent per overdue invoice against the prior four weeks, check for reminders sent during disputes and ask whether owners would pay $9 per month. The free tier supports 10 invoices per month. Starter supports 100. These are configured offers. Pilot results, paying customers and recovery improvements remain unverified.

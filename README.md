@@ -2,6 +2,10 @@
 
 A payment follow-up tool for businesses working across currencies and time zones. Schedule reviewed multilingual invoice follow-ups by email or WhatsApp, track promises and disputes, and reconcile verified receipts. Select either scenario to see how a promise differs from a verified receipt. The sample is fictional and changes nothing in the database.
 
+## Phase 10 customer payments
+
+Open an invoice and choose **Create 14-day link**. Customers can view balances, download invoices and individual receipts, request more time, dispute a charge or promise payment. The disposable demo supports simulated partial payments. For a configured merchant, verified Stripe or Razorpay events post receipts and cancel outdated reminders. See the [merchant setup and test guide](docs/invoice-payments.md) and [Phase 10 evidence](codex-evidence/phase-10.md).
+
 ## Phase 9 walkthrough
 
 On macOS after setup, double-click `scripts/Start-DueRecover.command` for your [persistent workspace](http://127.0.0.1:8190) or `scripts/Start-Demo.command` for the [fictional studio](http://127.0.0.1:8176/login). Each launcher runs in Terminal. Keep its window open while reviewing the app. The demo window prints a temporary login. Press Control+C to stop each server.
@@ -77,4 +81,4 @@ See [security review and release guide](docs/production.md), [GitHub Actions](.g
 
 Run `php artisan test --compact` with the default in-memory SQLite test settings. Keep test databases separate from development and production. Check MySQL with `php artisan migrate:status`. Run `composer audit` and `npm audit` when updating dependencies.
 
-See [architecture and roadmap](docs/architecture.md) and the [Codex evidence pack](codex-evidence/README.md). Live delivery requires provider setup. Customer invoice reconciliation with a bank or gateway remains pending.
+See [architecture and roadmap](docs/architecture.md) and the [Codex evidence pack](codex-evidence/README.md). Live delivery requires provider setup. Provider sandbox verification and bank payout matching remain pending.

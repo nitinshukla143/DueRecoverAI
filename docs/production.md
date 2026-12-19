@@ -29,3 +29,7 @@ This was a focused code and configuration review. Independent penetration testin
 5. Check /up, login, dashboard, failed jobs, scheduler and provider logs. Reload PHP-FPM as required for OPcache. The preflight does not verify service health, backup integrity, TLS routing or secrets with providers. Monitor latency, error rates, queue age, delivery failures and disk usage. Retain the previous release until verified.
 
 For recovery, stop affected workers and writes. If the schema remains compatible, make a temporary symlink to the previous release and use GNU mv -Tf to replace current, then reload PHP and restart workers. Otherwise restore a verified backup under maintenance and reconcile later payments and webhook events before reopening. A failed deployment can leave applied migrations or a switched release. There is no automatic database rollback. Retire old releases securely because config caches contain secrets.
+
+## Customer invoice payments
+
+See [the customer portal guide](invoice-payments.md) for separate merchant credentials, signed callbacks, partial receipts and review exceptions. Invoice checkout history locks edits. Keep customer receipts separate from SaaS subscription payments.

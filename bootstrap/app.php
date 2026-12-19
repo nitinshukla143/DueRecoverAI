@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\BillingWebhookController;
+use App\Http\Controllers\InvoiceWebhookController;
 use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -13,6 +14,8 @@ return Application::configure(basePath: dirname(__DIR__))
         web: __DIR__.'/../routes/web.php',
         commands: __DIR__.'/../routes/console.php',
         then: function (): void {
+            Route::post('/webhooks/invoices/{provider}', InvoiceWebhookController::class)
+                ->whereIn('provider', ['stripe', 'razorpay'])->name('invoices.webhook');
             Route::post('/webhooks/billing/{provider}', BillingWebhookController::class)
                 ->whereIn('provider', ['stripe', 'razorpay'])->name('billing.webhook');
         },

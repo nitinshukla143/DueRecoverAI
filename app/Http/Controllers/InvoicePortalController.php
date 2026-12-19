@@ -1,0 +1,127 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Services\InvoiceCheckout;
+use App\Services\Ledger;
+use Dompdf\Dompdf;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Http\Response;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
+use Illuminate\View\View;
+
+class InvoicePortalController extends Controller
+{
+    public function issue(Ledger $ledger, int $invoice): RedirectResponse
+    {
+        $token = bin2hex(random_bytes(32));
+        DB::transaction(function () use ($invoice, $ledger, $token) {
+            abort_unless($ledger->invoices()->lockForUpdate()->find($invoice), 404);
+            DB::table('invoice_portals')->updateOrInsert(['invoice_id' => $invoice], ['token_hash' => hash('sha256', $token), 'expires_at' => now()->addDays(14)]);
+        });
+        $url = rtrim(config('app.url'), '/').route('portal.show', $token, false);
+
+        return to_route('invoices.show', $invoice)->with('portal_link_'.$invoice, $url);
+    }
+
+    public function revoke(Ledger $ledger, int $invoice): RedirectResponse
+    {
+        abort_unless($ledger->invoices()->find($invoice), 404);
+        DB::table('invoice_portals')->where('invoice_id', $invoice)->delete();
+
+        return to_route('invoices.show', $invoice)->with('status', 'Portal link revoked. Existing provider checkouts may still complete.');
+    }
+
+    private function invoice(string $token, bool $lock = false): object
+    {
+        $portal = DB::table('invoice_portals')->where('token_hash', hash('sha256', $token))->where('expires_at', '>', now());
+        $query = DB::table('workspace_invoices')->where('id', (clone $portal)->select('invoice_id'));
+        if ($lock) {
+            $query->lockForUpdate();
+        }
+        $invoice = $query->first();
+        abort_unless($invoice, 404);
+        $id = $invoice->id;
+        if ($lock) {
+            abort_unless($portal->lockForUpdate()->first(), 404);
+        }
+        $invoice->customer = DB::table('workspace_customers')->where('workspace_id', $invoice->workspace_id)->where('id', $invoice->customer_id)->value('name');
+        $invoice->paid = (int) DB::table('workspace_payments')->where('invoice_id', $id)->sum('amount');
+        $invoice->balance = $invoice->total - $invoice->paid;
+
+        return $invoice;
+    }
+
+    private function details(string $token): array
+    {
+        return DB::transaction(function () use ($token) {
+            $invoice = $this->invoice($token);
+            $workspace = DB::table('workspaces')->select('name', 'timezone')->find($invoice->workspace_id);
+            $payments = DB::table('workspace_payments')->where('invoice_id', $invoice->id)->orderByDesc('paid_on')->get(['id', 'paid_on', 'amount']);
+
+            return compact('invoice', 'workspace', 'payments', 'token');
+        });
+    }
+
+    public function show(string $token): View
+    {
+        $data = $this->details($token);
+        $invoice = $data['invoice'];
+
+        return view('portal', $data + ['providers' => InvoiceCheckout::providers($invoice), 'active' => InvoiceCheckout::active($invoice->id)]);
+    }
+
+    public function pdf(string $token, ?int $receipt = null): Response
+    {
+        $data = $this->details($token);
+        $filename = 'invoice-'.$data['invoice']->number;
+        if ($receipt !== null) {
+            $data['receipt'] = $data['payments']->firstWhere('id', $receipt);
+            abort_unless($data['receipt'], 404);
+            $filename = 'receipt-'.$receipt;
+        }
+        $pdf = new Dompdf;
+        $pdf->loadHtml(view('pdf', $data)->render(), 'UTF-8');
+        $pdf->setPaper('A4');
+        $pdf->render();
+
+        return response($pdf->output(), 200, ['Content-Type' => 'application/pdf', 'Content-Disposition' => 'attachment; filename="'.$filename.'.pdf"']);
+    }
+
+    public function checkout(Request $request, string $token, InvoiceCheckout $checkout): RedirectResponse
+    {
+        $input = $request->validate(['provider' => 'required|string|in:stripe,razorpay,simulation', 'amount' => 'required|string|max:16']);
+        $order = DB::transaction(fn (): object => $checkout->reserve($this->invoice($token, true), $input['provider'], $input['amount']));
+
+        if ($order->provider === 'simulation') {
+            return to_route('portal.show', $token)->with('status', 'Demo receipt recorded. No money moved.');
+        }
+
+        return redirect()->away($checkout->redirectUrl($order), 303);
+    }
+
+    public function reply(Request $request, string $token): RedirectResponse
+    {
+        DB::transaction(function () use ($request, $token) {
+            $invoice = $this->invoice($token, true);
+            abort_unless($invoice->balance > 0, 409);
+            $timezone = DB::table('workspaces')->where('id', $invoice->workspace_id)->value('timezone');
+            $today = now($timezone)->toDateString();
+            $input = $request->validate(['kind' => 'required|in:promise,extension,dispute', 'body' => 'required|string|max:1500',
+                'promised_on' => 'exclude_unless:kind,promise|required|date_format:Y-m-d|after_or_equal:'.$today,
+                'amount' => 'exclude_unless:kind,promise|required|string|max:16']);
+            $amount = isset($input['amount']) ? Ledger::minor($input['amount'], $invoice->currency) : null;
+            if ($amount > $invoice->balance) {
+                throw ValidationException::withMessages(['amount' => 'Promise exceeds the outstanding balance.']);
+            }
+            DB::table('workspace_recovery')->insert(['invoice_id' => $invoice->id, 'kind' => 'reply', 'state' => 'pending',
+                'source' => 'Customer portal', 'body' => ucfirst($input['kind']).' — '.$input['body'], 'disputed' => $input['kind'] === 'dispute',
+                'balance' => $invoice->balance, 'amount' => $amount, 'promised_on' => $input['promised_on'] ?? null,
+                'received_on' => $today, 'created_at' => now(), 'updated_at' => now()]);
+        });
+
+        return to_route('portal.show', $token)->with('status', 'Your message is ready for the business to review. Your balance has not changed.');
+    }
+}

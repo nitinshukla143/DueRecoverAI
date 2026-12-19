@@ -1,0 +1,92 @@
+@extends('layouts.app')
+@section('title', 'Invoice '.$invoice->number)
+@section('content')
+@php($money = fn($value) => $invoice->currency.' '.App\Services\Ledger::format($value,$invoice->currency))
+<div class="portal mx-auto text-break">
+    <div class="d-flex flex-wrap gap-3 align-items-center justify-content-between mb-4">
+        <div>
+            <p class="eyebrow mb-2">{{ $workspace->name }}</p>
+            <h1 class="mb-0">Invoice {{ $invoice->number }}</h1>
+        </div>
+        <a class="btn btn-outline-primary" href="{{ route('portal.pdf',$token) }}">Download PDF ↓</a>
+    </div>
+    <section class="panel featured p-4 mb-3">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <div><div>{{ $invoice->balance ? 'Balance due' : 'Paid in full' }}</div><strong class="fs-2 amount">{{ $money($invoice->balance) }}</strong></div>
+            <div>Due {{ $invoice->due_on }}</div>
+        </div>
+        <progress class="w-100 mt-3" aria-label="Amount received" max="{{ $invoice->total }}" value="{{ $invoice->paid }}"></progress>
+        <small>{{ $money($invoice->paid) }} received of {{ $money($invoice->total) }}</small>
+    </section>
+    <section class="panel p-4 mb-3">
+        <div class="d-flex flex-wrap justify-content-between gap-2">
+            <strong>{{ $invoice->customer }}</strong><span class="text-body-secondary">Issued {{ $invoice->issued_on }}</span>
+        </div>
+        <p class="mb-0 mt-2">{{ $invoice->description }}</p>
+        @foreach($payments as $payment)
+            <div class="d-flex flex-wrap gap-2 justify-content-between border-top pt-2 mt-3">
+                <span>Received {{ $payment->paid_on }}</span><strong class="text-success">{{ $money($payment->amount) }}</strong>
+                <a href="{{ route('portal.receipt',[$token,$payment->id]) }}" aria-label="Download receipt {{ $payment->id }}">Receipt PDF ↓</a>
+            </div>
+        @endforeach
+    </section>
+    @if($invoice->balance)
+        <section class="panel p-4 mb-3">
+            <h2 class="h5">Make a payment</h2>
+            @if(!$providers)
+                <p class="mb-0">Online payment is unavailable for this invoice. Contact {{ $workspace->name }} for payment instructions.</p>
+            @elseif($active)
+                <p>Checkout started for {{ $money($active->amount) }}. If you already paid, wait for confirmation and refresh before trying again.</p>
+                @if($active->checkout_url && isset($providers[$active->provider]) && $active->amount <= $invoice->balance)
+                    <form method="post" action="{{ route('portal.checkout',$token) }}">
+                        @csrf
+                        <input type="hidden" name="amount" value="{{ App\Services\Ledger::format($active->amount,$invoice->currency,false) }}">
+                        <button class="btn btn-primary" name="provider" value="{{ $active->provider }}">Resume {{ $providers[$active->provider] }} checkout</button>
+                    </form>
+                @endif
+                <a class="d-inline-block mt-2" href="{{ route('portal.show',$token) }}">Refresh payment status</a>
+                <div class="small text-body-secondary">Checkout window ends {{ $active->expires_at }} UTC.</div>
+            @else
+                <form method="post" action="{{ route('portal.checkout',$token) }}">
+                    @csrf
+                    <label class="w-100">Amount in {{ $invoice->currency }}
+                        <input class="form-control" name="amount" inputmode="decimal" maxlength="16" required value="{{ App\Services\Ledger::format($invoice->balance,$invoice->currency,false) }}">
+                    </label>
+                    <p class="small text-body-secondary mt-2">Pay in full or enter a smaller amount.
+                        @if(isset($providers['simulation'])) Demo only. No money will move.
+                        @elseif(!app()->isProduction()) Payment provider test mode. Use test payment details only.
+                        @else Your payment provider handles card details.
+                        @endif</p>
+                    <div class="d-flex flex-wrap gap-2">
+                        @foreach($providers as $key=>$name)
+                            <button class="btn btn-primary" name="provider" value="{{ $key }}">{{ $key === 'simulation' ? 'Simulate payment' : 'Pay with '.$name.' ↗' }}</button>
+                        @endforeach
+                    </div>
+                </form>
+            @endif
+        </section>
+        <details class="panel p-4">
+            <summary class="fw-bold">Promise a payment, request more time or dispute a charge</summary>
+            <form method="post" action="{{ route('portal.reply',$token) }}" class="mt-3">
+                @csrf
+                <label class="w-100">Reason
+                    <select class="form-select" name="kind" id="portal-kind">
+                        <option value="extension">Request an extension</option>
+                        <option value="promise">Promise a payment</option>
+                        <option value="dispute">Dispute a charge</option>
+                    </select>
+                </label>
+                <div id="promise-fields" class="row g-2 mt-1">
+                    <label class="col-sm-6">Promised amount ({{ $invoice->currency }})<input class="form-control" name="amount" inputmode="decimal"></label>
+                    <label class="col-sm-6">Payment date<input class="form-control" type="date" name="promised_on" min="{{ now($workspace->timezone)->toDateString() }}"></label>
+                </div>
+                <label class="w-100 my-3">Message for {{ $workspace->name }}
+                    <textarea class="form-control" rows="3" name="body" maxlength="1500" required></textarea>
+                </label>
+                <p class="small text-body-secondary">Leave out bank and card details. The business will review your request.</p>
+                <button class="btn btn-primary">Send for review</button>
+            </form>
+        </details>
+    @endif
+</div>
+@endsection
