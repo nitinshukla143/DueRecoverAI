@@ -33,7 +33,11 @@
     @if($owner)<a class="btn border" href="{{ route('dashboard') }}">Overview</a>@endif
 </div>
 @if(!$case)
+@if($lead && $stats->sum('waiting'))
+    <a class="alert alert-warning d-block" href="{{ route('team.board',[$id,'filter'=>'escalated']) }}">Escalation alerts · {{ $stats->sum('waiting') }} awaiting review · {{ $stats->sum('late') }} past deadline →</a>
+@endif
 @if($owner)
+    <a class="btn border mb-3" href="{{ route('workflows') }}">Manage workflows</a>
     @if(session('team_code'))
         <div class="alert alert-warning text-break">Share privately with the invited person. This code appears once and expires in 48 hours.
             <code class="d-block user-select-all">{{ session('team_code') }}</code></div>

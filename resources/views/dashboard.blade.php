@@ -17,6 +17,9 @@
         <a class="btn btn-outline-primary" href="{{ route('intelligence') }}">Collection priorities</a>
         <a class="btn border" href="{{ route('analytics') }}">View analytics →</a>
     </div>
+    @if($alerts->waiting)
+        <a class="alert alert-warning d-block" href="{{ route('team.board',[$workspace->id,'filter'=>'escalated']) }}">{{ $alerts->waiting }} awaiting escalation review · {{ $alerts->late }} past deadline →</a>
+    @endif
     @if($recovery->awaiting || $recovery->disputes || $recovery->missed)
         <a href="{{ route('recovery') }}" class="panel d-flex align-items-center gap-3 flex-wrap p-3 mb-4 text-decoration-none">
             <strong class="me-auto">Recovery review →</strong>

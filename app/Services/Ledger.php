@@ -35,10 +35,15 @@ class Ledger
 
     public function balances(): Builder
     {
-        $receipts = DB::table('workspace_payments')->whereIn('invoice_id', $this->invoices()->select('id'))->selectRaw('invoice_id, sum(amount) as received, count(*) as receipts')->groupBy('invoice_id');
+        return self::workspaceBalances($this->workspace->id);
+    }
+
+    public static function workspaceBalances(int $workspace): Builder
+    {
+        $receipts = DB::table('workspace_payments')->whereIn('invoice_id', DB::table('workspace_invoices')->where('workspace_id', $workspace)->select('id'))->selectRaw('invoice_id, sum(amount) as received, count(*) as receipts')->groupBy('invoice_id');
 
         return DB::table('workspace_invoices as i')->join('workspace_customers as c', 'c.id', '=', 'i.customer_id')
-            ->where('i.workspace_id', $this->workspace->id)->whereColumn('c.workspace_id', 'i.workspace_id')
+            ->where('i.workspace_id', $workspace)->whereColumn('c.workspace_id', 'i.workspace_id')
             ->leftJoinSub($receipts, 'p', 'p.invoice_id', '=', 'i.id')
             ->select('i.*', 'c.name as customer', 'c.email')
             ->selectRaw('coalesce(p.received,0) as paid, coalesce(p.receipts,0) as receipts, i.total - coalesce(p.received,0) as balance');

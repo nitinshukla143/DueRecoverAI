@@ -34,7 +34,7 @@ class ChallengeDemoSeeder extends Seeder
                 $issued = $due->copy()->subDays(21);
                 $total = 65000 + $i * 12500;
                 $invoice = DB::table('workspace_invoices')->insertGetId(['workspace_id' => $workspace, 'customer_id' => $customers[$customer], 'number' => 'DR-'.(101 + $i), 'description' => 'Design services', 'issued_on' => $issued->toDateString(), 'due_on' => $due->toDateString(), 'currency' => 'USD', 'total' => $total, 'created_at' => $issued, 'updated_at' => now()]);
-                if ($demo && in_array($i, [4, 5, 6], true)) {
+                if ($demo && in_array($i, [5, 6, 8], true)) {
                     DB::table('team_cases')->insert(['invoice_id' => $invoice, 'agent_id' => $agent->id, 'stage' => $i === 6 ? 'escalated' : 'open', 'review_by' => $i === 6 ? now()->addHours(18) : null]);
                     DB::table('team_events')->insert(['workspace_id' => $workspace, 'invoice_id' => $invoice, 'actor_id' => $user->id, 'action' => 'Assigned to '.$agent->email, 'created_at' => now()->subDay()]);
                     if ($i === 6) {

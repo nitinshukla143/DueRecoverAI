@@ -27,3 +27,7 @@ The dashboard counts current invoice states across all pages, including settled 
 ## Demo and operations
 
 A fresh disposable demo from `bash scripts/demo.sh` includes one fictional agent, three assignments and an escalated DR-107. Use the printed owner login. The sample agent has no published password. Existing installations keep their original data. The migration adds team_members, team_cases and team_events. Rolling it back deletes membership, assignments, internal notes and audit data. Back up before rollback.
+
+## Automatic assignments and alerts
+
+Owners can configure [workflows](workflows.md) to assign joined agents and request review. The board shows in-app alerts to managers and owners. Starting review clears the waiting alert. Automated events use the rule name and ID.

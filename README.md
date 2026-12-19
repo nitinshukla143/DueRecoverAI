@@ -2,6 +2,10 @@
 
 A payment follow-up tool for businesses working across currencies and time zones. Schedule reviewed multilingual invoice follow-ups by email or WhatsApp, track promises and disputes, and reconcile verified receipts. Select either scenario to see how a promise differs from a verified receipt. The sample is fictional and changes nothing in the database.
 
+## Phase 14 collection workflows
+
+Open **Workflows** to simulate custom rules for overdue invoices, partial receipts, missed promises and disputes. Save rules paused, then activate to assign agents and alert team leads. Existing installations need the new migration and Laravel scheduler. See [workflow setup and demo](docs/workflows.md) and [Phase 14 evidence](codex-evidence/phase-14.md).
+
 ## Phase 13 team collections
 
 Migrate the database and open **Team**. Invite managers or agents with private codes, assign invoices, review workload and track escalations with internal notes. See [team permissions and walkthrough](docs/team.md) and [Phase 13 evidence](codex-evidence/phase-13.md).

@@ -22,7 +22,9 @@ class LedgerController extends Controller
 
     public function dashboard(Ledger $ledger): View
     {
-        return $this->page($ledger, 'dashboard', $ledger->summary());
+        $alerts = DB::table('team_cases')->whereIn('invoice_id', $ledger->invoices()->select('id'))->where('stage', 'escalated')->selectRaw('count(*) as waiting, sum(case when review_by < ? then 1 else 0 end) as late', [now()])->first();
+
+        return $this->page($ledger, 'dashboard', $ledger->summary() + compact('alerts'));
     }
 
     public function customers(Ledger $ledger, ?int $customer = null): View

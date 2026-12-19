@@ -11,6 +11,7 @@ use App\Http\Controllers\LedgerController;
 use App\Http\Controllers\RecoveryController;
 use App\Http\Controllers\SuperAdminController;
 use App\Http\Controllers\TeamController;
+use App\Http\Controllers\WorkflowController;
 use App\Http\Controllers\WorkspaceController;
 use Illuminate\Support\Facades\Route;
 
@@ -38,6 +39,9 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware(['auth', 'auth.session'])->group(function () {
+    Route::get('/workflows', [WorkflowController::class, 'index'])->name('workflows');
+    Route::post('/workflows', [WorkflowController::class, 'store'])->middleware('throttle:30,1,workflow')->name('workflows.store');
+    Route::post('/workflows/{workflow}', [WorkflowController::class, 'change'])->whereNumber('workflow')->middleware('throttle:20,1,workflow-action')->name('workflows.change');
     Route::get('/team', [TeamController::class, 'index'])->name('team');
     Route::post('/team/join', [TeamController::class, 'join'])->middleware('throttle:8,1,team-join')->name('team.join');
     Route::prefix('team/{workspace}')->where(['workspace' => '[0-9]+'])->group(function (): void {

@@ -33,3 +33,7 @@ For recovery, stop affected workers and writes. If the schema remains compatible
 ## Customer invoice payments
 
 See [the customer portal guide](invoice-payments.md) for separate merchant credentials, signed callbacks, partial receipts and review exceptions. Invoice checkout history locks edits. Keep customer receipts separate from SaaS subscription payments.
+
+## Workflow operations
+
+Check the 15-minute workflows:run entry after migration. Monitor the scheduler exit status, last run timestamps and database lock duration. Review the [workflow operating guide](workflows.md) before enabling rules.

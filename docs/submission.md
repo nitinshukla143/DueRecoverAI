@@ -6,6 +6,10 @@ A client promises to pay on Friday. Another questions a charge. A third sends pa
 
 The owner can import invoices, review suggested payment promises and schedule multilingual reminders in the business time zone. A dispute pauses reminders. OpenAI can draft messages and analyze replies when configured. The offline walkthrough uses local templates and manual review.
 
+## Workflow walkthrough
+
+In a fresh demo, simulate a USD balance overdue by 7 days with **Assign and escalate**. Show how DR-105 qualifies while DR-106 and DR-107 are skipped. Save paused, activate, run once and open the team board to see the new escalation. A repeat run preserves the first deadline. See the [demo guide](workflows.md).
+
 ## Team walkthrough
 
 Open Team and choose Harbor Design Studio in a fresh demo. Compare the agent workload and unassigned invoices. Open DR-107, read the private note, start review and record a reason for resolving the escalation. Show the team audit entry. The disputed invoice remains open. See [role boundaries](team.md).

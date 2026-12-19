@@ -72,9 +72,13 @@ InboxWebhookController authenticates provider callbacks outside the session rout
 
 TeamController resolves each team from its route and the authenticated account. The owner comes from workspaces. Accepted team_members grant board access only. Agent queries constrain cases to the current assignee. Writes lock the workspace, check the current role, scope invoice access and record the event in the same transaction. Team cases store stage, deadline and assignee. Internal notes live in team_events, separate from outbound recovery and portal views. Ledger preserves the original customer once team history exists. See [team operations](team.md).
 
+## Phase 14 collection workflows
+
+WorkflowController uses the authenticated owner ledger. WorkflowEngine shares the ledger balance query and outstanding promise calculation with reporting. Simulation and live runs use the same planner. Live runs serialize changes on the workspace and lock invoices before reading balances. The case update and matching team events commit together. A unique workflow, invoice and effect key prevents repeated actions. The scheduler applies rules independently every 15 minutes. Dashboard and team alerts read current escalation status. See [workflow semantics](workflows.md).
+
 ## Next milestones and acceptance checks
 
-1. Evaluate verified email invitations, escalation notifications and delegated messaging permissions.
+1. Evaluate verified email invitations, external escalation notifications and delegated messaging permissions.
 2. Design auditable corrections for receipts and snapshots for issued documents.
 3. Add verified re-consent history and independent provider bindings per workspace.
 4. Test provider sandboxes, renewals and webhook failures before deployment. Record pilot results only with permission.
