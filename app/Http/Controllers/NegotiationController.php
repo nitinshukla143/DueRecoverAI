@@ -70,7 +70,7 @@ class NegotiationController extends Controller
             }
             $choice = 'weekly_'.min(3, $limit, intdiv($ledger->workspace->term_limit, 7));
             $source = 'Local suggestion';
-            if (config('services.openai.key')) {
+            if ((! $ledger->workspace->private_ai && config('services.openai.key'))) {
                 Subscriptions::reserveAI($ledger->workspace);
                 $choice = $assistant->negotiate(['overdue' => $bill->due_on < $ledger->today, 'partial' => $bill->paid > 0, 'requested_parts' => $current?->parts, 'requested_frequency' => $current?->cadence], array_keys($options));
                 $source = 'OpenAI';

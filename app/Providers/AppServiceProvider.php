@@ -23,6 +23,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        $this->app['translator']->addJsonPath(resource_path('lang'));
         DB::prohibitDestructiveCommands($this->app->isProduction());
         Gate::define('super-admin', fn (User $user): bool => in_array((string) $user->id, config('billing.admins'), true));
         ResetPassword::createUrlUsing(fn (User $user, string $token): string => rtrim(config('app.url'), '/').route('password.reset', [

@@ -6,6 +6,10 @@ A client promises to pay on Friday. Another questions a charge. A third sends pa
 
 The owner can import invoices, review suggested payment promises and schedule multilingual reminders in the business time zone. A dispute pauses reminders. OpenAI can draft messages and analyze replies when configured. The offline walkthrough uses local templates and manual review.
 
+## Global workspace walkthrough
+
+Use fictional data. Choose Spanish and create a EUR 1,250 invoice with 20% exclusive VAT. Enter a rate of 1.09 USD per EUR and show EUR 1,500 outstanding beside its USD 1,635 estimate. Switch on local AI and strict email consent. Open a customer record to show channel permission history. Skip destructive retention actions. [Desktop](../codex-evidence/regional-1440.png) · [Mobile](../codex-evidence/regional-390.png)
+
 ## Payment negotiation walkthrough
 
 Use [the two-session demo](negotiations.md) with DR-105. A customer requests time, the owner revises and approves the schedule, and the guest accepts. Show the distinction between the $75 settlement credit and $225 simulated receipt. Reopen the plan to show $450 still outstanding.

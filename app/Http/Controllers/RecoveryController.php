@@ -62,16 +62,16 @@ class RecoveryController extends Controller
         if ($kind === 'reminder') {
             $this->check($this->canRemind($bill), 'Reminders are paused for a dispute or settled invoice.');
             $locale = $request->validate(['locale' => ['required', Rule::in(array_keys(RecoveryAssistant::LANGUAGES))]])['locale'];
-            if (config('services.openai.key')) {
+            if ((! $ledger->workspace->private_ai && config('services.openai.key'))) {
                 Subscriptions::reserveAI($ledger->workspace);
             }
-            $data = $assistant->draft($bill, $locale, $ledger->today) + ['locale' => $locale];
+            $data = $assistant->draft($bill, $locale, $ledger->today, $ledger->workspace->private_ai) + ['locale' => $locale];
         } else {
             $data = $request->validate(['body' => 'required|string|max:4000', 'received_on' => 'required|date_format:Y-m-d|after_or_equal:'.$bill->issued_on.'|before_or_equal:'.$ledger->today]);
-            if (config('services.openai.key') && ! $request->boolean('manual')) {
+            if ((! $ledger->workspace->private_ai && config('services.openai.key')) && ! $request->boolean('manual')) {
                 Subscriptions::reserveAI($ledger->workspace);
             }
-            $data += $request->boolean('manual') ? ['source' => 'Manual'] : $assistant->analyze($bill, $data['body'], $data['received_on'], $ledger->workspace->timezone);
+            $data += $request->boolean('manual') ? ['source' => 'Manual'] : $assistant->analyze($bill, $data['body'], $data['received_on'], $ledger->workspace->timezone, $ledger->workspace->private_ai);
         }
 
         DB::transaction(function () use ($invoice, $ledger, $bill, $data, $kind) {

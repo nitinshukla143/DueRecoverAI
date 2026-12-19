@@ -19,18 +19,27 @@ class Inbox
             ->where('recipient', strtolower($recipient))->exists();
     }
 
-    public static function suppress(int $workspace, string $channel, string $recipient, string $reason): void
+    public static function suppress(int $workspace, string $channel, string $recipient, string $reason, ?int $customer = null, ?int $actor = null, ?string $evidence = null): void
     {
-        DB::transaction(function () use ($workspace, $channel, $recipient, $reason) {
+        DB::transaction(function () use ($workspace, $channel, $recipient, $reason, $customer, $actor, $evidence) {
             $recipient = strtolower($recipient);
-            DB::table('workspace_contact_blocks')->upsert([['workspace_id' => $workspace, 'channel' => $channel, 'recipient' => $recipient, 'reason' => $reason, 'created_at' => now(), 'updated_at' => now()]], ['workspace_id', 'channel', 'recipient'], ['updated_at']);
+            DB::table('workspace_contact_blocks')->upsert([['workspace_id' => $workspace, 'channel' => $channel, 'recipient' => $recipient, 'reason' => $reason, 'created_at' => now(), 'updated_at' => now()]], ['workspace_id', 'channel', 'recipient'], in_array($reason, ['Postmark suppression', 'Spam complaint'], true) ? ['reason', 'updated_at'] : ['updated_at']);
+            $contacts = DB::table('workspace_customers')->where('workspace_id', $workspace)->where($channel === 'email' ? 'email' : 'phone', $recipient);
+            if (! $customer) {
+                $ids = (clone $contacts)->limit(2)->pluck('id');
+                $customer = $ids->count() === 1 ? $ids->first() : null;
+            }
+            Regional::record($workspace, $channel, $recipient, false, $evidence ?? $reason, $customer, $actor);
+            if ($channel === 'email') {
+                $contacts->update(['email_opt_in' => false, 'updated_at' => now()]);
+            }
             if ($channel === 'whatsapp') {
                 DB::table('workspace_customers')->where('workspace_id', $workspace)->where('phone', $recipient)->update(['whatsapp_opt_in' => false, 'updated_at' => now()]);
             }
             $entries = DB::table('workspace_recovery as r')->join('workspace_invoices as i', 'i.id', '=', 'r.invoice_id')
                 ->where('i.workspace_id', $workspace)->select('r.id');
             DB::table('workspace_communications')->whereIn('recovery_id', $entries)->where('channel', $channel)
-                ->where('recipient', $recipient)->where('status', 'scheduled')->update(['status' => 'cancelled', 'reason' => 'Recipient opted out', 'updated_at' => now()]);
+                ->where('recipient', $recipient)->where('status', 'scheduled')->update(['status' => $reason === 'Customer settings' ? 'skipped' : 'cancelled', 'reason' => 'Recipient opted out', 'updated_at' => now()]);
         }, 3);
     }
 

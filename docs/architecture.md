@@ -84,6 +84,10 @@ AccountingController scopes the page and imports through the owner's Ledger. Syn
 
 NegotiationController scopes owner actions through Ledger. InvoicePortalController rechecks the token and locks the invoice for each customer decision. PaymentPlans validates terms against workspace policy and tracks proposal versions, owner approval and customer acceptance. A single active plan pointer and separate settlement credit keep balance calculations consistent across checkout, reconciliation, statements and analytics. The receipt path invalidates stale proposals and closes fully covered agreements. See [plan states and limits](negotiations.md).
 
+## Phase 17 · Regional controls
+
+Ledger resolves the owner workspace and locale. Regional calculates integer invoice taxes and decimal conversion estimates separately. Only gross invoice totals enter receivables. Workspace rates are keyed by base, source and effective date. Consent events store a keyed destination digest alongside the evidence reference. Delivery still checks destination blocks and channel permission. The portal resolves the contact from the invoice token. See [regional controls](regional.md).
+
 ## Next milestones and acceptance checks
 
 1. Evaluate verified email invitations, external escalation notifications and delegated messaging permissions.

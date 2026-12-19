@@ -48,13 +48,13 @@ class IntelligenceController extends Controller
         if (! $row || $row['group'] !== 'follow' || $row['fingerprint'] !== $input['fingerprint']) {
             throw ValidationException::withMessages(['strategy' => 'The invoice changed or requires review. Refresh your priorities.']);
         }
-        if (! config('services.openai.key')) {
+        if (! (! $ledger->workspace->private_ai && config('services.openai.key'))) {
             throw ValidationException::withMessages(['strategy' => 'AI is offline. The local recommendations remain available.']);
         }
         Subscriptions::reserveAI($ledger->workspace);
         $strategy = $assistant->strategy($row['facts'], $row['choices']);
         $url = route('intelligence', ['currency' => $bill->currency, 'group' => $input['group'], 'page' => $input['page']]);
 
-        return redirect($url.'#bill-'.$invoice)->with('intelligence_strategy',$strategy + ['fingerprint' => $row['fingerprint']]);
+        return redirect($url.'#bill-'.$invoice)->with('intelligence_strategy', $strategy + ['fingerprint' => $row['fingerprint']]);
     }
 }

@@ -67,8 +67,8 @@
             </form>
             <form class="mt-4 pt-3 border-top" method="post" action="{{ $change }}" data-confirm="Replace the proposal with a new private suggestion?">
                 @csrf<input type="hidden" name="previous" value="{{ $plan?->id??0 }}">
-                <p class="small">Suggest a schedule starting in seven days with no discount. {{ config('services.openai.key')?'Sends timing and payment signals to OpenAI for one plan request.':'Uses local rules while OpenAI is offline.' }}</p>
-                <button class="btn btn-outline-primary" name="action" value="suggest">{{ config('services.openai.key')?'Suggest with AI':'Suggest locally' }}</button>
+                <p class="small">Suggest a schedule starting in seven days with no discount. {{ (!$workspace->private_ai && config('services.openai.key'))?'Sends timing and payment signals to OpenAI for one plan request.':'Uses local rules while OpenAI is offline.' }}</p>
+                <button class="btn btn-outline-primary" name="action" value="suggest">{{ (!$workspace->private_ai && config('services.openai.key'))?'Suggest with AI':'Suggest locally' }}</button>
             </form>
         </section>
     @endif

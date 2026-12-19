@@ -22,10 +22,10 @@ class RecoveryAssistant
         'ja' => '請求書 :id の未払残高は :sum です。お支払期限は :due です。お支払予定日をお知らせいただけますか。よろしくお願いいたします。',
     ];
 
-    public function draft(object $invoice, string $locale, string $today): array
+    public function draft(object $invoice, string $locale, string $today, bool $local = false): array
     {
         $values = [':id' => $invoice->number, ':sum' => $invoice->currency.' '.Ledger::format($invoice->balance, $invoice->currency), ':due' => $invoice->due_on];
-        if (! config('services.openai.key')) {
+        if ($local || ! config('services.openai.key')) {
             return ['body' => strtr(self::TEMPLATES[$locale], $values), 'source' => 'Local template'];
         }
         $result = $this->generate('Write one short polite invoice reminder in '.self::LANGUAGES[$locale].'. Include the exact literal placeholders {{invoice}}, {{balance}}, {{due}} once each for invoice number, outstanding amount with currency, and due date. Ask for the expected payment date. No other numbers, links, penalties, threats, signatures or payment instructions.', ['overdue' => $invoice->due_on < $today], ['body' => ['type' => 'string']]);
@@ -44,9 +44,9 @@ class RecoveryAssistant
         return $result;
     }
 
-    public function analyze(object $invoice, string $body, string $received, string $zone): array
+    public function analyze(object $invoice, string $body, string $received, string $zone, bool $local = false): array
     {
-        if (! config('services.openai.key')) {
+        if ($local || ! config('services.openai.key')) {
             $flag = (bool) preg_match('/\b(dispute|incorrect|wrong|overcharged|duplicate|disagree|disputa|incorrecto|erreur|fehler|errado)\b|गलत|विवाद|اعتراض|خطأ|間違|異議/iu', $body);
 
             return ['source' => 'Local keywords', 'disputed' => $flag, 'summary' => $flag ? 'Possible dispute. Check the customer’s wording.' : 'Manual review required. Enter any agreed amount and date below.'];

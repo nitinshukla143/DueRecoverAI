@@ -101,6 +101,11 @@ class CollectionIntelligence
         foreach ($ledger->invoices()->where('currency', $currency)->whereIn('customer_id', $ledger->customers()->whereIn('email', $blocks)->select('id'))->pluck('id') as $invoice) {
             $signals[$invoice]['email_blocked'] = true;
         }
+        if ($ledger->workspace->strict_email) {
+            foreach ($ledger->invoices()->where('currency', $currency)->whereIn('customer_id', $ledger->customers()->where('email_opt_in', false)->select('id'))->pluck('id') as $invoice) {
+                $signals[$invoice]['email_blocked'] = true;
+            }
+        }
         $cutoff = now()->subHours(48)->toDateTimeString();
         $messages = DB::table('workspace_communications as c')->join('workspace_recovery as r', 'r.id', '=', 'c.recovery_id')
             ->whereIn('r.invoice_id', $ids)->whereIn('c.status', ['accepted', 'unknown', 'sending', 'scheduled'])

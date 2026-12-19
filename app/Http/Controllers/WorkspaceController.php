@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Services\Regional;
 use DateTimeZone;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Http\RedirectResponse;
@@ -13,8 +14,6 @@ use Illuminate\View\View;
 
 class WorkspaceController extends Controller
 {
-    private const CURRENCIES = ['USD', 'EUR', 'GBP', 'INR', 'AED', 'AUD', 'BRL', 'CAD', 'CHF', 'CNY', 'DKK', 'EGP', 'HKD', 'IDR', 'ILS', 'JPY', 'KES', 'KRW', 'MXN', 'MYR', 'NGN', 'NOK', 'NZD', 'PHP', 'PKR', 'PLN', 'SAR', 'SEK', 'SGD', 'THB', 'TRY', 'ZAR'];
-
     private const LOCALES = ['en' => 'English', 'en-GB' => 'English (UK)', 'en-IN' => 'English (India)', 'fr' => 'French', 'de' => 'German', 'es' => 'Spanish', 'pt-BR' => 'Portuguese (Brazil)', 'hi' => 'Hindi', 'ar' => 'Arabic', 'ja' => 'Japanese'];
 
     private function owned(Request $request): Builder
@@ -37,9 +36,13 @@ class WorkspaceController extends Controller
 
     private function form(?object $workspace = null): View
     {
+        if ($workspace) {
+            app()->setLocale($workspace->locale);
+        }
+
         return view('workspace', [
             'workspace' => $workspace,
-            'currencies' => self::CURRENCIES,
+            'currencies' => Regional::CURRENCIES,
             'locales' => self::LOCALES,
             'zones' => DateTimeZone::listIdentifiers(),
         ]);
@@ -49,7 +52,7 @@ class WorkspaceController extends Controller
     {
         return $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'currency' => ['required', 'string', Rule::in(self::CURRENCIES)],
+            'currency' => ['required', 'string', Rule::in(Regional::CURRENCIES)],
             'locale' => ['required', 'string', Rule::in(array_keys(self::LOCALES))],
             'timezone' => ['required', 'string', Rule::in(DateTimeZone::listIdentifiers())],
         ]);

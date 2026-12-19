@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\Inbox;
 use App\Services\InvoiceImport;
 use App\Services\Ledger;
 use App\Services\PaymentPlans;
+use App\Services\Regional;
 use App\Services\Subscriptions;
 use Dompdf\Dompdf;
 use Illuminate\Http\RedirectResponse;
@@ -28,7 +30,9 @@ class LedgerController extends Controller
         $latePlans = PaymentPlans::missed($ledger)->count();
         $requests = DB::table('payment_plans')->whereIn('invoice_id', $ledger->invoices()->select('id'))->where('state', 'requested')->count();
 
-        return $this->page($ledger, 'dashboard', $ledger->summary() + compact('alerts', 'latePlans', 'requests'));
+        $rates = Regional::rates($ledger);
+
+        return $this->page($ledger, 'dashboard', $ledger->summary() + compact('alerts', 'latePlans', 'requests', 'rates'));
     }
 
     public function customers(Ledger $ledger, ?int $customer = null): View
@@ -58,15 +62,33 @@ class LedgerController extends Controller
             $request->validate(['phone' => ['required', 'string', 'regex:/^\+[1-9][0-9]{7,14}$/D']]);
         }
         $data['updated_at'] = now();
-        if ($customer === null) {
-            DB::transaction(function () use ($ledger, $scope, $data) {
-                Subscriptions::lock($scope);
+        DB::transaction(function () use ($scope, $ledger, $customer, $data): void {
+            Subscriptions::lock($scope);
+            $old = $customer === null ? null : $ledger->customers()->lockForUpdate()->find($customer);
+            abort_if($customer !== null && ! $old, 404);
+            if ($data['whatsapp_opt_in'] && $old?->whatsapp_opt_in && $old->phone !== $data['phone']) {
+                throw ValidationException::withMessages(['phone' => 'Clear consent before changing numbers and record fresh permission afterwards.']);
+            }
+            if ($data['whatsapp_opt_in'] && Inbox::blocked($scope, 'whatsapp', $data['phone'])) {
+                throw ValidationException::withMessages(['phone' => 'Use consent settings to record verified permission before enabling this number.']);
+            }
+            if ($old && $old->email !== $data['email']) {
+                $data['email_opt_in'] = false;
+            }
+            if ($old) {
+                $ledger->customers()->where('id', $customer)->update($data);
+                $id = $customer;
+            } else {
                 Subscriptions::check($ledger->workspace, 'customers');
-                DB::table('workspace_customers')->insert($data + ['workspace_id' => $scope, 'created_at' => now()]);
-            });
-        } else {
-            $ledger->customers()->where('id', $customer)->update($data);
-        }
+                $id = DB::table('workspace_customers')->insertGetId($data + ['workspace_id' => $scope, 'created_at' => now()]);
+            }
+            if ($old?->whatsapp_opt_in && (! $data['whatsapp_opt_in'] || $old->phone !== ($data['phone'] ?? null))) {
+                Inbox::suppress($scope, 'whatsapp', $old->phone, 'Customer settings', $id, auth()->id());
+            }
+            if ($data['whatsapp_opt_in'] && (! $old?->whatsapp_opt_in || $old->phone !== $data['phone'])) {
+                Regional::record($scope, 'whatsapp', $data['phone'], true, 'Customer settings confirmation', $id, auth()->id());
+            }
+        }, 3);
 
         return to_route('customers')->with('status', 'Customer saved.');
     }

@@ -2,12 +2,12 @@
 @section('title', 'Invoices')
 @section('workspace')
 <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
-    <h1 class="me-auto">Invoices</h1>
-    <a href="{{ route('imports') }}">Import</a>
-    <a href="{{ route('invoices.create') }}" class="btn btn-primary">+ New invoice</a>
+    <h1 class="me-auto">{{ __('Invoices') }}</h1>
+    <a href="{{ route('imports') }}">{{ __('Import') }}</a>
+    <a href="{{ route('invoices.create') }}" class="btn btn-primary">+ {{ __('New invoice') }}</a>
 </div>
 <section class="panel p-4">
-    <h2 class="h5">All invoices · {{ $invoices->total() }}</h2>
+    <h2 class="h5">{{ __('All invoices') }} · {{ $invoices->total() }}</h2>
     @forelse($invoices as $invoice)
         @include('invoice-row')
     @empty

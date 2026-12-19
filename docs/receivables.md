@@ -47,3 +47,5 @@ See [the customer portal guide](invoice-payments.md) for separate merchant crede
 ## Linked invoices
 
 Use [Accounting](accounting.md) for provider sync or Tally vouchers. Source-linked invoices have protected fields. Manual receipt references cannot begin with acct- or online-. Review existing payments before importing.
+
+Manual invoices support per-invoice currency, GST and VAT. Reporting conversions leave gross receipts and balances in their original currency. See [regional controls](regional.md).

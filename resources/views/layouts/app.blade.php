@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ app()->getLocale()==='ar'?'rtl':'ltr' }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -28,7 +28,7 @@
                 @if(request()->routeIs('home'))
                     <a class="btn btn-primary" href="{{ route('dashboard') }}">Dashboard</a>
                 @else
-                    <form method="post" action="{{ route('logout') }}">@csrf<button class="btn border">Sign out</button></form>
+                    <form method="post" action="{{ route('logout') }}">@csrf<button class="btn border">{{ __('Sign out') }}</button></form>
                 @endif
             @endguest
             @endunless

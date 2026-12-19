@@ -2,27 +2,46 @@
 @section('title', 'Invoice details')
 @section('workspace')
 @php($currency = $invoice?->currency ?? $workspace->currency)
-<h1>{{ $invoice ? 'Edit invoice' : 'New invoice' }}</h1>
+<h1>{{ __($invoice ? 'Edit invoice' : 'New invoice') }}</h1>
 @if($customers->isEmpty())
     <p class="panel p-4 mt-4"><a href="{{ route('customers') }}">Add a customer</a> before creating an invoice.</p>
 @else
 <form class="panel row g-3 mx-0 mt-4 p-3 pb-4" method="post" action="{{ $invoice ? route('invoices.update',$invoice->id) : route('invoices.store') }}">
     @csrf
     @if($invoice) @method('PUT') @endif
-    <label class="col-md-7">Bill to
+    <label class="col-md-7">{{ __('Bill to') }}
         <select class="form-select" name="customer_id" required>
-            <option value="">Select a customer</option>
+            <option value="">{{ __('Select a customer') }}</option>
             @foreach($customers as $customer)
                 <option value="{{ $customer->id }}" @selected(old('customer_id',$invoice?->customer_id ?? request('customer')) == $customer->id)>{{ $customer->name }} · {{ $customer->email }}</option>
             @endforeach
         </select>
     </label>
-    <label class="col-md-5">Invoice number<input class="form-control" required name="number" maxlength="50" placeholder="INV-001" pattern="[A-Za-z0-9_\-]+" value="{{ old('number',$invoice?->number) }}"></label>
-    <label class="col-12">Description<input class="form-control" name="description" maxlength="255" required value="{{ old('description',$invoice?->description) }}"></label>
-    <label class="col-md-4">Issue date<input type="date" class="form-control" name="issued_on" required max="{{ $today }}" value="{{ old('issued_on',$invoice?->issued_on ?? $today) }}"></label>
-    <label class="col-md-4">Due date<input type="date" class="form-control" name="due_on" required value="{{ old('due_on',$invoice?->due_on) }}"></label>
-    <label class="col-md-4">Total ({{ $currency }})<input class="form-control" name="amount" inputmode="decimal" required value="{{ old('amount',$invoice ? App\Services\Ledger::format($invoice->total,$currency,false) : '') }}"></label>
-    <div class="d-flex align-items-center gap-3 mt-4"><button class="btn btn-primary">Save invoice</button><a href="{{ route('invoices') }}">Cancel</a></div>
+    <label class="col-md-5">{{ __('Invoice number') }}<input class="form-control" required name="number" maxlength="50" placeholder="INV-001" pattern="[A-Za-z0-9_\-]+" value="{{ old('number',$invoice?->number) }}"></label>
+    <label class="col-12">{{ __('Description') }}<input class="form-control" name="description" maxlength="255" required value="{{ old('description',$invoice?->description) }}"></label>
+    <label class="col-md-4">{{ __('Issue date') }}<input type="date" class="form-control" name="issued_on" required max="{{ $today }}" value="{{ old('issued_on',$invoice?->issued_on ?? $today) }}"></label>
+    <label class="col-md-4">{{ __('Due date') }}<input type="date" class="form-control" name="due_on" required value="{{ old('due_on',$invoice?->due_on) }}"></label>
+    <label class="col-md-4">{{ __('Amount') }}<input class="form-control" name="amount" inputmode="decimal" required value="{{ old('amount',$invoice ? App\Services\Ledger::format($invoice->total-($invoice->tax_mode==='exclusive'?$invoice->tax_amount:0),$currency,false) : '') }}"></label>
+    <label class="col-md-4">{{ __('Currency') }}
+        <select class="form-select" name="currency" @disabled($invoice)>
+            @foreach(App\Services\Regional::CURRENCIES as $code)<option @selected(($invoice?$currency:old('currency',$currency))===$code)>{{ $code }}</option>@endforeach
+        </select>
+    </label>
+    <label class="col-md-4">{{ __('Tax') }}
+        <select class="form-select" name="tax_type">
+            @foreach(['none'=>'No tax','GST'=>'GST','VAT'=>'VAT'] as $key=>$text)<option value="{{ $key }}" @selected(old('tax_type',$invoice?->tax_type)===$key)>{{ __($text) }}</option>@endforeach
+        </select>
+    </label>
+    <label class="col-md-4">{{ __('Rate') }} (%)<input class="form-control" name="tax_rate" type="number" min="0" max="100" step="0.01" value="{{ old('tax_rate',($invoice?->tax_basis??0)/100) }}"></label>
+    <label class="col-md-6">{{ __('Price basis') }}
+        <select class="form-select" name="tax_mode">
+            <option value="exclusive">{{ __('Add tax to amount') }}</option>
+            <option value="inclusive" @selected(old('tax_mode',$invoice?->tax_mode)==='inclusive')>{{ __('Amount includes tax') }}</option>
+        </select>
+    </label>
+    <label class="col-md-6">{{ __('Tax registration') }}<input class="form-control" name="tax_id" maxlength="50" value="{{ old('tax_id',$invoice?->tax_id) }}"></label>
+    <small>{{ __('Use a decimal point and no grouping separators.') }}</small>
+    <div class="d-flex align-items-center gap-3 mt-4"><button class="btn btn-primary">{{ __('Save invoice') }}</button><a href="{{ route('invoices') }}">{{ __('Cancel') }}</a></div>
 </form>
 @endif
 @endsection

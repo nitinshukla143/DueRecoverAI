@@ -65,6 +65,7 @@ class InboxController extends Controller
             $row = $this->messages($ledger)->lockForUpdate()->find($message);
             abort_unless($row, 404);
             if ($input['action'] === 'link') {
+                abort_if($row->redacted_at !== null, 409);
                 $id = $ledger->invoices()->where('number', $input['number'])->value('id');
                 if (! $id) {
                     throw ValidationException::withMessages(['number' => 'Check the invoice number in this workspace.']);
@@ -84,7 +85,7 @@ class InboxController extends Controller
     {
         $row = $this->messages($ledger)->find($message);
         abort_unless($row, 404);
-        if (! config('services.openai.key') || $row->category === 'opt_out' || $row->source === 'OpenAI' || Inbox::blocked($row->workspace_id, $row->channel, $row->sender)) {
+        if ($row->redacted_at !== null || $ledger->workspace->private_ai || ! config('services.openai.key') || $row->category === 'opt_out' || $row->source === 'OpenAI' || Inbox::blocked($row->workspace_id, $row->channel, $row->sender)) {
             throw ValidationException::withMessages(['classification' => 'AI classification is unavailable for this message.']);
         }
         Subscriptions::reserveAI($ledger->workspace);

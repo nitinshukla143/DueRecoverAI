@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\Inbox;
 use App\Services\InvoiceCheckout;
 use App\Services\Ledger;
 use App\Services\PaymentPlans;
@@ -59,7 +60,8 @@ class InvoicePortalController extends Controller
     {
         return DB::transaction(function () use ($token) {
             $invoice = $this->invoice($token);
-            $workspace = DB::table('workspaces')->select('name', 'owner_id', 'timezone', 'term_limit', 'plan_limit')->find($invoice->workspace_id);
+            $workspace = DB::table('workspaces')->select('name', 'locale', 'owner_id', 'timezone', 'term_limit', 'plan_limit')->find($invoice->workspace_id);
+            app()->setLocale($workspace->locale);
             $payments = DB::table('workspace_payments')->where('invoice_id', $invoice->id)->orderByDesc('paid_on')->get(['id', 'paid_on', 'amount']);
 
             return compact('invoice', 'workspace', 'payments', 'token');
@@ -109,6 +111,21 @@ class InvoicePortalController extends Controller
         }
 
         return redirect()->away($checkout->redirectUrl($order), 303);
+    }
+
+    public function unsubscribe(Request $request, string $token): RedirectResponse
+    {
+        $channel = $request->validate(['channel' => 'required|in:email,whatsapp'])['channel'];
+        DB::transaction(function () use ($channel, $token): void {
+            $invoice = $this->invoice($token, true);
+            $customer = DB::table('workspace_customers')->where('workspace_id', $invoice->workspace_id)->lockForUpdate()->find($invoice->customer_id);
+            $recipient = $channel === 'email' ? $customer->email : $customer->phone;
+            if ($recipient && ! Inbox::blocked($invoice->workspace_id, $channel, $recipient)) {
+                Inbox::suppress($invoice->workspace_id, $channel, $recipient, 'Invoice portal', $customer->id);
+            }
+        }, 3);
+
+        return to_route('portal.show', $token)->with('status', __('Preference saved'));
     }
 
     public function plan(Request $request, string $token): RedirectResponse

@@ -32,6 +32,10 @@ th { background: #eef0ff; }
 <td class="right">Issued {{ $invoice->issued_on }}<br>Due {{ $invoice->due_on }}</td></tr></table>
 <p>{{ $invoice->description }}</p>
 <table>
+@if($invoice->tax_type!=='none')
+<tr><td>Net amount</td><td class="right">{{ $money($invoice->total-$invoice->tax_amount) }}</td></tr>
+<tr><td>{{ $invoice->tax_type }} {{ $invoice->tax_basis/100 }}% @if($invoice->tax_id) · {{ $invoice->tax_id }} @endif</td><td class="right">{{ $money($invoice->tax_amount) }}</td></tr>
+@endif
 <tr><td>Invoice total</td><td class="right">{{ $money($invoice->total) }}</td></tr>
 @if($invoice->settlement_credit)<tr><td>Settlement credit</td><td class="right">{{ $money($invoice->settlement_credit) }}</td></tr>@endif
 <tr><td>Received</td><td class="right">{{ $money($invoice->paid) }}</td></tr>

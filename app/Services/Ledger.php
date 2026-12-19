@@ -20,6 +20,7 @@ class Ledger
     {
         $this->workspace = DB::table('workspaces')->where('owner_id', $request->user()->id)->orderBy('id')->first()
             ?? throw new HttpResponseException(to_route('onboarding'));
+        app()->setLocale($this->workspace->locale);
         $this->today = now($this->workspace->timezone)->toDateString();
     }
 
@@ -148,7 +149,10 @@ class Ledger
                 throw ValidationException::withMessages(['invoice' => 'Invoices with online checkout history are locked.']);
             }
             $scope = $this->workspace->id;
-            $values = $this->invoiceFields($input, $existing?->currency ?? $this->workspace->currency);
+            $currency = $existing?->currency ?? Validator::make($input, ['currency' => ['sometimes', 'required', Rule::in(Regional::CURRENCIES)]])->validate()['currency'] ?? $this->workspace->currency;
+            $values = $this->invoiceFields($input, $currency);
+            $values = Regional::tax($input, $values['total']) + $values;
+            self::minor(self::format($values['total'], $currency, false), $currency);
             $links = Validator::make($input, [
                 'customer_id' => ['required', 'integer', Rule::exists('workspace_customers', 'id')->where('workspace_id', $scope)],
                 'number' => [Rule::unique('workspace_invoices', 'number')->where('workspace_id', $scope)->ignore($id)],

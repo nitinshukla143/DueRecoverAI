@@ -11,6 +11,7 @@ use App\Http\Controllers\InvoicePortalController;
 use App\Http\Controllers\LedgerController;
 use App\Http\Controllers\NegotiationController;
 use App\Http\Controllers\RecoveryController;
+use App\Http\Controllers\RegionalController;
 use App\Http\Controllers\SuperAdminController;
 use App\Http\Controllers\TeamController;
 use App\Http\Controllers\WorkflowController;
@@ -25,6 +26,7 @@ Route::prefix('pay/{token}')->where(['token' => '[a-f0-9]{64}'])->middleware('th
     Route::get('/pdf', [InvoicePortalController::class, 'pdf'])->name('portal.pdf');
     Route::get('/receipts/{receipt}', [InvoicePortalController::class, 'pdf'])->whereNumber('receipt')->name('portal.receipt');
     Route::post('/checkout', [InvoicePortalController::class, 'checkout'])->middleware('throttle:8,1,checkout')->name('portal.checkout');
+    Route::post('/unsubscribe', [InvoicePortalController::class, 'unsubscribe'])->middleware('throttle:6,1,unsubscribe')->name('portal.unsubscribe');
     Route::post('/plan', [InvoicePortalController::class, 'plan'])->middleware('throttle:8,1,plan-response')->name('portal.plan');
     Route::post('/reply', [InvoicePortalController::class, 'reply'])->middleware('throttle:5,1,portal-reply')->name('portal.reply');
 });
@@ -45,6 +47,12 @@ Route::middleware(['auth', 'auth.session'])->group(function () {
     Route::get('/negotiations', [NegotiationController::class, 'index'])->name('negotiations');
     Route::post('/negotiations/rules', [NegotiationController::class, 'rules'])->name('negotiations.rules');
     Route::post('/negotiations/{invoice}', [NegotiationController::class, 'change'])->whereNumber('invoice')->middleware('throttle:15,1,negotiations')->name('negotiations.change');
+    Route::get('/regional', [RegionalController::class, 'index'])->name('regional');
+    Route::post('/regional/rates', [RegionalController::class, 'rate'])->name('regional.rate');
+    Route::post('/regional/privacy', [RegionalController::class, 'privacy'])->name('regional.privacy');
+    Route::post('/regional/redact', [RegionalController::class, 'redact'])->name('regional.redact');
+    Route::post('/regional/{customer}/consent', [RegionalController::class, 'consent'])->whereNumber('customer')->name('regional.consent');
+    Route::get('/regional/{customer}/export', [RegionalController::class, 'export'])->whereNumber('customer')->name('regional.export');
     Route::get('/accounting', [AccountingController::class, 'index'])->name('accounting');
     Route::post('/accounting/{provider}', [AccountingController::class, 'sync'])->whereIn('provider', ['quickbooks', 'xero', 'zoho', 'tally'])->middleware('throttle:6,1,accounting')->name('accounting.sync');
     Route::get('/workflows', [WorkflowController::class, 'index'])->name('workflows');

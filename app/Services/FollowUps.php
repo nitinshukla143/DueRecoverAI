@@ -18,7 +18,7 @@ class FollowUps
             ->join('workspaces as w', 'w.id', '=', 'i.workspace_id')
             ->where('i.workspace_id', $workspace)->whereColumn('c.workspace_id', 'i.workspace_id')
             ->where('r.id', $entry)->where('r.kind', 'reminder')->where('r.state', 'approved')
-            ->select('r.*', 'i.number', 'i.workspace_id', 'i.due_on', 'i.total', 'i.active_plan_id', 'i.settlement_credit', 'i.currency', 'c.name', 'c.email', 'c.phone', 'c.whatsapp_opt_in', 'w.owner_id', 'w.timezone')->first();
+            ->select('r.*', 'i.number', 'i.workspace_id', 'i.due_on', 'i.total', 'i.active_plan_id', 'i.settlement_credit', 'i.currency', 'c.name', 'c.email', 'c.phone', 'c.whatsapp_opt_in', 'w.strict_email', 'c.email_opt_in', 'w.owner_id', 'w.timezone')->first();
         abort_unless($row, 404);
 
         return $row;
@@ -51,6 +51,9 @@ class FollowUps
         $recipient = $channel === 'email' ? $row->email : $row->phone;
         if ($recipient && Inbox::blocked($row->workspace_id, $channel, $recipient)) {
             return 'Recipient opted out';
+        }
+        if ($channel === 'email' && $row->strict_email && ! $row->email_opt_in) {
+            return 'Explicit email consent required';
         }
         $mapped = config('services.inbox.workspace');
         if (config("services.reminders.$channel") && filled($mapped) && (string) $row->workspace_id !== (string) $mapped) {

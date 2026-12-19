@@ -1,19 +1,19 @@
 @extends('layouts.app')
 @section('title', 'Invoice '.$invoice->number)
 @section('content')
-@php($money = fn($value) => $invoice->currency.' '.App\Services\Ledger::format($value,$invoice->currency))
+@php($money = fn($value) => $invoice->currency.' '.App\Services\Regional::money($value,$invoice->currency))
 <div class="portal mx-auto text-break">
     <div class="d-flex flex-wrap gap-3 align-items-center justify-content-between mb-4">
         <div>
             <p class="eyebrow mb-2">{{ $workspace->name }}</p>
-            <h1 class="mb-0">Invoice {{ $invoice->number }}</h1>
+            <h1 class="mb-0">{{ __('Invoice') }} {{ $invoice->number }}</h1>
         </div>
-        <a class="btn btn-outline-primary" href="{{ route('portal.pdf',$token) }}">Download PDF ↓</a>
+        <a class="btn btn-outline-primary" href="{{ route('portal.pdf',$token) }}">{{ __('Download PDF') }} ↓</a>
     </div>
     <section class="panel featured p-4 mb-3">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
-            <div><div>{{ $invoice->balance ? 'Balance due' : 'Paid in full' }}</div><strong class="fs-2 amount">{{ $money($invoice->balance) }}</strong></div>
-            <div>Due {{ $invoice->due_on }}</div>
+            <div><div>{{ __($invoice->balance ? 'Balance due' : 'Paid in full') }}</div><strong class="fs-2 amount">{{ $money($invoice->balance) }}</strong></div>
+            <div>{{ __('Due') }} {{ App\Services\Regional::date($invoice->due_on) }}</div>
         </div>
         @if($invoice->settlement_credit)<div>Settlement credit · {{ $money($invoice->settlement_credit) }}</div>@endif
         <progress class="w-100 mt-3" aria-label="Amount received" max="{{ $invoice->total-$invoice->settlement_credit }}" value="{{ $invoice->paid }}"></progress>
@@ -21,12 +21,13 @@
     </section>
     <section class="panel p-4 mb-3">
         <div class="d-flex flex-wrap justify-content-between gap-2">
-            <strong>{{ $invoice->customer }}</strong><span class="text-body-secondary">Issued {{ $invoice->issued_on }}</span>
+            <strong>{{ $invoice->customer }}</strong><span class="text-body-secondary">{{ __('Issued') }} {{ App\Services\Regional::date($invoice->issued_on) }}</span>
         </div>
         <p class="mb-0 mt-2">{{ $invoice->description }}</p>
+        @include('tax-summary')
         @foreach($payments as $payment)
             <div class="d-flex flex-wrap gap-2 justify-content-between border-top pt-2 mt-3">
-                <span>Received {{ $payment->paid_on }}</span><strong class="text-success">{{ $money($payment->amount) }}</strong>
+                <span>{{ __('Received') }} {{ $payment->paid_on }}</span><strong class="text-success">{{ $money($payment->amount) }}</strong>
                 <a href="{{ route('portal.receipt',[$token,$payment->id]) }}" aria-label="Download receipt {{ $payment->id }}">Receipt PDF ↓</a>
             </div>
         @endforeach
@@ -90,5 +91,13 @@
             </form>
         </details>
     @endif
+    <details class="panel p-3 mt-3">
+        <summary>{{ __('Reminder preferences') }}</summary>
+        <form class="d-flex gap-2 flex-wrap mt-3" method="post" action="{{ route('portal.unsubscribe',$token) }}" data-confirm="{{ __('Stop reminders for this channel across this business?') }}">
+            @csrf
+            <button name="channel" value="email" class="btn border">{{ __('Stop email reminders') }}</button>
+            <button name="channel" value="whatsapp" class="btn border">{{ __('Stop WhatsApp reminders') }}</button>
+        </form>
+    </details>
 </div>
 @endsection

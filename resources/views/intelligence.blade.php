@@ -3,7 +3,7 @@
 @section('workspace')
 @php
     $money = fn($amount) => $currency.' '.App\Services\Ledger::format($amount,$currency);
-    $online = filled(config('services.openai.key'));
+    $online = !$workspace->private_ai && filled(config('services.openai.key'));
 @endphp
 <div class="d-flex flex-wrap gap-3 align-items-center justify-content-between mb-4">
     <div>

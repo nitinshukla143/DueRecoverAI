@@ -85,7 +85,7 @@
                 <a href="{{ route('inbox',['invoice'=>$message->invoice_id]) }}">{{ $message->number }} conversation</a>
                 <a href="{{ route('recovery.invoice',$message->invoice_id) }}">Recovery · {{ ucfirst($message->state) }} →</a>
             </div>
-        @elseif($message->category!=='opt_out')
+        @elseif(!$message->redacted_at && $message->category!=='opt_out')
             <form method="post" action="{{ route('inbox.update',$message->id) }}" class="d-flex align-items-end flex-wrap gap-2 mb-3" data-confirm="Have you verified this sender and invoice? Linking adds a recovery entry and locks invoice edits.">
                 @csrf @method('PATCH')
                 <label>Verified invoice number<input class="form-control" name="number" maxlength="50" required></label>
@@ -102,7 +102,7 @@
                     @csrf @method('PATCH')
                     <button class="btn btn-outline-danger btn-sm" name="action" value="block">Record opt-out</button>
                 </form>
-                @if(config('services.openai.key') && $message->source!=='OpenAI')
+                @if(!$message->redacted_at && (!$workspace->private_ai && config('services.openai.key')) && $message->source!=='OpenAI')
                     <form method="post" action="{{ route('inbox.classify',$message->id) }}" data-confirm="Send this reply text to OpenAI for one plan request? Check it for sensitive information first.">
                         @csrf<button class="btn btn-outline-primary btn-sm">Classify with AI</button>
                     </form>

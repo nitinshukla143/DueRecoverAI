@@ -2,6 +2,10 @@
 
 A payment follow-up tool for businesses working across currencies and time zones. Schedule reviewed multilingual invoice follow-ups by email or WhatsApp, track promises and disputes, and reconcile verified receipts. Select either scenario to see how a promise differs from a verified receipt. The sample is fictional and changes nothing in the database.
 
+## Phase 17 · Global workspaces
+
+Run `php artisan migrate --no-interaction` and restart workers. Choose a language in **Business settings**, add GST or VAT when creating invoices, and open **Region & privacy** for dated reporting rates, consent history, local AI settings and message retention. See the [regional guide](docs/regional.md) for translation coverage and limits.
+
 ## Phase 16 payment negotiation
 
 Migrate the database and open **Payment plans** to set settlement limits, review customer requests and propose installment schedules. Suggestions work offline and optionally use OpenAI. Approval publishes an offer. Customer acceptance applies the settlement credit. Confirmed receipts cover installments. See [walkthrough and safeguards](docs/negotiations.md) and [Phase 16 evidence](codex-evidence/phase-16.md).

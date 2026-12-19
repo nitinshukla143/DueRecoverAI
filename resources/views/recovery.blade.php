@@ -2,7 +2,7 @@
 @section('title','Recovery assistant')
 @section('workspace')
 @php
-    $online = filled(config('services.openai.key'));
+    $online = !$workspace->private_ai && filled(config('services.openai.key'));
     $defaultLocale = str_starts_with($workspace->locale,'en') ? 'en' : $workspace->locale;
 @endphp
 <div class="d-flex gap-3 flex-wrap align-items-center justify-content-between mb-3">

@@ -1,7 +1,7 @@
 @extends('layouts.workspace')
 @section('title', 'Invoice '.$invoice->number)
 @section('workspace')
-@php($money = fn($value) => $invoice->currency.' '.App\Services\Ledger::format($value,$invoice->currency))
+@php($money = fn($value) => $invoice->currency.' '.App\Services\Regional::money($value,$invoice->currency))
 <div class="d-flex align-items-center flex-wrap gap-3 mb-4">
     <h1 class="me-auto text-break">{{ $invoice->number }}</h1>
     <a class="btn border" href="{{ route('negotiations',['invoice'=>$invoice->id]) }}">Payment plan</a>
@@ -9,23 +9,24 @@
     <a class="btn border" href="{{ route('inbox',['invoice'=>$invoice->id]) }}">Conversation</a>
     <a class="btn btn-outline-primary" href="{{ route('recovery.invoice',$invoice->id) }}">Recovery assistant</a>
     @if($linked)<a href="{{ route('accounting') }}">Accounting linked</a>@endif
-    @if(!$linked && !$invoice->paid && !$hasRecovery && $checkouts->isEmpty())<a href="{{ route('invoices.edit',$invoice->id) }}">Edit</a>@endif
-    <a class="btn btn-primary" href="{{ route('invoices.pdf',$invoice->id) }}">Download PDF ↓</a>
+    @if(!$linked && !$invoice->paid && !$hasRecovery && $checkouts->isEmpty())<a href="{{ route('invoices.edit',$invoice->id) }}">{{ __('Edit') }}</a>@endif
+    <a class="btn btn-primary" href="{{ route('invoices.pdf',$invoice->id) }}">{{ __('Download PDF') }} ↓</a>
 </div>
 <section class="panel p-4 mb-4 text-break">
     <div class="d-flex justify-content-between flex-wrap gap-2">
         <div><h2 class="h5">{{ $invoice->customer }}</h2>{{ $invoice->email }}</div>
-        <div>Issued {{ $invoice->issued_on }}<br>Due {{ $invoice->due_on }}</div>
+        <div>{{ __('Issued') }} {{ App\Services\Regional::date($invoice->issued_on) }}<br>{{ __('Due') }} {{ App\Services\Regional::date($invoice->due_on) }}</div>
     </div>
     <p class="py-3 border-bottom">{{ $invoice->description }}</p>
+    @include('tax-summary')
     <div class="row gy-3">
         @foreach(['Invoice total'=>$invoice->total,'Received'=>$invoice->paid,'Balance due'=>$invoice->balance] as $label=>$value)
-            <div class="col-sm-4"><small class="text-body-secondary">{{ $label }}</small><div class="fs-5 fw-bold">{{ $money($value) }}</div></div>
+            <div class="col-sm-4"><small class="text-body-secondary">{{ __($label) }}</small><div class="fs-5 fw-bold">{{ $money($value) }}</div></div>
         @endforeach
     </div>
     @if($invoice->settlement_credit)<p>Settlement credit · {{ $money($invoice->settlement_credit) }}</p>@endif
     <div class="mt-3">
-        @if($invoice->balance && $invoice->due_on < $today)<span class="badge text-bg-danger">Overdue</span>@endif
+        @if($invoice->balance && $invoice->due_on < $today)<span class="badge text-bg-danger">{{ __('Overdue') }}</span>@endif
         <span class="badge {{ $invoice->balance ? 'text-bg-light' : 'text-bg-success' }}">{{ !$invoice->balance ? 'Paid' : ($invoice->paid ? 'Partially paid' : 'Unpaid') }}</span>
     </div>
 </section>
@@ -34,7 +35,7 @@
     @csrf
     <h2 class="h5">Record a verified payment</h2>
     <label class="col-md-4">Amount ({{ $invoice->currency }})<input class="form-control" name="amount" inputmode="decimal" value="{{ old('amount') }}" required></label>
-    <label class="col-md-4">Payment date<input class="form-control" name="paid_on" type="date" required min="{{ $invoice->issued_on }}" max="{{ $today }}" value="{{ old('paid_on',$today) }}"></label>
+    <label class="col-md-4">Payment date<input class="form-control" name="paid_on" type="date" required min="{{ App\Services\Regional::date($invoice->issued_on) }}" max="{{ $today }}" value="{{ old('paid_on',$today) }}"></label>
     <label class="col-md-4">Receipt reference<input class="form-control" name="reference" maxlength="80" value="{{ old('reference') }}" required></label>
     <div class="small text-body-secondary">Only record money received. Saving a receipt locks the invoice and cannot be undone here.</div>
     <div><button class="btn btn-primary">Record payment</button></div>
