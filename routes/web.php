@@ -4,6 +4,7 @@ use App\Http\Controllers\AnalyticsController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BillingController;
 use App\Http\Controllers\CommunicationController;
+use App\Http\Controllers\IntelligenceController;
 use App\Http\Controllers\InvoicePortalController;
 use App\Http\Controllers\LedgerController;
 use App\Http\Controllers\RecoveryController;
@@ -71,6 +72,8 @@ Route::middleware(['auth', 'auth.session'])->group(function () {
     Route::get('/communications/schedule/{entry}', [CommunicationController::class, 'create'])->whereNumber('entry')->name('communications.create');
     Route::post('/communications/schedule/{entry}', [CommunicationController::class, 'store'])->whereNumber('entry')->middleware('throttle:10,1,communications')->name('communications.store');
     Route::delete('/communications/{delivery}', [CommunicationController::class, 'cancel'])->whereNumber('delivery')->name('communications.cancel');
+    Route::get('/intelligence', [IntelligenceController::class, 'index'])->name('intelligence');
+    Route::post('/intelligence/{invoice}/strategy', [IntelligenceController::class, 'strategy'])->whereNumber('invoice')->middleware('throttle:6,1,strategy')->name('intelligence.strategy');
     Route::get('/analytics', AnalyticsController::class)->name('analytics');
     Route::get('/analytics/export/{format}', AnalyticsController::class)->whereIn('format', ['pdf', 'xlsx'])->middleware('throttle:10,1,analytics')->name('analytics.export');
 });

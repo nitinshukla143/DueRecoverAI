@@ -2,6 +2,12 @@
 
 A payment follow-up tool for businesses working across currencies and time zones. Schedule reviewed multilingual invoice follow-ups by email or WhatsApp, track promises and disputes, and reconcile verified receipts. Select either scenario to see how a promise differs from a verified receipt. The sample is fictional and changes nothing in the database.
 
+## Phase 11 collection priorities
+
+Open **Collection priorities** on the dashboard. Filter by currency and review which invoices need follow-up, an internal check or more time. The next seven days separate customer commitments from estimates based on settled invoices. Optional OpenAI guidance suggests a first tactic and an alternative for review.
+
+[Priority rules and demo](docs/intelligence.md) · [Phase 11 evidence](codex-evidence/phase-11.md)
+
 ## Phase 10 customer payments
 
 Open an invoice and choose **Create 14-day link**. Customers can view balances, download invoices and individual receipts, request more time, dispute a charge or promise payment. The disposable demo supports simulated partial payments. For a configured merchant, verified Stripe or Razorpay events post receipts and cancel outdated reminders. See the [merchant setup and test guide](docs/invoice-payments.md) and [Phase 10 evidence](codex-evidence/phase-10.md).

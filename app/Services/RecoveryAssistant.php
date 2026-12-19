@@ -70,6 +70,21 @@ class RecoveryAssistant
         return $result;
     }
 
+    public function strategy(array $facts, array $choices): array
+    {
+        $allowed = array_intersect_key(CollectionIntelligence::TACTICS, array_flip($choices));
+        $field = ['type' => 'string', 'enum' => $choices];
+        $result = $this->generate(
+            'Choose two distinct allowed tactics for a business owner collecting an invoice. Pick the most appropriate first step, then an alternative if that step does not work. Respect payments already received. Never assume a delay implies intent.',
+            ['signals' => $facts, 'allowed_tactics' => $allowed], ['first' => $field, 'alternative' => $field]
+        );
+        if (! in_array($result['first'], $choices, true) || ! in_array($result['alternative'], $choices, true) || $result['first'] === $result['alternative']) {
+            $this->invalid();
+        }
+
+        return ['first' => $allowed[$result['first']], 'alternative' => $allowed[$result['alternative']]];
+    }
+
     private function invalid(): never
     {
         throw ValidationException::withMessages(['assistant' => 'Could not verify the assistant response. Retry or use manual review.']);

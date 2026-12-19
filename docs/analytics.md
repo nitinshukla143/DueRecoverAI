@@ -29,3 +29,7 @@ The payment score is the rounded percentage of eligible invoices paid in full by
 Both downloads recalculate from the ledger at request time. New activity between downloads can change the figures. The PDF contains summary, monthly activity, weekly forecast, ageing and customer tables. Excel provides those same five sections as sheets. The workbook is a static snapshot. Names are literal text even when they begin with an equals sign. Very large money values exceeding Excel's 15 significant digits are written as text to preserve precision. The application retains integer minor units in calculations. JPY and KRW use whole units.
 
 Reports include customer names. Share real exports only with authorized recipients. Large histories are processed in memory and have not been load-tested. PDF script coverage depends on the installed fonts.
+
+## Seven-day collection priorities
+
+[Collection priorities](intelligence.md) shares the median delay and remaining-promise calculations. Its short-term estimate requires settlement history and excludes pending or uncertain online payments. The analytics forecast also uses contractual due dates when history is sparse.

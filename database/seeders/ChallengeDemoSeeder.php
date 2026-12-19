@@ -24,11 +24,12 @@ class ChallengeDemoSeeder extends Seeder
             foreach (['Juniper Books', 'North Pier', 'Blue Peak', 'Cedar Labs'] as $i => $name) {
                 $customers[] = DB::table('workspace_customers')->insertGetId(['workspace_id' => $workspace, 'name' => $name, 'email' => "accounts$i@example.test"] + $timestamps);
             }
-            foreach ([-145, -110, -80, -52, -32, -18, -8, 5, 16] as $i => $days) {
+            $schedule = [[3, -145], [3, -110], [3, -80], [0, -52], [0, -32], [1, -18], [2, -8], [3, 4], [0, 16]];
+            foreach ($schedule as $i => [$customer, $days]) {
                 $due = today()->addDays($days);
                 $issued = $due->copy()->subDays(21);
                 $total = 65000 + $i * 12500;
-                $invoice = DB::table('workspace_invoices')->insertGetId(['workspace_id' => $workspace, 'customer_id' => $customers[$i % 4], 'number' => 'DR-'.(101 + $i), 'description' => 'Design services', 'issued_on' => $issued->toDateString(), 'due_on' => $due->toDateString(), 'currency' => 'USD', 'total' => $total, 'created_at' => $issued, 'updated_at' => now()]);
+                $invoice = DB::table('workspace_invoices')->insertGetId(['workspace_id' => $workspace, 'customer_id' => $customers[$customer], 'number' => 'DR-'.(101 + $i), 'description' => 'Design services', 'issued_on' => $issued->toDateString(), 'due_on' => $due->toDateString(), 'currency' => 'USD', 'total' => $total, 'created_at' => $issued, 'updated_at' => now()]);
                 if ($i <= 4) {
                     DB::table('workspace_payments')->insert(['invoice_id' => $invoice, 'amount' => $i === 4 ? 40000 : $total, 'paid_on' => $due->copy()->addDays($i * 2)->toDateString(), 'reference' => 'Receipt-'.($i + 1), 'created_at' => $due, 'updated_at' => now()]);
                 }

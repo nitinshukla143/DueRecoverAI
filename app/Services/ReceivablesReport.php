@@ -7,6 +7,50 @@ use Illuminate\Support\Facades\DB;
 
 class ReceivablesReport
 {
+    public function snapshot(Ledger $ledger, string $currency): array
+    {
+        $invoices = $ledger->balances()->where('i.currency', $currency)->get();
+        $ids = $ledger->invoices()->where('currency', $currency)->select('id');
+        $payments = DB::table('workspace_payments')->whereIn('invoice_id', clone $ids)
+            ->selectRaw('invoice_id, paid_on, sum(amount) as amount')->groupBy('invoice_id', 'paid_on');
+        $last = [];
+        $received = [];
+        foreach ($payments->cursor() as $payment) {
+            $month = substr($payment->paid_on, 0, 7);
+            $received[$month] = ($received[$month] ?? 0) + (int) $payment->amount;
+            $last[$payment->invoice_id] = max($last[$payment->invoice_id] ?? '', $payment->paid_on);
+        }
+
+        $pending = [];
+        $holds = [];
+        $promises = [];
+        $reviews = DB::table('workspace_recovery')->whereIn('invoice_id', $ids)->whereNull('resolved_at')
+            ->whereIn('state', ['pending', 'confirmed'])->select('invoice_id', 'state', 'disputed', 'balance', 'amount', 'promised_on');
+        foreach ($reviews->cursor() as $review) {
+            if ($review->state === 'pending') {
+                $pending[$review->invoice_id] = true;
+            }
+            if ($review->disputed) {
+                $holds[$review->invoice_id] = true;
+            }
+            if ($review->state === 'confirmed' && $review->amount) {
+                $promises[$review->invoice_id] = $review;
+            }
+        }
+
+        return compact('invoices', 'received', 'last', 'holds', 'promises', 'pending');
+    }
+
+    public static function typicalDelay(array $lags): ?int
+    {
+        return count($lags) >= 3 ? (int) round(collect($lags)->median()) : null;
+    }
+
+    public static function outstandingPromise(object $promise, int $balance): int
+    {
+        return min($balance, max(0, $promise->amount - ($promise->balance - $balance)));
+    }
+
     public function build(Ledger $ledger, string $currency, int $months, int $days): array
     {
         $today = CarbonImmutable::parse($ledger->today, 'UTC');
@@ -19,30 +63,9 @@ class ReceivablesReport
             $weeks[$today->addDays($i)->toDateString()] = ['promise' => 0, 'estimate' => 0];
         }
 
-        $invoices = $ledger->balances()->where('i.currency', $currency)->get();
-        $ids = $ledger->invoices()->where('currency', $currency)->select('id');
-        $payments = DB::table('workspace_payments')->whereIn('invoice_id', clone $ids)
-            ->selectRaw('invoice_id, paid_on, sum(amount) as amount')->groupBy('invoice_id', 'paid_on');
-        $last = [];
-        foreach ($payments->cursor() as $payment) {
-            $month = substr($payment->paid_on, 0, 7);
-            if (isset($trend[$month])) {
-                $trend[$month]['received'] += (int) $payment->amount;
-            }
-            $last[$payment->invoice_id] = max($last[$payment->invoice_id] ?? '', $payment->paid_on);
-        }
-
-        $holds = [];
-        $promises = [];
-        $reviews = DB::table('workspace_recovery')->whereIn('invoice_id', $ids)->whereNull('resolved_at')
-            ->whereIn('state', ['pending', 'confirmed'])->select('invoice_id', 'state', 'disputed', 'balance', 'amount', 'promised_on');
-        foreach ($reviews->cursor() as $review) {
-            if ($review->disputed) {
-                $holds[$review->invoice_id] = true;
-            }
-            if ($review->state === 'confirmed' && $review->amount) {
-                $promises[$review->invoice_id] = $review;
-            }
+        ['invoices' => $invoices,'received' => $received,'holds' => $holds,'promises' => $promises,'last' => $last] = $this->snapshot($ledger, $currency);
+        foreach ($trend as $month => $values) {
+            $trend[$month]['received'] = $received[$month] ?? 0;
         }
 
         $age = ['Current' => 0, '1–30 days' => 0, '31–60 days' => 0, '61–90 days' => 0, '91+ days' => 0];
@@ -86,7 +109,7 @@ class ReceivablesReport
 
         foreach ($customers as &$customer) {
             $customer['score'] = $customer['eligible'] ? (int) round(100 * $customer['onTime'] / $customer['eligible']) : null;
-            $customer['delay'] = count($customer['lags']) >= 3 ? (int) round(collect($customer['lags'])->median()) : null;
+            $customer['delay'] = self::typicalDelay($customer['lags']);
             unset($customer['lags']);
         }
         unset($customer);
@@ -98,7 +121,7 @@ class ReceivablesReport
             $remaining = (int) $bill->balance;
             $promise = $promises[$bill->id] ?? null;
             if ($promise) {
-                $amount = min($remaining, max(0, $promise->amount - ($promise->balance - $remaining)));
+                $amount = self::outstandingPromise($promise, $remaining);
                 $this->allocate($weeks, $totals, $today, $days, $promise->promised_on, $amount, 'promise');
                 $remaining -= $amount;
             }
@@ -155,7 +178,7 @@ class ReceivablesReport
         return $tables;
     }
 
-    public static function moneyColumn(string $table,int $index): bool
+    public static function moneyColumn(string $table, int $index): bool
     {
         return $index > 0 && ($table !== 'Customers' || $index <= 2);
     }

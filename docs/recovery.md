@@ -28,3 +28,7 @@ If a request fails, check credentials, access to the model, billing and connecti
 ## Plan usage
 
 The [billing page](billing.md) counts model attempts before the provider call, including attempts that fail. Manual reply review and local templates do not use the AI allowance. Token counts on successful entries are separate from plan request counts.
+
+## Choosing which invoices to review
+
+[Collection priorities](intelligence.md) recommends a next step and links to the relevant record. Optional AI tactic selection uses the same monthly allowance. It cannot issue payment instructions or send messages.

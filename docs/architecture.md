@@ -60,6 +60,10 @@ See the [production guide](production.md) for the deployment boundary and isolat
 
 Each owner can issue one expiring, revocable capability per invoice. The guest controller resolves its hash and scopes guest PDFs and replies to that invoice. Payment setup locks the invoice before reserving an amount. Network calls occur outside the lock. Orders have unique references, provider checkout IDs and payment IDs. The webhook controller validates the signature, locks the invoice and checkout in that order, verifies the payment and posts the receipt in one transaction. Manual and online receipts share Ledger::postReceipt and its cancellation rules. Subscription records remain independent. See [invoice payment operations](invoice-payments.md).
 
+## Phase 11 decision support
+
+GET /intelligence uses the authenticated Ledger and a transactional snapshot shared with ReceivablesReport. CollectionIntelligence combines payment history with recovery, delivery and checkout states in bulk. Ranking and arithmetic stay local. POST /intelligence/{invoice}/strategy checks ownership, eligibility and freshness, reserves plan usage and sends only constrained signals to RecoveryAssistant. Session data carries a short-lived suggestion through a redirect. No schema changes or additional workers are required. See [decision rules](intelligence.md).
+
 ## Next milestones and acceptance checks
 
 1. Add membership policies before supporting shared businesses.
