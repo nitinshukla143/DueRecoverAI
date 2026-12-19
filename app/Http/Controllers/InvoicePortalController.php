@@ -61,7 +61,8 @@ class InvoicePortalController extends Controller
     {
         return DB::transaction(function () use ($token) {
             $invoice = $this->invoice($token);
-            $workspace = DB::table('workspaces')->select('name', 'brand_name', 'brand_color', 'brand_email', 'locale', 'owner_id', 'timezone', 'term_limit', 'plan_limit')->find($invoice->workspace_id);
+            $workspace = DB::table('workspaces')->select('id', 'name', 'brand_name', 'brand_color', 'brand_email', 'locale', 'owner_id', 'timezone', 'term_limit', 'plan_limit')->find($invoice->workspace_id);
+            $workspace->brand = DB::table('agency_brands')->where('workspace_id', $workspace->id)->first();
             app()->setLocale($workspace->locale);
             $payments = DB::table('workspace_payments')->where('invoice_id', $invoice->id)->orderByDesc('paid_on')->get(['id', 'paid_on', 'amount']);
 

@@ -10,7 +10,7 @@
         <p class="eyebrow mb-2">{{ ucfirst($portfolio['plan']) }} · {{ $businesses->count() }} / {{ $portfolio['limit'] }} workspaces</p>
         <h1 class="mb-0">{{ __('Agency & workspaces') }}</h1>
     </div>
-    @if($portfolio['primary']===$workspace->id)<a href="{{ route('billing') }}" class="btn border">Reseller plans →</a>@endif
+    @if($portfolio['primary']===$workspace->id)<a class="btn btn-outline-primary" href="{{ route('agency.revenue') }}">Agency revenue</a><a href="{{ route('billing') }}" class="btn border">Reseller plans →</a>@endif
     @if(!$customer && $businesses->count()<$portfolio['limit'])<a class="btn btn-primary" href="#new-business">+ New business</a>@endif
 </div>
 @if(!$customer)
@@ -43,17 +43,21 @@
         <a href="{{ route('team.board',$workspace->id) }}">Manage team →</a>
     </div>
     <div class="border rounded-4 p-3 mb-3 d-flex gap-3 align-items-center">
-        <span class="rounded-3 p-3" style="background:{{ $workspace->brand_color }}"></span>
+        @include('brand-mark')
         <div><strong>{{ $workspace->brand_name??$workspace->name }}</strong><div class="small text-body-secondary">{{ $workspace->brand_email??'Client portal preview' }}</div></div>
     </div>
-    <form class="row g-3" method="post" action="{{ route('agency.settings') }}">
+    <form class="row g-3" method="post" enctype="multipart/form-data" action="{{ route('agency.settings') }}">
         @csrf @method('PUT')
         <label class="col-sm-5">Display name<input class="form-control" name="brand_name" maxlength="80" value="{{ old('brand_name',$workspace->brand_name??Str::limit($workspace->name,80,'')) }}" required></label>
         <label class="col-sm-5">Support email<input type="email" class="form-control" name="brand_email" value="{{ old('brand_email',$workspace->brand_email) }}"></label>
         <label class="col-sm-2">Accent<input type="color" class="form-control form-control-color w-100" name="brand_color" value="{{ $workspace->brand_color }}" required></label>
+        <label class="col-sm-6">Logo · PNG or JPEG<input type="file" accept="image/png,image/jpeg" name="logo" class="form-control"><small>Up to 256 KB and 1200 × 600 pixels.</small></label>
+        <label class="col-sm-6">Tagline<input class="form-control" name="tagline" maxlength="100" value="{{ old('tagline',$workspace->brand?->tagline) }}"></label>
+        @if($workspace->brand?->logo)<label><input type="checkbox" class="form-check-input" name="remove_logo" value="1"> Remove current logo</label>@endif
+        <label class="col-12">Portal footer<textarea class="form-control" name="footer" maxlength="240" rows="2">{{ old('footer',$workspace->brand?->footer) }}</textarea></label>
         <label class="col-sm-6">Agency reference<input class="form-control" name="agency_reference" maxlength="80" value="{{ old('agency_reference',$workspace->agency_reference) }}" placeholder="Client ID or account manager"></label>
         <label class="col-sm-6">Monthly fee · {{ $workspace->currency }}<input class="form-control" name="agency_fee" inputmode="decimal" value="{{ old('agency_fee',$workspace->agency_fee && $workspace->fee_currency===$workspace->currency?App\Services\Ledger::format($workspace->agency_fee,$workspace->currency,false):'') }}"></label>
-        <div class="small text-body-secondary">For internal tracking only. No charge or invoice is created. @if($workspace->agency_fee && $workspace->fee_currency!==$workspace->currency)Base currency changed. Re-enter the fee or save to clear it.@endif</div>
+        <div class="small text-body-secondary">Enable recurring invoices separately under Agency revenue in the billing home. A changed fee requires agreement review. @if($workspace->agency_fee && $workspace->fee_currency!==$workspace->currency)Base currency changed. Re-enter the fee or save to clear it.@endif</div>
         <label class="col-12">Client domain · {{ $domain?'Active':($workspace->portal_domain?'Pending approval or subscription':'Default host') }}
             <input class="form-control" name="portal_domain" value="{{ old('portal_domain',$workspace->portal_domain) }}" placeholder="clients.example.com">
         </label>

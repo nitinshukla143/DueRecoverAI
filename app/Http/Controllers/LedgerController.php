@@ -78,6 +78,7 @@ class LedgerController extends Controller
                 VoiceAgent::withdraw($old, 'Phone changed', auth()->id());
             }
             if ($old && ($old->email !== $data['email'] || $old->name !== $data['name'])) {
+                DB::table('agency_contracts')->where('home_id', $scope)->where('customer_id', $customer)->update(['enabled' => false, 'issue' => 'Customer details changed. Confirm billing terms again.', 'updated_at' => now()]);
                 DB::table('client_portals')->where('workspace_id', $scope)->where('customer_id', $customer)->delete();
             }
             if ($old && $old->email !== $data['email']) {
@@ -104,6 +105,9 @@ class LedgerController extends Controller
     public function deleteCustomer(Ledger $ledger, int $customer): RedirectResponse
     {
         abort_unless($ledger->customers()->find($customer), 404);
+        if (DB::table('agency_contracts')->where('home_id', $ledger->workspace->id)->where('customer_id', $customer)->exists()) {
+            return back()->withErrors(['customer' => 'Keep customers linked to agency agreements.']);
+        }
         if ($ledger->invoices()->where('customer_id', $customer)->exists()) {
             return back()->withErrors(['customer' => 'Keep customers with invoice history.']);
         }
@@ -142,7 +146,7 @@ class LedgerController extends Controller
     {
         return $this->page($ledger, 'invoice', $this->details($ledger, $invoice) + [
             'linked' => DB::table('accounting_links')->where('invoice_id', $invoice)->exists(),
-            'hasRecovery' => PaymentPlans::current($invoice) !== null || DB::table('workspace_recovery')->where('invoice_id', $invoice)->exists(),
+            'hasRecovery' => DB::table('agency_cycles')->where('invoice_id', $invoice)->exists() || PaymentPlans::current($invoice) !== null || DB::table('workspace_recovery')->where('invoice_id', $invoice)->exists(),
             'expires' => DB::table('invoice_portals')->where('invoice_id', $invoice)->where('expires_at', '>', now())->value('expires_at'),
             'checkouts' => DB::table('invoice_checkouts')->where('invoice_id', $invoice)->latest('id')->get(),
         ]);

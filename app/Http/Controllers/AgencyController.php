@@ -19,6 +19,7 @@ class AgencyController extends Controller
     public function index(Request $request, Ledger $ledger): View
     {
         $workspace = $ledger->workspace;
+        $workspace->brand = DB::table('agency_brands')->where('workspace_id', $workspace->id)->first();
         $portfolio = Agency::portfolio($workspace->owner_id);
         $businesses = DB::table('workspaces')->where('owner_id', $workspace->owner_id)->orderBy('id')->get();
         $counts = DB::table('workspace_customers')->whereIn('workspace_id', $businesses->pluck('id'))->selectRaw('workspace_id,count(*) as contacts')->groupBy('workspace_id')->pluck('contacts', 'workspace_id');
@@ -69,6 +70,14 @@ class AgencyController extends Controller
     {
         $workspace = $ledger->workspace;
         $data = $request->validate(['brand_name' => 'required|string|max:80', 'brand_color' => ['required', 'string', 'regex:/^#[0-9a-fA-F]{6}$/D'], 'brand_email' => 'nullable|email|max:255', 'portal_domain' => 'nullable|string|max:253', 'agency_reference' => 'nullable|string|max:80', 'agency_fee' => 'nullable|string|max:16']);
+        $brand = $request->validate(['tagline' => 'nullable|string|max:100', 'footer' => 'nullable|string|max:240', 'logo' => 'nullable|file|image|mimes:png,jpg,jpeg|max:256|dimensions:max_width=1200,max_height=600', 'remove_logo' => 'sometimes|boolean']);
+        unset($brand['remove_logo'],$brand['logo']);
+        if ($request->hasFile('logo')) {
+            $image = $request->file('logo');
+            $brand['logo'] = 'data:'.$image->getMimeType().';base64,'.base64_encode($image->get());
+        } elseif ($request->boolean('remove_logo')) {
+            $brand['logo'] = null;
+        }
         $domain = isset($data['portal_domain']) ? strtolower($data['portal_domain']) : null;
         if ($domain && ! Agency::validHost($domain)) {
             throw ValidationException::withMessages(['portal_domain' => 'Enter a dedicated hostname without a URL scheme, port or path.']);
@@ -76,11 +85,17 @@ class AgencyController extends Controller
         $data['portal_domain'] = $domain;
         $data['agency_fee'] = isset($data['agency_fee']) && ! in_array($data['agency_fee'], ['0', '0.00'], true) ? Ledger::minor($data['agency_fee'], $workspace->currency) : null;
         $data['fee_currency'] = $data['agency_fee'] ? $workspace->currency : null;
-        DB::transaction(function () use ($workspace, $data, $domain): void {
+        DB::transaction(function () use ($workspace, $data, $domain, $brand): void {
             $query = DB::table('workspaces')->where('id', $workspace->id)->where('owner_id', $workspace->owner_id);
             $previous = (clone $query)->lockForUpdate()->first();
             if ($previous->portal_domain !== $domain) {
                 DB::table('client_portals')->where('workspace_id', $workspace->id)->delete();
+            }
+            if ($previous->agency_fee != $data['agency_fee'] || $previous->fee_currency !== $data['fee_currency']) {
+                DB::table('agency_contracts')->where('business_id', $workspace->id)->where('enabled', true)->update(['enabled' => false, 'issue' => 'Fee changed. Confirm the customer and terms again.', 'updated_at' => now()]);
+            }
+            if ($brand) {
+                DB::table('agency_brands')->updateOrInsert(['workspace_id' => $workspace->id], $brand + ['updated_at' => now()]);
             }
             $query->update($data + ['updated_at' => now()]);
         });
@@ -125,6 +140,7 @@ class AgencyController extends Controller
         abort_unless($link, 404);
         $workspace = DB::table('workspaces')->find($link->workspace_id);
         abort_unless($workspace && $link->host === ($workspace->portal_domain ? Agency::host($workspace) : Agency::mainHost()), 404);
+        $workspace->brand = DB::table('agency_brands')->where('workspace_id', $workspace->id)->first();
         app()->setLocale($workspace->locale);
         $today = now($workspace->timezone)->toDateString();
         $source = Ledger::workspaceBalances($workspace->id);
@@ -136,8 +152,8 @@ class AgencyController extends Controller
             $source->where('i.customer_id', $customer->id);
             $invoices = (clone $source)->orderByDesc('i.issued_on')->orderByDesc('i.id')->simplePaginate(15);
         }
-        $totals = DB::query()->fromSub($source,'b')->selectRaw('currency,sum(balance) as outstanding,sum(paid) as received,sum(case when due_on < ? then balance else 0 end) as overdue',[$today])->groupBy('currency')->orderBy('currency')->get();
+        $totals = DB::query()->fromSub($source, 'b')->selectRaw('currency,sum(balance) as outstanding,sum(paid) as received,sum(case when due_on < ? then balance else 0 end) as overdue', [$today])->groupBy('currency')->orderBy('currency')->get();
 
-        return view('client',compact('workspace','customer','invoices','totals','today'));
+        return view('client', compact('workspace', 'customer', 'invoices', 'totals', 'today'));
     }
 }

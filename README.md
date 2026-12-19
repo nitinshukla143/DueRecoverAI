@@ -2,6 +2,10 @@
 
 A payment follow-up tool for businesses working across currencies and time zones. Schedule reviewed multilingual invoice follow-ups by email or WhatsApp, track promises and disputes, and reconcile verified receipts. Select either scenario to see how a promise differs from a verified receipt. The sample is fictional and changes nothing in the database.
 
+## Phase 21 · Agency revenue
+
+Run `php artisan migrate --no-interaction`. The billing-home owner can opt into monthly service invoices, track cash and reseller commissions per currency, reserve payouts and reconcile transfers. The hourly command requires the Laravel scheduler. Existing fees stay unenrolled. Portal settings support a custom logo, tagline and footer. Review the [operating guide](docs/agency-revenue.md) before configuring real payouts.
+
 ## Phase 20 · Agency and enterprise
 
 Run `php artisan migrate --no-interaction` and open **Agency & workspaces** under the current business. Owners can switch ledgers, track monthly client fees by currency, customize branding and issue revocable read-only business or customer portals. Reseller and Enterprise add portfolio capacity and operator-approved custom domains. See the [agency guide](docs/agency.md) and [billing setup](docs/billing.md).

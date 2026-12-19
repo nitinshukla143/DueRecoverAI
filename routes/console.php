@@ -21,3 +21,4 @@ Schedule::call(function (): void {
         PlaceVoiceCall::dispatch($id);
     }
 })->name('voice:dispatch')->everyMinute()->withoutOverlapping(5);
+Schedule::command('agency:rebill')->hourly()->withoutOverlapping(30);

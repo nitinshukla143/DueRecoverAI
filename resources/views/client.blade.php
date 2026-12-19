@@ -11,8 +11,8 @@
 @php($name=$workspace->brand_name??$workspace->name)
 <main class="container py-5 text-break" style="max-width:960px">
     <header class="d-flex align-items-center gap-3 mb-5">
-        <span class="p-3 rounded-4" style="background:{{ $workspace->brand_color }}"></span>
-        <strong class="fs-4 me-auto">{{ $name }}</strong>
+        @include('brand-mark')
+        <div class="me-auto"><strong class="fs-4">{{ $name }}</strong><div class="small">{{ $workspace->brand?->tagline }}</div></div>
         <span class="badge text-bg-light">{{ __('Client portal') }}</span>
     </header>
     <div class="eyebrow mb-2">{{ App\Services\Regional::date($today) }} · {{ $workspace->timezone }}</div>
@@ -42,6 +42,7 @@
         </section>
     @endif
     @if($workspace->brand_email)<a href="mailto:{{ $workspace->brand_email }}">{{ $workspace->brand_email }}</a>@endif
+    <footer class="small text-body-secondary mt-3">{{ $workspace->brand?->footer }}</footer>
 </main>
 </body>
 </html>

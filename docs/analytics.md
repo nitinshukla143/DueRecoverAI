@@ -35,3 +35,5 @@ Reports include customer names. Share real exports only with authorized recipien
 [Collection priorities](intelligence.md) shares the median delay and remaining-promise calculations. Its short-term estimate requires settlement history and excludes pending or uncertain online payments. The analytics forecast also uses contractual due dates when history is sparse.
 
 The copilot uses current-month receipts and a fixed 30-day forecast for its executive PDF. See [Financial copilot](copilot.md).
+
+Service invoices are part of billing-home receivables. The separate agency dashboard groups revenue by service month and currency. See [agency revenue](agency-revenue.md).

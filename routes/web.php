@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AccountingController;
 use App\Http\Controllers\AgencyController;
+use App\Http\Controllers\AgencyRevenueController;
 use App\Http\Controllers\AnalyticsController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BillingController;
@@ -47,6 +48,11 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware(['auth', 'auth.session'])->group(function () {
+    Route::get('/agency/revenue', [AgencyRevenueController::class, 'index'])->name('agency.revenue');
+    Route::post('/agency/revenue/contracts', [AgencyRevenueController::class, 'store'])->name('agency.contract');
+    Route::post('/agency/revenue/contracts/{contract}', [AgencyRevenueController::class, 'manage'])->whereNumber('contract')->name('agency.manage');
+    Route::post('/agency/revenue/cycles/{cycle}', [AgencyRevenueController::class, 'approve'])->whereNumber('cycle')->name('agency.approve');
+    Route::post('/agency/revenue/payouts/{payout}', [AgencyRevenueController::class, 'payout'])->whereNumber('payout')->middleware('throttle:10,1,agency-payout')->name('agency.payout');
     Route::get('/agency', [AgencyController::class, 'index'])->name('agency');
     Route::post('/agency/businesses', [AgencyController::class, 'create'])->middleware('throttle:10,1,agency')->name('agency.create');
     Route::post('/agency/switch/{workspace}', [AgencyController::class, 'activate'])->whereNumber('workspace')->name('agency.activate');

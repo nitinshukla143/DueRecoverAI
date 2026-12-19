@@ -58,3 +58,5 @@ The dashboard displays workspace counts, plan status, owner emails, customer and
 ## Customer invoice payments
 
 See [the customer portal guide](invoice-payments.md) for separate merchant credentials, signed callbacks, partial receipts and review exceptions. Invoice checkout history locks edits. Keep customer receipts separate from SaaS subscription payments.
+
+Agency client invoices, commissions and optional RazorpayX transfers are independent of subscription billing. See [agency revenue](agency-revenue.md).

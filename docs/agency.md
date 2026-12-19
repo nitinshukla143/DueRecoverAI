@@ -7,8 +7,8 @@ Back up the database, run `php artisan migrate --no-interaction`, refresh cached
 1. Sign in as an owner. Open **Agency & workspaces** under the workspace name. The oldest owned business is the billing home and the initial selection at login.
 2. Select **New business** and choose a unique name, currency, language and timezone. New agency businesses start with external AI disabled and explicit email consent required. Review these choices under Region & privacy. No contacts, integrations, payments, permissions or members are copied.
 3. Use **Switch** to open another owned ledger. The selection applies across this browser session and renews the form token. Refresh other tabs before submitting changes. Team memberships remain separate and cannot select an owner's ledger. Manage each team using its own board. Provider integrations that require a particular workspace ID still require that same mapping.
-4. Set the active business's client-facing name, accent color and support email. Add an optional internal reference and monthly fee. The overview groups fees by their original currencies. The fee is a planning entry only. It never creates an invoice, subscription charge or receipt. After a currency change, review the stored fee and enter the replacement before saving.
-5. The branding applies to read-only client pages and the invoice portal header. Existing invoice documents retain the business identity. Owner screens, provider checkouts and outbound messages retain their own branding.
+4. Set the active business's client-facing name, accent color and support email. Add an optional internal reference and monthly fee. The overview groups fees by their original currencies. Fees stay inactive until the billing-home owner enables an [agency revenue agreement](agency-revenue.md). After a currency change, review the stored fee and enter the replacement before saving.
+5. The logo, tagline and footer apply to read-only client pages and the invoice portal. Existing invoice documents retain the business identity. Owner screens, provider checkouts and outbound messages retain their own branding.
 
 ## Two read-only link types
 
@@ -21,7 +21,7 @@ Links are bearer credentials. Anyone holding one can view the selected scope. Co
 
 The billing home controls the portfolio limit. The first two owned businesses are available by default. A verified Reseller subscription permits ten businesses in total. Enterprise permits fifty. [Billing](billing.md) lists configurable monthly price assumptions and usage limits. The new Stripe price IDs and Razorpay plan IDs belong in protected configuration. New plan checkout is available in the billing home only. A pending order does not change capacity.
 
-Each covered business uses its own quotas and timezone. An existing direct subscription takes precedence for that business and continues to renew separately until cancelled. Review existing subscriptions before upgrading. The billing home counts toward capacity. On expiry, existing workspaces remain accessible, creation is blocked above the current limit, and uncovered businesses revert to their direct subscription or Free. Admin subscription counts refer to direct provider subscriptions. Client fee tracking does not automate reseller payouts or client rebilling.
+Each covered business uses its own quotas and timezone. An existing direct subscription takes precedence for that business and continues to renew separately until cancelled. Review existing subscriptions before upgrading. The billing home counts toward capacity. On expiry, existing workspaces remain accessible, creation is blocked above the current limit, and uncovered businesses revert to their direct subscription or Free. Admin subscription counts refer to direct provider subscriptions. [Agency revenue](agency-revenue.md) handles opt-in client invoices and owner-approved reseller payouts separately from SaaS billing.
 
 ## Optional custom client domains
 

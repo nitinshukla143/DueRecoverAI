@@ -12,7 +12,7 @@
     <a href="#main" class="visually-hidden-focusable btn btn-primary position-absolute top-0 start-0 z-3">Skip to content</a>
     <header class="container py-4 d-flex justify-content-between align-items-center">
         @if($portalBrand)
-            <div class="d-flex gap-2 align-items-center text-break fw-bold"><span class="p-3 rounded-3" style="background:{{ $workspace->brand_color }}"></span>{{ $portalBrand }}</div>
+            <div class="d-flex gap-2 align-items-center text-break fw-bold">@include('brand-mark')<div>{{ $portalBrand }}<div class="small fw-normal">{{ $workspace->brand?->tagline }}</div></div></div>
         @else
         <a class="brand d-flex align-items-center gap-2" href="{{ route('home') }}">
             <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">

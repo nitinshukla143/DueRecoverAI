@@ -135,6 +135,9 @@ class Ledger
             }
             $existing = $id === null ? null : $this->invoices()->lockForUpdate()->find($id);
             abort_if($id !== null && ! $existing, 404);
+            if ($existing && DB::table('agency_cycles')->where('invoice_id', $id)->exists()) {
+                throw ValidationException::withMessages(['invoice' => 'Issued agency invoices are locked. Update the agreement for future cycles.']);
+            }
             if ($existing && PaymentPlans::current($id)) {
                 throw ValidationException::withMessages(['invoice' => 'Close the payment proposal before editing.']);
             }

@@ -2,6 +2,13 @@
 
 return [
     'admins' => array_filter(array_map('trim', explode(',', (string) env('SUPER_ADMIN_IDS', '')))),
+    'payouts' => [
+        'home' => env('AGENCY_PAYOUT_WORKSPACE_ID'),
+        'key' => env('RAZORPAYX_KEY_ID'),
+        'secret' => env('RAZORPAYX_KEY_SECRET'),
+        'account' => env('RAZORPAYX_ACCOUNT_NUMBER'),
+        'funds' => env('RAZORPAYX_RESELLER_FUNDS', ''),
+    ],
     'domains' => env('CLIENT_PORTAL_DOMAINS', ''),
     'plans' => [
         'free' => ['usd' => 0, 'inr' => 0, 'customers' => 5, 'invoices' => 10, 'ai' => 10],

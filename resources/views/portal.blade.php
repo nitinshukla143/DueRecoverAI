@@ -102,4 +102,5 @@
         </form>
     </details>
 </div>
+<footer class="portal mx-auto text-break small text-body-secondary mt-3">{{ $workspace->brand?->footer }}</footer>
 @endsection
