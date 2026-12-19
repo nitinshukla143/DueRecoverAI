@@ -97,7 +97,7 @@ class RegionalController extends Controller
         $invoices = $ledger->balances()->where('i.customer_id', $customer)->get()->map(fn (object $bill): array => ['number' => $bill->number, 'currency' => $bill->currency, 'issued_on' => $bill->issued_on, 'due_on' => $bill->due_on, 'total_minor' => $bill->total, 'paid_minor' => $bill->paid, 'balance_minor' => $bill->balance, 'tax_minor' => $bill->tax_amount, 'credit_minor' => $bill->settlement_credit]);
         $preferences = DB::table('consent_events')->where('workspace_id', $ledger->workspace->id)->where('customer_id', $customer)->orderBy('id')->get(['channel', 'granted', 'created_at']);
 
-        return response()->json(['contact' => ['name' => $contact->name, 'email' => $contact->email, 'phone' => $contact->phone, 'email_opt_in' => (bool) $contact->email_opt_in, 'whatsapp_opt_in' => (bool) $contact->whatsapp_opt_in], 'invoices' => $invoices, 'consent_history' => $preferences])->header('Content-Disposition', 'attachment; filename="customer-record.json"');
+        return response()->json(['contact' => ['name' => $contact->name, 'email' => $contact->email, 'phone' => $contact->phone, 'voice_opt_in' => (bool) $contact->voice_opt_in, 'email_opt_in' => (bool) $contact->email_opt_in, 'whatsapp_opt_in' => (bool) $contact->whatsapp_opt_in], 'invoices' => $invoices, 'consent_history' => $preferences])->header('Content-Disposition', 'attachment; filename="customer-record.json"');
     }
 
     public function redact(Request $request, Ledger $ledger): RedirectResponse

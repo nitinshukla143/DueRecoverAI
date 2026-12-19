@@ -8,6 +8,7 @@ use App\Services\Ledger;
 use App\Services\PaymentPlans;
 use App\Services\Regional;
 use App\Services\Subscriptions;
+use App\Services\VoiceAgent;
 use Dompdf\Dompdf;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -30,9 +31,10 @@ class LedgerController extends Controller
         $latePlans = PaymentPlans::missed($ledger)->count();
         $requests = DB::table('payment_plans')->whereIn('invoice_id', $ledger->invoices()->select('id'))->where('state', 'requested')->count();
 
+        $voiceReviews = DB::table('voice_calls')->where('workspace_id', $ledger->workspace->id)->where('live', true)->whereIn('state', ['review', 'escalated'])->count();
         $rates = Regional::rates($ledger);
 
-        return $this->page($ledger, 'dashboard', $ledger->summary() + compact('alerts', 'latePlans', 'requests', 'rates'));
+        return $this->page($ledger, 'dashboard', $ledger->summary() + compact('voiceReviews', 'alerts', 'latePlans', 'requests', 'rates'));
     }
 
     public function customers(Ledger $ledger, ?int $customer = null): View
@@ -71,6 +73,9 @@ class LedgerController extends Controller
             }
             if ($data['whatsapp_opt_in'] && Inbox::blocked($scope, 'whatsapp', $data['phone'])) {
                 throw ValidationException::withMessages(['phone' => 'Use consent settings to record verified permission before enabling this number.']);
+            }
+            if ($old?->voice_opt_in && $old->phone !== ($data['phone'] ?? null)) {
+                VoiceAgent::withdraw($old, 'Phone changed', auth()->id());
             }
             if ($old && $old->email !== $data['email']) {
                 $data['email_opt_in'] = false;

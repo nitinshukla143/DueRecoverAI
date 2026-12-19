@@ -117,5 +117,7 @@
     "I understand this cannot be undone.": "Je comprends que cette action est irréversible.",
     "Redact up to 500 messages": "Effacer le texte de 500 messages au maximum",
     "Permanently redact eligible messages?": "Effacer définitivement les textes concernés ?",
-    "Remove read inbox text and closed reply copies. Sender addresses and payment records remain.": "Efface les textes lus et les réponses closes. Les adresses et paiements restent."
+    "Remove read inbox text and closed reply copies. Sender addresses and payment records remain.": "Efface les textes lus et les réponses closes. Les adresses et paiements restent.",
+    "Voice agent": "Agent vocal",
+    "Stop voice calls": "Arrêter les appels"
 }

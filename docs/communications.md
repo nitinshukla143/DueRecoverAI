@@ -30,3 +30,5 @@ In production, supervise the database queue worker and run `php artisan schedule
 - Communications contains personal data and message text. Limit access, establish retention and protect backups. See [Inbox](inbox.md) for Postmark and WhatsApp callbacks, delivery tracking and channel-specific opt-outs.
 
 Strict email consent and channel withdrawals apply to scheduled reminders. See [regional controls](regional.md).
+
+Voice has a separate approval, scheduling and escalation queue. Live calls require a mapped Twilio workspace and explicit permission. See [voice operations](voice.md).

@@ -6,6 +6,10 @@ A client promises to pay on Friday. Another questions a charge. A third sends pa
 
 The owner can import invoices, review suggested payment promises and schedule multilingual reminders in the business time zone. A dispute pauses reminders. OpenAI can draft messages and analyze replies when configured. The offline walkthrough uses local templates and manual review.
 
+## Voice walkthrough
+
+Use the [offline practice steps](voice.md) with a fictional number. Preview a Spanish prompt and enter a typed payment commitment. Show the proposed amount and unchanged invoice balance. Demonstrate a callback request using a separate practice reply containing “human”. Label the provider flow as simulated. [Desktop](../codex-evidence/voice-1440.png) · [Mobile](../codex-evidence/voice-390.png)
+
 ## Global workspace walkthrough
 
 Use fictional data. Choose Spanish and create a EUR 1,250 invoice with 20% exclusive VAT. Enter a rate of 1.09 USD per EUR and show EUR 1,500 outstanding beside its USD 1,635 estimate. Switch on local AI and strict email consent. Open a customer record to show channel permission history. Skip destructive retention actions. [Desktop](../codex-evidence/regional-1440.png) · [Mobile](../codex-evidence/regional-390.png)

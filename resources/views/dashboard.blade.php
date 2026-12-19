@@ -17,6 +17,9 @@
         <a class="btn btn-outline-primary" href="{{ route('intelligence') }}">{{ __('Collection priorities') }}</a>
         <a class="btn border" href="{{ route('analytics') }}">{{ __('View analytics') }} →</a>
     </div>
+    @if($voiceReviews)
+        <a class="alert alert-warning d-block" href="{{ route('voice',['review'=>1]) }}">{{ $voiceReviews }} · Voice calls awaiting human review →</a>
+    @endif
     @if($latePlans)
         <a class="alert alert-warning d-block" href="{{ route('negotiations',['filter'=>'missed']) }}">{{ $latePlans }} {{ Str::plural('plan',$latePlans) }} with missed installments →</a>
     @endif

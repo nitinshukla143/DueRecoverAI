@@ -95,6 +95,7 @@
         <summary>{{ __('Reminder preferences') }}</summary>
         <form class="d-flex gap-2 flex-wrap mt-3" method="post" action="{{ route('portal.unsubscribe',$token) }}" data-confirm="{{ __('Stop reminders for this channel across this business?') }}">
             @csrf
+            <button name="channel" value="voice" class="btn border">{{ __('Stop voice calls') }}</button>
             <button name="channel" value="email" class="btn border">{{ __('Stop email reminders') }}</button>
             <button name="channel" value="whatsapp" class="btn border">{{ __('Stop WhatsApp reminders') }}</button>
         </form>

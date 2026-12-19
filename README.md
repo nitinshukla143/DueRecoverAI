@@ -2,6 +2,10 @@
 
 A payment follow-up tool for businesses working across currencies and time zones. Schedule reviewed multilingual invoice follow-ups by email or WhatsApp, track promises and disputes, and reconcile verified receipts. Select either scenario to see how a promise differs from a verified receipt. The sample is fictional and changes nothing in the database.
 
+## Phase 18 · Voice collection agent
+
+Migrate and restart workers. From an invoice, open **Voice agent** to verify voice consent, preview four languages and schedule a practice call. **Practice now** accepts a fictional typed reply without placing a call. Review suggested commitments in the voice queue. Live Twilio calls and owner-authorized OpenAI analysis require separate configuration. See the [voice guide](docs/voice.md).
+
 ## Phase 17 · Global workspaces
 
 Run `php artisan migrate --no-interaction` and restart workers. Choose a language in **Business settings**, add GST or VAT when creating invoices, and open **Region & privacy** for dated reporting rates, consent history, local AI settings and message retention. See the [regional guide](docs/regional.md) for translation coverage and limits.

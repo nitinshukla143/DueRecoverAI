@@ -4,7 +4,8 @@
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
     <h1>Communications</h1>
     <a class="btn btn-outline-primary ms-auto" href="{{ route('inbox') }}">Inbox</a>
-    <a class="btn btn-primary"  href="{{ route('recovery') }}">Review drafts →</a>
+    <a class="btn border" href="{{ route('voice') }}">{{ __('Voice agent') }}</a>
+    <a class="btn btn-primary"   href="{{ route('recovery') }}">Review drafts →</a>
 </div>
 <p class="text-body-secondary">Upcoming reminders appear first. Accepted means the provider took the message. Delivery and read badges appear only after a provider update.</p>
 @forelse($history as $delivery)

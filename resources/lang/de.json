@@ -117,5 +117,7 @@
     "I understand this cannot be undone.": "Mir ist klar, dass dies unumkehrbar ist.",
     "Redact up to 500 messages": "Bis zu 500 Nachrichten schwärzen",
     "Permanently redact eligible messages?": "Betroffene Texte dauerhaft löschen?",
-    "Remove read inbox text and closed reply copies. Sender addresses and payment records remain.": "Gelesene Texte und abgeschlossene Antwortkopien löschen. Absender und Zahlungen bleiben."
+    "Remove read inbox text and closed reply copies. Sender addresses and payment records remain.": "Gelesene Texte und abgeschlossene Antwortkopien löschen. Absender und Zahlungen bleiben.",
+    "Voice agent": "Sprachassistent",
+    "Stop voice calls": "Anrufe stoppen"
 }

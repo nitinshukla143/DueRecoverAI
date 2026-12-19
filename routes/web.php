@@ -14,6 +14,7 @@ use App\Http\Controllers\RecoveryController;
 use App\Http\Controllers\RegionalController;
 use App\Http\Controllers\SuperAdminController;
 use App\Http\Controllers\TeamController;
+use App\Http\Controllers\VoiceController;
 use App\Http\Controllers\WorkflowController;
 use App\Http\Controllers\WorkspaceController;
 use Illuminate\Support\Facades\Route;
@@ -101,6 +102,9 @@ Route::middleware(['auth', 'auth.session'])->group(function () {
     Route::post('/inbox', [InboxController::class, 'store'])->middleware('throttle:30,1,inbox')->name('inbox.store');
     Route::patch('/inbox/{message}', [InboxController::class, 'update'])->whereNumber('message')->name('inbox.update');
     Route::post('/inbox/{message}/classify', [InboxController::class, 'classify'])->whereNumber('message')->middleware('throttle:8,1,inbox-ai')->name('inbox.classify');
+    Route::get('/voice', [VoiceController::class, 'index'])->name('voice');
+    Route::post('/voice/invoices/{invoice}', [VoiceController::class, 'store'])->whereNumber('invoice')->middleware('throttle:15,1,voice')->name('voice.store');
+    Route::post('/voice/calls/{call}', [VoiceController::class, 'update'])->whereNumber('call')->name('voice.update');
     Route::get('/communications', [CommunicationController::class, 'index'])->name('communications');
     Route::get('/communications/schedule/{entry}', [CommunicationController::class, 'create'])->whereNumber('entry')->name('communications.create');
     Route::post('/communications/schedule/{entry}', [CommunicationController::class, 'store'])->whereNumber('entry')->middleware('throttle:10,1,communications')->name('communications.store');

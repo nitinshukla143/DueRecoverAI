@@ -4,6 +4,7 @@
 @php($money = fn($value) => $invoice->currency.' '.App\Services\Regional::money($value,$invoice->currency))
 <div class="d-flex align-items-center flex-wrap gap-3 mb-4">
     <h1 class="me-auto text-break">{{ $invoice->number }}</h1>
+    <a class="btn border" href="{{ route('voice',['invoice'=>$invoice->id]) }}">{{ __('Voice agent') }}</a>
     <a class="btn border" href="{{ route('negotiations',['invoice'=>$invoice->id]) }}">Payment plan</a>
     <a class="btn border" href="{{ route('team.board',[$workspace->id,'invoice'=>$invoice->id]) }}">Team case</a>
     <a class="btn border" href="{{ route('inbox',['invoice'=>$invoice->id]) }}">Conversation</a>
@@ -35,7 +36,7 @@
     @csrf
     <h2 class="h5">Record a verified payment</h2>
     <label class="col-md-4">Amount ({{ $invoice->currency }})<input class="form-control" name="amount" inputmode="decimal" value="{{ old('amount') }}" required></label>
-    <label class="col-md-4">Payment date<input class="form-control" name="paid_on" type="date" required min="{{ App\Services\Regional::date($invoice->issued_on) }}" max="{{ $today }}" value="{{ old('paid_on',$today) }}"></label>
+    <label class="col-md-4">Payment date<input class="form-control" name="paid_on" type="date" required min="{{ $invoice->issued_on }}" max="{{ $today }}" value="{{ old('paid_on',$today) }}"></label>
     <label class="col-md-4">Receipt reference<input class="form-control" name="reference" maxlength="80" value="{{ old('reference') }}" required></label>
     <div class="small text-body-secondary">Only record money received. Saving a receipt locks the invoice and cannot be undone here.</div>
     <div><button class="btn btn-primary">Record payment</button></div>
