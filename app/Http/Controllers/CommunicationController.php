@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Services\FollowUps;
+use App\Services\Inbox;
 use App\Services\Ledger;
 use DateTimeZone;
 use Illuminate\Http\RedirectResponse;
@@ -30,7 +31,7 @@ class CommunicationController extends Controller
         $options = [];
         foreach (['email', 'whatsapp'] as $channel) {
             $snapshot = $service->snapshot($row, $channel);
-            $options[$channel] = $snapshot + ['signature' => $service->signature($snapshot),
+            $options[$channel] = $snapshot + ['blocked' => Inbox::blocked($ledger->workspace->id, $channel, (string) $snapshot['recipient']), 'signature' => $service->signature($snapshot),
                 'planned' => DB::table('workspace_communications')->where('recovery_id', $entry)->where('channel', $channel)->exists()];
         }
 
@@ -77,8 +78,8 @@ class CommunicationController extends Controller
         $entries = DB::table('workspace_recovery')->whereIn('invoice_id', $ledger->invoices()->select('id'))->select('id');
         $changed = DB::table('workspace_communications')->where('id', $delivery)->whereIn('recovery_id', $entries)
             ->where('status', 'scheduled')->update(['status' => 'cancelled', 'reason' => 'Cancelled by owner', 'updated_at' => now()]);
-        abort_unless($changed,404);
+        abort_unless($changed, 404);
 
-        return to_route('communications')->with('status','Scheduled reminder cancelled.');
+        return to_route('communications')->with('status', 'Scheduled reminder cancelled.');
     }
 }

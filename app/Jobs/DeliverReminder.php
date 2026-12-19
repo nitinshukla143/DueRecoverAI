@@ -73,6 +73,11 @@ class DeliverReminder implements ShouldBeUnique, ShouldQueue
         [$delivery,$row] = $claim;
         try {
             if ($delivery->channel === 'email') {
+                if (config('services.inbox.postmark')) {
+                    $this->sendPostmark($delivery, $row);
+
+                    return;
+                }
                 if (config('mail.default') !== 'smtp') {
                     $this->update('failed', 'Live reminders require SMTP');
 
@@ -110,6 +115,32 @@ class DeliverReminder implements ShouldBeUnique, ShouldQueue
             }
         } catch (Throwable) {
             $this->update('unknown', 'Delivery not confirmed. Check provider before resending.');
+        }
+    }
+
+    private function sendPostmark(object $delivery, object $row): void
+    {
+        $token = config('services.postmark.key');
+        $reply = config('services.inbox.address');
+        $from = config('mail.from.address');
+        if (! filled($token) || blank(config('services.inbox.server')) || blank(config('services.inbox.username')) || blank(config('services.inbox.password')) || ! filter_var($reply, FILTER_VALIDATE_EMAIL) || ! filter_var($from, FILTER_VALIDATE_EMAIL)
+            || (string) $row->workspace_id !== (string) config('services.inbox.workspace')) {
+            $this->update('failed', 'Incomplete Postmark configuration');
+
+            return;
+        }
+        $response = Http::acceptJson()->withHeaders(['X-Postmark-Server-Token' => $token])->withoutRedirecting()->connectTimeout(5)->timeout(20)
+            ->post('https://api.postmarkapp.com/email', [
+                'From' => $from, 'To' => $delivery->recipient, 'ReplyTo' => $reply, 'Subject' => 'Invoice '.$row->number,
+                'TextBody' => $delivery->body, 'MessageStream' => 'outbound', 'TrackOpens' => false,
+            ]);
+        $id = $response->json('MessageID');
+        if ($response->successful() && $response->json('ErrorCode') === 0 && is_string($id) && filled($id)) {
+            $this->update('accepted', null, $id);
+        } elseif ($response->clientError()) {
+            $this->update('failed', 'Postmark rejected the message');
+        } else {
+            $this->update('unknown', 'Check Postmark before retrying');
         }
     }
 

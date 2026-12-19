@@ -4,6 +4,7 @@ use App\Http\Controllers\AnalyticsController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BillingController;
 use App\Http\Controllers\CommunicationController;
+use App\Http\Controllers\InboxController;
 use App\Http\Controllers\IntelligenceController;
 use App\Http\Controllers\InvoicePortalController;
 use App\Http\Controllers\LedgerController;
@@ -68,6 +69,10 @@ Route::middleware(['auth', 'auth.session'])->group(function () {
     Route::get('/invoices/{invoice}/recovery', [RecoveryController::class, 'index'])->whereNumber('invoice')->name('recovery.invoice');
     Route::post('/invoices/{invoice}/recovery', [RecoveryController::class, 'store'])->whereNumber('invoice')->middleware('throttle:12,1,recovery')->name('recovery.store');
     Route::patch('/invoices/{invoice}/recovery/{entry}', [RecoveryController::class, 'review'])->whereNumber(['invoice', 'entry'])->name('recovery.review');
+    Route::get('/inbox', [InboxController::class, 'index'])->name('inbox');
+    Route::post('/inbox', [InboxController::class, 'store'])->middleware('throttle:30,1,inbox')->name('inbox.store');
+    Route::patch('/inbox/{message}', [InboxController::class, 'update'])->whereNumber('message')->name('inbox.update');
+    Route::post('/inbox/{message}/classify', [InboxController::class, 'classify'])->whereNumber('message')->middleware('throttle:8,1,inbox-ai')->name('inbox.classify');
     Route::get('/communications', [CommunicationController::class, 'index'])->name('communications');
     Route::get('/communications/schedule/{entry}', [CommunicationController::class, 'create'])->whereNumber('entry')->name('communications.create');
     Route::post('/communications/schedule/{entry}', [CommunicationController::class, 'store'])->whereNumber('entry')->middleware('throttle:10,1,communications')->name('communications.store');

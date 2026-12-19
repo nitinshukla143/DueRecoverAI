@@ -22,7 +22,9 @@
                 <small class="text-body-secondary text-break">Subject · Invoice {{ $row->number }}</small>
             @endif
             <div class="bg-body-tertiary p-3 rounded-3 text-break" dir="auto" style="white-space:pre-wrap">{{ $item['body'] }}</div>
-            @if($item['planned'])
+            @if($item['blocked'])
+                <p class="text-danger">Recipient opted out. Delivery is blocked for this channel.</p>
+            @elseif($item['planned'])
                 <a href="{{ route('communications') }}">View scheduled dates and history →</a>
             @elseif($channel==='whatsapp' && !$row->whatsapp_opt_in)
                 <p>To use WhatsApp, record permission and an international number in <a href="{{ route('customers') }}">Customers</a>.</p>

@@ -1,6 +1,17 @@
 <?php
 
 return [
+    'inbox' => [
+        'workspace' => env('INBOX_WORKSPACE_ID'),
+        'app_secret' => env('WHATSAPP_APP_SECRET'),
+        'verify_token' => env('WHATSAPP_VERIFY_TOKEN'),
+        'address' => env('POSTMARK_INBOUND_ADDRESS'),
+        'username' => env('POSTMARK_WEBHOOK_USERNAME'),
+        'password' => env('POSTMARK_WEBHOOK_PASSWORD'),
+        'server' => env('POSTMARK_SERVER_ID'),
+        'postmark' => env('REMINDER_POSTMARK_API', false),
+    ],
+
     'reminders' => [
         'email' => env('REMINDER_EMAIL_LIVE', false),
         'whatsapp' => env('REMINDER_WHATSAPP_LIVE', false),

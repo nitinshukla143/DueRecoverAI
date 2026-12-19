@@ -6,6 +6,10 @@ A client promises to pay on Friday. Another questions a charge. A third sends pa
 
 The owner can import invoices, review suggested payment promises and schedule multilingual reminders in the business time zone. A dispute pauses reminders. OpenAI can draft messages and analyze replies when configured. The offline walkthrough uses local templates and manual review.
 
+## Inbox walkthrough
+
+In a fresh demo, open Inbox and compare the WhatsApp dispute and email promise. Record an email from accounts0@example.test with subject DR-105 and text “We paid this morning.” Follow the conversation to the invoice and show the unchanged balance. Filter by WhatsApp to isolate the dispute. The [provider guide](inbox.md) distinguishes the offline flow from external services.
+
 ## Reproduce the demo
 
 Use the release ZIP on macOS or Linux with Bash, PHP 8.4, Composer 2, PDO SQLite, GD, ZIP, XML and mbstring. Extract it into a new folder, open a terminal there and run the following commands. The archive includes compiled assets. For a source checkout build them first with `npm ci && npm run build`.

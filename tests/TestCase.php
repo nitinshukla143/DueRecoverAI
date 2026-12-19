@@ -21,7 +21,7 @@ abstract class TestCase extends BaseTestCase
             throw new RuntimeException('Refusing to reset an unapproved test database.');
         }
         Http::preventStrayRequests();
-        config(['mail.default' => 'array', 'billing.admins' => []]);
+        config(['services.inbox.postmark' => false, 'services.inbox.workspace' => null, 'mail.default' => 'array', 'billing.admins' => []]);
 
         return $app;
     }

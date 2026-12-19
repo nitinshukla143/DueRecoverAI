@@ -35,7 +35,19 @@ class ChallengeDemoSeeder extends Seeder
                 }
                 if ($i === 5 || $i === 6) {
                     $dispute = $i === 6;
-                    DB::table('workspace_recovery')->insert(['invoice_id' => $invoice, 'kind' => 'reply', 'state' => 'confirmed', 'balance' => $total, 'disputed' => $dispute, 'amount' => $dispute ? null : $total, 'promised_on' => $dispute ? null : today()->addDays(3)->toDateString(), 'body' => $dispute ? 'Please review the duplicate design charge.' : 'We will pay the balance in three days.', 'received_on' => today()->toDateString(), 'source' => 'Demo', 'created_at' => now(), 'updated_at' => now()]);
+                    $entry = DB::table('workspace_recovery')->insertGetId(['invoice_id' => $invoice, 'kind' => 'reply', 'state' => 'confirmed', 'balance' => $total, 'disputed' => $dispute, 'amount' => $dispute ? null : $total, 'promised_on' => $dispute ? null : today()->addDays(3)->toDateString(), 'body' => $dispute ? 'Please review the duplicate design charge.' : 'We will pay the balance in three days.', 'received_on' => today()->toDateString(), 'source' => 'Demo', 'created_at' => now(), 'updated_at' => now()]);
+                    if ($demo) {
+                        $phone = '+12025550123';
+                        if ($dispute) {
+                            DB::table('workspace_customers')->where('id', $customers[2])->update(['phone' => $phone]);
+                        }
+                        DB::table('workspace_inbox')->insert([
+                            'workspace_id' => $workspace, 'invoice_id' => $invoice, 'recovery_id' => $entry, 'event_key' => hash('sha256', 'demo-'.$invoice),
+                            'channel' => $dispute ? 'whatsapp' : 'email', 'sender' => $dispute ? $phone : 'accounts1@example.test',
+                            'subject' => $dispute ? null : 'Re: Invoice DR-106', 'body' => $dispute ? 'Please review the duplicate design charge.' : 'We will pay the balance in three days.',
+                            'category' => $dispute ? 'dispute' : 'promise', 'source' => 'Demo', 'match_reason' => 'Invoice number', 'received_at' => now(), 'created_at' => now(), 'updated_at' => now(),
+                        ]);
+                    }
                 }
             }
         });

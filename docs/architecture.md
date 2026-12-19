@@ -64,11 +64,15 @@ Each owner can issue one expiring, revocable capability per invoice. The guest c
 
 GET /intelligence uses the authenticated Ledger and a transactional snapshot shared with ReceivablesReport. CollectionIntelligence combines payment history with recovery, delivery and checkout states in bulk. Ranking and arithmetic stay local. POST /intelligence/{invoice}/strategy checks ownership, eligibility and freshness, reserves plan usage and sends only constrained signals to RecoveryAssistant. Session data carries a short-lived suggestion through a redirect. No schema changes or additional workers are required. See [decision rules](intelligence.md).
 
+## Phase 12 inbound communication
+
+InboxWebhookController authenticates provider callbacks outside the session routes. Inbox serializes receipt per workspace and saves a unique event hash, optional invoice and pending recovery link in one transaction. DeliveryTracking updates the outgoing record separately from dispatch status. Contact blocks apply to scheduling, worker checks and email recommendations. The authenticated InboxController scopes manual entry, linking, review and optional AI calls through Ledger. See [setup and limitations](inbox.md).
+
 ## Next milestones and acceptance checks
 
 1. Add membership policies before supporting shared businesses.
 2. Design auditable corrections for receipts and snapshots for issued documents.
-3. Add provider callbacks for delivery receipts and bounces, and inbound opt-out handling.
+3. Add verified re-consent history and independent provider bindings per workspace.
 4. Test provider sandboxes, renewals and webhook failures before deployment. Record pilot results only with permission.
 
 ## Operations

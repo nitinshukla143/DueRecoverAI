@@ -94,6 +94,10 @@ class CollectionIntelligence
                 $signals[$order->invoice_id]['checkout'] = true;
             }
         }
+        $blocks = DB::table('workspace_contact_blocks')->where('workspace_id', $ledger->workspace->id)->where('channel', 'email')->select('recipient');
+        foreach ($ledger->invoices()->where('currency', $currency)->whereIn('customer_id', $ledger->customers()->whereIn('email', $blocks)->select('id'))->pluck('id') as $invoice) {
+            $signals[$invoice]['email_blocked'] = true;
+        }
         $cutoff = now()->subHours(48)->toDateTimeString();
         $messages = DB::table('workspace_communications as c')->join('workspace_recovery as r', 'r.id', '=', 'c.recovery_id')
             ->whereIn('r.invoice_id', $ids)->whereIn('c.status', ['accepted', 'unknown', 'sending', 'scheduled'])
@@ -125,6 +129,7 @@ class CollectionIntelligence
             $dispute => ['review', 20, 'Open dispute', 'Investigate the disputed charge before contacting the customer.', 'recovery.invoice'],
             isset($signal['payment_review']) => ['review', 21, 'Check provider', 'Match the provider payment against receipts before requesting money.', 'invoices.show'],
             $pending => ['review', 22, 'Pending review', 'Review the existing reply or draft before starting another follow-up.', 'recovery.invoice'],
+            isset($signal['email_blocked']) => ['review', 23, 'Email opted out', 'Do not email this address. Check communication preferences before any follow-up.', 'invoices.show'],
             isset($signal['unknown']) => ['review', 23, 'Delivery uncertain', 'Check the provider for an earlier delivery before retrying.', 'communications'],
             $promise && ! $promised => ['review', 24, 'Promise covered', 'Verify receipt dates and close the covered promise.', 'recovery.invoice'],
             $promise && $promise->promised_on >= $today => ['wait', 30, 'Active promise', 'Hold reminders through the promised date. Check receipts on '.CarbonImmutable::parse($promise->promised_on, 'UTC')->addDay()->toDateString().'.', 'recovery.invoice'],
