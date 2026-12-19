@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AccountingController;
 use App\Http\Controllers\AnalyticsController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BillingController;
@@ -39,6 +40,8 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware(['auth', 'auth.session'])->group(function () {
+    Route::get('/accounting', [AccountingController::class, 'index'])->name('accounting');
+    Route::post('/accounting/{provider}', [AccountingController::class, 'sync'])->whereIn('provider', ['quickbooks', 'xero', 'zoho', 'tally'])->middleware('throttle:6,1,accounting')->name('accounting.sync');
     Route::get('/workflows', [WorkflowController::class, 'index'])->name('workflows');
     Route::post('/workflows', [WorkflowController::class, 'store'])->middleware('throttle:30,1,workflow')->name('workflows.store');
     Route::post('/workflows/{workflow}', [WorkflowController::class, 'change'])->whereNumber('workflow')->middleware('throttle:20,1,workflow-action')->name('workflows.change');

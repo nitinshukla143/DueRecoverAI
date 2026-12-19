@@ -10,3 +10,4 @@ Artisan::command('inspire', function () {
 
 Schedule::command('reminders:dispatch')->everyMinute()->withoutOverlapping(5);
 Schedule::command('workflows:run')->everyFifteenMinutes()->withoutOverlapping(30);
+Schedule::command('accounting:sync')->everyThirtyMinutes()->withoutOverlapping(30);

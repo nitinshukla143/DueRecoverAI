@@ -37,3 +37,7 @@ See [the customer portal guide](invoice-payments.md) for separate merchant crede
 ## Workflow operations
 
 Check the 15-minute workflows:run entry after migration. Monitor the scheduler exit status, last run timestamps and database lock duration. Review the [workflow operating guide](workflows.md) before enabling rules.
+
+## Accounting sync
+
+Keep the workspace binding unset until provider grants, storage encryption and the target company are verified. Review the [accounting runbook](accounting.md) for scheduler and exception handling. Back up the application key and source records before rollback. Dropping the integration tables removes token rotation, links and run history while imported invoices and payments remain.

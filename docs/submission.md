@@ -6,6 +6,10 @@ A client promises to pay on Friday. Another questions a charge. A third sends pa
 
 The owner can import invoices, review suggested payment promises and schedule multilingual reminders in the business time zone. A dispute pauses reminders. OpenAI can draft messages and analyze replies when configured. The offline walkthrough uses local templates and manual review.
 
+## Accounting walkthrough
+
+Choose Accounting and upload [the fictional Tally XML](tally-example.xml) with the 30-day term in the disposable demo. Open TL-501 and verify $550 remains due. Repeat the upload to show duplicate prevention. The [cloud connectors](accounting.md) use simulated responses in automated tests.
+
 ## Workflow walkthrough
 
 In a fresh demo, simulate a USD balance overdue by 7 days with **Assign and escalate**. Show how DR-105 qualifies while DR-106 and DR-107 are skipped. Save paused, activate, run once and open the team board to see the new escalation. A repeat run preserves the first deadline. See the [demo guide](workflows.md).

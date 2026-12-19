@@ -76,6 +76,10 @@ TeamController resolves each team from its route and the authenticated account. 
 
 WorkflowController uses the authenticated owner ledger. WorkflowEngine shares the ledger balance query and outstanding promise calculation with reporting. Simulation and live runs use the same planner. Live runs serialize changes on the workspace and lock invoices before reading balances. The case update and matching team events commit together. A unique workflow, invoice and effect key prevents repeated actions. The scheduler applies rules independently every 15 minutes. Dashboard and team alerts read current escalation status. See [workflow semantics](workflows.md).
 
+## Phase 15 accounting
+
+AccountingController scopes the page and imports through the owner's Ledger. SyncAccounting runs the same service on a configured workspace. AccountingClient refreshes tokens and reads fixed provider hosts. TallyImport converts local vouchers to the same invoice and payment structure. AccountingSync locks each source, records page progress and performs separate workspace and invoice transactions. The link table keeps a unique local invoice and source-specific remote key. Receipt posting reuses Ledger. See [accounting controls](accounting.md).
+
 ## Next milestones and acceptance checks
 
 1. Evaluate verified email invitations, external escalation notifications and delegated messaging permissions.

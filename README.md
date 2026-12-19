@@ -2,6 +2,10 @@
 
 A payment follow-up tool for businesses working across currencies and time zones. Schedule reviewed multilingual invoice follow-ups by email or WhatsApp, track promises and disputes, and reconcile verified receipts. Select either scenario to see how a promise differs from a verified receipt. The sample is fictional and changes nothing in the database.
 
+## Phase 15 accounting integrations
+
+Open **Accounting** to import TallyPrime XML or pull invoice and receipt pages from configured QuickBooks Online, Xero and Zoho Books accounts. Run the migration first. Cloud sync needs administrator-provisioned OAuth credentials and the Laravel scheduler. See [accounting setup and reconciliation](docs/accounting.md), [sample vouchers](docs/tally-example.xml) and [Phase 15 evidence](codex-evidence/phase-15.md).
+
 ## Phase 14 collection workflows
 
 Open **Workflows** to simulate custom rules for overdue invoices, partial receipts, missed promises and disputes. Save rules paused, then activate to assign agents and alert team leads. Existing installations need the new migration and Laravel scheduler. See [workflow setup and demo](docs/workflows.md) and [Phase 14 evidence](codex-evidence/phase-14.md).

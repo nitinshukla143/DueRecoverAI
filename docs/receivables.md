@@ -43,3 +43,7 @@ Imports share customer and monthly invoice quotas with manual entry. A row that 
 ## Customer invoice payments
 
 See [the customer portal guide](invoice-payments.md) for separate merchant credentials, signed callbacks, partial receipts and review exceptions. Invoice checkout history locks edits. Keep customer receipts separate from SaaS subscription payments.
+
+## Linked invoices
+
+Use [Accounting](accounting.md) for provider sync or Tally vouchers. Source-linked invoices have protected fields. Manual receipt references cannot begin with acct- or online-. Review existing payments before importing.

@@ -7,7 +7,8 @@
     <a class="btn border" href="{{ route('team.board',[$workspace->id,'invoice'=>$invoice->id]) }}">Team case</a>
     <a class="btn border" href="{{ route('inbox',['invoice'=>$invoice->id]) }}">Conversation</a>
     <a class="btn btn-outline-primary" href="{{ route('recovery.invoice',$invoice->id) }}">Recovery assistant</a>
-    @if(!$invoice->paid && !$hasRecovery && $checkouts->isEmpty())<a href="{{ route('invoices.edit',$invoice->id) }}">Edit</a>@endif
+    @if($linked)<a href="{{ route('accounting') }}">Accounting linked</a>@endif
+    @if(!$linked && !$invoice->paid && !$hasRecovery && $checkouts->isEmpty())<a href="{{ route('invoices.edit',$invoice->id) }}">Edit</a>@endif
     <a class="btn btn-primary" href="{{ route('invoices.pdf',$invoice->id) }}">Download PDF ↓</a>
 </div>
 <section class="panel p-4 mb-4 text-break">

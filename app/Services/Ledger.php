@@ -103,10 +103,15 @@ class Ledger
 
     public function invoiceFields(array $input, string $currency): array
     {
+        return self::invoiceValues($input, $currency, $this->today);
+    }
+
+    public static function invoiceValues(array $input, string $currency, string $today): array
+    {
         $values = Validator::make($input, [
             'number' => ['required', 'string', 'max:50', 'regex:/^[a-zA-Z0-9_-]+$/D'],
             'description' => ['required', 'string', 'max:255'],
-            'issued_on' => ['required', 'date_format:Y-m-d', 'before_or_equal:'.$this->today],
+            'issued_on' => ['required', 'date_format:Y-m-d', 'before_or_equal:'.$today],
             'due_on' => ['required', 'date_format:Y-m-d', 'after_or_equal:issued_on'],
             'amount' => ['required', 'string'],
         ])->validate();
@@ -127,6 +132,9 @@ class Ledger
             }
             $existing = $id === null ? null : $this->invoices()->lockForUpdate()->find($id);
             abort_if($id !== null && ! $existing, 404);
+            if ($existing && DB::table('accounting_links')->where('invoice_id', $id)->exists()) {
+                throw ValidationException::withMessages(['invoice' => 'Manage linked invoices in the accounting system.']);
+            }
             if ($existing && DB::table('workspace_payments')->where('invoice_id', $id)->exists()) {
                 throw ValidationException::withMessages(['invoice' => 'Invoices with receipts are locked.']);
             }
@@ -163,7 +171,7 @@ class Ledger
             $invoice = $this->invoices()->lockForUpdate()->find($id);
             abort_unless($invoice, 404);
             $values = Validator::make($input, [
-                'reference' => ['required', 'string', 'max:80', 'not_regex:/^online-/i', Rule::unique('workspace_payments')->where('invoice_id', $id)],
+                'reference' => ['required', 'string', 'max:80', 'not_regex:/^(online|acct)-/i', Rule::unique('workspace_payments')->where('invoice_id', $id)],
                 'paid_on' => ['required', 'date_format:Y-m-d', 'after_or_equal:'.$invoice->issued_on, 'before_or_equal:'.$this->today],
                 'amount' => ['required', 'string'],
             ])->validate();

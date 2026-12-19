@@ -16,7 +16,7 @@
                     <strong class="d-block text-break">{{ $workspace->name }}</strong>
                     <hr>
                     <nav class="nav nav-pills flex-column gap-1">
-                        @foreach(['dashboard'=>'Overview','intelligence'=>'Collection priorities','analytics'=>'Analytics','customers'=>'Customers','invoices'=>'Invoices','recovery'=>'Recovery','inbox'=>'Inbox','team'=>'Team','workflows'=>'Workflows','communications'=>'Communications','imports'=>'Import invoices','billing'=>'Billing'] as $key=>$text)
+                        @foreach(['dashboard'=>'Overview','intelligence'=>'Collection priorities','analytics'=>'Analytics','customers'=>'Customers','invoices'=>'Invoices','recovery'=>'Recovery','inbox'=>'Inbox','team'=>'Team','workflows'=>'Workflows','communications'=>'Communications','accounting'=>'Accounting','imports'=>'Import invoices','billing'=>'Billing'] as $key=>$text)
                             <a @if(request()->routeIs($key,$key.'.*')) aria-current="page" @endif class="nav-link {{ request()->routeIs($key,$key.'.*') ? 'active' : '' }}" href="{{ route($key) }}">{{ $text }}</a>
                         @endforeach
                         @can('super-admin')<a class="nav-link" href="{{ route('admin') }}">Super admin</a>@endcan

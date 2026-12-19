@@ -107,6 +107,7 @@ class LedgerController extends Controller
     public function show(Ledger $ledger, int $invoice): View
     {
         return $this->page($ledger, 'invoice', $this->details($ledger, $invoice) + [
+            'linked' => DB::table('accounting_links')->where('invoice_id', $invoice)->exists(),
             'hasRecovery' => DB::table('workspace_recovery')->where('invoice_id', $invoice)->exists(),
             'expires' => DB::table('invoice_portals')->where('invoice_id', $invoice)->where('expires_at', '>', now())->value('expires_at'),
             'checkouts' => DB::table('invoice_checkouts')->where('invoice_id', $invoice)->latest('id')->get(),
