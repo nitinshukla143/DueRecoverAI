@@ -1,16 +1,16 @@
 # Codex evidence pack
 
-[Challenge brief](https://www.geeksforgeeks.org/build-with-codex-access-code) · [Day one](day-01.md) · [Phase 2](phase-02.md) · [Phase 3](phase-03.md) · [Phase 4](phase-04.md) · [Phase 5](phase-05.md) · [Phase 6](phase-06.md) · [Phase 7](phase-07.md) · [Phase 8](phase-08.md) · [Phase 9](phase-09.md) · [Phase 10](phase-10.md) · [Design decisions](../docs/architecture.md)
+[Challenge brief](https://www.geeksforgeeks.org/build-with-codex-access-code) · [Day one](day-01.md) · [Phase 2](phase-02.md) · [Phase 3](phase-03.md) · [Phase 4](phase-04.md) · [Phase 5](phase-05.md) · [Phase 6](phase-06.md) · [Phase 7](phase-07.md) · [Phase 8](phase-08.md) · [Phase 9](phase-09.md) · [Phase 10](phase-10.md) · [Phase 11](phase-11.md) · [Design decisions](../docs/architecture.md)
 
 Use the workshop labels when confirmed. The intermediate labels here are a working index. The deadline depends on the participant’s workshop date.
 
 | Stage | Evidence so far |
 | --- | --- |
 | Understand | Problem and proposed interview questions in the design document |
-| Plan | Phase 1–10 boundaries and acceptance checks |
+| Plan | Phase 1–11 boundaries and acceptance checks |
 | Design | Workspace isolation, integer money, imports, receipt locking, human review, forecasts and subscription checks |
-| Build | a16e21f, 6054549, 05ded55, d51c81d, 936a588, cc8e95f, defe958, de898c8, 2d070e8, 2ec796d and 4031fc3 |
-| Test | PHPUnit, MySQL schema and receipt checks, simulated API responses, desktop and mobile Chrome flows, PDF and Excel reconciliation, billing signatures, quotas and invoice reconciliation |
+| Build | a16e21f, 6054549, 05ded55, d51c81d, 936a588, cc8e95f, defe958, de898c8, 2d070e8, 2ec796d, 4031fc3 and 483529d |
+| Test | PHPUnit, MySQL schema and receipt checks, simulated API responses, desktop and mobile Chrome flows, PDF and Excel reconciliation, billing signatures, quotas, invoice reconciliation, priority decisions and AI selection safeguards |
 | Review | Dependency fixes, owner isolation, PDF inspection, duplicate receipts, atomic imports, stale drafts and dispute holds |
 | Ship | Local ZIP and captioned walkthrough tested. Owner deferred publication |
 | Automate | Minute scheduler, unique queue jobs, simulation, cancellation and signed invoice callbacks tested. CI configured, hosted run pending |
