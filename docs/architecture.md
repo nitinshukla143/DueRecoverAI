@@ -88,6 +88,10 @@ NegotiationController scopes owner actions through Ledger. InvoicePortalControll
 
 Ledger resolves the owner workspace and locale. Regional calculates integer invoice taxes and decimal conversion estimates separately. Only gross invoice totals enter receivables. Workspace rates are keyed by base, source and effective date. Consent events store a keyed destination digest alongside the evidence reference. Delivery still checks destination blocks and channel permission. The portal resolves the contact from the invoice token. See [regional controls](regional.md).
 
+## Phase 19 · Financial copilot
+
+The owner-scoped Ledger supplies invoice currencies. FinancialCopilot builds a transaction-scoped portfolio view using ReceivablesReport and CollectionIntelligence. Local name lookups use scoped balances. The AI classifier can return only a supported intent or unsupported. Executive commentary uses a separate aggregate-only request. RecoveryAssistant validates the structured responses. The copilot has no ledger mutation or messaging endpoint. External requests consume quota. See [operating details](copilot.md).
+
 ## Phase 18 · Voice call lifecycle
 
 The owner schedules a voice call with a contact, invoice, balance and timezone snapshot. The minute scheduler dispatches unique jobs. Workers claim a scheduled row once under lock, then release the transaction before provider I/O. Signed callbacks bind the account, call and step. Keypad consent unlocks a single speech response. Escalations stay visible until an owner acts. The owner can move a live transcript into pending Recovery review or close it. Practice data never enters Recovery. See [voice operations](voice.md).

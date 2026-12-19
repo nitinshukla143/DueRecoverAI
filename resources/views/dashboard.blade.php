@@ -14,9 +14,15 @@
     <div class="d-flex flex-wrap gap-2 mb-4">
         <a class="btn btn-primary" href="{{ route('invoices.create') }}">+ {{ __('New invoice') }}</a>
         <a class="btn border" href="{{ route('customers') }}">{{ __('Add customer') }}</a>
+        <a class="btn btn-outline-primary" href="{{ route('copilot') }}">{{ __('Financial copilot') }}</a>
         <a class="btn btn-outline-primary" href="{{ route('intelligence') }}">{{ __('Collection priorities') }}</a>
         <a class="btn border" href="{{ route('analytics') }}">{{ __('View analytics') }} →</a>
     </div>
+    @foreach($stats as $risk)
+        @if($risk->middle || $risk->oldest)
+            <a class="alert alert-warning d-block" href="{{ route('copilot',['currency'=>$risk->currency]) }}">{{ $risk->currency }} {{ App\Services\Regional::money($risk->middle+$risk->oldest,$risk->currency) }} · {{ __('Over 30 days overdue') }} →</a>
+        @endif
+    @endforeach
     @if($voiceReviews)
         <a class="alert alert-warning d-block" href="{{ route('voice',['review'=>1]) }}">{{ $voiceReviews }} · Voice calls awaiting human review →</a>
     @endif

@@ -2,6 +2,10 @@
 
 A payment follow-up tool for businesses working across currencies and time zones. Schedule reviewed multilingual invoice follow-ups by email or WhatsApp, track promises and disputes, and reconcile verified receipts. Select either scenario to see how a promise differs from a verified receipt. The sample is fictional and changes nothing in the database.
 
+## Phase 19 · Financial copilot
+
+Open **Financial copilot** to ask read-only receivables questions, check risk alerts, review collection priorities and download an executive PDF. Local mode works without credentials. Optional AI interpretation and executive commentary use the existing privacy and quota controls. See the [copilot guide](docs/copilot.md).
+
 ## Phase 18 · Voice collection agent
 
 Migrate and restart workers. From an invoice, open **Voice agent** to verify voice consent, preview four languages and schedule a practice call. **Practice now** accepts a fictional typed reply without placing a call. Review suggested commitments in the voice queue. Live Twilio calls and owner-authorized OpenAI analysis require separate configuration. See the [voice guide](docs/voice.md).

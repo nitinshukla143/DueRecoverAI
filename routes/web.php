@@ -5,6 +5,7 @@ use App\Http\Controllers\AnalyticsController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BillingController;
 use App\Http\Controllers\CommunicationController;
+use App\Http\Controllers\CopilotController;
 use App\Http\Controllers\InboxController;
 use App\Http\Controllers\IntelligenceController;
 use App\Http\Controllers\InvoicePortalController;
@@ -111,6 +112,8 @@ Route::middleware(['auth', 'auth.session'])->group(function () {
     Route::delete('/communications/{delivery}', [CommunicationController::class, 'cancel'])->whereNumber('delivery')->name('communications.cancel');
     Route::get('/intelligence', [IntelligenceController::class, 'index'])->name('intelligence');
     Route::post('/intelligence/{invoice}/strategy', [IntelligenceController::class, 'strategy'])->whereNumber('invoice')->middleware('throttle:6,1,strategy')->name('intelligence.strategy');
+    Route::get('/copilot', CopilotController::class)->name('copilot');
+    Route::post('/copilot', CopilotController::class)->middleware('throttle:12,1,copilot')->name('copilot.run');
     Route::get('/analytics', AnalyticsController::class)->name('analytics');
     Route::get('/analytics/export/{format}', AnalyticsController::class)->whereIn('format', ['pdf', 'xlsx'])->middleware('throttle:10,1,analytics')->name('analytics.export');
 });

@@ -119,5 +119,7 @@
     "Permanently redact eligible messages?": "حذف النصوص المؤهلة نهائيا؟",
     "Remove read inbox text and closed reply copies. Sender addresses and payment records remain.": "حذف النصوص المقروءة والردود المغلقة مع بقاء العناوين والمدفوعات.",
     "Voice agent": "المساعد الصوتي",
-    "Stop voice calls": "إيقاف المكالمات"
+    "Stop voice calls": "إيقاف المكالمات",
+    "Financial copilot": "المساعد المالي",
+    "Over 30 days overdue": "متأخر أكثر من 30 يومًا"
 }

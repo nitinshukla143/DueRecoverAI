@@ -119,5 +119,7 @@
     "Permanently redact eligible messages?": "該当する本文を完全に消去しますか？",
     "Remove read inbox text and closed reply copies. Sender addresses and payment records remain.": "既読本文と完了した返信のコピーを消去します。送信元と入金記録は残ります。",
     "Voice agent": "音声エージェント",
-    "Stop voice calls": "通話を停止"
+    "Stop voice calls": "通話を停止",
+    "Financial copilot": "財務アシスタント",
+    "Over 30 days overdue": "30日超の延滞"
 }

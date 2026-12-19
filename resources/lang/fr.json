@@ -119,5 +119,7 @@
     "Permanently redact eligible messages?": "Effacer définitivement les textes concernés ?",
     "Remove read inbox text and closed reply copies. Sender addresses and payment records remain.": "Efface les textes lus et les réponses closes. Les adresses et paiements restent.",
     "Voice agent": "Agent vocal",
-    "Stop voice calls": "Arrêter les appels"
+    "Stop voice calls": "Arrêter les appels",
+    "Financial copilot": "Copilote financier",
+    "Over 30 days overdue": "Plus de 30 jours de retard"
 }

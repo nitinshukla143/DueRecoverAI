@@ -6,6 +6,10 @@ A client promises to pay on Friday. Another questions a charge. A third sends pa
 
 The owner can import invoices, review suggested payment promises and schedule multilingual reminders in the business time zone. A dispute pauses reminders. OpenAI can draft messages and analyze replies when configured. The offline walkthrough uses local templates and manual review.
 
+## Financial copilot walkthrough
+
+In the fictional USD workspace, ask “How much is overdue?” and show USD 3,425 overdue out of USD 6,600 outstanding. Contrast the partial receipt on DR-105 with the dispute on DR-107. Ask “How much does Juniper Books owe?” locally and show USD 2,400 outstanding with USD 750 overdue. Download the executive summary. The local demo uses deterministic figures. AI commentary was tested separately with simulated responses. [Desktop](../codex-evidence/copilot-1440.png) · [Mobile](../codex-evidence/copilot-390.png) · [Sample PDF](../codex-evidence/copilot-summary.pdf)
+
 ## Voice walkthrough
 
 Use the [offline practice steps](voice.md) with a fictional number. Preview a Spanish prompt and enter a typed payment commitment. Show the proposed amount and unchanged invoice balance. Demonstrate a callback request using a separate practice reply containing “human”. Label the provider flow as simulated. [Desktop](../codex-evidence/voice-1440.png) · [Mobile](../codex-evidence/voice-390.png)

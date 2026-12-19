@@ -119,5 +119,7 @@
     "Permanently redact eligible messages?": "पात्र संदेशों का पाठ स्थायी रूप से हटाएँ?",
     "Remove read inbox text and closed reply copies. Sender addresses and payment records remain.": "पढ़े गए पाठ और बंद उत्तर हटाएँ। पते और भुगतान रहेंगे।",
     "Voice agent": "वॉइस एजेंट",
-    "Stop voice calls": "कॉल बंद करें"
+    "Stop voice calls": "कॉल बंद करें",
+    "Financial copilot": "वित्तीय सहायक",
+    "Over 30 days overdue": "30 दिनों से अधिक बकाया"
 }

@@ -34,3 +34,5 @@ The server recomputes eligibility before reserving quota. It compares the curren
 ## Rehearse with fictional records
 
 Start a fresh disposable demo. An already running demo keeps its original data until restarted. In USD, DR-105 has USD 750 left and needs follow-up. DR-107 has an open dispute. DR-106 contributes a USD 1,275 promise. DR-108 has a two-day median delay across three settled invoices and contributes a USD 1,525 estimate on the last day of the seven-day window. DR-109 has too little history for an estimate. The demo disables external AI.
+
+The copilot summarizes these priorities and adds a review hold for otherwise eligible invoices with live voice activity awaiting completion or review. See [Financial copilot](copilot.md).
