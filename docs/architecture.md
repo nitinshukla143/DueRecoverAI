@@ -68,9 +68,13 @@ GET /intelligence uses the authenticated Ledger and a transactional snapshot sha
 
 InboxWebhookController authenticates provider callbacks outside the session routes. Inbox serializes receipt per workspace and saves a unique event hash, optional invoice and pending recovery link in one transaction. DeliveryTracking updates the outgoing record separately from dispatch status. Contact blocks apply to scheduling, worker checks and email recommendations. The authenticated InboxController scopes manual entry, linking, review and optional AI calls through Ledger. See [setup and limitations](inbox.md).
 
+## Phase 13 team collaboration
+
+TeamController resolves each team from its route and the authenticated account. The owner comes from workspaces. Accepted team_members grant board access only. Agent queries constrain cases to the current assignee. Writes lock the workspace, check the current role, scope invoice access and record the event in the same transaction. Team cases store stage, deadline and assignee. Internal notes live in team_events, separate from outbound recovery and portal views. Ledger preserves the original customer once team history exists. See [team operations](team.md).
+
 ## Next milestones and acceptance checks
 
-1. Add membership policies before supporting shared businesses.
+1. Evaluate verified email invitations, escalation notifications and delegated messaging permissions.
 2. Design auditable corrections for receipts and snapshots for issued documents.
 3. Add verified re-consent history and independent provider bindings per workspace.
 4. Test provider sandboxes, renewals and webhook failures before deployment. Record pilot results only with permission.

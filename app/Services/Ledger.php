@@ -140,6 +140,9 @@ class Ledger
             $values['customer_id'] = $links['customer_id'];
             if ($existing) {
                 DB::table('invoice_portals')->where('invoice_id', $id)->delete();
+                if ($existing->customer_id != $links['customer_id'] && DB::table('team_events')->where('invoice_id', $id)->exists()) {
+                    throw ValidationException::withMessages(['customer_id' => 'Keep the original customer on invoices with team history.']);
+                }
                 $this->invoices()->where('id', $id)->update($values);
 
                 return $id;

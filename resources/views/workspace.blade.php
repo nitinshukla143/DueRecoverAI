@@ -5,6 +5,7 @@
     <p class="eyebrow">{{ $workspace ? 'WORKSPACE' : 'STEP 2 OF 2 · BUSINESS' }}</p>
     <h1>{{ $workspace ? 'Business settings' : 'Set up your business' }}</h1>
     <p class="text-body-secondary">Choose the defaults for your workspace. You can change them later.</p>
+    @unless($workspace)<a class="btn border mb-3" href="{{ route('team') }}">Join or open a team</a>@endunless
     <form method="post" action="{{ $workspace ? route('workspaces.update', $workspace->id) : route('workspaces.store') }}" class="row g-3">
         @csrf
         @if($workspace) @method('PUT') @endif

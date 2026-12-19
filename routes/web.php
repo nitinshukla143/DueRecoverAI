@@ -10,6 +10,7 @@ use App\Http\Controllers\InvoicePortalController;
 use App\Http\Controllers\LedgerController;
 use App\Http\Controllers\RecoveryController;
 use App\Http\Controllers\SuperAdminController;
+use App\Http\Controllers\TeamController;
 use App\Http\Controllers\WorkspaceController;
 use Illuminate\Support\Facades\Route;
 
@@ -37,6 +38,13 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware(['auth', 'auth.session'])->group(function () {
+    Route::get('/team', [TeamController::class, 'index'])->name('team');
+    Route::post('/team/join', [TeamController::class, 'join'])->middleware('throttle:8,1,team-join')->name('team.join');
+    Route::prefix('team/{workspace}')->where(['workspace' => '[0-9]+'])->group(function (): void {
+        Route::get('/', [TeamController::class, 'board'])->name('team.board');
+        Route::post('/members', [TeamController::class, 'member'])->middleware('throttle:30,1,team-admin')->name('team.member');
+        Route::post('/cases/{invoice}', [TeamController::class, 'change'])->whereNumber('invoice')->name('team.change');
+    });
     Route::get('/admin', SuperAdminController::class)->middleware('can:super-admin')->name('admin');
     Route::get('/billing', [BillingController::class, 'index'])->name('billing');
     Route::post('/billing/checkout', [BillingController::class, 'checkout'])->middleware('throttle:5,1,billing')->name('billing.checkout');

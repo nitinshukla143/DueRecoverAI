@@ -4,6 +4,7 @@
 @php($money = fn($value) => $invoice->currency.' '.App\Services\Ledger::format($value,$invoice->currency))
 <div class="d-flex align-items-center flex-wrap gap-3 mb-4">
     <h1 class="me-auto text-break">{{ $invoice->number }}</h1>
+    <a class="btn border" href="{{ route('team.board',[$workspace->id,'invoice'=>$invoice->id]) }}">Team case</a>
     <a class="btn border" href="{{ route('inbox',['invoice'=>$invoice->id]) }}">Conversation</a>
     <a class="btn btn-outline-primary" href="{{ route('recovery.invoice',$invoice->id) }}">Recovery assistant</a>
     @if(!$invoice->paid && !$hasRecovery && $checkouts->isEmpty())<a href="{{ route('invoices.edit',$invoice->id) }}">Edit</a>@endif
@@ -47,7 +48,8 @@
             </label>
             <div class="d-flex gap-2 mb-3">
                 <button type="button" class="btn btn-primary" id="copy-portal">Copy link</button>
-                <a class="btn border" href="{{ session('portal_link_'.$invoice->id) }}" target="_blank" rel="noreferrer">Preview invoice ↗</a>
+                <a class="btn border" href="{{ route('team.board',[$workspace->id,'invoice'=>$invoice->id]) }}">Team case</a>
+    <a class="btn border" href="{{ session('portal_link_'.$invoice->id) }}" target="_blank" rel="noreferrer">Preview invoice ↗</a>
             </div>
         @endif
     @endif

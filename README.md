@@ -2,6 +2,10 @@
 
 A payment follow-up tool for businesses working across currencies and time zones. Schedule reviewed multilingual invoice follow-ups by email or WhatsApp, track promises and disputes, and reconcile verified receipts. Select either scenario to see how a promise differs from a verified receipt. The sample is fictional and changes nothing in the database.
 
+## Phase 13 team collections
+
+Migrate the database and open **Team**. Invite managers or agents with private codes, assign invoices, review workload and track escalations with internal notes. See [team permissions and walkthrough](docs/team.md) and [Phase 13 evidence](codex-evidence/phase-13.md).
+
 ## Phase 12 unified inbox
 
 Open **Inbox** to review WhatsApp and email replies, verify matches, classify replies and record opt-outs. Invoice conversations include outbound delivery updates. Existing installations need the new migration. Manual entry and local labels work offline. See [setup and walkthrough](docs/inbox.md) and [Phase 12 evidence](codex-evidence/phase-12.md).

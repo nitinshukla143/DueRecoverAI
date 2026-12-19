@@ -6,6 +6,10 @@ A client promises to pay on Friday. Another questions a charge. A third sends pa
 
 The owner can import invoices, review suggested payment promises and schedule multilingual reminders in the business time zone. A dispute pauses reminders. OpenAI can draft messages and analyze replies when configured. The offline walkthrough uses local templates and manual review.
 
+## Team walkthrough
+
+Open Team and choose Harbor Design Studio in a fresh demo. Compare the agent workload and unassigned invoices. Open DR-107, read the private note, start review and record a reason for resolving the escalation. Show the team audit entry. The disputed invoice remains open. See [role boundaries](team.md).
+
 ## Inbox walkthrough
 
 In a fresh demo, open Inbox and compare the WhatsApp dispute and email promise. Record an email from accounts0@example.test with subject DR-105 and text “We paid this morning.” Follow the conversation to the invoice and show the unchanged balance. Filter by WhatsApp to isolate the dispute. The [provider guide](inbox.md) distinguishes the offline flow from external services.

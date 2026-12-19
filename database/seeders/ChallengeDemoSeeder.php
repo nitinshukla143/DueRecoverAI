@@ -20,6 +20,10 @@ class ChallengeDemoSeeder extends Seeder
             $user = User::create(['name' => 'Mira Patel', 'email' => 'mira@example.test', 'password' => $demo ? getenv('DEMO_PASSWORD') : Str::random(32)]);
             $timestamps = ['created_at' => now()->subMonths(6), 'updated_at' => now()];
             $workspace = DB::table('workspaces')->insertGetId(['owner_id' => $user->id, 'name' => 'Harbor Design Studio', 'currency' => 'USD', 'timezone' => 'UTC', 'locale' => 'en'] + $timestamps);
+            if ($demo) {
+                $agent = User::create(['name' => 'Alex Lee', 'email' => 'alex@example.test', 'password' => Str::random(32)]);
+                DB::table('team_members')->insert(['workspace_id' => $workspace, 'user_id' => $agent->id, 'email' => $agent->email, 'role' => 'agent']);
+            }
             $customers = [];
             foreach (['Juniper Books', 'North Pier', 'Blue Peak', 'Cedar Labs'] as $i => $name) {
                 $customers[] = DB::table('workspace_customers')->insertGetId(['workspace_id' => $workspace, 'name' => $name, 'email' => "accounts$i@example.test"] + $timestamps);
@@ -30,6 +34,13 @@ class ChallengeDemoSeeder extends Seeder
                 $issued = $due->copy()->subDays(21);
                 $total = 65000 + $i * 12500;
                 $invoice = DB::table('workspace_invoices')->insertGetId(['workspace_id' => $workspace, 'customer_id' => $customers[$customer], 'number' => 'DR-'.(101 + $i), 'description' => 'Design services', 'issued_on' => $issued->toDateString(), 'due_on' => $due->toDateString(), 'currency' => 'USD', 'total' => $total, 'created_at' => $issued, 'updated_at' => now()]);
+                if ($demo && in_array($i, [4, 5, 6], true)) {
+                    DB::table('team_cases')->insert(['invoice_id' => $invoice, 'agent_id' => $agent->id, 'stage' => $i === 6 ? 'escalated' : 'open', 'review_by' => $i === 6 ? now()->addHours(18) : null]);
+                    DB::table('team_events')->insert(['workspace_id' => $workspace, 'invoice_id' => $invoice, 'actor_id' => $user->id, 'action' => 'Assigned to '.$agent->email, 'created_at' => now()->subDay()]);
+                    if ($i === 6) {
+                        DB::table('team_events')->insert(['workspace_id' => $workspace, 'invoice_id' => $invoice, 'actor_id' => $agent->id, 'action' => 'Escalated', 'note' => 'Please verify the disputed design charge against the contract.', 'created_at' => now()->subHours(6)]);
+                    }
+                }
                 if ($i <= 4) {
                     DB::table('workspace_payments')->insert(['invoice_id' => $invoice, 'amount' => $i === 4 ? 40000 : $total, 'paid_on' => $due->copy()->addDays($i * 2)->toDateString(), 'reference' => 'Receipt-'.($i + 1), 'created_at' => $due, 'updated_at' => now()]);
                 }
