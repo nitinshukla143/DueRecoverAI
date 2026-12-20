@@ -82,9 +82,18 @@ class StatementReconciliation
         $rows = $this->parse($file, $ledger->today);
         $workspace = $ledger->workspace->id;
 
+        if (str_starts_with($account, 'FEED-')) {
+            $this->reject('FEED- aliases are reserved for connected accounts.');
+        }
+
+        return $this->ingest($workspace, $account, $rows);
+    }
+
+    public function ingest(int $workspace, string $account, array $rows): int
+    {
         return DB::transaction(function () use ($workspace, $account, $rows): int {
             Subscriptions::lock($workspace);
-            $existing = $this->entries($workspace)->where('account', $account)->whereIn('transaction_id', array_keys($rows))->get();
+            $existing = collect(array_chunk(array_keys($rows), 500))->flatMap(fn (array $ids) => $this->entries($workspace)->where('account', $account)->whereIn('transaction_id', $ids)->get());
             foreach ($existing as $entry) {
                 foreach ($rows[$entry->transaction_id] as $key => $value) {
                     if ((string) $entry->$key !== (string) $value) {

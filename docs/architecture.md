@@ -88,6 +88,10 @@ NegotiationController scopes owner actions through Ledger. InvoicePortalControll
 
 Ledger resolves the owner workspace and locale. Regional calculates integer invoice taxes and decimal conversion estimates separately. Only gross invoice totals enter receivables. Workspace rates are keyed by base, source and effective date. Consent events store a keyed destination digest alongside the evidence reference. Delivery still checks destination blocks and channel permission. The portal resolves the contact from the invoice token. See [regional controls](regional.md).
 
+## Phase 25 · Open Banking
+
+The TrueLayer connector stores encrypted account credentials, one account fingerprint per workspace and mode, and an owner-supplied opening balance. Unique jobs and a shared feed lock serialize refreshes. Updates verify the credential generation before committing. Callbacks carry no trusted financial data. Provider lookups return posted entries for atomic ingestion, matching and balance comparison. [Feed operations](bank-feeds.md) cover consent, polling, stale snapshots and disconnects.
+
 ## Phase 24 · Bank settlements
 
 The invoice and bank importers share the bounded spreadsheet reader. Statement imports validate first and lock the workspace for atomic writes. Unique workspace, account and transaction IDs prevent duplicate entries. Unique source type and ID pairs prevent duplicate allocation. Reconciliation compares integer minor units and reserves links on exceptions. [Operational rules](bank-reconciliation.md) cover timing, group matching, fees and report scope.

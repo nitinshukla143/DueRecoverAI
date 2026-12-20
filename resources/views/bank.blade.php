@@ -6,6 +6,7 @@
 @endphp
 <div class="d-flex flex-wrap gap-2 align-items-center mb-4">
     <div class="me-auto"><p class="eyebrow mb-2">Finance · {{ $workspace->name }}</p><h1>Bank reconciliation</h1></div>
+    <a href="{{ route('feeds') }}" class="btn border">Bank connections</a>
     <a href="{{ route('bank.report',$filters) }}" class="btn border">Export CSV</a>
     <form method="post" action="{{ route('bank.match') }}">@csrf<button class="btn btn-primary">Run matching</button></form>
 </div>

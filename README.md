@@ -2,6 +2,10 @@
 
 A payment follow-up tool for businesses working across currencies and time zones. Schedule reviewed multilingual invoice follow-ups by email or WhatsApp, track promises and disputes, and reconcile verified receipts. Select either scenario to see how a promise differs from a verified receipt. The sample is fictional and changes nothing in the database.
 
+## Phase 25 · Bank connections
+
+Run `php artisan migrate --no-interaction`. Open `/bank/feeds` to configure read-only TrueLayer connections or simulate a deposit in the isolated demo. Due feeds refresh every six hours. Completion callbacks trigger reconciliation and the dashboard compares booked and expected balances. Follow the [provider, scheduler and queue guide](docs/bank-feeds.md) before activation.
+
 ## Phase 24 · Bank reconciliation
 
 Run `php artisan migrate --no-interaction`. Owners can import CSV or XLSX statements at `/bank`, match receipts and debits, review grouped settlements and export filtered bank and unlinked ledger reports. Matching runs on import, on demand and hourly through Laravel's scheduler. See the [operating guide](docs/bank-reconciliation.md) and [fictional sample](docs/bank-demo.csv).

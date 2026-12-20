@@ -1,6 +1,6 @@
 # Phase 24 · Bank reconciliation
 
-Run `php artisan migrate --no-interaction`. Open **Bank reconciliation** at `/bank` as the workspace owner. Run the Laravel scheduler every minute. The hourly `php artisan bank:reconcile --no-interaction` runs at minute 20. Import and **Run matching** also check existing entries. There are no new dependencies, credentials or bank connections.
+Run `php artisan migrate --no-interaction`. Open **Bank reconciliation** at `/bank` as the workspace owner. Run the Laravel scheduler every minute. The hourly `php artisan bank:reconcile --no-interaction` runs at minute 20. Import and **Run matching** also check existing entries. File imports need no provider credentials. See [Bank connections](bank-feeds.md) for optional automated feeds.
 
 ## Prepare a statement
 
@@ -31,6 +31,6 @@ Automatic matching needs one pending row and one unique, unused source with iden
 
 Filter by account, posting dates and status. Each currency shows deposits, debits, included fees, net movement, matched net and unresolved count. Fees are already in net movement. **Export CSV** uses the applied filters. **All unlinked ledger records** exports the whole workspace's unused receipts, successful refunds, lost disputes and paid reseller payouts, independent of filters. The reports contain financial data. Keep them private.
 
-This workflow checks imported transactions against existing records. It does not pull live feeds, validate opening or closing balances, split one receipt over multiple deposits or post accounting adjustments. Unrelated bank expenses remain unresolved. Matching reads workspace history into memory. Profile larger ledgers before deployment. Back up before migrating. Rollback blocks removal of populated statement tables.
+File imports check transactions against existing records. Connected accounts support separate booked balance checks. Neither workflow splits one receipt over multiple deposits or posts accounting adjustments. Unrelated bank expenses remain unresolved. Matching reads workspace history into memory. Profile larger ledgers before deployment. Back up before migrating. Rollback blocks removal of populated statement tables.
 
 For a fictional walkthrough use [the sample statement](bank-demo.csv) with the December 2026 demo. For a newly seeded demo on another date, adjust posting dates to follow the seeded receipts and stay on or before today.

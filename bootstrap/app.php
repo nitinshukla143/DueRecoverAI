@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AgencyController;
+use App\Http\Controllers\BankFeedController;
 use App\Http\Controllers\BillingWebhookController;
 use App\Http\Controllers\InboxWebhookController;
 use App\Http\Controllers\InvoiceWebhookController;
@@ -20,6 +21,7 @@ return Application::configure(basePath: dirname(__DIR__))
         web: __DIR__.'/../routes/web.php',
         commands: __DIR__.'/../routes/console.php',
         then: function (): void {
+            Route::post('/webhooks/bank/truelayer', [BankFeedController::class, 'webhook'])->middleware('throttle:120,1,bank')->name('feeds.webhook');
             Route::post('/webhooks/agency/{provider}', [RecurringPaymentController::class, 'webhook'])->whereIn('provider', ['stripe', 'razorpayx'])->name('agency.webhook');
             Route::get('/client/{token}', [AgencyController::class, 'client'])->where('token', '[a-f0-9]{64}')->middleware('throttle:60,1,client')->name('client.show');
             Route::post('/webhooks/voice/{call}/{step}', [VoiceController::class, 'callback'])->whereNumber('call')->whereIn('step', ['answer', 'choice', 'speech', 'status'])->name('voice.callback');

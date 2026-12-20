@@ -1,6 +1,12 @@
 <?php
 
 return [
+    'truelayer' => [
+        'id' => env('TRUELAYER_CLIENT_ID'),
+        'secret' => env('TRUELAYER_CLIENT_SECRET'),
+        'live' => env('TRUELAYER_LIVE', false),
+        'providers' => env('TRUELAYER_PROVIDERS', 'uk-ob-all'),
+    ],
     'inbox' => [
         'workspace' => env('INBOX_WORKSPACE_ID'),
         'app_secret' => env('WHATSAPP_APP_SECRET'),

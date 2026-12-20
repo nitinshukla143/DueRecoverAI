@@ -1,8 +1,11 @@
 <?php
 
 use App\Jobs\PlaceVoiceCall;
+use App\Jobs\SyncBankFeed;
 use App\Services\PaymentReview;
 use App\Services\StatementReconciliation;
+use App\Services\TrueLayer;
+use Illuminate\Database\Query\Builder;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
@@ -59,3 +62,17 @@ Artisan::command('bank:reconcile', function (StatementReconciliation $bank): int
     return $failed ? 1 : 0;
 })->purpose('Match outstanding bank transactions and flag changed settlements');
 Schedule::command('bank:reconcile')->hourlyAt(20)->withoutOverlapping(90);
+
+Artisan::command('bank:sync', function (TrueLayer $provider): void {
+    if (! $provider->mode()) {
+        return;
+    }
+    $feeds = DB::table('bank_feeds')->where('mode', $provider->mode())->whereNotNull('credentials')
+        ->where(function (Builder $query): void {
+            $query->whereNull('requested_at')->orWhere('requested_at', '<=', now()->subHours(6))->orWhereNotNull('task');
+        });
+    foreach ($feeds->select('id', 'task')->lazyById(100) as $feed) {
+        SyncBankFeed::dispatch($feed->id, $feed->task);
+    }
+})->purpose('Queue due bank feeds and recover missed completion callbacks');
+Schedule::command('bank:sync')->everyFiveMinutes()->withoutOverlapping(10);

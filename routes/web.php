@@ -6,6 +6,7 @@ use App\Http\Controllers\AgencyRevenueController;
 use App\Http\Controllers\AnalyticsController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BankController;
+use App\Http\Controllers\BankFeedController;
 use App\Http\Controllers\BillingController;
 use App\Http\Controllers\CommunicationController;
 use App\Http\Controllers\CopilotController;
@@ -52,6 +53,10 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware(['auth', 'auth.session'])->group(function () {
+    Route::get('/bank/feeds', [BankFeedController::class, 'index'])->name('feeds');
+    Route::post('/bank/feeds/connect', [BankFeedController::class, 'connect'])->middleware('throttle:8,1')->name('feeds.connect');
+    Route::get('/bank/feeds/callback', [BankFeedController::class, 'callback'])->middleware('throttle:12,1')->name('feeds.callback');
+    Route::post('/bank/feeds/{feed}', [BankFeedController::class, 'manage'])->whereNumber('feed')->middleware('throttle:8,1')->name('feeds.manage');
     Route::get('/bank', [BankController::class, 'index'])->name('bank');
     Route::get('/bank/outstanding', [BankController::class, 'outstanding'])->name('bank.outstanding');
     Route::get('/bank/report', [BankController::class, 'export'])->name('bank.report');
