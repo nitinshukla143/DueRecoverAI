@@ -88,6 +88,10 @@ NegotiationController scopes owner actions through Ledger. InvoicePortalControll
 
 Ledger resolves the owner workspace and locale. Regional calculates integer invoice taxes and decimal conversion estimates separately. Only gross invoice totals enter receivables. Workspace rates are keyed by base, source and effective date. Consent events store a keyed destination digest alongside the evidence reference. Delivery still checks destination blocks and channel permission. The portal resolves the contact from the invoice token. See [regional controls](regional.md).
 
+## Phase 27 · Forecasting and expenses
+
+Workspace and currency scope all position, budget and expense records. The expense editor locks the workspace and debit on settlement. A unique bank entry link prevents reuse. Local regression reads daily aggregates of posted bank movements. The plan combines weekly predictions and spending commitments, with a separate month-end budget projection. Alerts are computed on read. The [planning guide](cash-plan.md) specifies the score, thresholds and assumptions.
+
 ## Phase 26 · Additional providers and category learning
 
 Server mappings bind an authorized account to a workspace. Adapters normalize posted credits and debits before atomic statement ingestion. Account fingerprints prevent silent switching. The classifier trains locally from starter examples and workspace corrections. Owner choices override suggestions. Cash flow groups signed bank entries by currency, independently of invoice accounting. See [operating notes](global-banking.md).

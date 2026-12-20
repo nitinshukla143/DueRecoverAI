@@ -6,6 +6,10 @@ A client promises to pay on Friday. Another questions a charge. A third sends pa
 
 The owner can import invoices, review suggested payment promises and schedule multilingual reminders in the business time zone. A dispute pauses reminders. OpenAI can draft messages and analyze replies when configured. The offline walkthrough uses local templates and manual review.
 
+## Cash planning walkthrough
+
+Use the [fictional eight-week statement](cash-plan-demo.csv) and [walkthrough](cash-plan.md) in a fresh demo. Show how rent lowers projected cash below reserve, then compare Payroll spend with the month-end budget estimate. Explain that no funds move and the health score is a planning heuristic. [Phase 27 evidence](../codex-evidence/phase-27.md) includes desktop and mobile views.
+
 ## Cash flow walkthrough
 
 Import the [fictional bank statement](bank-demo.csv) in a fresh demo. Open Cash flow, correct a suggested category and refresh suggestions. Show that the confirmed label remains and that the cash total is unchanged. The 30-day charts require current sample dates. Show the provider cards as setup options. [Phase 26 evidence](../codex-evidence/phase-26.md) uses simulated responses.

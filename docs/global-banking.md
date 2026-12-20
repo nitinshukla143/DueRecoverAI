@@ -25,3 +25,5 @@ With Laravel's minute scheduler running, `php artisan bank:global --no-interacti
 New entries get a local multinomial naive Bayes suggestion using description words, English starter examples and up to 1,000 recent confirmations from that workspace. Unfamiliar or close results fall under Other. No external AI service receives transaction descriptions. Confirm corrections and use **Refresh suggestions** to include older entries or reclassify unconfirmed rows. The settlement CSV includes category and classification source. The suggestions have no measured accuracy guarantee. Review them before use.
 
 The dashboard compares the last 30 calendar days including today with the preceding 30, separately per currency. It includes unmatched entries and transfers. Net movement equals signed deposits plus debits. The bars show category shares of debits. Missing history can distort comparisons. The figures do not measure profit, predict future collections or certify bank balances. Changes to labels never create receipts or alter matches.
+
+Use [Cash planning](cash-plan.md) for forward-looking spending estimates, budgets and reserve alerts.

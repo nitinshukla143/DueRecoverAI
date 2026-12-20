@@ -1,0 +1,17 @@
+transaction_id,reference,currency,amount,posted_on,fee,description
+C0,,USD,2500,2026-12-20,0,Client invoice
+D0,,USD,-1450,2026-12-20,0,Team payroll
+C1,,USD,2420,2026-12-13,0,Client invoice
+D1,,USD,-1450,2026-12-13,0,Team payroll
+C2,,USD,2340,2026-12-06,0,Client invoice
+D2,,USD,-1450,2026-12-06,0,Team payroll
+C3,,USD,2260,2026-11-29,0,Client invoice
+D3,,USD,-1450,2026-11-29,0,Team payroll
+C4,,USD,2180,2026-11-22,0,Client invoice
+D4,,USD,-1450,2026-11-22,0,Team payroll
+C5,,USD,2100,2026-11-15,0,Client invoice
+D5,,USD,-1450,2026-11-15,0,Team payroll
+C6,,USD,2020,2026-11-08,0,Client invoice
+D6,,USD,-1450,2026-11-08,0,Team payroll
+C7,,USD,1940,2026-11-01,0,Client invoice
+D7,,USD,-1450,2026-11-01,0,Team payroll

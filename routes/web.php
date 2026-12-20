@@ -9,6 +9,7 @@ use App\Http\Controllers\BankController;
 use App\Http\Controllers\BankFeedController;
 use App\Http\Controllers\BillingController;
 use App\Http\Controllers\CashFlowController;
+use App\Http\Controllers\CashPlanController;
 use App\Http\Controllers\CommunicationController;
 use App\Http\Controllers\CopilotController;
 use App\Http\Controllers\InboxController;
@@ -58,6 +59,8 @@ Route::middleware(['auth', 'auth.session'])->group(function () {
     Route::post('/bank/feeds/connect', [BankFeedController::class, 'connect'])->middleware('throttle:8,1')->name('feeds.connect');
     Route::get('/bank/feeds/callback', [BankFeedController::class, 'callback'])->middleware('throttle:12,1')->name('feeds.callback');
     Route::post('/bank/feeds/{feed}', [BankFeedController::class, 'manage'])->whereNumber('feed')->middleware('throttle:8,1')->name('feeds.manage');
+    Route::get('/cash-plan', [CashPlanController::class, 'index'])->name('cash.plan');
+    Route::post('/cash-plan', [CashPlanController::class, 'store'])->name('cash.save');
     Route::get('/bank/insights', [CashFlowController::class, 'index'])->name('bank.insights');
     Route::post('/bank/categories', [CashFlowController::class, 'classify'])->middleware('throttle:5,1')->name('bank.classify');
     Route::post('/bank/categories/{entry}', [CashFlowController::class, 'categorize'])->whereNumber('entry')->name('bank.category');

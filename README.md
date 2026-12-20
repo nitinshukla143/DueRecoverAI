@@ -2,6 +2,10 @@
 
 A payment follow-up tool for businesses working across currencies and time zones. Schedule reviewed multilingual invoice follow-ups by email or WhatsApp, track promises and disputes, and reconcile verified receipts. Select either scenario to see how a promise differs from a verified receipt. The sample is fictional and changes nothing in the database.
 
+## Phase 27 · Cash planning
+
+Run `php artisan migrate --no-interaction`. Open `/cash-plan` to plan bills, link posted expenses, set monthly budgets and review five-week forecasts, health scores and in-app alerts per currency. The local model needs four active weeks. See the [planning guide](docs/cash-plan.md) and [fictional statement](docs/cash-plan-demo.csv).
+
 ## Phase 26 · Global bank sources and cash flow
 
 Run `php artisan migrate --no-interaction`. Pre-authorized Plaid and GoCardless accounts support daily imports. India Account Aggregator imports use completed Setu sessions. Open `/bank/insights` for per-currency movement, spending and local AI categorization. Review the [configuration and limits](docs/global-banking.md).

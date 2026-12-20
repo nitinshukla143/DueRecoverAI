@@ -16,8 +16,12 @@
         <a class="btn border" href="{{ route('customers') }}">{{ __('Add customer') }}</a>
         <a class="btn btn-outline-primary" href="{{ route('copilot') }}">{{ __('Financial copilot') }}</a>
         <a class="btn btn-outline-primary" href="{{ route('intelligence') }}">{{ __('Collection priorities') }}</a>
+        <a class="btn border" href="{{ route('cash.plan') }}">Cash plan</a>
         <a class="btn border" href="{{ route('analytics') }}">{{ __('View analytics') }} →</a>
     </div>
+    @if($cashAlerts)
+        <a class="alert alert-warning d-block" href="{{ route('cash.plan') }}">{{ $workspace->currency }} · {{ $cashAlerts[0] }} View cash plan →</a>
+    @endif
     @foreach($stats as $risk)
         @if($risk->middle || $risk->oldest)
             <a class="alert alert-warning d-block" href="{{ route('copilot',['currency'=>$risk->currency]) }}">{{ $risk->currency }} {{ App\Services\Regional::money($risk->middle+$risk->oldest,$risk->currency) }} · {{ __('Over 30 days overdue') }} →</a>

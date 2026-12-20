@@ -6,6 +6,7 @@
 @endphp
 <div class="d-flex flex-wrap align-items-center gap-2 mb-4">
     <div class="me-auto"><p class="eyebrow mb-2">{{ $workspace->name }} · Last 30 days</p><h1>Cash flow</h1></div>
+    <a class="btn border" href="{{ route('cash.plan') }}">Cash plan</a>
     <a href="{{ route('feeds') }}" class="btn border">Bank connections</a>
     <a href="{{ route('bank') }}" class="btn btn-primary">Reconciliation</a>
 </div>

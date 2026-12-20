@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\CashForecast;
 use App\Services\Inbox;
 use App\Services\InvoiceImport;
 use App\Services\Ledger;
@@ -25,7 +26,7 @@ class LedgerController extends Controller
         return view($view, $data + ['workspace' => $ledger->workspace, 'today' => $ledger->today]);
     }
 
-    public function dashboard(Ledger $ledger): View
+    public function dashboard(Ledger $ledger, CashForecast $forecast): View
     {
         $alerts = DB::table('team_cases')->whereIn('invoice_id', $ledger->invoices()->select('id'))->where('stage', 'escalated')->selectRaw('count(*) as waiting, sum(case when review_by < ? then 1 else 0 end) as late', [now()])->first();
 
@@ -35,7 +36,9 @@ class LedgerController extends Controller
         $voiceReviews = DB::table('voice_calls')->where('workspace_id', $ledger->workspace->id)->where('live', true)->whereIn('state', ['review', 'escalated'])->count();
         $rates = Regional::rates($ledger);
 
-        return $this->page($ledger, 'dashboard', $ledger->summary() + compact('voiceReviews', 'alerts', 'latePlans', 'requests', 'rates'));
+        $cashAlerts = request()->boolean('sample') ? [] : $forecast->build($ledger, $ledger->workspace->currency)['alerts'];
+
+        return $this->page($ledger, 'dashboard', $ledger->summary() + compact('cashAlerts', 'voiceReviews', 'alerts', 'latePlans', 'requests', 'rates'));
     }
 
     public function customers(Ledger $ledger, ?int $customer = null): View
