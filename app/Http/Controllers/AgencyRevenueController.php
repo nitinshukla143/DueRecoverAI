@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Services\Agency;
 use App\Services\AgencyRevenue;
 use App\Services\Ledger;
+use App\Services\RecurringPayments;
 use App\Services\ResellerPayout;
 use App\Services\Subscriptions;
 use Brick\Math\BigDecimal;
@@ -81,7 +82,10 @@ class AgencyRevenueController extends Controller
         $query = DB::table('agency_contracts')->where('home_id', $home)->where('id', $contract);
         abort_unless($query->exists(), 404);
         if ($action === 'pause') {
-            $query->update(['enabled' => false, 'updated_at' => now()]);
+            DB::transaction(function () use ($query, $contract): void {
+                $query->update(['enabled' => false, 'updated_at' => now()]);
+                RecurringPayments::stop($contract, 'Agreement paused');
+            }, 3);
 
             return to_route('agency.revenue')->with('status', 'Future billing paused.');
         }

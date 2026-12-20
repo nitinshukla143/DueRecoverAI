@@ -6,6 +6,7 @@ use App\Services\Inbox;
 use App\Services\InvoiceImport;
 use App\Services\Ledger;
 use App\Services\PaymentPlans;
+use App\Services\RecurringPayments;
 use App\Services\Regional;
 use App\Services\Subscriptions;
 use App\Services\VoiceAgent;
@@ -78,7 +79,11 @@ class LedgerController extends Controller
                 VoiceAgent::withdraw($old, 'Phone changed', auth()->id());
             }
             if ($old && ($old->email !== $data['email'] || $old->name !== $data['name'])) {
-                DB::table('agency_contracts')->where('home_id', $scope)->where('customer_id', $customer)->update(['enabled' => false, 'issue' => 'Customer details changed. Confirm billing terms again.', 'updated_at' => now()]);
+                $agreements = DB::table('agency_contracts')->where('home_id', $scope)->where('customer_id', $customer);
+                foreach ((clone $agreements)->lockForUpdate()->pluck('id') as $contractId) {
+                    RecurringPayments::stop($contractId, 'Billing terms changed');
+                }
+                $agreements->update(['enabled' => false, 'issue' => 'Customer details changed. Confirm billing terms again.', 'updated_at' => now()]);
                 DB::table('client_portals')->where('workspace_id', $scope)->where('customer_id', $customer)->delete();
             }
             if ($old && $old->email !== $data['email']) {

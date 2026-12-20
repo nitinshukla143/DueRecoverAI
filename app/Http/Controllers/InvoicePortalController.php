@@ -6,6 +6,7 @@ use App\Services\Inbox;
 use App\Services\InvoiceCheckout;
 use App\Services\Ledger;
 use App\Services\PaymentPlans;
+use App\Services\RecurringPayments;
 use App\Services\VoiceAgent;
 use Dompdf\Dompdf;
 use Illuminate\Http\RedirectResponse;
@@ -83,6 +84,12 @@ class InvoicePortalController extends Controller
         $today = now($data['workspace']->timezone)->toDateString();
         $timeline = $plan ? PaymentPlans::timeline($plan, $invoice->balance, $today) : collect();
 
+        $agreement = RecurringPayments::agreement($invoice);
+        $data['agreement'] = $agreement;
+        $data['mandate'] = $agreement ? RecurringPayments::current($agreement->id) : null;
+        $data['autopay'] = RecurringPayments::provider($invoice);
+        $data['collecting'] = RecurringPayments::inFlight($invoice->id);
+
         return view('portal', $data + compact('plan', 'timeline', 'today', 'privateDraft') + ['providers' => InvoiceCheckout::providers($invoice), 'active' => InvoiceCheckout::active($invoice->id)]);
     }
 
@@ -113,6 +120,28 @@ class InvoicePortalController extends Controller
         }
 
         return redirect()->away($checkout->redirectUrl($order), 303);
+    }
+
+    public function mandate(Request $request, string $token, RecurringPayments $payments): RedirectResponse
+    {
+        $data = $request->validate(['action' => 'required|in:enroll,stop', 'confirm' => 'accepted', 'amount' => 'required_if:action,enroll|integer', 'currency' => 'required_if:action,enroll|string', 'day' => 'required_if:action,enroll|integer', 'terms' => 'required_if:action,enroll|integer']);
+        $mandate = DB::transaction(function () use ($data, $payments, $token): ?object {
+            $invoice = $this->invoice($token, true);
+            if ($data['action'] === 'stop') {
+                $contract = RecurringPayments::agreement($invoice);
+                abort_unless($contract, 404);
+                RecurringPayments::stop($contract->id, 'Customer withdrew consent');
+
+                return null;
+            }
+
+            return $payments->enroll($invoice, $data);
+        }, 3);
+        if ($mandate?->provider === 'stripe') {
+            return redirect()->away($payments->setup($mandate));
+        }
+
+        return to_route('portal.show', $token)->with('status', $mandate ? 'Simulation enabled. No real funds will move.' : 'Automatic payments stopped. Submitted payments may still settle.');
     }
 
     public function unsubscribe(Request $request, string $token): RedirectResponse

@@ -88,6 +88,10 @@ NegotiationController scopes owner actions through Ledger. InvoicePortalControll
 
 Ledger resolves the owner workspace and locale. Regional calculates integer invoice taxes and decimal conversion estimates separately. Only gross invoice totals enter receivables. Workspace rates are keyed by base, source and effective date. Consent events store a keyed destination digest alongside the evidence reference. Delivery still checks destination blocks and channel permission. The portal resolves the contact from the invoice token. See [regional controls](regional.md).
 
+## Phase 22 · Recurring collections
+
+A mandate snapshots the agreement and provider identifiers. One charge per invoice uses a stable PaymentIntent and separate confirmation keys per attempt. In-flight charges block competing receipts and checkout. Signed events use unique event identifiers or payload digests. Status lookups and locked ledger writes protect against duplicate receipts. [Operations and exceptions](recurring-payments.md) cover delayed callbacks and review holds.
+
 ## Phase 21 · Rebilling and commission settlement
 
 Agency contracts bind an owned business to a paying customer in the billing home. A transaction locks the home and agreement, checks invoice quotas and inserts the invoice and unique agreement-period cycle together. Cycles retain the reseller and commission basis points. Aggregate receipt and payout subqueries keep their sums independent. Approval locks a cycle and reserves its available earnings. Provider dispatch claims an approved payout before network I/O. An ambiguous outcome stays reserved. See [operations](agency-revenue.md).

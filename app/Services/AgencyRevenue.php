@@ -45,6 +45,7 @@ class AgencyRevenue
                 'currency' => $contract->currency, 'total' => $contract->fee, 'created_at' => now(), 'updated_at' => now(),
             ]);
             DB::table('agency_cycles')->insert(['invoice_id' => $invoice, 'contract_id' => $id, 'period' => $period, 'basis' => $contract->basis, 'reseller' => $contract->reseller, 'created_at' => now(), 'updated_at' => now()]);
+            RecurringPayments::schedule($contract, $invoice, $period, $today, $workspace->timezone);
             $next = CarbonImmutable::parse($contract->next_on)->startOfMonth()->addMonth()->toDateString();
             DB::table('agency_contracts')->where('id', $id)->update(['next_on' => self::nextDate($next, $contract->billing_day), 'issue' => null, 'updated_at' => now()]);
 

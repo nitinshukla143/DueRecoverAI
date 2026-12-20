@@ -7,6 +7,7 @@
 <div class="d-flex flex-wrap gap-2 align-items-center mb-4">
     <div class="me-auto"><p class="eyebrow mb-2">Billing home · {{ $today }}</p><h1>Agency revenue</h1></div>
     <a class="btn border" href="{{ route('agency') }}">Agency settings</a>
+    <a class="btn btn-outline-primary" href="{{ route('agency.recurring') }}">Automatic payments</a>
     <a class="btn btn-primary" href="#agreements">Manage billing</a>
 </div>
 @foreach($recurring->keys()->merge($totals->keys())->unique() as $code)
@@ -52,7 +53,7 @@
 @endif
 <section id="agreements" class="panel p-4 mb-4">
     <h2 class="h5">Monthly agreements</h2>
-    <p class="small text-body-secondary">Invoices are created in {{ $workspace->name }} on the scheduled date in {{ $workspace->timezone }}. No automatic charge or email. Commission accrues on verified receipts only.</p>
+    <p class="small text-body-secondary">Invoices are created in {{ $workspace->name }} on the scheduled date in {{ $workspace->timezone }}. Automatic payments require a separate customer mandate. No automatic email. Commission accrues on verified receipts only.</p>
     @if($customers->isEmpty())<a href="{{ route('customers') }}">Add a billing customer →</a>@endif
     @forelse($businesses->filter(fn($business)=>$business->agency_fee || isset($contracts[$business->id])) as $business)
         @php($contract=$contracts->get($business->id))

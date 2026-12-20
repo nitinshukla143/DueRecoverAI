@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use App\Services\Agency;
 use App\Services\Ledger;
+use App\Services\RecurringPayments;
 use App\Services\Regional;
 use DateTimeZone;
 use Illuminate\Http\RedirectResponse;
@@ -92,7 +93,11 @@ class AgencyController extends Controller
                 DB::table('client_portals')->where('workspace_id', $workspace->id)->delete();
             }
             if ($previous->agency_fee != $data['agency_fee'] || $previous->fee_currency !== $data['fee_currency']) {
-                DB::table('agency_contracts')->where('business_id', $workspace->id)->where('enabled', true)->update(['enabled' => false, 'issue' => 'Fee changed. Confirm the customer and terms again.', 'updated_at' => now()]);
+                $agreements = DB::table('agency_contracts')->where('business_id', $workspace->id)->where('enabled', true);
+                foreach ((clone $agreements)->lockForUpdate()->pluck('id') as $contractId) {
+                    RecurringPayments::stop($contractId, 'Billing terms changed');
+                }
+                $agreements->update(['enabled' => false, 'issue' => 'Fee changed. Confirm the customer and terms again.', 'updated_at' => now()]);
             }
             if ($brand) {
                 DB::table('agency_brands')->updateOrInsert(['workspace_id' => $workspace->id], $brand + ['updated_at' => now()]);

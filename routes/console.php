@@ -22,3 +22,5 @@ Schedule::call(function (): void {
     }
 })->name('voice:dispatch')->everyMinute()->withoutOverlapping(5);
 Schedule::command('agency:rebill')->hourly()->withoutOverlapping(30);
+Schedule::command('agency:collect')->everyFiveMinutes()->withoutOverlapping(30);
+Schedule::command('agency:collect --reconcile')->everyFifteenMinutes()->withoutOverlapping(30);

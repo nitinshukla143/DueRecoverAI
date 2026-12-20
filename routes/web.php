@@ -14,6 +14,7 @@ use App\Http\Controllers\InvoicePortalController;
 use App\Http\Controllers\LedgerController;
 use App\Http\Controllers\NegotiationController;
 use App\Http\Controllers\RecoveryController;
+use App\Http\Controllers\RecurringPaymentController;
 use App\Http\Controllers\RegionalController;
 use App\Http\Controllers\SuperAdminController;
 use App\Http\Controllers\TeamController;
@@ -32,6 +33,7 @@ Route::prefix('pay/{token}')->where(['token' => '[a-f0-9]{64}'])->middleware('th
     Route::post('/checkout', [InvoicePortalController::class, 'checkout'])->middleware('throttle:8,1,checkout')->name('portal.checkout');
     Route::post('/unsubscribe', [InvoicePortalController::class, 'unsubscribe'])->middleware('throttle:6,1,unsubscribe')->name('portal.unsubscribe');
     Route::post('/plan', [InvoicePortalController::class, 'plan'])->middleware('throttle:8,1,plan-response')->name('portal.plan');
+    Route::post('/mandate', [InvoicePortalController::class, 'mandate'])->middleware('throttle:5,1,mandate')->name('portal.mandate');
     Route::post('/reply', [InvoicePortalController::class, 'reply'])->middleware('throttle:5,1,portal-reply')->name('portal.reply');
 });
 
@@ -48,6 +50,9 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware(['auth', 'auth.session'])->group(function () {
+    Route::get('/agency/recurring', [RecurringPaymentController::class, 'index'])->name('agency.recurring');
+    Route::delete('/agency/mandates/{mandate}', [RecurringPaymentController::class, 'revoke'])->whereNumber('mandate')->name('agency.stop');
+    Route::post('/agency/charges/{charge}', [RecurringPaymentController::class, 'refresh'])->whereNumber('charge')->middleware('throttle:10,1,refresh-charge')->name('agency.refresh');
     Route::get('/agency/revenue', [AgencyRevenueController::class, 'index'])->name('agency.revenue');
     Route::post('/agency/revenue/contracts', [AgencyRevenueController::class, 'store'])->name('agency.contract');
     Route::post('/agency/revenue/contracts/{contract}', [AgencyRevenueController::class, 'manage'])->whereNumber('contract')->name('agency.manage');

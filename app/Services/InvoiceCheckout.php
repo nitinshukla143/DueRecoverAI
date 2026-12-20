@@ -40,6 +40,9 @@ class InvoiceCheckout
     /** Called while the invoice row is locked. */
     public function reserve(object $invoice, string $provider, string $amount): object
     {
+        if (RecurringPayments::inFlight($invoice->id)) {
+            throw ValidationException::withMessages(['amount' => 'Automatic payment is being reconciled. Check the balance before paying.']);
+        }
         $minor = Ledger::minor($amount, $invoice->currency);
         if ($minor > $invoice->balance) {
             throw ValidationException::withMessages(['amount' => 'Choose an amount within the remaining balance.']);

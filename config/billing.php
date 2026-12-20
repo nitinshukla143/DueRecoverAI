@@ -3,6 +3,7 @@
 return [
     'admins' => array_filter(array_map('trim', explode(',', (string) env('SUPER_ADMIN_IDS', '')))),
     'payouts' => [
+        'webhook' => env('RAZORPAYX_WEBHOOK_SECRET'),
         'home' => env('AGENCY_PAYOUT_WORKSPACE_ID'),
         'key' => env('RAZORPAYX_KEY_ID'),
         'secret' => env('RAZORPAYX_KEY_SECRET'),

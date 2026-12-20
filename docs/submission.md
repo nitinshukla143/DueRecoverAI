@@ -6,6 +6,10 @@ A client promises to pay on Friday. Another questions a charge. A third sends pa
 
 The owner can import invoices, review suggested payment promises and schedule multilingual reminders in the business time zone. A dispute pauses reminders. OpenAI can draft messages and analyze replies when configured. The offline walkthrough uses local templates and manual review.
 
+## Automatic payment walkthrough
+
+In the isolated demo, issue a monthly service invoice and open its private payment link in a separate browser session. Review the terms and simulate consent. Show the active mandate in Agency revenue, revoke it and confirm the original invoice remains unpaid. Use [Phase 22 evidence](../codex-evidence/phase-22.md) for retry and reconciliation tests. No live transfer is demonstrated.
+
 ## Recurring revenue walkthrough
 
 In the fictional demo, set a USD 1,250 monthly fee, enable billing from today for Juniper Books at 12.5% commission, and issue the due invoice. Record a fictional USD 800 receipt. Show USD 450 outstanding, USD 100 commission and USD 700 net. Reserve the commission and record a simulated external settlement. Open the client view without exposing its URL. No real funds are moved in this walkthrough. [Desktop](../codex-evidence/revenue-1440.png) · [Mobile](../codex-evidence/revenue-390.png) · [Branded statement](../codex-evidence/branded-client-390.png)

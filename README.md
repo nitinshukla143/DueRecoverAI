@@ -2,6 +2,10 @@
 
 A payment follow-up tool for businesses working across currencies and time zones. Schedule reviewed multilingual invoice follow-ups by email or WhatsApp, track promises and disputes, and reconcile verified receipts. Select either scenario to see how a promise differs from a verified receipt. The sample is fictional and changes nothing in the database.
 
+## Phase 22 · Automatic agency payments
+
+Run `php artisan migrate --no-interaction`. Billing-home owners can manage opt-in Stripe mandates at `/agency/recurring`. New monthly invoices support scheduled debits and limited retries. Signed Stripe and RazorpayX callbacks reconcile payments and payouts alongside scheduled checks. Follow the [setup and recovery guide](docs/recurring-payments.md) before enabling providers.
+
 ## Phase 21 · Agency revenue
 
 Run `php artisan migrate --no-interaction`. The billing-home owner can opt into monthly service invoices, track cash and reseller commissions per currency, reserve payouts and reconcile transfers. The hourly command requires the Laravel scheduler. Existing fees stay unenrolled. Portal settings support a custom logo, tagline and footer. Review the [operating guide](docs/agency-revenue.md) before configuring real payouts.

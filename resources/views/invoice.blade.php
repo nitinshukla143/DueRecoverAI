@@ -44,7 +44,7 @@
 @endif
 <section class="panel p-4 mb-4">
     <h2 class="h5">Customer payment portal</h2>
-    <p class="text-body-secondary">Anyone with this link can view this invoice and its receipts, request installments and accept or decline an approved offer. Share it privately. Creating a new link replaces the previous one.</p>
+    <p class="text-body-secondary">Anyone with this link can view this invoice and its receipts, request installments and accept or decline an approved offer. For service invoices the link also controls future automatic payment permission. Share it privately. Creating a new link replaces the previous one.</p>
     @if($expires)
         <p>Active until {{ $expires }} UTC. Editing this invoice revokes the link.</p>
         @if(session('portal_link_'.$invoice->id))
@@ -69,7 +69,7 @@
     </div>
     @if($checkouts->isNotEmpty())
         <h3 class="h6 mt-4">Online payments</h3>
-        <p class="small">Check the provider before recording a manual payment. Revoking a portal link leaves existing checkouts open until they expire.</p>
+        <p class="small">Check the provider before recording a manual payment. Revoking the link leaves existing checkouts and recurring mandates in place. Manage mandates in Agency revenue.</p>
         @foreach($checkouts as $order)
             <div class="py-2 border-top text-break">
                 <strong>{{ ucfirst($order->provider) }} · {{ $money($order->amount) }}</strong>

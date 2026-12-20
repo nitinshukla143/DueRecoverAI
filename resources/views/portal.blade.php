@@ -11,6 +11,30 @@
         </div>
         <a class="btn btn-outline-primary" href="{{ route('portal.pdf',$token) }}">{{ __('Download PDF') }} ↓</a>
     </div>
+    @if($agreement && ($autopay || $mandate))
+        <section class="panel p-4 mb-3">
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                <h2 class="h5 me-auto mb-0">Automatic payments</h2>
+                <span class="badge text-bg-light">{{ ucfirst($mandate?->state??'Optional') }}</span>
+            </div>
+            <p>{{ $agreement->currency }} {{ App\Services\Regional::money($agreement->fee,$agreement->currency) }} monthly for new service invoices only. Billing day {{ $agreement->billing_day }} or the last day of shorter months. Charge on the due date, {{ $agreement->terms }} days after issue, in {{ $workspace->timezone }}.</p>
+            <form method="post" action="{{ route('portal.mandate',$token) }}">
+                @csrf
+                @if($mandate)
+                    <label class="d-block mb-2"><input type="checkbox" required name="confirm" value="1"> Stop future automatic payments for this agreement. Submitted charges may still settle.</label>
+                    <button class="btn btn-outline-danger" name="action" value="stop">Revoke permission</button>
+                @else
+                    <input type="hidden" name="amount" value="{{ $agreement->fee }}">
+                    <input type="hidden" name="currency" value="{{ $agreement->currency }}">
+                    <input type="hidden" name="day" value="{{ $agreement->billing_day }}">
+                    <input type="hidden" name="terms" value="{{ $agreement->terms }}">
+                    <p class="small">For insufficient funds, we may retry after 24 hours and again 72 hours later. Cancel through a current invoice link or contact the business. This invoice remains separate.</p>
+                    <label class="d-block mb-3"><input type="checkbox" required name="confirm" value="1"> {{ $autopay==='simulation'?'I agree to simulate recurring payments. No funds will move.':'I authorize this business to save my card with Stripe and collect these recurring charges until I revoke permission.' }}</label>
+                    <button class="btn btn-primary" name="action" value="enroll">{{ $autopay==='simulation'?'Simulate mandate':'Set up with Stripe' }}</button>
+                @endif
+            </form>
+        </section>
+    @endif
     <section class="panel featured p-4 mb-3">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
             <div><div>{{ __($invoice->balance ? 'Balance due' : 'Paid in full') }}</div><strong class="fs-2 amount">{{ $money($invoice->balance) }}</strong></div>
@@ -37,7 +61,9 @@
         @unless($privateDraft) @include('portal-plan') @endunless
         <section class="panel p-4 mb-3">
             <h2 class="h5">Make a payment</h2>
-            @if(!$providers)
+            @if($collecting)
+                <p>Automatic payment is being verified. Refresh later before attempting another payment.</p>
+            @elseif(!$providers)
                 <p class="mb-0">Online payment is unavailable for this invoice. Contact {{ $workspace->name }} for payment instructions.</p>
             @elseif($active)
                 <p>Checkout started for {{ $money($active->amount) }}. If you already paid, wait for confirmation and refresh before trying again.</p>

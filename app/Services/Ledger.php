@@ -187,6 +187,9 @@ class Ledger
                 'paid_on' => ['required', 'date_format:Y-m-d', 'after_or_equal:'.$invoice->issued_on, 'before_or_equal:'.$this->today],
                 'amount' => ['required', 'string'],
             ])->validate();
+            if (RecurringPayments::inFlight($id)) {
+                throw ValidationException::withMessages(['amount' => 'Reconcile automatic payment before recording another receipt.']);
+            }
             $values['amount'] = self::minor($values['amount'], $invoice->currency);
             $paid = DB::table('workspace_payments')->where('invoice_id', $id)->sum('amount');
             if ($values['amount'] > $invoice->total - $invoice->settlement_credit - $paid) {
