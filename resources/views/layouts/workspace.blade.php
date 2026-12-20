@@ -17,7 +17,7 @@
                     <a class="small" href="{{ route('agency') }}">{{ __('Agency & workspaces') }} ↗</a>
                     <hr>
                     <nav class="nav nav-pills flex-column gap-1">
-                        @foreach(['dashboard'=>'Overview','copilot'=>'Financial copilot','intelligence'=>'Collection priorities','analytics'=>'Analytics','customers'=>'Customers','invoices'=>'Invoices','recovery'=>'Recovery','negotiations'=>'Payment plans','inbox'=>'Inbox','team'=>'Team','workflows'=>'Workflows','communications'=>'Communications','voice'=>'Voice agent','accounting'=>'Accounting','imports'=>'Import invoices','review'=>'Payment review','billing'=>'Billing','regional'=>'Region & privacy'] as $key=>$text)
+                        @foreach(['dashboard'=>'Overview','copilot'=>'Financial copilot','intelligence'=>'Collection priorities','analytics'=>'Analytics','customers'=>'Customers','invoices'=>'Invoices','recovery'=>'Recovery','negotiations'=>'Payment plans','inbox'=>'Inbox','team'=>'Team','workflows'=>'Workflows','communications'=>'Communications','voice'=>'Voice agent','accounting'=>'Accounting','imports'=>'Import invoices','review'=>'Payment review','bank'=>'Bank reconciliation','billing'=>'Billing','regional'=>'Region & privacy'] as $key=>$text)
                             <a @if(request()->routeIs($key,$key.'.*')) aria-current="page" @endif class="nav-link {{ request()->routeIs($key,$key.'.*') ? 'active' : '' }}" href="{{ route($key) }}">{{ __($text) }}</a>
                         @endforeach
                         @can('super-admin')<a class="nav-link" href="{{ route('admin') }}">Super admin</a>@endcan

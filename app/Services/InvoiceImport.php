@@ -6,63 +6,10 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
-use PhpOffice\PhpSpreadsheet\Reader\Xlsx;
-use PhpOffice\PhpSpreadsheet\Shared\Date;
-use ZipArchive;
 
 class InvoiceImport
 {
     public const HEADER = ['customer', 'email', 'number', 'description', 'issued_on', 'due_on', 'amount'];
-
-    private function rows(UploadedFile $file): iterable
-    {
-        $path = $file->getPathname();
-        if (strtolower($file->getClientOriginalExtension()) === 'csv') {
-            $stream = fopen($path, 'rb');
-            try {
-                while (($row = fgetcsv($stream, escape: '')) !== false) {
-                    yield $row;
-                }
-            } finally {
-                fclose($stream);
-            }
-
-            return;
-        }
-
-        $zip = new ZipArchive;
-        if ($zip->open($path) !== true) {
-            throw ValidationException::withMessages(['file' => 'Invalid Excel workbook.']);
-        }
-        $bytes = 0;
-        for ($i = 0; $i < $zip->numFiles; $i++) {
-            $bytes += $zip->statIndex($i)['size'];
-        }
-        $zip->close();
-        if ($bytes > 8000000) {
-            throw ValidationException::withMessages(['file' => 'Expanded workbook exceeds 8 MB.']);
-        }
-        $reader = new Xlsx;
-        $info = $reader->listWorksheetInfo($path);
-        if (count($info) !== 1 || $info[0]['totalRows'] > 501 || $info[0]['totalColumns'] > 7) {
-            throw ValidationException::withMessages(['file' => 'Use one worksheet with seven columns and up to 500 invoices.']);
-        }
-        $sheet = $reader->load($path)->getSheet(0);
-        foreach ($sheet->getRowIterator() as $row) {
-            $values = [];
-            foreach ($row->getCellIterator('A', 'G') as $cell) {
-                if ($cell->isFormula()) {
-                    throw ValidationException::withMessages(['file' => 'Replace formulas with values before importing.']);
-                }
-                $value = $cell->getValue();
-                if (in_array($cell->getColumn(), ['E', 'F']) && is_numeric($value) && Date::isDateTime($cell)) {
-                    $value = Date::excelToDateTimeObject($value)->format('Y-m-d');
-                }
-                $values[] = (string) $value;
-            }
-            yield $values;
-        }
-    }
 
     public function run(UploadedFile $file, Ledger $ledger): int
     {
@@ -132,7 +79,7 @@ class InvoiceImport
     {
         $line = 0;
         $count = 0;
-        foreach ($this->rows($file) as $row) {
+        foreach (SpreadsheetRows::rows($file, ['E', 'F']) as $row) {
             $line++;
             $row = array_map(fn ($value) => trim((string) $value), $row);
             if ($line === 1) {

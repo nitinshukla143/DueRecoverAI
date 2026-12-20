@@ -2,6 +2,7 @@
 
 use App\Jobs\PlaceVoiceCall;
 use App\Services\PaymentReview;
+use App\Services\StatementReconciliation;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
@@ -41,3 +42,20 @@ Artisan::command('payments:reconcile', function (PaymentReview $review): int {
     return $failed ? 1 : 0;
 })->purpose('Refresh unresolved Stripe refunds and disputes');
 Schedule::command('payments:reconcile')->hourly()->withoutOverlapping(90);
+
+Artisan::command('bank:reconcile', function (StatementReconciliation $bank): int {
+    $count = 0;
+    $failed = false;
+    foreach (DB::table('bank_entries')->distinct()->orderBy('workspace_id')->pluck('workspace_id') as $workspace) {
+        try {
+            $count += $bank->match($workspace);
+        } catch (Throwable $error) {
+            $failed = true;
+            $this->warn('Review bank settlements for workspace '.$workspace);
+        }
+    }
+    $this->info($count.' new settlements.');
+
+    return $failed ? 1 : 0;
+})->purpose('Match outstanding bank transactions and flag changed settlements');
+Schedule::command('bank:reconcile')->hourlyAt(20)->withoutOverlapping(90);

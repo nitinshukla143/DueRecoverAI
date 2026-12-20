@@ -6,6 +6,10 @@ A client promises to pay on Friday. Another questions a charge. A third sends pa
 
 The owner can import invoices, review suggested payment promises and schedule multilingual reminders in the business time zone. A dispute pauses reminders. OpenAI can draft messages and analyze replies when configured. The offline walkthrough uses local templates and manual review.
 
+## Bank walkthrough
+
+Import the [fictional statement](bank-demo.csv) under Operating in the December 2026 demo. Show two automatic matches. Link B102 to Receipt-3 and Receipt-4 for USD 1,925. Leave the USD 85 debit pending. Compare USD 3,263.50 net movement with USD 3,348.50 matched and download both reports. See [Phase 24 evidence](../codex-evidence/phase-24.md).
+
 ## Refund walkthrough
 
 Simulate a USD 1,250 one-time invoice payment in the isolated demo. Open Payment review and approve a USD 250 simulated refund. Show the original receipt, USD 1,000 net and adjusted agency earnings. [Phase 23 evidence](../codex-evidence/phase-23.md) includes mobile and desktop captures and automated dispute checks.

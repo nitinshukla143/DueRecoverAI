@@ -48,7 +48,7 @@ On a dedicated staging database, bind a fictional workspace and test merchant. U
 - One checkout window lasts 40 minutes. A repeated request for the same amount and provider can resume the hosted page. A timeout leaves the attempt uncertain. Check the provider before trying again. Expiration of a local window does not prove a payment failed.
 - A browser redirect cannot create a receipt. A signed paid event must match the local order, currency and minor-unit amount. A provider ID is checked when already known. An uncertain creation can be matched using the unique reference. The event timestamp determines the business-local receipt date. Signed duplicates are idempotent.
 - A confirmed amount exceeding the current balance or an invalid accounting date puts the checkout in **Review** on the invoice. Compare the provider payment ID against existing receipts and investigate any refund with the merchant. Never manually re-enter an online payment while awaiting its callback. An unrelated manual entry cannot be matched automatically to a gateway transaction.
-- [Payment review](payment-review.md) reconciles Stripe invoice refunds and disputes. Processor fees and bank deposits require separate checks.
+- [Payment review](payment-review.md) reconciles Stripe invoice refunds and disputes. Use [Bank reconciliation](bank-reconciliation.md) for imported deposits and included fees.
 
 ## Payment plans
 

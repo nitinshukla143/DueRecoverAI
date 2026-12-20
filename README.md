@@ -2,6 +2,10 @@
 
 A payment follow-up tool for businesses working across currencies and time zones. Schedule reviewed multilingual invoice follow-ups by email or WhatsApp, track promises and disputes, and reconcile verified receipts. Select either scenario to see how a promise differs from a verified receipt. The sample is fictional and changes nothing in the database.
 
+## Phase 24 · Bank reconciliation
+
+Run `php artisan migrate --no-interaction`. Owners can import CSV or XLSX statements at `/bank`, match receipts and debits, review grouped settlements and export filtered bank and unlinked ledger reports. Matching runs on import, on demand and hourly through Laravel's scheduler. See the [operating guide](docs/bank-reconciliation.md) and [fictional sample](docs/bank-demo.csv).
+
 ## Phase 23 · Payment review
 
 Run `php artisan migrate --no-interaction`. Owners can issue full or partial Stripe refunds, track chargebacks, review risk flags and reconcile net receipts at `/payment-review`. Configure the additional signed events and hourly checks in the [operating guide](docs/payment-review.md).

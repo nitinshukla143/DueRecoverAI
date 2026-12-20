@@ -88,6 +88,10 @@ NegotiationController scopes owner actions through Ledger. InvoicePortalControll
 
 Ledger resolves the owner workspace and locale. Regional calculates integer invoice taxes and decimal conversion estimates separately. Only gross invoice totals enter receivables. Workspace rates are keyed by base, source and effective date. Consent events store a keyed destination digest alongside the evidence reference. Delivery still checks destination blocks and channel permission. The portal resolves the contact from the invoice token. See [regional controls](regional.md).
 
+## Phase 24 · Bank settlements
+
+The invoice and bank importers share the bounded spreadsheet reader. Statement imports validate first and lock the workspace for atomic writes. Unique workspace, account and transaction IDs prevent duplicate entries. Unique source type and ID pairs prevent duplicate allocation. Reconciliation compares integer minor units and reserves links on exceptions. [Operational rules](bank-reconciliation.md) cover timing, group matching, fees and report scope.
+
 ## Phase 23 · Receipt adjustments
 
 Payment cases link to posted receipts. Owner actions resolve the active workspace and provider reference server-side. A receipt lock serializes Stripe checks and refund submission. Request UUIDs link unknown outcomes to provider metadata. Signed callbacks trigger fresh lookups. Case adjustments feed agency earnings and hold commissions without changing invoice balances. See [reconciliation boundaries](payment-review.md).

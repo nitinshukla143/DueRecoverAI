@@ -1,0 +1,5 @@
+transaction_id,reference,currency,amount,posted_on,fee,description
+B100,Receipt-1,USD,648.50,2026-12-15,1.50,Design services
+B101,Receipt-2,USD,775,2026-12-16,0,Client transfer
+B102,Payout-04,USD,1925,2026-12-17,0,Grouped settlement
+B103,Unverified,USD,-85,2026-12-18,0,Account debit

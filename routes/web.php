@@ -5,6 +5,7 @@ use App\Http\Controllers\AgencyController;
 use App\Http\Controllers\AgencyRevenueController;
 use App\Http\Controllers\AnalyticsController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BankController;
 use App\Http\Controllers\BillingController;
 use App\Http\Controllers\CommunicationController;
 use App\Http\Controllers\CopilotController;
@@ -51,6 +52,12 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware(['auth', 'auth.session'])->group(function () {
+    Route::get('/bank', [BankController::class, 'index'])->name('bank');
+    Route::get('/bank/outstanding', [BankController::class, 'outstanding'])->name('bank.outstanding');
+    Route::get('/bank/report', [BankController::class, 'export'])->name('bank.report');
+    Route::post('/bank', [BankController::class, 'store'])->middleware('throttle:12,1')->name('bank.store');
+    Route::post('/bank/match', [BankController::class, 'match'])->middleware('throttle:12,1')->name('bank.match');
+    Route::post('/bank/{entry}', [BankController::class, 'resolve'])->whereNumber('entry')->name('bank.resolve');
     Route::get('/payment-review', [PaymentReviewController::class, 'index'])->name('review');
     Route::post('/payment-review/{payment}', [PaymentReviewController::class, 'act'])->whereNumber('payment')->middleware('throttle:20,1')->name('review.act');
     Route::get('/agency/recurring', [RecurringPaymentController::class, 'index'])->name('agency.recurring');
