@@ -2,6 +2,8 @@
 
 The workspace owner opens **Bank reconciliation → Bank connections** at `/bank/feeds`. This integration uses TrueLayer Data API v1. The default live provider group is UK Open Banking. Available banks and permissions depend on the provider account. This connector does not initiate payments.
 
+For Plaid, GoCardless and India Account Aggregator through Setu, see [additional bank sources](global-banking.md).
+
 ## Setup
 
 1. Back up the database and run `php artisan migrate --no-interaction`. Use a stable application encryption key, durable queues and shared lock-capable cache. Populated feed history prevents rollback.

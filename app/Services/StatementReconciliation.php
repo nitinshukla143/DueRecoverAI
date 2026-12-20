@@ -103,6 +103,11 @@ class StatementReconciliation
                 unset($rows[$entry->transaction_id]);
             }
             $common = ['workspace_id' => $workspace, 'account' => $account, 'created_at' => now(), 'updated_at' => now()];
+            $model = new TransactionClassifier;
+            $model->train($workspace);
+            foreach ($rows as $key => $row) {
+                $rows[$key] += ['category' => $model->predict($row['description']), 'classified_by' => 'model'];
+            }
             foreach (array_chunk($rows, 60) as $chunk) {
                 DB::table('bank_entries')->insert(array_map(fn (array $row): array => $row + $common, $chunk));
             }

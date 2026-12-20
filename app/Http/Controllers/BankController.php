@@ -108,7 +108,7 @@ class BankController extends Controller
             $out = fopen('php://output', 'wb');
             $columns = StatementReconciliation::HEADER;
             if (! $template) {
-                $columns = array_merge($columns, ['account', 'state', 'matched_utc', 'sources']);
+                $columns = array_merge($columns, ['account', 'state', 'matched_utc', 'sources', 'category', 'classified_by']);
             }
             fputcsv($out, $columns, escape: '');
             if (! $template) {
@@ -116,7 +116,7 @@ class BankController extends Controller
                     $links = DB::table('bank_links')->whereIn('entry_id', $rows->pluck('id'))->get()->groupBy('entry_id');
                     foreach ($rows as $row) {
                         $source = $links->get($row->id, collect())->map(fn (object $item): string => $item->source.' '.$item->reference)->implode(' | ');
-                        fputcsv($out, [$row->transaction_id, $this->safeCell($row->reference), $row->currency, ($row->amount < 0 ? '-' : '').Ledger::format(abs($row->amount), $row->currency, false), $row->posted_on, Ledger::format($row->fee, $row->currency, false), $this->safeCell($row->description), $row->account, $row->state, $row->matched_at, $source], escape: '');
+                        fputcsv($out, [$row->transaction_id, $this->safeCell($row->reference), $row->currency, ($row->amount < 0 ? '-' : '').Ledger::format(abs($row->amount), $row->currency, false), $row->posted_on, Ledger::format($row->fee, $row->currency, false), $this->safeCell($row->description), $row->account, $row->state, $row->matched_at, $source, $row->category, $row->classified_by], escape: '');
                     }
                 });
             }

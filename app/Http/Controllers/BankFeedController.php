@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Jobs\SyncBankFeed;
+use App\Services\GlobalBank;
 use App\Services\Ledger;
 use App\Services\TrueLayer;
 use Illuminate\Http\RedirectResponse;
@@ -15,14 +16,16 @@ use Throwable;
 
 class BankFeedController extends Controller
 {
-    public function index(Ledger $ledger, TrueLayer $provider): View
+    public function index(Ledger $ledger, TrueLayer $provider, GlobalBank $global): View
     {
         $mode = $provider->mode();
         $workspace = $ledger->workspace;
         $feeds = DB::table('bank_feeds')->where('workspace_id', $workspace->id)->orderByDesc('id')->get(['id', 'account', 'state', 'currency', 'mode', 'starts_on', 'synced_at', 'opening', 'expected', 'current']);
         $today = min($ledger->today, now('UTC')->toDateString());
 
-        return view('bank-feeds', compact('workspace', 'feeds', 'mode', 'today'));
+        $sources = DB::table('bank_sources')->where('workspace_id', $workspace->id)->get()->keyBy('provider');
+
+        return view('bank-feeds', compact('workspace', 'feeds', 'mode', 'today', 'global', 'sources'));
     }
 
     public function connect(Request $request, Ledger $ledger, TrueLayer $provider): RedirectResponse

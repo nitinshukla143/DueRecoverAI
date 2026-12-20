@@ -2,6 +2,7 @@
 
 use App\Jobs\PlaceVoiceCall;
 use App\Jobs\SyncBankFeed;
+use App\Services\GlobalBank;
 use App\Services\PaymentReview;
 use App\Services\StatementReconciliation;
 use App\Services\TrueLayer;
@@ -76,3 +77,17 @@ Artisan::command('bank:sync', function (TrueLayer $provider): void {
     }
 })->purpose('Queue due bank feeds and recover missed completion callbacks');
 Schedule::command('bank:sync')->everyFiveMinutes()->withoutOverlapping(10);
+
+Artisan::command('bank:global', function (GlobalBank $bank): int {
+    $failed = false;
+    foreach (DB::table('bank_sources')->whereIn('provider', ['plaid', 'gocardless'])->where('state', '<>', 'paused')->lazyById(100) as $source) {
+        $bank->sync($source->id);
+        if (DB::table('bank_sources')->where('id', $source->id)->value('state') === 'attention') {
+            $this->warn('Review source '.$source->id);
+            $failed = true;
+        }
+    }
+
+    return $failed ? 1 : 0;
+})->purpose('Refresh authorized Plaid and GoCardless accounts');
+Schedule::command('bank:global')->dailyAt('03:15')->withoutOverlapping(120);

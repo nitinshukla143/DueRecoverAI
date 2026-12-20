@@ -66,4 +66,30 @@
         </form>
     @endif
 </section>
+<section class="panel p-4 mt-3">
+    <h2 class="h5">Authorized data sources</h2>
+    <p class="small">Use an existing provider authorization. Start after your last manual statement to avoid overlapping transactions.</p>
+    @foreach(App\Services\GlobalBank::NAMES as $code=>$label)
+        @php($source=$sources->get($code))
+        <article class="border-top py-3 text-break">
+            <div class="d-flex flex-wrap gap-2 align-items-center"><strong class="me-auto">{{ $label }}</strong>
+                <span class="badge text-bg-light">{{ ucfirst($source->state??($global->configured($workspace->id,$code)?'ready':'setup required')) }}</span>
+            </div>
+            @if($source)
+                <p class="small my-2"><a href="{{ route('bank',['account'=>$source->account]) }}">{{ $source->account }}</a> · {{ $source->synced_at?'Last import '.$source->synced_at.' UTC':'No successful import yet' }}</p>
+                @if($source->state==='attention')<p>Check provider access, account mapping and transaction history.</p>@endif
+            @endif
+            @if($global->configured($workspace->id,$code))
+                <form method="post" action="{{ route('bank.provider',$code) }}" class="d-flex flex-wrap align-items-end gap-2 mt-2 small">
+                    @csrf<label>First day<input type="date" class="form-control" required name="starts_on" max="{{ $today }}" value="{{ $source->starts_on??$today }}" @readonly($source)></label>
+                    <label><input name="consent" value="1" type="checkbox" required> I authorize {{ $code==='setu'?'this completed session import':'daily read-only imports' }}.</label>
+                    <button class="btn btn-sm btn-primary" name="action" value="sync">Import now</button>
+                </form>
+            @endif
+            @if($source && $source->state!=='paused' && $code!=='setu')
+                <form action="{{ route('bank.provider',$code) }}" method="post">@csrf<button class="btn btn-sm border mt-2" name="action" value="pause">Pause imports</button></form>
+            @endif
+        </article>
+    @endforeach
+</section>
 @endsection

@@ -29,7 +29,7 @@ Automatic matching needs one pending row and one unique, unused source with iden
 
 ## Reports and limits
 
-Filter by account, posting dates and status. Each currency shows deposits, debits, included fees, net movement, matched net and unresolved count. Fees are already in net movement. **Export CSV** uses the applied filters. **All unlinked ledger records** exports the whole workspace's unused receipts, successful refunds, lost disputes and paid reseller payouts, independent of filters. The reports contain financial data. Keep them private.
+Filter by account, posting dates and status. Each currency shows deposits, debits, included fees, net movement, matched net and unresolved count. Fees are already in net movement. **Export CSV** uses the applied filters and includes category and classification source. See [cash flow and categorization](global-banking.md). **All unlinked ledger records** exports the whole workspace's unused receipts, successful refunds, lost disputes and paid reseller payouts, independent of filters. The reports contain financial data. Keep them private.
 
 File imports check transactions against existing records. Connected accounts support separate booked balance checks. Neither workflow splits one receipt over multiple deposits or posts accounting adjustments. Unrelated bank expenses remain unresolved. Matching reads workspace history into memory. Profile larger ledgers before deployment. Back up before migrating. Rollback blocks removal of populated statement tables.
 

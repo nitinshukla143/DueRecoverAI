@@ -1,6 +1,12 @@
 <?php
 
 return [
+    'global_bank_live' => env('GLOBAL_BANK_LIVE', false),
+    'bank_sources' => [
+        'plaid' => ['workspace' => env('PLAID_WORKSPACE_ID'), 'account' => env('PLAID_ACCOUNT_ID'), 'client_id' => env('PLAID_CLIENT_ID'), 'secret' => env('PLAID_SECRET'), 'access_token' => env('PLAID_ACCESS_TOKEN')],
+        'gocardless' => ['workspace' => env('GOCARDLESS_WORKSPACE_ID'), 'account' => env('GOCARDLESS_ACCOUNT_ID'), 'secret_id' => env('GOCARDLESS_SECRET_ID'), 'secret_key' => env('GOCARDLESS_SECRET_KEY')],
+        'setu' => ['workspace' => env('SETU_WORKSPACE_ID'), 'account' => env('SETU_ACCOUNT_REF'), 'token' => env('SETU_ACCESS_TOKEN'), 'instance' => env('SETU_PRODUCT_INSTANCE'), 'consent' => env('SETU_CONSENT_ID'), 'session' => env('SETU_SESSION_ID')],
+    ],
     'truelayer' => [
         'id' => env('TRUELAYER_CLIENT_ID'),
         'secret' => env('TRUELAYER_CLIENT_SECRET'),

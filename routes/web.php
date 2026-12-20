@@ -8,6 +8,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BankController;
 use App\Http\Controllers\BankFeedController;
 use App\Http\Controllers\BillingController;
+use App\Http\Controllers\CashFlowController;
 use App\Http\Controllers\CommunicationController;
 use App\Http\Controllers\CopilotController;
 use App\Http\Controllers\InboxController;
@@ -57,6 +58,10 @@ Route::middleware(['auth', 'auth.session'])->group(function () {
     Route::post('/bank/feeds/connect', [BankFeedController::class, 'connect'])->middleware('throttle:8,1')->name('feeds.connect');
     Route::get('/bank/feeds/callback', [BankFeedController::class, 'callback'])->middleware('throttle:12,1')->name('feeds.callback');
     Route::post('/bank/feeds/{feed}', [BankFeedController::class, 'manage'])->whereNumber('feed')->middleware('throttle:8,1')->name('feeds.manage');
+    Route::get('/bank/insights', [CashFlowController::class, 'index'])->name('bank.insights');
+    Route::post('/bank/categories', [CashFlowController::class, 'classify'])->middleware('throttle:5,1')->name('bank.classify');
+    Route::post('/bank/categories/{entry}', [CashFlowController::class, 'categorize'])->whereNumber('entry')->name('bank.category');
+    Route::post('/bank/providers/{provider}', [CashFlowController::class, 'manage'])->middleware('throttle:6,1')->name('bank.provider');
     Route::get('/bank', [BankController::class, 'index'])->name('bank');
     Route::get('/bank/outstanding', [BankController::class, 'outstanding'])->name('bank.outstanding');
     Route::get('/bank/report', [BankController::class, 'export'])->name('bank.report');

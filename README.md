@@ -2,6 +2,10 @@
 
 A payment follow-up tool for businesses working across currencies and time zones. Schedule reviewed multilingual invoice follow-ups by email or WhatsApp, track promises and disputes, and reconcile verified receipts. Select either scenario to see how a promise differs from a verified receipt. The sample is fictional and changes nothing in the database.
 
+## Phase 26 · Global bank sources and cash flow
+
+Run `php artisan migrate --no-interaction`. Pre-authorized Plaid and GoCardless accounts support daily imports. India Account Aggregator imports use completed Setu sessions. Open `/bank/insights` for per-currency movement, spending and local AI categorization. Review the [configuration and limits](docs/global-banking.md).
+
 ## Phase 25 · Bank connections
 
 Run `php artisan migrate --no-interaction`. Open `/bank/feeds` to configure read-only TrueLayer connections or simulate a deposit in the isolated demo. Due feeds refresh every six hours. Completion callbacks trigger reconciliation and the dashboard compares booked and expected balances. Follow the [provider, scheduler and queue guide](docs/bank-feeds.md) before activation.
