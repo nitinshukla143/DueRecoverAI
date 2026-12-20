@@ -140,6 +140,7 @@ class RecurringPaymentTest extends TestCase
         $this->assertSame(1, DB::table('workspace_payments')->where('invoice_id', $id)->count());
         $this->assertDatabaseHas('recurring_charges', ['state' => 'paid', 'attempts' => 1]);
         $this->get('/agency/recurring')->assertOk()->assertSee('Paid');
+        $this->get('/payment-review')->assertOk()->assertSee('pi_example');
         Http::assertSentCount(5);
     }
 

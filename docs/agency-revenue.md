@@ -12,7 +12,7 @@ Back up the database, run `php artisan migrate --no-interaction`, rebuild cached
 
 ## Revenue and commissions
 
-The dashboard separates currencies. Monthly contracted fees include enabled agreements. Collected cash comes from recorded receipts on generated service invoices. Outstanding deducts accepted settlement credits. Commission is the cumulative collected amount multiplied by the cycle's percentage and rounded half up once to the currency minor unit. Promises and credits do not earn commission. Net equals collected less earned commission, before other costs. It is not accounting profit. Trends group by the latest six billed service months, so a late receipt updates the original period. Use the reseller breakdown for lifetime earned, reserved, paid and available amounts.
+The dashboard separates currencies. Monthly contracted fees include enabled agreements. Collected cash reflects receipts on generated service invoices less confirmed [refunds and lost disputes](payment-review.md). Open payment cases hold commissions. Outstanding deducts accepted settlement credits. Commission is the cumulative collected amount multiplied by the cycle's percentage and rounded half up once to the currency minor unit. Promises and credits do not earn commission. Net equals collected less earned commission, before other costs. It is not accounting profit. Trends group by the latest six billed service months, so a late receipt updates the original period. Use the reseller breakdown for lifetime earned, reserved, paid and available amounts.
 
 For example, a USD 1,250 invoice with a USD 800 receipt and a 12.5% rate earns USD 100. Outstanding is USD 450 and net collected after commission is USD 700. Payouts never reduce customer balances.
 

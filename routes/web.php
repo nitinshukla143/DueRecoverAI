@@ -13,6 +13,7 @@ use App\Http\Controllers\IntelligenceController;
 use App\Http\Controllers\InvoicePortalController;
 use App\Http\Controllers\LedgerController;
 use App\Http\Controllers\NegotiationController;
+use App\Http\Controllers\PaymentReviewController;
 use App\Http\Controllers\RecoveryController;
 use App\Http\Controllers\RecurringPaymentController;
 use App\Http\Controllers\RegionalController;
@@ -50,6 +51,8 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware(['auth', 'auth.session'])->group(function () {
+    Route::get('/payment-review', [PaymentReviewController::class, 'index'])->name('review');
+    Route::post('/payment-review/{payment}', [PaymentReviewController::class, 'act'])->whereNumber('payment')->middleware('throttle:20,1')->name('review.act');
     Route::get('/agency/recurring', [RecurringPaymentController::class, 'index'])->name('agency.recurring');
     Route::delete('/agency/mandates/{mandate}', [RecurringPaymentController::class, 'revoke'])->whereNumber('mandate')->name('agency.stop');
     Route::post('/agency/charges/{charge}', [RecurringPaymentController::class, 'refresh'])->whereNumber('charge')->middleware('throttle:10,1,refresh-charge')->name('agency.refresh');

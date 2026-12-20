@@ -59,6 +59,10 @@ class ResellerPayout
 
                 return null;
             }
+            if (in_array($action, ['record', 'send'], true)) {
+                $balance = $this->revenue->cycles($home, $row->cycle_id)->first();
+                abort_if(! $balance || $balance->held || $balance->available < 0, 409, 'Recheck payment cases and commission balance.');
+            }
             if ($action === 'record') {
                 abort_unless($row->method === 'manual' && $row->state === 'approved', 409);
                 $query->update(['state' => 'paid', 'proof' => $proof, 'updated_at' => now()]);

@@ -88,6 +88,10 @@ NegotiationController scopes owner actions through Ledger. InvoicePortalControll
 
 Ledger resolves the owner workspace and locale. Regional calculates integer invoice taxes and decimal conversion estimates separately. Only gross invoice totals enter receivables. Workspace rates are keyed by base, source and effective date. Consent events store a keyed destination digest alongside the evidence reference. Delivery still checks destination blocks and channel permission. The portal resolves the contact from the invoice token. See [regional controls](regional.md).
 
+## Phase 23 · Receipt adjustments
+
+Payment cases link to posted receipts. Owner actions resolve the active workspace and provider reference server-side. A receipt lock serializes Stripe checks and refund submission. Request UUIDs link unknown outcomes to provider metadata. Signed callbacks trigger fresh lookups. Case adjustments feed agency earnings and hold commissions without changing invoice balances. See [reconciliation boundaries](payment-review.md).
+
 ## Phase 22 · Recurring collections
 
 A mandate snapshots the agreement and provider identifiers. One charge per invoice uses a stable PaymentIntent and separate confirmation keys per attempt. In-flight charges block competing receipts and checkout. Signed events use unique event identifiers or payload digests. Status lookups and locked ledger writes protect against duplicate receipts. [Operations and exceptions](recurring-payments.md) cover delayed callbacks and review holds.

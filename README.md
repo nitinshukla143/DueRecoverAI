@@ -2,6 +2,10 @@
 
 A payment follow-up tool for businesses working across currencies and time zones. Schedule reviewed multilingual invoice follow-ups by email or WhatsApp, track promises and disputes, and reconcile verified receipts. Select either scenario to see how a promise differs from a verified receipt. The sample is fictional and changes nothing in the database.
 
+## Phase 23 · Payment review
+
+Run `php artisan migrate --no-interaction`. Owners can issue full or partial Stripe refunds, track chargebacks, review risk flags and reconcile net receipts at `/payment-review`. Configure the additional signed events and hourly checks in the [operating guide](docs/payment-review.md).
+
 ## Phase 22 · Automatic agency payments
 
 Run `php artisan migrate --no-interaction`. Billing-home owners can manage opt-in Stripe mandates at `/agency/recurring`. New monthly invoices support scheduled debits and limited retries. Signed Stripe and RazorpayX callbacks reconcile payments and payouts alongside scheduled checks. Follow the [setup and recovery guide](docs/recurring-payments.md) before enabling providers.

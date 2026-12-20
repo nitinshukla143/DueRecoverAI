@@ -6,6 +6,10 @@ A client promises to pay on Friday. Another questions a charge. A third sends pa
 
 The owner can import invoices, review suggested payment promises and schedule multilingual reminders in the business time zone. A dispute pauses reminders. OpenAI can draft messages and analyze replies when configured. The offline walkthrough uses local templates and manual review.
 
+## Refund walkthrough
+
+Simulate a USD 1,250 one-time invoice payment in the isolated demo. Open Payment review and approve a USD 250 simulated refund. Show the original receipt, USD 1,000 net and adjusted agency earnings. [Phase 23 evidence](../codex-evidence/phase-23.md) includes mobile and desktop captures and automated dispute checks.
+
 ## Automatic payment walkthrough
 
 In the isolated demo, issue a monthly service invoice and open its private payment link in a separate browser session. Review the terms and simulate consent. Show the active mandate in Agency revenue, revoke it and confirm the original invoice remains unpaid. Use [Phase 22 evidence](../codex-evidence/phase-22.md) for retry and reconciliation tests. No live transfer is demonstrated.

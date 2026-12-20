@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Services\Agency;
 use App\Services\Ledger;
+use App\Services\PaymentReview;
 use App\Services\RecurringPayments;
 use App\Services\ResellerPayout;
 use App\Services\WebhookSignature;
@@ -76,7 +77,9 @@ class RecurringPaymentController extends Controller
             abort_unless(($event['livemode'] ?? null) === app()->isProduction(), 400);
             $object = $event['data']['object'] ?? null;
             abort_unless(is_array($object), 400);
-            if ($type === 'setup_intent.succeeded') {
+            if (str_starts_with($type, 'refund.') || str_starts_with($type, 'charge.dispute.') || in_array($type, ['charge.refunded', 'radar.early_fraud_warning.created'], true)) {
+                app(PaymentReview::class)->event($type, $object);
+            } elseif ($type === 'setup_intent.succeeded') {
                 $payments->activate($object);
             } elseif (in_array($type, ['payment_intent.succeeded', 'payment_intent.payment_failed', 'payment_intent.processing', 'payment_intent.canceled', 'payment_intent.requires_action'], true)) {
                 $intent = $object['id'] ?? null;

@@ -56,19 +56,24 @@ class AgencyRevenue
     public function cycles(int $home, ?int $id = null): Collection
     {
         $receipts = DB::table('workspace_payments')->whereIn('invoice_id', DB::table('workspace_invoices')->where('workspace_id', $home)->select('id'))->selectRaw('invoice_id, sum(amount) as collected')->groupBy('invoice_id');
+        $adjustments = DB::table('payment_cases as f')->join('workspace_payments as w', 'w.id', '=', 'f.payment_id')->selectRaw("w.invoice_id, sum(case when f.state in ('succeeded','lost') then f.amount else 0 end) as reversed, max(f.open) as held")->groupBy('w.invoice_id');
         $payouts = DB::table('agency_payouts')->where('home_id', $home)->selectRaw("cycle_id, sum(case when state='paid' then amount else 0 end) as paid_out, sum(case when state in ('approved','processing','unknown') then amount else 0 end) as reserved")->groupBy('cycle_id');
 
         return DB::table('agency_cycles as y')->join('agency_contracts as a', 'a.id', '=', 'y.contract_id')
             ->join('workspace_invoices as i', 'i.id', '=', 'y.invoice_id')->where('a.home_id', $home)->where('i.workspace_id', $home)
-            ->leftJoinSub($receipts, 'r', 'r.invoice_id', '=', 'i.id')->leftJoinSub($payouts, 'p', 'p.cycle_id', '=', 'y.id')
+            ->leftJoinSub($adjustments, 'f', 'f.invoice_id', '=', 'i.id')->leftJoinSub($receipts, 'r', 'r.invoice_id', '=', 'i.id')->leftJoinSub($payouts, 'p', 'p.cycle_id', '=', 'y.id')
             ->when($id !== null, fn ($q) => $q->where('y.id', $id))
             ->select('y.*', 'i.currency', 'i.total', 'i.number', 'i.settlement_credit', 'a.business_id')
-            ->selectRaw('coalesce(r.collected,0) as collected,coalesce(p.paid_out,0) as paid_out,coalesce(p.reserved,0) as reserved')
+            ->selectRaw('coalesce(f.held,0) as held,coalesce(f.reversed,0) as reversed,coalesce(r.collected,0) as collected,coalesce(p.paid_out,0) as paid_out,coalesce(p.reserved,0) as reserved')
             ->orderByDesc('y.id')->get()->each(function (object $row): void {
+                $row->due = $row->total - $row->settlement_credit - $row->collected;
+                $row->collected -= (int) $row->reversed;
                 $row->earned = intdiv((int) $row->collected * $row->basis + 5000, 10000);
                 $row->available = $row->earned - $row->reserved - $row->paid_out;
                 $row->net = $row->collected - $row->earned;
-                $row->due = $row->total - $row->settlement_credit - $row->collected;
+                if ($row->held) {
+                    $row->available = min(0, $row->available);
+                }
             });
     }
 

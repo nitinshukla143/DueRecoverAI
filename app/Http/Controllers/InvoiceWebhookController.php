@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Services\InvoiceCheckout;
 use App\Services\Ledger;
+use App\Services\PaymentReview;
 use App\Services\WebhookSignature;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -53,6 +54,9 @@ class InvoiceWebhookController extends Controller
             $query->update(['status' => $review ? 'review' : 'paid', 'payment_id' => $data['payment'], 'provider_id' => $data['id'], 'checkout_url' => null, 'updated_at' => now()]);
             if (! $review) {
                 Ledger::postReceipt($invoice, ['amount' => $row->amount, 'reference' => 'Online-'.$row->reference, 'paid_on' => $date], $paid);
+                if ($row->provider === 'stripe') {
+                    app(PaymentReview::class)->screenCheckout($invoice->workspace_id, $invoice->id, $row->reference);
+                }
             }
         }, 3);
 

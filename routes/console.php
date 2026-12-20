@@ -1,6 +1,7 @@
 <?php
 
 use App\Jobs\PlaceVoiceCall;
+use App\Services\PaymentReview;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
@@ -24,3 +25,19 @@ Schedule::call(function (): void {
 Schedule::command('agency:rebill')->hourly()->withoutOverlapping(30);
 Schedule::command('agency:collect')->everyFiveMinutes()->withoutOverlapping(30);
 Schedule::command('agency:collect --reconcile')->everyFifteenMinutes()->withoutOverlapping(30);
+
+Artisan::command('payments:reconcile', function (PaymentReview $review): int {
+    $failed = false;
+    $payments = $review->receipts((int) config('collections.workspace_id'))->whereIn('p.id', DB::table('payment_cases')->where('open', true)->whereIn('kind', ['refund', 'dispute'])->select('payment_id'));
+    foreach ($payments->lazyById(50, 'p.id', 'id') as $payment) {
+        try {
+            $review->sync($payment);
+        } catch (Throwable $error) {
+            $this->warn('Check payment '.$payment->id);
+            $failed = true;
+        }
+    }
+
+    return $failed ? 1 : 0;
+})->purpose('Refresh unresolved Stripe refunds and disputes');
+Schedule::command('payments:reconcile')->hourly()->withoutOverlapping(90);

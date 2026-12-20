@@ -104,6 +104,7 @@
                 <a class="fw-bold me-auto" href="{{ route('invoices.show',$row->invoice_id) }}">{{ $row->number }} · {{ $businesses[$row->business_id]->name }}</a>
                 <strong>{{ $row->reseller }} · {{ $row->basis/100 }}%</strong>
             </div>
+            @if($row->held || $row->reversed)<a href="{{ route('review') }}">Payment review · {{ $row->held?'Commission on hold':'Adjusted for reversals' }}</a>@endif
             <p class="small mt-2">Collected {{ $money($row->collected,$row->currency) }} · Earned {{ $money($row->earned,$row->currency) }} · Available {{ $money($row->available,$row->currency) }}</p>
             @if($row->available>0)
                 <form method="post" action="{{ route('agency.approve',$row->id) }}" class="d-flex gap-2 flex-wrap align-items-center">

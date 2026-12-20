@@ -54,6 +54,7 @@ class RecurringPayments
         $contract = DB::table('agency_contracts')->where('enabled', true)->lockForUpdate()->find($agreement->id);
         abort_unless($contract && $contract->customer_id === $invoice->customer_id && $contract->fee == (int) $input['amount'] && $contract->currency === $input['currency'] && $contract->terms == (int) $input['terms'] && $contract->billing_day == (int) $input['day'], 409);
         abort_if(self::current($contract->id), 409);
+        abort_if(DB::table('payment_cases as f')->join('workspace_payments as p', 'p.id', '=', 'f.payment_id')->join('workspace_invoices as i', 'i.id', '=', 'p.invoice_id')->where('i.customer_id', $invoice->customer_id)->whereIn('f.kind', ['risk', 'dispute'])->where('f.open', true)->exists(), 409);
         $id = DB::table('payment_mandates')->insertGetId(['contract_id' => $contract->id, 'customer_id' => $invoice->customer_id,
             'provider' => $provider, 'state' => $provider === 'simulation' ? 'active' : 'pending', 'reference' => (string) Str::uuid(),
             'amount' => $contract->fee, 'currency' => $contract->currency, 'billing_day' => $contract->billing_day, 'terms' => $contract->terms,
