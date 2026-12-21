@@ -42,11 +42,11 @@ Phase 35 adds six public information pages and the GET /demo/video endpoint. The
 
 1. Set PUBLIC_BUSINESS_NAME to the operator's public name and PUBLIC_SUPPORT_EMAIL to an inbox the operator monitors. An empty or invalid email activates the self-service help fallback. The site never exposes the mail transport username. The contact page opens the visitor's mail application when configured. There is no support ticket queue.
 2. Confirm business identity, support procedures, data retention, privacy rights, payment conditions, refunds and applicable jurisdiction before approving /privacy and /terms. The included copy describes product behavior and needs operator review before public use.
-3. Build with npm ci and npm run build. Deploy public/mark.svg, public/tour-poster.jpg and resources/product-tour.mp4 with the views and routes. Refresh production configuration, view and route caches as part of deployment. Check byte-range support through any proxy by seeking to the 33-second chapter.
+3. Build with npm ci and npm run build. Deploy public/mark.svg, public/tour-poster.jpg and resources/product-tour.mp4 with the views and routes. Refresh production configuration, view and route caches as part of deployment. Check byte-range support through any proxy by seeking to the 44-second chapter.
 4. Check public navigation, the invoice toggle, mobile menu, tour, transcript, account creation and reset email. Confirm paid plan availability against the configured providers. Keep the provider and hosting checks above in place.
 
-The walkthrough uses fictional data and depicts the previous public header. The examples and recorded balances remain applicable. No new database migration or package dependency is required.
+The walkthrough uses fictional data and shows the Phase 35 website. Verify the 2:05 runtime and the English transcript. No new database migration or package dependency is required.
 
 ## Release candidate 2
 
-[Phase 35 distribution](https://github.com/nitinshukla143/DueRecoverAI/releases/tag/v1.0.0-rc.2) includes compiled assets and the self-hosted tour. Follow the [fresh install steps](walkthrough.md#start-a-clean-demo). Verify chapter seeking and responsive navigation, then sign in to the fictional studio. This distribution is for evaluation. The production hold remains in place.
+[Phase 35 distribution](https://github.com/nitinshukla143/DueRecoverAI/releases/tag/v1.0.0-rc.3) includes compiled assets and the self-hosted tour. Follow the [fresh install steps](walkthrough.md#start-a-clean-demo). Verify chapter seeking and responsive navigation, then sign in to the fictional studio. This distribution is for evaluation. The production hold remains in place.

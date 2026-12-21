@@ -6,20 +6,21 @@
 | --- | --- |
 | Project and code | [DueRecover AI](https://github.com/nitinshukla143/DueRecoverAI) |
 | Commit history and instructions | [History](https://github.com/nitinshukla143/DueRecoverAI/commits/main/) and [AGENTS.md](https://github.com/nitinshukla143/DueRecoverAI/blob/main/AGENTS.md) |
-| Runnable release | [v1.0.0-rc.2](https://github.com/nitinshukla143/DueRecoverAI/releases/tag/v1.0.0-rc.2) |
-| Compiled application | [DueRecoverAI-v1.0.0-rc.2.zip](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.2/DueRecoverAI-v1.0.0-rc.2.zip) |
+| Runnable release | [v1.0.0-rc.3](https://github.com/nitinshukla143/DueRecoverAI/releases/tag/v1.0.0-rc.3) |
+| Compiled application | [DueRecoverAI-v1.0.0-rc.3.zip](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.3/DueRecoverAI-v1.0.0-rc.3.zip) |
 | Codex evidence pack | [Stage index and dated logs](https://github.com/nitinshukla143/DueRecoverAI/blob/main/codex-evidence/README.md) |
-| Product video | [Narrated MP4](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.2/phase-33-demo.mp4) and [English captions](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.2/phase-33-demo.srt) |
+| Product video | [Narrated MP4](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.3/phase-35-demo.mp4) and [English captions](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.3/phase-35-demo.srt) |
+| Business pitch | [Business presentation (PDF)](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.3/phase-35-pitch.pdf) |
 | Reproduction | [Guided tour](https://github.com/nitinshukla143/DueRecoverAI/blob/main/docs/walkthrough.md) |
-| Release test results | [SQLite and MySQL CI](https://github.com/nitinshukla143/DueRecoverAI/actions/runs/50885140458) |
+| Main branch checks | [SQLite and MySQL CI](https://github.com/nitinshukla143/DueRecoverAI/actions?query=branch%3Amain) |
 
-Use the runnable release link in the working-result field. There is no hosted app URL. The v1.0.0-rc.2 tag pins Phase 35 at commit 515579a. Choose DueRecoverAI-v1.0.0-rc.2.zip under Assets. Use main for the publication record and updated challenge documents.
+Use the runnable release link in the working-result field. There is no hosted app URL. The v1.0.0-rc.3 tag pins Phase 35 with the refreshed recording and pitch. Choose DueRecoverAI-v1.0.0-rc.3.zip under Assets. Use main for the publication record and updated challenge documents.
 
-[Release checksums and download verification](../codex-evidence/phase-35.md#publication-and-download-verification)
+[Release checksums and download verification](../codex-evidence/phase-35.md#phase-35-media-release)
 
 ## Website preview
 
-Start the downloaded app and open /demo for chapter navigation and the transcript. Test the interactive promise and receipt example on the homepage, then explore the pricing and help pages. The recorded video shows the earlier header. See the current [desktop homepage](../codex-evidence/site-1440.png), [mobile layout](../codex-evidence/site-390.png) and [tour page](../codex-evidence/tour-1440.png).
+Start the downloaded app and open /demo for chapter navigation and the transcript. Test the interactive promise and receipt example on the homepage, then explore the pricing and help pages. See the current [desktop homepage](../codex-evidence/site-1440.png), [mobile layout](../codex-evidence/site-390.png) and [tour page](../codex-evidence/tour-1440.png).
 
 ## Submission package
 
@@ -27,7 +28,7 @@ Start the downloaded app and open /demo for chapter navigation and the transcrip
 
 **One-line pitch** — Small studios can track a client’s promise, pause reminders on a dispute and follow up only on the balance they still owe.
 
-[Watch the 107-second demo](../codex-evidence/phase-33-demo.mp4) · [Read the guided tour](walkthrough.md) · [Review evidence](../codex-evidence/README.md) · [See the operational limits](launch-readiness.md)
+[Watch the 125-second demo](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.3/phase-35-demo.mp4) · [Read the guided tour](walkthrough.md) · [Review evidence](../codex-evidence/README.md) · [See the operational limits](launch-readiness.md)
 
 The separate seven-slide business presentation covers the client problem, studio workflow, pricing and a proposed pilot. The video and screen captures use fictional data. No customer results or live integrations are claimed.
 

@@ -1,0 +1,75 @@
+1
+00:00:00,000 --> 00:00:06,000
+A client promises a thousand pounds. The full three thousand remains due.
+
+2
+00:00:06,000 --> 00:00:12,000
+Once the studio verifies the payment, the balance falls to two thousand pounds.
+
+3
+00:00:12,000 --> 00:00:18,000
+A studio can import invoices and keep each client’s reply with the right balance.
+
+4
+00:00:18,000 --> 00:00:23,000
+Create an account, then choose a business currency and time zone.
+
+5
+00:00:23,000 --> 00:00:31,000
+In our fictional studio, $3,425 is overdue. Which clients need a reminder?
+
+6
+00:00:31,000 --> 00:00:37,000
+Collection priorities separate invoices ready for follow-up from those needing review.
+
+7
+00:00:37,000 --> 00:00:44,000
+One client disputes a charge. The studio pauses reminders while it investigates.
+
+8
+00:00:44,000 --> 00:00:52,000
+Juniper Books owes $750. The owner checks a new $250 receipt.
+
+9
+00:00:52,000 --> 00:00:58,000
+Recording that receipt leaves $500 outstanding on this invoice.
+
+10
+00:00:58,000 --> 00:01:04,000
+A local template drafts a Spanish reminder for review. Nothing goes to the client.
+
+11
+00:01:04,000 --> 00:01:13,000
+The receipt brings overdue balances down to $3,175. The other client’s promise stays open.
+
+12
+00:01:13,000 --> 00:01:19,000
+Now the studio imports eight weeks of fictional bank activity to review cash flow.
+
+13
+00:01:19,000 --> 00:01:26,000
+The cash profit estimate uses sales receipts and operating expenses over thirty days.
+
+14
+00:01:26,000 --> 00:01:32,000
+Spending rose against the previous period. The owner can review the largest expenses.
+
+15
+00:01:32,000 --> 00:01:39,000
+The owner asks why. The assistant shows which sales and expenses make up cash profit.
+
+16
+00:01:39,000 --> 00:01:45,000
+A daily review proposes a task. Both delivery channels are in simulation.
+
+17
+00:01:45,000 --> 00:01:52,000
+Approval adds an internal task. The owner can mark it complete after checking the records.
+
+18
+00:01:52,000 --> 00:01:58,000
+The help center walks new teammates through setup, imports and payment questions.
+
+19
+00:01:58,000 --> 00:02:05,000
+The free plan covers ten invoices per month. Starter raises that limit to one hundred.

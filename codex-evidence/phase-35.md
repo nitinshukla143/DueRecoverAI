@@ -27,3 +27,13 @@ Updated navigation, homepage, account and plan screens. Added Features, Product 
 | phase-33-demo.srt | `87b02fc83e966747ee1109d09dc055e29d23402d66c912602869aead52cc339b` |
 
 The video retains the earlier header. This verification record follows the tag on main. No production hosting, live provider acceptance or challenge submission took place. The operator still needs to configure contact details and review policies before a public service launch.
+
+## Phase 35 media release
+
+22 December 2026 IST · Codex with GPT-6 · Reasoning effort unavailable · Base commit 28809cc
+
+The owner requested new Phase 35 video and business presentation assets on GitHub. The earlier header note above applies to rc.2. For rc.3, Codex captured 19 Chrome screenshots of the fictional studio and public pages, added Samantha narration and open captions, and encoded a 125-second H.264/AAC tour. The [in-app video](../resources/product-tour.mp4), [English SRT](phase-35-demo.srt), poster, chapter links, transcript and [walkthrough](../docs/walkthrough.md) cover the same sequence. The payment example starts at 00:44.
+
+The [seven-slide pitch](phase-35-pitch.pdf) uses five current screenshots from the tour. The public PDF preserves the rendered slides. The editable source remains in Spaces. The proposed studio pilot has no measured customer outcomes. No live payments, messages or provider calls were required.
+
+Pint passed. PHPUnit passed 249 tests with 3,002 assertions. FFmpeg decoded the video without errors. Codex inspected the scene contact sheet and all seven PDF pages rendered with Poppler. Chrome checked widths of 1440, 768, 390 and 320 pixels and played the payment chapter on desktop.
