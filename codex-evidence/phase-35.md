@@ -52,3 +52,15 @@ Downloaded all four assets without authentication. Each SHA-256 matched the loca
 | phase-35-demo.srt | `58aa7576a986a2e4521311ee2c8a4cbaabb2de5ffee572a4ae3d2b372b0905d6` |
 
 A clean Composer installation from the downloaded ZIP passed the four-width browser checks, chapter playback and the signed-in review, simulated summaries, follow-up chat and task approval flow. This release supplies a local demo. Hosting, live provider verification and challenge submission remain separate.
+
+### Final challenge audit · 22 December 2026 IST
+
+The owner requested a completion check and submission preparation. Codex used GPT-6 in the existing session for repository continuity. Reasoning effort was unavailable. The [entry and audit](../docs/challenge-entry.md) maps 35 dated logs to 35 representative commits in the history of 9520d78, 32 feature test files and three delivery milestones. Public main f31ca68 differed from the release only in documentation and evidence.
+
+The local PHPUnit rerun passed 249 tests and 3,002 assertions. Signed-out checks confirmed the public repository, AGENTS.md, evidence index, release tag and successful workflow 50887540728. The four downloaded files matched GitHub’s SHA-256 digests. The official brief permits a runnable release. The Google form returned HTTP 401 without authentication. The participant’s workshop date, eligibility and private fields remain unconfirmed. Prepared locally without submission, hosting or new provider calls.
+
+### Challenge documentation publication · 22 December 2026 IST
+
+The owner requested publication of the [final audit](../docs/challenge-entry.md), [submission guide](../docs/submission.md) and evidence from base f31ca68. Codex used GPT-6 in the existing session to compare the documents with the release history. Reasoning effort was unavailable. The documentation update leaves application snapshot 9520d78 and rc.3 unchanged.
+
+Across the README, audit, submission guide, walkthrough, evidence index and this log, the pre-publication check resolved 133 distinct file targets, checked heading anchors and confirmed 36 referenced commits in the repository history. The four local development URLs require a running app. Eleven HTTPS destinations returned HTTP 200, including both release pages, the challenge brief and both workflow reports. The four rc.3 asset downloads matched the recorded digests. The official Google Form returned HTTP 401 without sign-in. No participant information was entered or submitted.

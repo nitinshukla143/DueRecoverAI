@@ -1,4 +1,6 @@
-# DueRecover AI challenge submission draft
+# DueRecover AI challenge submission
+
+[Copy-ready entry and 35-phase audit](challenge-entry.md) · [Official brief](https://www.geeksforgeeks.org/build-with-codex-access-code)
 
 ## Submission links
 
@@ -46,9 +48,9 @@ Codex traced invoice balances through Laravel services and Blade views, helped i
 | --- | ---: | --- |
 | Lifecycle coverage and depth | 30 | [Day one](../codex-evidence/day-01.md), [architecture](architecture.md), [release review](launch-readiness.md) and dated phase logs |
 | Codex capability use and fit | 25 | [AI classification and approval](../codex-evidence/phase-31.md), [route audit and browser checks](../codex-evidence/phase-32.md) |
-| Model and reasoning-effort discipline | 20 | [Session index](../codex-evidence/README.md) and individual logs. Unavailable effort settings remain undisclosed. |
+| Model and reasoning-effort discipline | 20 | [Session index](../codex-evidence/README.md) and individual logs. Reasoning effort was unavailable in the session. |
 | Working result and engineering craft | 15 | [Reproduction steps](walkthrough.md), [access tests](../tests/Feature/LaunchReadinessTest.php) and both database suites |
-| Problem worth solving and originality | 10 | Video scenes 3–9 and the proposed pilot below |
+| Problem worth solving and originality | 10 | Video scenes 5–11 and the proposed pilot below |
 
 ## Project summary
 
@@ -142,11 +144,11 @@ In a fresh demo, open Inbox and compare the WhatsApp dispute and email promise. 
 
 ## Reproduce the demo
 
-Use the release ZIP on macOS or Linux with Bash, PHP 8.4, Composer 2, PDO SQLite, GD, ZIP, XML and mbstring. Extract it into a new folder, open a terminal there and run the following commands. The archive includes compiled assets. For a source checkout build them first with `npm ci && npm run build`.
+Use the release ZIP on macOS or Linux with Bash, PHP 8.4, Composer 2, PDO SQLite, GD, ZIP, XML, intl and mbstring. Extract it into a new folder, open a terminal there and run the following commands. The archive includes compiled assets. For a source checkout build them first with `npm ci && npm run build`.
 
 ```sh
 composer install --prefer-dist --no-interaction
-bash scripts/demo.sh
+bash scripts/demo.sh --walkthrough
 ```
 
 Use the login printed in the terminal at [the local demo](http://127.0.0.1:8176). Stop with Ctrl+C. For a persistent workspace follow the [MySQL setup](../README.md#run-locally).
@@ -156,7 +158,7 @@ Use the login printed in the terminal at [the local demo](http://127.0.0.1:8176)
 3. Open DR-105 in Invoices. Record USD 250 using a unique fictional reference. The remaining balance falls to USD 500. Choose Spanish in Recovery assistant and draft a reminder. Leave it pending.
 4. Review Analytics and Overview. The overdue total falls from USD 3,425 to USD 3,175. The promise still awaits verification.
 
-[Watch the 55-second captioned walkthrough](../codex-evidence/duerecover-demo.mp4). All records are fictional. No external messages, provider charges or real bank transfers occur.
+[Watch the current 125-second walkthrough](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.3/phase-35-demo.mp4). All records are fictional. No external messages, provider charges or real bank transfers occur.
 
 ## Additional customer demonstration
 
@@ -179,6 +181,6 @@ Use the [lifecycle index](../codex-evidence/README.md), [project instructions](.
 The [GeeksforGeeks challenge brief](https://www.geeksforgeeks.org/build-with-codex-access-code) calls for a public repository with commit history and AGENTS.md, a Codex evidence pack and a live URL or runnable release. It sets a one-month window from the workshop. The workshop date remains unspecified.
 
 - [x] Publish the reviewed commits. Verify AGENTS.md, the evidence index, the Phase 35 log, a screenshot and the tour from the public tag without authentication.
-- [x] Publish the runnable ZIP, demo and captions. Download all three anonymously and compare SHA-256 digests. Install the ZIP in a fresh folder and exercise the simulated review, chat and approval flow.
+- [x] Publish the runnable ZIP, demo, captions and pitch. Download all four anonymously and compare SHA-256 digests. Install the ZIP in a fresh folder and exercise the simulated review, chat and approval flow.
 - [ ] Confirm workshop eligibility and inspect the [submission form](https://docs.google.com/forms/d/e/1FAIpQLScmhNGybHj5MBDIqfYy_u_bZWBR7xec9_VbiInaSVbRYESVjg/viewform) for current fields. Google requires sign-in to view the form. Its exact fields remain unverified.
 - [ ] Review public materials for personal information and secrets, then submit with authorization. No entry has been sent.

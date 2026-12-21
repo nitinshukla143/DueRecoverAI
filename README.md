@@ -23,7 +23,7 @@ This demo runs locally with fictional data and simulated notifications. The appl
 
 [Business presentation (PDF)](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.3/phase-35-pitch.pdf) · [English captions](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.3/phase-35-demo.srt)
 
-[Watch the narrated demo](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.3/phase-35-demo.mp4) · [Read the walkthrough](docs/walkthrough.md) · [Review the submission draft](docs/submission.md) · [Check Codex evidence](codex-evidence/README.md)
+[Watch the narrated demo](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.3/phase-35-demo.mp4) · [Read the walkthrough](docs/walkthrough.md) · [Review the challenge entry](docs/challenge-entry.md) · [Check Codex evidence](codex-evidence/README.md)
 
 After installing dependencies and building production assets, run `bash scripts/demo.sh --walkthrough` on a development machine. The temporary SQLite workspace supplies fictional invoices, a dated bank CSV and simulated owner summaries. The production application uses MySQL. No provider credentials are needed for the tour.
 
