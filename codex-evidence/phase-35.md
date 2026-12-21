@@ -7,6 +7,23 @@ Updated navigation, homepage, account and plan screens. Added Features, Product 
 - Chrome exposed a failed seek on the local static video. A fixed media route now supports byte ranges. A 1,024-byte request returned HTTP 206. A Bootstrap row margin also blocked the tablet menu. Switched to row gaps and reran the walkthrough.
 - Verified 11 pages at 320, 390, 768 and 1440 pixels, including dark mode, the sample payment toggle, menu open and Escape, FAQ expansion, chapter playback and pricing to registration. The local website returned HTTP 200 for the public and account pages checked.
 - Full SQLite and disposable MySQL runs passed 249 tests and 3,002 assertions each. The SQLite run was repeated after final styling. Pint, Vite build, diff checks and isolated production preflight passed.
-- The operator name and support email are unset. Confirm business policies and contact information before public use. No public deployment or GitHub release update in this session.
+- The operator name and support email are unset. Confirm business policies and contact information before public use. The implementation session stopped before publication. The subsequent release is recorded below.
 
 [Desktop](site-1440.png) · [Mobile](site-390.png) · [Tour](tour-1440.png) · [Checklist](../docs/launch-readiness.md#public-website)
+
+## Publication and download verification
+
+22 December 2026 IST. The owner requested public GitHub publication of Phase 35 and a new runnable release. Codex (GPT-6, reasoning effort unavailable) continued the project session to preserve the tested interface and its existing evidence. No product behavior changed during packaging.
+
+- Published 009fa73 and beb7699 together with release documentation at [515579a](https://github.com/nitinshukla143/DueRecoverAI/commit/515579a73f1173f1ac1e49c3e048b46b285ccc0e). The [v1.0.0-rc.2 release](https://github.com/nitinshukla143/DueRecoverAI/releases/tag/v1.0.0-rc.2) pins that commit. The original candidate remains available.
+- [GitHub Actions](https://github.com/nitinshukla143/DueRecoverAI/actions/runs/50885140458) passed the MySQL and SQLite jobs. Deployment was skipped. Confirmed the public tag, repository instructions, Phase 35 screenshot, log, tour view and guides against Git object IDs.
+- Compared the three local files with GitHub asset digests and unauthenticated downloads. ZIP integrity passed. Extracted into a fresh directory, installed locked Composer dependencies and ran the packaged frontend without a Node build. Used port 8187 instead of 8176 to avoid interrupting the existing local demo.
+- Chrome checked 11 pages at widths 1440, 768, 390 and 320, including the menu, dark mode, invoice example, video seeking, FAQ and registration link. A separate fictional walkthrough verified bank import, daily review, simulated summaries, contextual chat and owner approval.
+
+| Asset | SHA-256 |
+| --- | --- |
+| DueRecoverAI-v1.0.0-rc.2.zip | `94856f5a649027354637933c13d7b946fc7460644f0d3ff30858bda567c8a5dd` |
+| phase-33-demo.mp4 | `db38bc4a913d41602b9c14d7927a275289b913e30e498f4679cc8add7795900b` |
+| phase-33-demo.srt | `87b02fc83e966747ee1109d09dc055e29d23402d66c912602869aead52cc339b` |
+
+The video retains the earlier header. This verification record follows the tag on main. No production hosting, live provider acceptance or challenge submission took place. The operator still needs to configure contact details and review policies before a public service launch.

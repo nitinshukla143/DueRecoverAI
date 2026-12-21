@@ -11,9 +11,11 @@
 | Codex evidence pack | [Stage index and dated logs](https://github.com/nitinshukla143/DueRecoverAI/blob/main/codex-evidence/README.md) |
 | Product video | [Narrated MP4](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.2/phase-33-demo.mp4) and [English captions](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.2/phase-33-demo.srt) |
 | Reproduction | [Guided tour](https://github.com/nitinshukla143/DueRecoverAI/blob/main/docs/walkthrough.md) |
-| Release test results | [SQLite and MySQL CI](https://github.com/nitinshukla143/DueRecoverAI/actions/workflows/release.yml) |
+| Release test results | [SQLite and MySQL CI](https://github.com/nitinshukla143/DueRecoverAI/actions/runs/50885140458) |
 
-Use the runnable release link in the working-result field. There is no hosted app URL. The v1.0.0-rc.2 tag contains the Phase 35 application and its compiled download is attached under Assets. Use main for the publication record and updated challenge documents.
+Use the runnable release link in the working-result field. There is no hosted app URL. The v1.0.0-rc.2 tag pins Phase 35 at commit 515579a. Choose DueRecoverAI-v1.0.0-rc.2.zip under Assets. Use main for the publication record and updated challenge documents.
+
+[Release checksums and download verification](../codex-evidence/phase-35.md#publication-and-download-verification)
 
 ## Website preview
 
@@ -175,7 +177,7 @@ Use the [lifecycle index](../codex-evidence/README.md), [project instructions](.
 
 The [GeeksforGeeks challenge brief](https://www.geeksforgeeks.org/build-with-codex-access-code) calls for a public repository with commit history and AGENTS.md, a Codex evidence pack and a live URL or runnable release. It sets a one-month window from the workshop. The workshop date remains unspecified.
 
-- [x] Publish the reviewed commits. Verify AGENTS.md, the evidence index, the Phase 33 log, a screenshot and the tour from the public tag without authentication.
+- [x] Publish the reviewed commits. Verify AGENTS.md, the evidence index, the Phase 35 log, a screenshot and the tour from the public tag without authentication.
 - [x] Publish the runnable ZIP, demo and captions. Download all three anonymously and compare SHA-256 digests. Install the ZIP in a fresh folder and exercise the simulated review, chat and approval flow.
 - [ ] Confirm workshop eligibility and inspect the [submission form](https://docs.google.com/forms/d/e/1FAIpQLScmhNGybHj5MBDIqfYy_u_bZWBR7xec9_VbiInaSVbRYESVjg/viewform) for current fields. Google requires sign-in to view the form. Its exact fields remain unverified.
 - [ ] Review public materials for personal information and secrets, then submit with authorization. No entry has been sent.
