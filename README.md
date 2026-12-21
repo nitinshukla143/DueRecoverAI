@@ -2,6 +2,10 @@
 
 A payment follow-up tool for businesses working across currencies and time zones. Schedule reviewed multilingual invoice follow-ups by email or WhatsApp, track promises and disputes, and reconcile verified receipts. Select either scenario to see how a promise differs from a verified receipt. The sample is fictional and changes nothing in the database.
 
+## Phase 32 · Commercial launch checks
+
+Compare the six configured plans at `/plans` and search the workspace menu. Run `php artisan app:launch-check --provider=stripe --ai --no-interaction` for an offline readiness report. See the [audit and release checklist](docs/launch-readiness.md) for Razorpay, optional provider verification and unresolved launch checks. Public launch remains pending.
+
 ## Phase 31 · Autonomous finance assistant
 
 Run `php artisan migrate --no-interaction`. Open `/command-center` for opt-in daily monitoring, weekly anomaly checks, owner-approved tasks, contextual follow-ups and email or WhatsApp summaries. Configure the scheduler and queue worker using the [assistant guide](docs/finance-assistant.md).

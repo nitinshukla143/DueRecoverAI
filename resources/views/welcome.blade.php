@@ -8,6 +8,7 @@
         <p class="lead text-secondary my-4">See what a customer promised, what they paid and when to follow up across currencies and time zones.</p>
         <a class="btn btn-primary rounded-pill px-4 py-3" href="{{ auth()->check() ? route('dashboard') : route('register') }}">{{ auth()->check() ? 'Open dashboard' : 'Create your workspace' }} →</a>
         <a class="btn btn-link ms-sm-2 mt-2 mt-sm-0" href="#example">Try the sample invoice</a>
+        <p class="mt-3 small">Start free with {{ config('billing.plans.free.invoices') }} invoices per month. <a href="{{ route('plans') }}">Compare plans →</a></p>
     </section>
     <section id="example" tabindex="-1" class="col-lg-6" aria-label="Sample invoice">
         <div class="preview bg-body rounded-5 p-4 p-sm-5">

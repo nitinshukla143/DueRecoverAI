@@ -45,3 +45,7 @@ Keep the workspace binding unset until provider grants, storage encryption and t
 ## Payment plans
 
 The migration changes invoice balance calculations. Deploy the application and worker updates together. Review policy limits before allowing discounts. Restore a consistent backup if rollback is necessary. See [negotiation controls](negotiations.md).
+
+## Phase 32 · Commercial readiness
+
+After migrations and cache compilation, run the [commercial release checks](launch-readiness.md) separately for each selected billing provider. The infrastructure check now rejects URL paths, credentials, query strings and fragments.

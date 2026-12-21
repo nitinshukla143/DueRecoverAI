@@ -6,6 +6,10 @@ A client promises to pay on Friday. Another questions a charge. A third sends pa
 
 The owner can import invoices, review suggested payment promises and schedule multilingual reminders in the business time zone. A dispute pauses reminders. OpenAI can draft messages and analyze replies when configured. The offline walkthrough uses local templates and manual review.
 
+## Launch readiness walkthrough
+
+Open /plans, compare monthly invoice limits, then follow the Free registration link. In the fictional dashboard search the workspace menu for “cash” and “command”. Show the [audit report](launch-readiness.md) and identify the pending external acceptance checks. Keep configuration and credentials off-screen.
+
 ## Autonomous finance assistant walkthrough
 
 Use an isolated demo with simulated channels and the [assistant setup](finance-assistant.md). Enable the daily review at 00:00, run the monitor and process its jobs in the same environment. Show both simulated statuses. Ask “How profitable are we?” followed by “Why?”. Approve the proposal and show the new task.

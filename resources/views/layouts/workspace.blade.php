@@ -3,6 +3,13 @@
 @section('content')
 @php
 
+    $navigation = [
+        'Overview'=>['dashboard'=>'Overview','command'=>'Command Center','analytics'=>'Analytics'],
+        'Receivables'=>['customers'=>'Customers','invoices'=>'Invoices','imports'=>'Import invoices','review'=>'Payment review','negotiations'=>'Payment plans'],
+        'Collections'=>['intelligence'=>'Collection priorities','recovery'=>'Recovery','inbox'=>'Inbox','communications'=>'Communications','voice'=>'Voice agent','workflows'=>'Workflows'],
+        'Finance'=>['cfo'=>'Virtual CFO','copilot'=>'Financial copilot','cash.plan'=>'Cash plan','scenarios'=>'Scenarios','bank'=>'Bank reconciliation','feeds'=>'Bank feeds','accounting'=>'Accounting'],
+        'Manage'=>['team'=>'Team','billing'=>'Billing','regional'=>'Region & privacy'],
+    ];
     $settings = route('workspaces.edit', $workspace->id);
 @endphp
 <div class="row g-4 align-items-start">
@@ -16,9 +23,15 @@
                     <strong class="d-block text-break">{{ $workspace->name }}</strong>
                     <a class="small" href="{{ route('agency') }}">{{ __('Agency & workspaces') }} ↗</a>
                     <hr>
-                    <nav class="nav nav-pills flex-column gap-1">
-                        @foreach(['dashboard'=>'Overview','command'=>'Command Center','cfo'=>'Virtual CFO','copilot'=>'Financial copilot','intelligence'=>'Collection priorities','analytics'=>'Analytics','customers'=>'Customers','invoices'=>'Invoices','recovery'=>'Recovery','negotiations'=>'Payment plans','inbox'=>'Inbox','team'=>'Team','workflows'=>'Workflows','communications'=>'Communications','voice'=>'Voice agent','accounting'=>'Accounting','imports'=>'Import invoices','review'=>'Payment review','bank'=>'Bank reconciliation','billing'=>'Billing','regional'=>'Region & privacy'] as $key=>$text)
-                            <a @if(request()->routeIs($key,$key.'.*')) aria-current="page" @endif class="nav-link {{ request()->routeIs($key,$key.'.*') ? 'active' : '' }}" href="{{ route($key) }}">{{ __($text) }}</a>
+                    <input type="search" class="form-control form-control-sm mb-2" data-menu-search aria-label="{{ __('Find a tool') }}" placeholder="{{ __('Find a tool') }}" hidden>
+                    <nav class="nav nav-pills flex-column gap-1" aria-label="{{ __('Workspace tools') }}">
+                        @foreach($navigation as $group=>$links)
+                            <div data-menu-group>
+                                <p class="small fw-semibold text-body-secondary text-uppercase mt-3 mb-1 px-2">{{ __($group) }}</p>
+                                @foreach($links as $key=>$text)
+                                    <a @if(request()->routeIs($key,$key.'.*')) aria-current="page" @endif class="nav-link py-2 px-2 {{ request()->routeIs($key,$key.'.*') ? 'active' : '' }}" href="{{ route($key) }}">{{ __($text) }}</a>
+                                @endforeach
+                            </div>
                         @endforeach
                         @can('super-admin')<a class="nav-link" href="{{ route('admin') }}">Super admin</a>@endcan
                         <a class="nav-link {{ request()->routeIs('workspaces.*') ? 'active' : '' }}" @if(request()->routeIs('workspaces.*')) aria-current="page" @endif href="{{ $settings }}">{{ __('Business settings') }}</a>

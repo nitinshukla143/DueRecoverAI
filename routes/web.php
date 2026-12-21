@@ -32,6 +32,7 @@ use App\Http\Controllers\WorkspaceController;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome')->name('home');
+Route::view('/plans', 'plans')->name('plans');
 
 Route::view('/payment-return', 'payment-return')->name('portal.return');
 Route::prefix('pay/{token}')->where(['token' => '[a-f0-9]{64}'])->middleware('throttle:40,1,portal')->group(function (): void {

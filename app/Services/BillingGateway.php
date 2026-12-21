@@ -32,23 +32,30 @@ class BillingGateway
         throw ValidationException::withMessages(['billing' => 'Billing provider did not confirm this request. Check the provider account before retrying.']);
     }
 
-    private function verifyPrice(object $order): void
+    public function matchesPrice(string $provider, string $plan, string $priceId, bool $requireLive = false): bool
     {
-        $stripe = $order->provider === 'stripe';
-        $path = ($stripe ? 'prices/' : 'plans/').rawurlencode($order->price_id);
+        $stripe = $provider === 'stripe';
+        $path = ($stripe ? 'prices/' : 'plans/').rawurlencode($priceId);
         try {
-            $response = $this->client($order->provider)->get($path);
+            $response = $this->client($provider)->get($path);
         } catch (ConnectionException) {
             $response = null;
         }
         $key = $stripe ? 'usd' : 'inr';
-        $expected = config("billing.plans.{$order->plan}.$key") * 100;
-        if (! $response?->successful() || $response->json('id') !== $order->price_id
-            || $response->json($stripe ? 'unit_amount' : 'item.amount') !== $expected
-            || $response->json($stripe ? 'currency' : 'item.currency') !== ($stripe ? 'usd' : 'INR')
-            || $response->json($stripe ? 'recurring.interval' : 'period') !== ($stripe ? 'month' : 'monthly')
-            || $response->json($stripe ? 'recurring.interval_count' : 'interval') !== 1
-            || ($stripe && $response->json('active') !== true)) {
+        $expected = config("billing.plans.$plan.$key") * 100;
+
+        return $response?->successful() && $response->json('id') === $priceId
+            && $response->json($stripe ? 'unit_amount' : 'item.amount') === $expected
+            && $response->json($stripe ? 'currency' : 'item.currency') === ($stripe ? 'usd' : 'INR')
+            && $response->json($stripe ? 'recurring.interval' : 'period') === ($stripe ? 'month' : 'monthly')
+            && $response->json($stripe ? 'recurring.interval_count' : 'interval') === 1
+            && (! $stripe || $response->json('active') === true)
+            && (! $stripe || ! $requireLive || $response->json('livemode') === true);
+    }
+
+    private function verifyPrice(object $order): void
+    {
+        if (! $this->matchesPrice($order->provider, $order->plan, $order->price_id)) {
             DB::table('workspace_subscriptions')->where('id', $order->id)->where('status', 'pending')
                 ->update(['status' => 'rejected', 'updated_at' => now()]);
             throw ValidationException::withMessages(['billing' => 'The provider could not verify this monthly price. No checkout was created.']);

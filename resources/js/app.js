@@ -68,3 +68,18 @@ if (reason) {
     reason.addEventListener('change', togglePromise);
     togglePromise();
 }
+
+const menuSearch = document.querySelector('[data-menu-search]');
+if (menuSearch) {
+    const navigation = menuSearch.nextElementSibling;
+    menuSearch.hidden = false;
+    menuSearch.addEventListener('input', () => {
+        const query = menuSearch.value.trim().toLocaleLowerCase();
+        for (const link of navigation.querySelectorAll('a')) {
+            link.hidden = !link.textContent.toLocaleLowerCase().includes(query);
+        }
+        for (const group of navigation.querySelectorAll('[data-menu-group]')) {
+            group.hidden = !group.querySelector('a:not([hidden])');
+        }
+    });
+}

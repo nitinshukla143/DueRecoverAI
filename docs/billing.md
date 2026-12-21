@@ -60,3 +60,7 @@ The dashboard displays workspace counts, plan status, owner emails, customer and
 See [the customer portal guide](invoice-payments.md) for separate merchant credentials, signed callbacks, partial receipts and review exceptions. Invoice checkout history locks edits. Keep customer receipts separate from SaaS subscription payments.
 
 Agency client invoices, commissions and optional RazorpayX transfers are independent of subscription billing. See [agency revenue](agency-revenue.md).
+
+## Phase 32 · Commercial readiness
+
+The public /plans page reads the configured catalog. Only the existing authenticated Billing flow can start a subscription. Review the [offline checks and optional metadata verification](launch-readiness.md) before selling a plan.

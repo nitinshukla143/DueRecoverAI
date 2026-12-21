@@ -154,3 +154,7 @@ CommandCenter composes VirtualCfo and FinancialCopilot snapshots for the owner�
 ## Phase 31 · Daily finance assistant
 
 FinanceMonitor stores one encrypted review per owner monitor and local date, combining daily bank aggregates, VirtualCfo runway and overdue task counts. DeliverFinanceSummary claims each channel once and checks subscription revision, owner, day and destination fingerprint before using PlanAlerts transport. Owner decisions lock the review and create a task in the same transaction. Chat stores the intent with each exchange for scoped follow-ups. See [operations](finance-assistant.md).
+
+## Phase 32 · Commercial readiness
+
+The public plan comparison reads billing configuration without invoking providers. LaunchCheck combines ProductionCheck, migration and failed job inspection and optional GET requests. BillingGateway shares read-only price matching between checkout and release verification. See the [application audit](launch-readiness.md).
