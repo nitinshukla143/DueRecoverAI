@@ -24,6 +24,7 @@ use App\Http\Controllers\RegionalController;
 use App\Http\Controllers\ScenarioController;
 use App\Http\Controllers\SuperAdminController;
 use App\Http\Controllers\TeamController;
+use App\Http\Controllers\VirtualCfoController;
 use App\Http\Controllers\VoiceController;
 use App\Http\Controllers\WorkflowController;
 use App\Http\Controllers\WorkspaceController;
@@ -62,6 +63,9 @@ Route::middleware(['auth', 'auth.session'])->group(function () {
     Route::post('/bank/feeds/{feed}', [BankFeedController::class, 'manage'])->whereNumber('feed')->middleware('throttle:8,1')->name('feeds.manage');
     Route::get('/cash-plan/scenarios', [ScenarioController::class, 'index'])->name('scenarios');
     Route::post('/cash-plan/scenarios', [ScenarioController::class, 'store'])->middleware('throttle:60,1')->name('scenarios.store');
+    Route::get('/cfo', [VirtualCfoController::class, 'index'])->name('cfo');
+    Route::post('/cfo', [VirtualCfoController::class, 'index'])->middleware('throttle:30,1')->name('cfo.run');
+    Route::get('/cfo/reports/{report}', [VirtualCfoController::class, 'download'])->whereNumber('report')->name('cfo.download');
     Route::get('/cash-plan', [CashPlanController::class, 'index'])->name('cash.plan');
     Route::post('/cash-plan', [CashPlanController::class, 'store'])->name('cash.save');
     Route::get('/bank/insights', [CashFlowController::class, 'index'])->name('bank.insights');

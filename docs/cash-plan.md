@@ -23,3 +23,5 @@ These are planning estimates. Forecast accuracy has not been benchmarked on real
 ## Reproduce the fictional example
 
 Use a fresh demo with [eight weeks of sample activity](cash-plan-demo.csv). The example ends on 20 December 2026 UTC. Shift all dates together to end on the current workspace date for a later demo. Select USD, set cash to 7500 and reserve to 6500. Add a Facilities bill of 3500 due in five days and set a Payroll limit of 5000. The original example projects USD 5,050 closing cash in week one. Monthly warnings depend on the calendar date.
+
+[Virtual CFO](virtual-cfo.md) uses the weekly baseline to assess runway alongside goals, cash profitability and executive reports.

@@ -88,6 +88,10 @@ NegotiationController scopes owner actions through Ledger. InvoicePortalControll
 
 Ledger resolves the owner workspace and locale. Regional calculates integer invoice taxes and decimal conversion estimates separately. Only gross invoice totals enter receivables. Workspace rates are keyed by base, source and effective date. Consent events store a keyed destination digest alongside the evidence reference. Delivery still checks destination blocks and channel permission. The portal resolves the contact from the invoice token. See [regional controls](regional.md).
 
+## Phase 29 · Executive planning
+
+VirtualCfo combines scoped bank aggregates, dated goal measurements and the existing CashForecast model. The controller gates optional aggregate commentary behind consent, privacy settings and subscription quota. Scheduled snapshots are encrypted and unique per workspace, currency, local date and frequency. The PDF renderer only reads stored owner-scoped snapshots. See [calculation and scheduling details](virtual-cfo.md).
+
 ## Phase 28 · Scenario and alert boundaries
 
 The same workspace-scoped forecast supplies baseline numbers to the web page and scheduler. Scenario assumptions apply to copies of weekly values. Planned commitments remain protected. Daily notification records have a unique local date, subscription and channel. Jobs carry an ID, recheck settings and current conditions, and claim the queued row before provider I/O. An HMAC binds preferences to the owner, channel, destination and mode. See [delivery semantics](financial-scenarios.md).

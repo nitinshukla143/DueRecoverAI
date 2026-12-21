@@ -7,6 +7,7 @@ use App\Services\PaymentReview;
 use App\Services\PlanAlerts;
 use App\Services\StatementReconciliation;
 use App\Services\TrueLayer;
+use App\Services\VirtualCfo;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
@@ -97,3 +98,26 @@ Artisan::command('plans:notify', function (PlanAlerts $alerts): void {
     $this->info($alerts->queueDue().' financial alerts queued.');
 })->purpose('Queue opted-in owner cash plan digests');
 Schedule::command('plans:notify')->everyFiveMinutes()->withoutOverlapping(15);
+
+Artisan::command('cfo:reports', function (VirtualCfo $cfo): int {
+    $failed = false;
+    foreach (DB::table('cfo_schedules')->whereIn('frequency', ['weekly', 'monthly'])->lazyById(100) as $schedule) {
+        try {
+            $workspace = DB::table('workspaces')->where('owner_id', $schedule->owner_id)->find($schedule->workspace_id);
+            if (! $workspace) {
+                continue;
+            }
+            $local = now($workspace->timezone);
+            if ($local->hour < $schedule->hour || ($schedule->frequency === 'weekly' ? ! $local->isMonday() : $local->day !== 1)) {
+                continue;
+            }
+            $cfo->generate($workspace, $schedule->currency, $local->toDateString(), $schedule->frequency);
+        } catch (Throwable) {
+            $failed = true;
+            $this->warn('Review CFO schedule '.$schedule->id);
+        }
+    }
+
+    return $failed ? 1 : 0;
+})->purpose('Create due in-app executive report snapshots');
+Schedule::command('cfo:reports')->everyFifteenMinutes()->withoutOverlapping(30);
