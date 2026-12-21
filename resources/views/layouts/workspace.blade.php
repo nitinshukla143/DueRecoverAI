@@ -36,6 +36,7 @@
                         @can('super-admin')<a class="nav-link" href="{{ route('admin') }}">Super admin</a>@endcan
                         <a class="nav-link {{ request()->routeIs('workspaces.*') ? 'active' : '' }}" @if(request()->routeIs('workspaces.*')) aria-current="page" @endif href="{{ $settings }}">{{ __('Business settings') }}</a>
                     </nav>
+                    <p class="small text-body-secondary mt-3" data-menu-empty role="status" hidden>{{ __('No matching tools. Try another name.') }}</p>
                     <hr>
                     <span class="small text-break">{{ auth()->user()->email }}</span>
                 </div>

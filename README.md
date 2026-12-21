@@ -2,6 +2,12 @@
 
 A payment follow-up tool for businesses working across currencies and time zones. Schedule reviewed multilingual invoice follow-ups by email or WhatsApp, track promises and disputes, and reconcile verified receipts. Select either scenario to see how a promise differs from a verified receipt. The sample is fictional and changes nothing in the database.
 
+## Phase 33 · Product tour and challenge release
+
+[Watch the narrated demo](codex-evidence/phase-33-demo.mp4) · [Read the walkthrough](docs/walkthrough.md) · [Review the submission draft](docs/submission.md) · [Check Codex evidence](codex-evidence/README.md)
+
+After installing dependencies and building production assets, run `bash scripts/demo.sh --walkthrough` on a development machine. The temporary SQLite workspace supplies fictional invoices, a dated bank CSV and simulated owner summaries. The production application uses MySQL. No provider credentials are needed for the tour.
+
 ## Phase 32 · Commercial launch checks
 
 Compare the six configured plans at `/plans` and search the workspace menu. Run `php artisan app:launch-check --provider=stripe --ai --no-interaction` for an offline readiness report. See the [audit and release checklist](docs/launch-readiness.md) for Razorpay, optional provider verification and unresolved launch checks. Public launch remains pending.

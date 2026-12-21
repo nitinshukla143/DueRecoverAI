@@ -11,7 +11,7 @@
         <div class="col-md-6 col-xl-4">
             <article class="panel p-4 h-100 d-flex flex-column {{ $key==='free'?'featured':'' }}">
                 <h2 class="h5">{{ ucfirst($key) }}</h2>
-                <p><strong class="fs-3">{{ $key==='free'?'Free':'$'.number_format($plan['usd']) }}</strong>
+                <p><strong class="fs-3">{{ $key==='free'?'$0 / month':'$'.number_format($plan['usd']) }}</strong>
                     @if($key!=='free') or ₹{{ number_format($plan['inr']) }} / month @endif
                 </p>
                 <dl class="mb-3">

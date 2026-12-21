@@ -1,5 +1,29 @@
 # DueRecover AI challenge submission draft
 
+## Submission package
+
+**Project name** — DueRecover AI
+
+**One-line pitch** — Small studios can track a client’s promise, pause reminders on a dispute and follow up only on the balance they still owe.
+
+[Watch the 107-second demo](../codex-evidence/phase-33-demo.mp4) · [Read the guided tour](walkthrough.md) · [Review evidence](../codex-evidence/README.md) · [See the operational limits](launch-readiness.md)
+
+The separate seven-slide business presentation covers the client problem, studio workflow, pricing and a proposed pilot. The video and screen captures use fictional data. No customer results or live integrations are claimed.
+
+## How Codex contributed
+
+Codex traced invoice balances through Laravel services and Blade views, helped implement tenant checks and payment rules, tested failure cases with provider fakes and exercised the demo in Chrome. An early import produced 705 SQL statements for 100 invoices. Batching reduced that measured run to 12. The regression test permits up to 20. Phase 33 added a repeatable demonstration after identifying that a separately started scheduler could not decrypt temporary demo data.
+
+## Evidence mapped to the published rubric
+
+| Criterion | Points | Where to look |
+| --- | ---: | --- |
+| Lifecycle coverage and depth | 30 | [Day one](../codex-evidence/day-01.md), [architecture](architecture.md), [release review](launch-readiness.md) and dated phase logs |
+| Codex capability use and fit | 25 | [AI classification and approval](../codex-evidence/phase-31.md), [route audit and browser checks](../codex-evidence/phase-32.md) |
+| Model and reasoning-effort discipline | 20 | [Session index](../codex-evidence/README.md) and individual logs. Unavailable effort settings remain undisclosed. |
+| Working result and engineering craft | 15 | [Reproduction steps](walkthrough.md), [access tests](../tests/Feature/LaunchReadinessTest.php) and both database suites |
+| Problem worth solving and originality | 10 | Video scenes 3–9 and the proposed pilot below |
+
 ## Project summary
 
 A client promises to pay on Friday. Another questions a charge. A third sends part of the balance. A small studio needs a different next step for each invoice. DueRecover AI connects those replies to the original invoice and keeps the balance open until the owner records a receipt.
@@ -110,7 +134,7 @@ Use the login printed in the terminal at [the local demo](http://127.0.0.1:8176)
 
 ## Additional customer demonstration
 
-In a fresh disposable demo, use the [Phase 10 walkthrough](invoice-payments.md#try-the-customer-flow) to let a customer pay part of DR-105 and submit a promise for the rest. The existing video demonstrates the earlier owner workflow. [Desktop portal](../codex-evidence/portal-1366.png) and [mobile portal](../codex-evidence/portal-390.png) show the additional experience. The demo simulates payments and the integration tests use signed provider fixtures.
+In a fresh disposable demo, use the [Phase 10 walkthrough](invoice-payments.md#try-the-customer-flow) to let a customer pay part of DR-105 and submit a promise for the rest. The original Phase 9 video demonstrates the earlier owner workflow. [Desktop portal](../codex-evidence/portal-1366.png) and [mobile portal](../codex-evidence/portal-390.png) show the additional experience. The demo simulates payments and the integration tests use signed provider fixtures.
 
 ## Daily priority walkthrough
 
@@ -126,4 +150,9 @@ Use the [lifecycle index](../codex-evidence/README.md), [project instructions](.
 
 ## Before submitting
 
-The [challenge brief](https://www.geeksforgeeks.org/build-with-codex-access-code) permits a runnable release or a live URL and also requires public history with AGENTS.md and Codex evidence. The [repository](https://github.com/nitinshukla143/DueRecoverAI) is behind this local build. Keep this draft private until the owner chooses to publish. Verify the final commit, evidence, video and release link as a signed-out visitor. Check the one-month workshop deadline privately. Open the [submission form](https://docs.google.com/forms/d/e/1FAIpQLScmhNGybHj5MBDIqfYy_u_bZWBR7xec9_VbiInaSVbRYESVjg/viewform) and confirm its current fields before submitting. No entry has been sent.
+The [GeeksforGeeks challenge brief](https://www.geeksforgeeks.org/build-with-codex-access-code) calls for a public repository with commit history and AGENTS.md, a Codex evidence pack and a live URL or runnable release. It sets a one-month window from the workshop. The workshop date remains unspecified.
+
+- [ ] Obtain owner approval for publication. Check that the [repository](https://github.com/nitinshukla143/DueRecoverAI) exposes the intended commit, AGENTS.md, screenshots, video and dated evidence to a signed-out visitor.
+- [ ] Attach the verified runnable ZIP to the corresponding release. Download it in a fresh directory and repeat the walkthrough. Use its public release link in the form.
+- [ ] Confirm workshop eligibility and inspect the [submission form](https://docs.google.com/forms/d/e/1FAIpQLScmhNGybHj5MBDIqfYy_u_bZWBR7xec9_VbiInaSVbRYESVjg/viewform) for current fields. The form could not be read during preparation.
+- [ ] Review public materials for personal information and secrets, then submit with authorization. No entry has been sent.

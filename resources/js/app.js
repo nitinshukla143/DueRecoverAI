@@ -78,6 +78,7 @@ if (menuSearch) {
         for (const link of navigation.querySelectorAll('a')) {
             link.hidden = !link.textContent.toLocaleLowerCase().includes(query);
         }
+        document.querySelector('[data-menu-empty]').hidden = !!navigation.querySelector('a:not([hidden])');
         for (const group of navigation.querySelectorAll('[data-menu-group]')) {
             group.hidden = !group.querySelector('a:not([hidden])');
         }

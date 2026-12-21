@@ -1,0 +1,63 @@
+1
+00:00:00,000 --> 00:00:06,000
+A client promises a thousand pounds. The full three thousand remains due.
+
+2
+00:00:06,000 --> 00:00:12,000
+Once the studio verifies the payment, the balance falls to two thousand pounds.
+
+3
+00:00:12,000 --> 00:00:20,000
+In our fictional studio, $3,425 is overdue. Which clients need a reminder?
+
+4
+00:00:20,000 --> 00:00:26,000
+Collection priorities separate invoices ready for follow-up from those needing review.
+
+5
+00:00:26,000 --> 00:00:33,000
+One client disputes a charge. The studio pauses reminders while it investigates.
+
+6
+00:00:33,000 --> 00:00:41,000
+Juniper Books owes $750. The owner checks a new $250 receipt.
+
+7
+00:00:41,000 --> 00:00:47,000
+Recording that receipt leaves $500 outstanding on this invoice.
+
+8
+00:00:47,000 --> 00:00:53,000
+A local template drafts a Spanish reminder for review. Nothing goes to the client.
+
+9
+00:00:53,000 --> 00:01:02,000
+The receipt brings overdue balances down to $3,175. The other client’s promise stays open.
+
+10
+00:01:02,000 --> 00:01:08,000
+Now the studio imports eight weeks of fictional bank activity to review cash flow.
+
+11
+00:01:08,000 --> 00:01:14,000
+The cash profit estimate uses sales receipts and operating expenses over thirty days.
+
+12
+00:01:14,000 --> 00:01:20,000
+Spending rose against the previous period. The owner can review the largest expenses.
+
+13
+00:01:20,000 --> 00:01:27,000
+The owner asks why. The assistant shows which sales and expenses make up cash profit.
+
+14
+00:01:27,000 --> 00:01:33,000
+A daily review proposes a task. Both delivery channels are in simulation.
+
+15
+00:01:33,000 --> 00:01:40,000
+Approval adds an internal task. The owner can mark it complete after checking the records.
+
+16
+00:01:40,000 --> 00:01:47,000
+The free plan covers ten invoices per month. Starter raises that limit to one hundred.

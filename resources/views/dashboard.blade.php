@@ -11,14 +11,43 @@
 </div>
 @if($sample)<div class="alert alert-info">Fictional invoices shown in {{ $workspace->currency }}. These figures are never saved.</div>@endif
 @if(!$sample)
-    <div class="d-flex flex-wrap gap-2 mb-4">
+    <div class="overview-tools mb-4">
         <a class="btn btn-primary" href="{{ route('invoices.create') }}">+ {{ __('New invoice') }}</a>
         <a class="btn border" href="{{ route('customers') }}">{{ __('Add customer') }}</a>
         <a class="btn btn-outline-primary" href="{{ route('copilot') }}">{{ __('Financial copilot') }}</a>
         <a class="btn btn-outline-primary" href="{{ route('intelligence') }}">{{ __('Collection priorities') }}</a>
-        <a class="btn border" href="{{ route('cash.plan') }}">Cash plan</a>
+        <a class="btn border" href="{{ route('command') }}">{{ __('Command Center') }}</a>
         <a class="btn border" href="{{ route('analytics') }}">{{ __('View analytics') }} →</a>
     </div>
+    @foreach($stats as $stat)
+        <div class="row g-3 mb-4">
+            @foreach([['Outstanding',$stat->outstanding,$stat->open_count.' '.__('open')],['Overdue',$stat->overdue,$stat->late_count.' '.__('past due')],['Verified receipts',$stat->paid,$stat->receipts.' '.__(Str::plural('payment',(int)$stat->receipts))]] as [$label,$amount,$note])
+                <div class="col-md-4">
+                    <div class="panel overview-total h-100 p-3 {{ $loop->first ? 'featured' : '' }}">
+                        <div>{{ __($label) }}</div>
+                        <div class="fs-4 fw-bold text-break my-2 amount">{{ $stat->currency }} {{ App\Services\Regional::money($amount,$stat->currency) }}</div>
+                        <small>{{ $note }}</small>
+                        @if($label === 'Outstanding' && $stat->outstanding > 0)
+                            <div class="mt-2 small">
+                                <progress class="w-100" aria-label="Overdue share of outstanding balance" value="{{ $stat->overdue }}" max="{{ $stat->outstanding }}"></progress>
+                                {{ number_format(100 * $stat->overdue / $stat->outstanding, 1) }}% {{ __("overdue") }}
+                            </div>
+                        @endif
+                    </div>
+                </div>
+            @endforeach
+        </div>
+        @if($stat->late_count)
+            <details class="panel p-3 mb-4">
+                <summary class="fw-semibold">{{ __('Overdue balances by age') }} · {{ $stat->currency }}</summary>
+                <div class="row gy-2 mt-1">
+                    @foreach(['1–30 days'=>$stat->recent,'31–60 days'=>$stat->middle,'61+ days'=>$stat->oldest] as $age=>$value)
+                        <div class="col-sm-4">{{ $age }}<br><strong>{{ App\Services\Regional::money($value,$stat->currency) }}</strong></div>
+                    @endforeach
+                </div>
+            </details>
+        @endif
+    @endforeach
     @if($cashAlerts)
         <a class="alert alert-warning d-block" href="{{ route('cash.plan') }}">{{ $workspace->currency }} · {{ $cashAlerts[0] }} View cash plan →</a>
     @endif
@@ -66,35 +95,6 @@
             <a href="{{ route('regional') }}">{{ __('Exchange rates') }}</a>
         </section>
     @endif
-    @foreach($stats as $stat)
-        <div class="row g-3 mb-4">
-            @foreach([['Outstanding',$stat->outstanding,$stat->open_count.' '.__('open')],['Overdue',$stat->overdue,$stat->late_count.' '.__('past due')],['Verified receipts',$stat->paid,$stat->receipts.' '.__(Str::plural('payment',(int)$stat->receipts))]] as [$label,$amount,$note])
-                <div class="col-md-4">
-                    <div class="panel h-100 p-3 {{ $loop->first ? 'featured' : '' }}">
-                        <div>{{ __($label) }}</div>
-                        <div class="fs-4 fw-bold text-break my-2">{{ $stat->currency }} {{ App\Services\Regional::money($amount,$stat->currency) }}</div>
-                        <small>{{ $note }}</small>
-                        @if($label === 'Outstanding' && $stat->outstanding > 0)
-                            <div class="mt-2 small">
-                                <progress class="w-100" aria-label="Overdue share of outstanding balance" value="{{ $stat->overdue }}" max="{{ $stat->outstanding }}"></progress>
-                                {{ number_format(100 * $stat->overdue / $stat->outstanding, 1) }}% {{ __("overdue") }}
-                            </div>
-                        @endif
-                    </div>
-                </div>
-            @endforeach
-        </div>
-        @if($stat->late_count)
-            <details class="panel p-3 mb-4">
-                <summary class="fw-semibold">{{ __('Overdue balances by age') }} · {{ $stat->currency }}</summary>
-                <div class="row gy-2 mt-1">
-                    @foreach(['1–30 days'=>$stat->recent,'31–60 days'=>$stat->middle,'61+ days'=>$stat->oldest] as $age=>$value)
-                        <div class="col-sm-4">{{ $age }}<br><strong>{{ App\Services\Regional::money($value,$stat->currency) }}</strong></div>
-                    @endforeach
-                </div>
-            </details>
-        @endif
-    @endforeach
 @endif
 @if($sample || $stats->isEmpty())
 <div class="row g-3 mb-4">
