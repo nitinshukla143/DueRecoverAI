@@ -1,3 +1,28 @@
 {
-    "guidelines": true
+    "agents": [
+        "claude_code",
+        "cursor",
+        "amp",
+        "antigravity",
+        "codex",
+        "factory",
+        "copilot",
+        "grok_build",
+        "junie",
+        "kiro",
+        "opencode",
+        "pi",
+        "zed"
+    ],
+    "cloud": true,
+    "guidelines": true,
+    "mcp": true,
+    "nightwatch": false,
+    "sail": false,
+    "skills": [
+        "infer-conventions",
+        "deploying-to-cloud",
+        "laravel-best-practices",
+        "testing-best-practices"
+    ]
 }

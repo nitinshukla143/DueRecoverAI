@@ -1,0 +1,11 @@
+{
+    "mcpServers": {
+        "laravel-boost": {
+            "command": "/opt/homebrew/Cellar/php/8.4.12/bin/php",
+            "args": [
+                "/Users/nks/projects/DueRecoverAI/artisan",
+                "boost:mcp"
+            ]
+        }
+    }
+}
