@@ -1,5 +1,20 @@
 # DueRecover AI challenge submission draft
 
+## Submission links
+
+| Field | Public link |
+| --- | --- |
+| Project and code | [DueRecover AI](https://github.com/nitinshukla143/DueRecoverAI) |
+| Commit history and instructions | [History](https://github.com/nitinshukla143/DueRecoverAI/commits/main/) and [AGENTS.md](https://github.com/nitinshukla143/DueRecoverAI/blob/main/AGENTS.md) |
+| Runnable release | [v1.0.0-rc.1](https://github.com/nitinshukla143/DueRecoverAI/releases/tag/v1.0.0-rc.1) |
+| Compiled application | [DueRecoverAI-815910c.zip](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.1/DueRecoverAI-815910c.zip) |
+| Codex evidence pack | [Stage index and dated logs](https://github.com/nitinshukla143/DueRecoverAI/blob/main/codex-evidence/README.md) |
+| Product video | [Narrated MP4](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.1/phase-33-demo.mp4) and [English captions](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.1/phase-33-demo.srt) |
+| Reproduction | [Guided tour](https://github.com/nitinshukla143/DueRecoverAI/blob/main/docs/walkthrough.md) |
+| Release test results | [SQLite and MySQL CI](https://github.com/nitinshukla143/DueRecoverAI/actions/runs/50811561672) |
+
+Use the runnable release link in the working-result field. There is no hosted app URL. The release pins application commit 815910c. Use main for the publication record and updated challenge documents.
+
 ## Submission package
 
 **Project name** — DueRecover AI
@@ -9,6 +24,10 @@
 [Watch the 107-second demo](../codex-evidence/phase-33-demo.mp4) · [Read the guided tour](walkthrough.md) · [Review evidence](../codex-evidence/README.md) · [See the operational limits](launch-readiness.md)
 
 The separate seven-slide business presentation covers the client problem, studio workflow, pricing and a proposed pilot. The video and screen captures use fictional data. No customer results or live integrations are claimed.
+
+## Short description for the form
+
+Small studios can lose track of which clients promised to pay and which actually paid. DueRecover AI keeps the invoice, reply and verified receipts together. A dispute pauses reminders. In the fictional walkthrough, a USD 250 receipt reduces the open balance from USD 750 to USD 500. The owner reviews a Spanish reminder for the remainder, then asks the finance assistant to explain cash profit. The Laravel and MySQL application includes a disposable SQLite demo with simulated delivery so reviewers can try it without provider credentials.
 
 ## How Codex contributed
 
@@ -152,7 +171,7 @@ Use the [lifecycle index](../codex-evidence/README.md), [project instructions](.
 
 The [GeeksforGeeks challenge brief](https://www.geeksforgeeks.org/build-with-codex-access-code) calls for a public repository with commit history and AGENTS.md, a Codex evidence pack and a live URL or runnable release. It sets a one-month window from the workshop. The workshop date remains unspecified.
 
-- [ ] Obtain owner approval for publication. Check that the [repository](https://github.com/nitinshukla143/DueRecoverAI) exposes the intended commit, AGENTS.md, screenshots, video and dated evidence to a signed-out visitor.
-- [ ] Attach the verified runnable ZIP to the corresponding release. Download it in a fresh directory and repeat the walkthrough. Use its public release link in the form.
-- [ ] Confirm workshop eligibility and inspect the [submission form](https://docs.google.com/forms/d/e/1FAIpQLScmhNGybHj5MBDIqfYy_u_bZWBR7xec9_VbiInaSVbRYESVjg/viewform) for current fields. The form could not be read during preparation.
+- [x] Publish the reviewed commits. Verify AGENTS.md, the evidence index, the Phase 33 log, a screenshot and the tour from the public tag without authentication.
+- [x] Publish the runnable ZIP, demo and captions. Download all three anonymously and compare SHA-256 digests. Install the ZIP in a fresh folder and exercise the simulated review, chat and approval flow.
+- [ ] Confirm workshop eligibility and inspect the [submission form](https://docs.google.com/forms/d/e/1FAIpQLScmhNGybHj5MBDIqfYy_u_bZWBR7xec9_VbiInaSVbRYESVjg/viewform) for current fields. Google requires sign-in to view the form. Its exact fields remain unverified.
 - [ ] Review public materials for personal information and secrets, then submit with authorization. No entry has been sent.

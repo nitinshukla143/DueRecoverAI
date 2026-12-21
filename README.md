@@ -2,6 +2,19 @@
 
 A payment follow-up tool for businesses working across currencies and time zones. Schedule reviewed multilingual invoice follow-ups by email or WhatsApp, track promises and disputes, and reconcile verified receipts. Select either scenario to see how a promise differs from a verified receipt. The sample is fictional and changes nothing in the database.
 
+## Phase 34 · Public challenge release
+
+[Download the runnable ZIP](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.1/DueRecoverAI-815910c.zip) · [Release notes](https://github.com/nitinshukla143/DueRecoverAI/releases/tag/v1.0.0-rc.1) · [Narrated demo](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.1/phase-33-demo.mp4) · [Submission links](docs/submission.md)
+
+Use **DueRecoverAI-815910c.zip** for the compiled frontend. The automatic GitHub source downloads require a separate Node.js build. Extract the application ZIP and run these commands from the directory containing `artisan` on macOS or Linux with [the listed prerequisites](docs/walkthrough.md#start-a-clean-demo).
+
+```sh
+composer install --prefer-dist --no-interaction
+bash scripts/demo.sh --walkthrough
+```
+
+This demo runs locally with fictional data and simulated notifications. The application uses MySQL in normal operation. Public hosting is deferred. The tag pins the tested application at `815910c`. The latest submission notes and publication evidence are on main.
+
 ## Phase 33 · Product tour and challenge release
 
 [Watch the narrated demo](codex-evidence/phase-33-demo.mp4) · [Read the walkthrough](docs/walkthrough.md) · [Review the submission draft](docs/submission.md) · [Check Codex evidence](codex-evidence/README.md)
