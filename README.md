@@ -4,20 +4,20 @@ A payment follow-up tool for businesses working across currencies and time zones
 
 ## Phase 35 · Public website
 
-The responsive site includes the interactive invoice homepage, /features, /demo, /plans, /help, /contact, /privacy and /terms. The narrated tour includes chapter navigation, burned-in captions and a transcript. Configure PUBLIC_BUSINESS_NAME and PUBLIC_SUPPORT_EMAIL before launch. Review the [public website checklist](docs/launch-readiness.md#public-website) before deploying. The published Phase 34 release predates this interface.
+The responsive site includes the interactive invoice homepage, /features, /demo, /plans, /help, /contact, /privacy and /terms. The narrated tour includes chapter navigation, burned-in captions and a transcript. Configure PUBLIC_BUSINESS_NAME and PUBLIC_SUPPORT_EMAIL before launch. Review the [public website checklist](docs/launch-readiness.md#public-website) before deploying. The second release candidate includes this interface.
 
-## Phase 34 · Public challenge release
+## Phase 35 · Runnable challenge release
 
-[Download the runnable ZIP](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.1/DueRecoverAI-815910c.zip) · [Release notes](https://github.com/nitinshukla143/DueRecoverAI/releases/tag/v1.0.0-rc.1) · [Narrated demo](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.1/phase-33-demo.mp4) · [Submission links](docs/submission.md)
+[Download the runnable ZIP](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.2/DueRecoverAI-v1.0.0-rc.2.zip) · [Release notes](https://github.com/nitinshukla143/DueRecoverAI/releases/tag/v1.0.0-rc.2) · [Narrated demo](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.2/phase-33-demo.mp4) · [Submission links](docs/submission.md)
 
-Use **DueRecoverAI-815910c.zip** for the compiled frontend. The automatic GitHub source downloads require a separate Node.js build. Extract the application ZIP and run these commands from the directory containing `artisan` on macOS or Linux with [the listed prerequisites](docs/walkthrough.md#start-a-clean-demo).
+Use **DueRecoverAI-v1.0.0-rc.2.zip** for the compiled frontend. The automatic GitHub source downloads require a separate Node.js build. Extract the application ZIP and run these commands from the directory containing `artisan` on macOS or Linux with [the listed prerequisites](docs/walkthrough.md#start-a-clean-demo).
 
 ```sh
 composer install --prefer-dist --no-interaction
 bash scripts/demo.sh --walkthrough
 ```
 
-This demo runs locally with fictional data and simulated notifications. The application uses MySQL in normal operation. Public hosting is deferred. The tag pins the tested application at `815910c`. The latest submission notes and publication evidence are on main.
+This demo runs locally with fictional data and simulated notifications. The application uses MySQL in normal operation. Public hosting is deferred. The v1.0.0-rc.2 tag includes the Phase 35 website and verification screenshots. The latest submission notes and publication evidence are on main.
 
 ## Phase 33 · Product tour and challenge release
 

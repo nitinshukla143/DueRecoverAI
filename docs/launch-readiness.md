@@ -46,3 +46,7 @@ Phase 35 adds six public information pages and the GET /demo/video endpoint. The
 4. Check public navigation, the invoice toggle, mobile menu, tour, transcript, account creation and reset email. Confirm paid plan availability against the configured providers. Keep the provider and hosting checks above in place.
 
 The walkthrough uses fictional data and depicts the previous public header. The examples and recorded balances remain applicable. No new database migration or package dependency is required.
+
+## Release candidate 2
+
+[Phase 35 distribution](https://github.com/nitinshukla143/DueRecoverAI/releases/tag/v1.0.0-rc.2) includes compiled assets and the self-hosted tour. Follow the [fresh install steps](walkthrough.md#start-a-clean-demo). Verify chapter seeking and responsive navigation, then sign in to the fictional studio. This distribution is for evaluation. The production hold remains in place.

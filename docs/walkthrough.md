@@ -2,6 +2,10 @@
 
 [Video with English narration and open captions](../codex-evidence/phase-33-demo.mp4) · [Timed transcript](../codex-evidence/phase-33-demo.srt) · [Desktop](../codex-evidence/overview-1440.png) · [Mobile dark mode](../codex-evidence/overview-390.png)
 
+## Phase 35 website
+
+Use the [compiled release ZIP](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.2/DueRecoverAI-v1.0.0-rc.2.zip) under Assets. The GitHub source ZIP requires an additional frontend build. After starting the demo, choose Product tour to play the self-hosted video or jump to a chapter. The recording predates the new header. Pricing, Features and Help are in the main menu. Use the footer for Contact, Privacy and Terms. The demo uses self-service help unless an operator configures a public email address.
+
 ## Start a clean demo
 
 Use a separate local directory with Bash, PHP 8.4, Composer 2, PDO SQLite, GD, ZIP, XML, intl and mbstring. Use a local development machine. The release ZIP contains built assets. For a source checkout, also install Node.js and run `npm ci --ignore-scripts` and `npm run build`. Stop Vite and any previous demo using port 8176 first.
