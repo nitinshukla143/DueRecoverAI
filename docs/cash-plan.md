@@ -8,7 +8,7 @@ Run `php artisan migrate --no-interaction` and open **Cash plan** from the overv
 2. Enter current cash across the workspace's accounts in the selected currency and a nonnegative minimum reserve. Cash can be negative. Entries dated after the confirmation day adjust this snapshot, including transfers. Reconfirm after same-day or backdated imports. The planning figure is independent of provider balance verification.
 3. Add each upcoming bill once under **Planned expenses**. Use **Manage** to change its amount, due date or category, cancel it, or link a posted debit. Confirming a link assigns the expense category to that debit and removes the commitment from future projections. Links require an unused debit of identical amount and currency. Verify the account and transaction before linking. A link is final in this version. No payment is sent.
 4. Set category limits for the current calendar month. Saving the same category updates its limit. Remove a limit with confirmation. Limits expire at month end without rollover. Budget spend comes from posted debits. Refund credits do not reduce this total. The remaining month estimate prorates weekly model spending by days in the month and uses the higher of that estimate or outstanding commitments for those dates.
-5. Review alerts on the plan. The overview shows the first alert for the workspace currency. All alerts refresh when the page loads. There is no email or WhatsApp delivery.
+5. Review alerts on the plan. The overview shows the first alert for the workspace currency. All alerts refresh when the page loads. Optional [daily owner alerts and scenario simulations](financial-scenarios.md) are available separately.
 
 ## Forecast and score
 

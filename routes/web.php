@@ -21,6 +21,7 @@ use App\Http\Controllers\PaymentReviewController;
 use App\Http\Controllers\RecoveryController;
 use App\Http\Controllers\RecurringPaymentController;
 use App\Http\Controllers\RegionalController;
+use App\Http\Controllers\ScenarioController;
 use App\Http\Controllers\SuperAdminController;
 use App\Http\Controllers\TeamController;
 use App\Http\Controllers\VoiceController;
@@ -59,6 +60,8 @@ Route::middleware(['auth', 'auth.session'])->group(function () {
     Route::post('/bank/feeds/connect', [BankFeedController::class, 'connect'])->middleware('throttle:8,1')->name('feeds.connect');
     Route::get('/bank/feeds/callback', [BankFeedController::class, 'callback'])->middleware('throttle:12,1')->name('feeds.callback');
     Route::post('/bank/feeds/{feed}', [BankFeedController::class, 'manage'])->whereNumber('feed')->middleware('throttle:8,1')->name('feeds.manage');
+    Route::get('/cash-plan/scenarios', [ScenarioController::class, 'index'])->name('scenarios');
+    Route::post('/cash-plan/scenarios', [ScenarioController::class, 'store'])->middleware('throttle:60,1')->name('scenarios.store');
     Route::get('/cash-plan', [CashPlanController::class, 'index'])->name('cash.plan');
     Route::post('/cash-plan', [CashPlanController::class, 'store'])->name('cash.save');
     Route::get('/bank/insights', [CashFlowController::class, 'index'])->name('bank.insights');

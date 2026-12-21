@@ -2,6 +2,10 @@
 
 A payment follow-up tool for businesses working across currencies and time zones. Schedule reviewed multilingual invoice follow-ups by email or WhatsApp, track promises and disputes, and reconcile verified receipts. Select either scenario to see how a promise differs from a verified receipt. The sample is fictional and changes nothing in the database.
 
+## Phase 28 · Financial scenarios and alerts
+
+Run `php artisan migrate --no-interaction`. Open `/cash-plan/scenarios` to compare five-week what-if forecasts, review expense reductions and subscribe to daily owner digests. Email and WhatsApp default to simulation. Follow the [setup and simulation guide](docs/financial-scenarios.md) for queue and delivery requirements.
+
 ## Phase 27 · Cash planning
 
 Run `php artisan migrate --no-interaction`. Open `/cash-plan` to plan bills, link posted expenses, set monthly budgets and review five-week forecasts, health scores and in-app alerts per currency. The local model needs four active weeks. See the [planning guide](docs/cash-plan.md) and [fictional statement](docs/cash-plan-demo.csv).

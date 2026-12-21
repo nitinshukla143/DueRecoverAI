@@ -6,6 +6,10 @@ A client promises to pay on Friday. Another questions a charge. A third sends pa
 
 The owner can import invoices, review suggested payment promises and schedule multilingual reminders in the business time zone. A dispute pauses reminders. OpenAI can draft messages and analyze replies when configured. The offline walkthrough uses local templates and manual review.
 
+## Scenario walkthrough
+
+Save a lower-sales scenario, compare its closing cash with the baseline and inspect the estimated reserve gap. Show the protected commitments and potential savings. Select simulated daily digests. [Phase 28 evidence](../codex-evidence/phase-28.md) includes provider-fake tests and mobile and desktop screenshots.
+
 ## Cash planning walkthrough
 
 Use the [fictional eight-week statement](cash-plan-demo.csv) and [walkthrough](cash-plan.md) in a fresh demo. Show how rent lowers projected cash below reserve, then compare Payroll spend with the month-end budget estimate. Explain that no funds move and the health score is a planning heuristic. [Phase 27 evidence](../codex-evidence/phase-27.md) includes desktop and mobile views.

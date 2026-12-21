@@ -1,6 +1,14 @@
 <?php
 
 return [
+    'plan_alerts' => [
+        'email' => env('PLAN_EMAIL_LIVE', false),
+        'whatsapp' => env('PLAN_WHATSAPP_LIVE', false),
+        'workspace' => env('PLAN_WHATSAPP_WORKSPACE_ID'),
+        'owner' => env('PLAN_WHATSAPP_OWNER_ID'),
+        'number' => env('PLAN_WHATSAPP_NUMBER'),
+        'template' => env('PLAN_WHATSAPP_TEMPLATE'),
+    ],
     'global_bank_live' => env('GLOBAL_BANK_LIVE', false),
     'bank_sources' => [
         'plaid' => ['workspace' => env('PLAID_WORKSPACE_ID'), 'account' => env('PLAID_ACCOUNT_ID'), 'client_id' => env('PLAID_CLIENT_ID'), 'secret' => env('PLAID_SECRET'), 'access_token' => env('PLAID_ACCESS_TOKEN')],

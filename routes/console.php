@@ -4,6 +4,7 @@ use App\Jobs\PlaceVoiceCall;
 use App\Jobs\SyncBankFeed;
 use App\Services\GlobalBank;
 use App\Services\PaymentReview;
+use App\Services\PlanAlerts;
 use App\Services\StatementReconciliation;
 use App\Services\TrueLayer;
 use Illuminate\Database\Query\Builder;
@@ -91,3 +92,8 @@ Artisan::command('bank:global', function (GlobalBank $bank): int {
     return $failed ? 1 : 0;
 })->purpose('Refresh authorized Plaid and GoCardless accounts');
 Schedule::command('bank:global')->dailyAt('03:15')->withoutOverlapping(120);
+
+Artisan::command('plans:notify', function (PlanAlerts $alerts): void {
+    $this->info($alerts->queueDue().' financial alerts queued.');
+})->purpose('Queue opted-in owner cash plan digests');
+Schedule::command('plans:notify')->everyFiveMinutes()->withoutOverlapping(15);

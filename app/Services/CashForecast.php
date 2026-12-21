@@ -26,11 +26,16 @@ class CashForecast
 
     public function build(Ledger $ledger, string $currency): array
     {
-        $scope = ['workspace_id' => $ledger->workspace->id, 'currency' => $currency];
-        $today = CarbonImmutable::parse($ledger->today, 'UTC');
+        return $this->forWorkspace($ledger->workspace->id, $currency, $ledger->today);
+    }
+
+    public function forWorkspace(int $workspace, string $currency, string $date): array
+    {
+        $scope = ['workspace_id' => $workspace, 'currency' => $currency];
+        $today = CarbonImmutable::parse($date, 'UTC');
         $month = $today->startOfMonth()->toDateString();
         $position = DB::table('cash_positions')->where($scope)->first();
-        $bank = DB::table('bank_entries')->where($scope)->where('posted_on', '<=', $ledger->today);
+        $bank = DB::table('bank_entries')->where($scope)->where('posted_on', '<=', $date);
         $cash = $position ? $position->balance + (int) (clone $bank)->where('posted_on', '>', $position->as_of)->sum('amount') : null;
         $stale = $position && $position->as_of < $today->subDays(7)->toDateString();
         $alerts = [];
@@ -78,7 +83,7 @@ class CashForecast
             if ($item->due_on <= $today->endOfMonth()->toDateString()) {
                 $monthPlans[$week][$item->category] = ($monthPlans[$week][$item->category] ?? 0) + (int) $item->total;
             }
-            if ($item->due_on < $ledger->today) {
+            if ($item->due_on < $date) {
                 $overdue += (int) $item->total;
             }
         }
@@ -95,9 +100,11 @@ class CashForecast
             $end = $today->addDays($week * 7)->toDateString();
             $income = $estimate('income', $week);
             $expense = 0;
+            $flexible = [];
             $days = max(0, min(7, $today->daysInMonth - $today->day - 7 * ($week - 1)));
             foreach ($categories as $category) {
                 $prediction = $estimate($category, $week);
+                $flexible[$category] = max(0, $prediction - ($planned[$week][$category] ?? 0));
                 $expense += max($prediction, $planned[$week][$category] ?? 0);
                 $projected[$category] = ($projected[$category] ?? 0) + max((int) round($prediction * $days / 7), $monthPlans[$week][$category] ?? 0);
             }
@@ -112,7 +119,7 @@ class CashForecast
                 }
             }
             $committed = array_sum($planned[$week] ?? []);
-            $weeks[] = compact('end', 'income', 'expense', 'balance', 'committed');
+            $weeks[] = compact('end', 'income', 'expense', 'balance', 'committed', 'flexible');
         }
         if ($negative) {
             $alerts[] = "Cash may fall below zero by $negative. Review upcoming payments.";

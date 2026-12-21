@@ -8,6 +8,7 @@
 @endphp
 <div class="d-flex flex-wrap align-items-center gap-2 mb-4">
     <div class="me-auto"><p class="eyebrow mb-2">Finance · {{ $today }}</p><h1>Cash plan</h1></div>
+    <a class="btn btn-primary" href="{{ route('scenarios',['currency'=>$currency]) }}">Scenarios &amp; alerts</a>
     <a class="btn border" href="{{ route('bank.insights') }}">Cash flow</a>
     <form method="get" action="{{ route('cash.plan') }}" class="d-flex gap-2">
         <select class="form-select" name="currency" aria-label="Planning currency">
