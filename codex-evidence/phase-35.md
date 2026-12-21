@@ -37,3 +37,18 @@ The owner requested new Phase 35 video and business presentation assets on GitHu
 The [seven-slide pitch](phase-35-pitch.pdf) uses five current screenshots from the tour. The public PDF preserves the rendered slides. The editable source remains in Spaces. The proposed studio pilot has no measured customer outcomes. No live payments, messages or provider calls were required.
 
 Pint passed. PHPUnit passed 249 tests with 3,002 assertions. FFmpeg decoded the video without errors. Codex inspected the scene contact sheet and all seven PDF pages rendered with Poppler. Chrome checked widths of 1440, 768, 390 and 320 pixels and played the payment chapter on desktop.
+
+### Signed-out verification of rc.3
+
+Published [v1.0.0-rc.3](https://github.com/nitinshukla143/DueRecoverAI/releases/tag/v1.0.0-rc.3) from [9520d78](https://github.com/nitinshukla143/DueRecoverAI/commit/9520d783c9d15c8b0c1015357809d1d3a72d4eb8) after the [release workflow](https://github.com/nitinshukla143/DueRecoverAI/actions/runs/50887540728) passed. Git treats the PDF as binary to preserve its internal byte offsets.
+
+Downloaded all four assets without authentication. Each SHA-256 matched the local build and GitHub upload digest. The ZIP passed its integrity check. The bundled video and pitch matched the separate downloads byte for byte.
+
+| Public file | SHA-256 |
+| --- | --- |
+| DueRecoverAI-v1.0.0-rc.3.zip | `11225049094fd5a0e9e32b40864fbce2c4f4acdac8bb88311b871608f876049d` |
+| phase-35-demo.mp4 | `6b68717e79906c7bf080e006f6b4ff04e2bdd1dfe3c7b61e52fd1dfb433340fa` |
+| phase-35-pitch.pdf | `25ed3d85181f410f7172ea361f987ea91b86c1d1bab60e07209d74f3f61478c3` |
+| phase-35-demo.srt | `58aa7576a986a2e4521311ee2c8a4cbaabb2de5ffee572a4ae3d2b372b0905d6` |
+
+A clean Composer installation from the downloaded ZIP passed the four-width browser checks, chapter playback and the signed-in review, simulated summaries, follow-up chat and task approval flow. This release supplies a local demo. Hosting, live provider verification and challenge submission remain separate.

@@ -12,9 +12,9 @@
 | Product video | [Narrated MP4](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.3/phase-35-demo.mp4) and [English captions](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.3/phase-35-demo.srt) |
 | Business pitch | [Business presentation (PDF)](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.3/phase-35-pitch.pdf) |
 | Reproduction | [Guided tour](https://github.com/nitinshukla143/DueRecoverAI/blob/main/docs/walkthrough.md) |
-| Main branch checks | [SQLite and MySQL CI](https://github.com/nitinshukla143/DueRecoverAI/actions?query=branch%3Amain) |
+| Release test results | [SQLite and MySQL CI](https://github.com/nitinshukla143/DueRecoverAI/actions/runs/50887540728) |
 
-Use the runnable release link in the working-result field. There is no hosted app URL. The v1.0.0-rc.3 tag pins Phase 35 with the refreshed recording and pitch. Choose DueRecoverAI-v1.0.0-rc.3.zip under Assets. Use main for the publication record and updated challenge documents.
+Use the runnable release link in the working-result field. There is no hosted app URL. The v1.0.0-rc.3 tag pins Phase 35 at 9520d78 with the refreshed recording and pitch. Choose DueRecoverAI-v1.0.0-rc.3.zip under Assets. Use main for the publication record and updated challenge documents.
 
 [Release checksums and download verification](../codex-evidence/phase-35.md#phase-35-media-release)
 
