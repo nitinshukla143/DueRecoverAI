@@ -146,3 +146,7 @@ The owner schedules a voice call with a contact, invoice, balance and timezone s
 ## Operations
 
 Review pending migrations before applying them. The first workspace migration creates a new table without changing existing users. Its down method drops the table and all workspace data. Back up populated databases before rollback. Keep credentials, customer records and raw provider logs outside public commits.
+
+## Phase 30 · Financial Command Center
+
+CommandCenter composes VirtualCfo and FinancialCopilot snapshots for the owner’s Ledger and selected currency. Thresholds and priority ordering run locally on request. RecoveryAssistant can classify a consented question against an expanded intent list. Calculations remain local. The session stores five recent exchanges per owner, workspace and currency. Scoped conditional updates protect executive_actions from stale completion and reopen requests. See the [operating guide](command-center.md).

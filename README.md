@@ -2,6 +2,10 @@
 
 A payment follow-up tool for businesses working across currencies and time zones. Schedule reviewed multilingual invoice follow-ups by email or WhatsApp, track promises and disputes, and reconcile verified receipts. Select either scenario to see how a promise differs from a verified receipt. The sample is fictional and changes nothing in the database.
 
+## Phase 30 · Financial Command Center
+
+Run `php artisan migrate --no-interaction` and open `/command-center`. Compare cash and receivables, investigate anomalies, ask financial questions and track recommendations as executive actions. [Setup, thresholds and privacy](docs/command-center.md).
+
 ## Phase 29 · Virtual CFO
 
 Run `php artisan migrate --no-interaction` and open `/cfo`. Compare cash profitability, track financial goals, assess five-week runway and schedule private weekly or monthly executive snapshots with PDF downloads. Local forecasting works without external AI credentials. See the [operating guide](docs/virtual-cfo.md).

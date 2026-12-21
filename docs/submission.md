@@ -6,6 +6,10 @@ A client promises to pay on Friday. Another questions a charge. A third sends pa
 
 The owner can import invoices, review suggested payment promises and schedule multilingual reminders in the business time zone. A dispute pauses reminders. OpenAI can draft messages and analyze replies when configured. The offline walkthrough uses local templates and manual review.
 
+## Financial Command Center walkthrough
+
+After importing the fictional cash plan data, open Command Center in USD. Compare prior and current operating expenses, ask “How profitable are we?” and check the answer against Virtual CFO. Choose Track today, complete the action and reopen it. Switch currencies to show separate histories and actions. [Guide](command-center.md).
+
 ## Virtual CFO walkthrough
 
 Open Virtual CFO after the [cash plan demo](cash-plan.md). Review cash profit, the largest expense and weekly runway. Set a sales target, check its pace, choose Monday reporting and save a manual snapshot. Download the PDF. The [fictional sample](../codex-evidence/cfo-sample.pdf) and [Phase 29 evidence](../codex-evidence/phase-29.md) use an isolated workspace with an additional software expense.

@@ -10,6 +10,7 @@ use App\Http\Controllers\BankFeedController;
 use App\Http\Controllers\BillingController;
 use App\Http\Controllers\CashFlowController;
 use App\Http\Controllers\CashPlanController;
+use App\Http\Controllers\CommandCenterController;
 use App\Http\Controllers\CommunicationController;
 use App\Http\Controllers\CopilotController;
 use App\Http\Controllers\InboxController;
@@ -63,6 +64,8 @@ Route::middleware(['auth', 'auth.session'])->group(function () {
     Route::post('/bank/feeds/{feed}', [BankFeedController::class, 'manage'])->whereNumber('feed')->middleware('throttle:8,1')->name('feeds.manage');
     Route::get('/cash-plan/scenarios', [ScenarioController::class, 'index'])->name('scenarios');
     Route::post('/cash-plan/scenarios', [ScenarioController::class, 'store'])->middleware('throttle:60,1')->name('scenarios.store');
+    Route::get('/command-center', CommandCenterController::class)->name('command');
+    Route::post('/command-center', CommandCenterController::class)->middleware('throttle:20,1,command')->name('command.run');
     Route::get('/cfo', [VirtualCfoController::class, 'index'])->name('cfo');
     Route::post('/cfo', [VirtualCfoController::class, 'index'])->middleware('throttle:30,1')->name('cfo.run');
     Route::get('/cfo/reports/{report}', [VirtualCfoController::class, 'download'])->whereNumber('report')->name('cfo.download');
