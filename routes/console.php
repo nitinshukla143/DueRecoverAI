@@ -2,6 +2,7 @@
 
 use App\Jobs\PlaceVoiceCall;
 use App\Jobs\SyncBankFeed;
+use App\Services\FinanceMonitor;
 use App\Services\GlobalBank;
 use App\Services\PaymentReview;
 use App\Services\PlanAlerts;
@@ -121,3 +122,22 @@ Artisan::command('cfo:reports', function (VirtualCfo $cfo): int {
     return $failed ? 1 : 0;
 })->purpose('Create due in-app executive report snapshots');
 Schedule::command('cfo:reports')->everyFifteenMinutes()->withoutOverlapping(30);
+
+Artisan::command('finance:monitor', function (FinanceMonitor $assistant): int {
+    $failed = false;
+    foreach (['email', 'whatsapp'] as $channel) {
+        DB::table('finance_reviews')->where($channel, 'sending')->where('updated_at', '<', now()->subMinutes(15))->update([$channel => 'unknown']);
+        DB::table('finance_reviews')->where($channel, 'queued')->where('created_at', '<', now()->subDay())->update([$channel => 'cancelled']);
+    }
+    foreach (DB::table('finance_monitors')->where('enabled', true)->lazyById(100) as $monitor) {
+        try {
+            $assistant->run($monitor);
+        } catch (Throwable) {
+            $failed = true;
+            $this->warn('Review finance monitor '.$monitor->id);
+        }
+    }
+
+    return $failed ? 1 : 0;
+})->purpose('Run daily owner finance reviews');
+Schedule::command('finance:monitor')->everyFifteenMinutes()->withoutOverlapping(30);

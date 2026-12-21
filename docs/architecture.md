@@ -150,3 +150,7 @@ Review pending migrations before applying them. The first workspace migration cr
 ## Phase 30 · Financial Command Center
 
 CommandCenter composes VirtualCfo and FinancialCopilot snapshots for the owner’s Ledger and selected currency. Thresholds and priority ordering run locally on request. RecoveryAssistant can classify a consented question against an expanded intent list. Calculations remain local. The session stores five recent exchanges per owner, workspace and currency. Scoped conditional updates protect executive_actions from stale completion and reopen requests. See the [operating guide](command-center.md).
+
+## Phase 31 · Daily finance assistant
+
+FinanceMonitor stores one encrypted review per owner monitor and local date, combining daily bank aggregates, VirtualCfo runway and overdue task counts. DeliverFinanceSummary claims each channel once and checks subscription revision, owner, day and destination fingerprint before using PlanAlerts transport. Owner decisions lock the review and create a task in the same transaction. Chat stores the intent with each exchange for scoped follow-ups. See [operations](finance-assistant.md).

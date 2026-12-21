@@ -2,6 +2,10 @@
 
 A payment follow-up tool for businesses working across currencies and time zones. Schedule reviewed multilingual invoice follow-ups by email or WhatsApp, track promises and disputes, and reconcile verified receipts. Select either scenario to see how a promise differs from a verified receipt. The sample is fictional and changes nothing in the database.
 
+## Phase 31 · Autonomous finance assistant
+
+Run `php artisan migrate --no-interaction`. Open `/command-center` for opt-in daily monitoring, weekly anomaly checks, owner-approved tasks, contextual follow-ups and email or WhatsApp summaries. Configure the scheduler and queue worker using the [assistant guide](docs/finance-assistant.md).
+
 ## Phase 30 · Financial Command Center
 
 Run `php artisan migrate --no-interaction` and open `/command-center`. Compare cash and receivables, investigate anomalies, ask financial questions and track recommendations as executive actions. [Setup, thresholds and privacy](docs/command-center.md).

@@ -62,6 +62,48 @@ class CommandCenter
         };
     }
 
+    public function followUp(string $question, ?string $previous): ?string
+    {
+        if (! isset(self::QUESTIONS[$previous])) {
+            return null;
+        }
+
+        return match (mb_strtolower(trim($question, ' ?!.'))) {
+            'why','why is that','explain','tell me more','break it down','how is that calculated' => 'explain',
+            'what next','what should i do','what should i do about it','next steps' => 'next',
+            default => null,
+        };
+    }
+
+    public function explain(string $intent, string $follow, array $data): string
+    {
+        $cash = $data['cash'];
+        $money = fn (int $n): string => Regional::money($n, $cash['currency']);
+        $current = $cash['current'];
+        $topic = self::QUESTIONS[$intent].' · ';
+        if ($follow === 'next') {
+            return $topic.match ($intent) {
+                'profit','changes' => 'Verify Sales credits and compare major debits against the previous 30 days.',
+                'runway' => 'Confirm the starting balance and test committed expenses in Cash plan.',
+                'goals' => 'Review goal deadlines and progress in Virtual CFO.',
+                'priority' => $data['recommendations'][1] ?? $data['recommendations'][0],
+                default => 'Check payment records, disputes and pending commitments before follow-up.',
+            };
+        }
+
+        return $topic.match ($intent) {
+            'profit' => $money($current['sales']).' in Sales credits less '.$money($current['cost']).' in non-transfer debits over 30 days.',
+            'runway' => 'Uses confirmed cash and projected weekly closes over five weeks. Current estimate · '.$cash['runway'].'.',
+            'changes' => 'Sales drops or spending increases of at least 25% versus the preceding 30 days are flagged. '.$this->answer('changes', $data),
+            'goals' => 'A goal is flagged when its pace misses the target or spending exceeds the limit.',
+            'priority' => 'Cash shortfalls come first, then operating changes, overdue concentration and CFO guidance.',
+            'overdue','outstanding','customers','held','risk' => $this->answer('overdue', $data).' Balances deduct receipts and settlement credits. Past due means the due date has passed.',
+            'strategy' => 'Follow-up eligibility depends on holds and recorded collection activity.',
+            'receipts' => 'Only confirmed receipts in the current calendar month count.',
+            default => $this->answer('promises', $data),
+        };
+    }
+
     public function answer(string $intent, array $data): string
     {
         $cash = $data['cash'];
@@ -74,7 +116,7 @@ class CommandCenter
             'changes' => implode(' ', $data['signals']) ?: 'No threshold crossings found. A positive prior baseline is required.',
             'priority' => $data['recommendations'][0],
             'goals' => $risk ? implode(', ', array_column($risk, 'label')) : 'No goals currently flagged.',
-            default => $this->copilot->answer($intent,$data['collections']),
+            default => $this->copilot->answer($intent, $data['collections']),
         };
     }
 }

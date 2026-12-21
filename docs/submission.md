@@ -6,6 +6,10 @@ A client promises to pay on Friday. Another questions a charge. A third sends pa
 
 The owner can import invoices, review suggested payment promises and schedule multilingual reminders in the business time zone. A dispute pauses reminders. OpenAI can draft messages and analyze replies when configured. The offline walkthrough uses local templates and manual review.
 
+## Autonomous finance assistant walkthrough
+
+Use an isolated demo with simulated channels and the [assistant setup](finance-assistant.md). Enable the daily review at 00:00, run the monitor and process its jobs in the same environment. Show both simulated statuses. Ask “How profitable are we?” followed by “Why?”. Approve the proposal and show the new task.
+
 ## Financial Command Center walkthrough
 
 After importing the fictional cash plan data, open Command Center in USD. Compare prior and current operating expenses, ask “How profitable are we?” and check the answer against Virtual CFO. Choose Track today, complete the action and reopen it. Switch currencies to show separate histories and actions. [Guide](command-center.md).

@@ -33,7 +33,11 @@ class PlanAlerts
 
     public function fingerprint(object $workspace, string $channel): ?string
     {
-        $to = $this->recipient($workspace, $channel);
+        return $this->destinationFingerprint($workspace, $channel, $this->recipient($workspace, $channel));
+    }
+
+    public function destinationFingerprint(object $workspace, string $channel, ?string $to): ?string
+    {
         if (! $to && $this->live($channel)) {
             return null;
         }
@@ -122,7 +126,7 @@ class PlanAlerts
         $query->where('state', 'sending')->update(['state' => $result, 'updated_at' => now()]);
     }
 
-    private function send(string $recipient, string $channel, string $currency, int $count): string
+    public function send(string $recipient, string $channel, string $currency, int $count, ?int $overdue = null): string
     {
         if ($channel === 'email') {
             if (config('mail.default') !== 'smtp') {
@@ -130,17 +134,21 @@ class PlanAlerts
             }
             $text = "Your $currency cash plan has $count active ".($count === 1 ? 'alert' : 'alerts').'. Sign in to DueRecover AI and open Cash plan to review.';
 
-            return Mail::to($recipient)->send(new PlanAlert($text)) ? 'accepted' : 'unconfirmed';
+            return Mail::to($recipient)->send(new PlanAlert($overdue === null ? $text : "Daily $currency review · $count anomaly flags and $overdue overdue executive actions. Open Command Center to review the proposal.", $overdue !== null)) ? 'accepted' : 'unconfirmed';
         }
         $settings = config('services.reminders');
-        $name = config('services.plan_alerts.template');
+        $name = config($overdue === null ? 'services.plan_alerts.template' : 'services.plan_alerts.summary_template');
+        $values = [$currency, (string) $count];
+        if ($overdue !== null) {
+            $values[] = (string) $overdue;
+        }
         if (blank($settings['token']) || ! ctype_digit((string) $settings['phone_id']) || ! preg_match('/^v\d+\.\d+$/D', (string) $settings['version']) || ! preg_match('/^[a-z0-9_]+$/D', (string) $name)) {
             return 'failed';
         }
         $response = Http::withToken($settings['token'])->withoutRedirecting()->connectTimeout(4)->timeout(15)
             ->post("https://graph.facebook.com/{$settings['version']}/{$settings['phone_id']}/messages", [
                 'messaging_product' => 'whatsapp', 'to' => ltrim($recipient, '+'), 'type' => 'template',
-                'template' => ['name' => $name, 'language' => ['code' => 'en_US'], 'components' => [['type' => 'body', 'parameters' => [['type' => 'text', 'text' => $currency], ['type' => 'text', 'text' => (string) $count]]]]],
+                'template' => ['name' => $name, 'language' => ['code' => 'en_US'], 'components' => [['type' => 'body', 'parameters' => array_map(fn (string $value): array => ['type' => 'text', 'text' => $value], $values)]]],
             ]);
 
         return $response->successful() && filled($response->json('messages.0.id')) ? 'accepted' : ($response->clientError() ? 'failed' : 'unknown');

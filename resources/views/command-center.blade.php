@@ -40,15 +40,17 @@
         <a href="{{ route('copilot') }}">Open financial copilot →</a>
     </section></div>
 </div>
+@include('finance-monitor')
 <section class="panel p-4 mb-3 text-break">
+
     <h2 class="h5">Financial chat</h2>
-    <p class="small">Ask one question at a time. Answers use {{ $currency }} data at the time of asking. The last five exchanges stay in this session.</p>
+    <p class="small">Follow up with “Why?” or “What next?” Answers use {{ $currency }} data at the time of asking. The last five exchanges stay in this session.</p>
     <form method="post" action="{{ $url }}">@csrf
         <div class="d-flex gap-2"><input class="form-control" name="question" required maxlength="300" aria-label="Financial question" placeholder="How much is overdue?" list="examples"><button class="btn btn-primary flex-shrink-0" name="action" value="ask">Ask</button></div>
         <datalist id="examples">@foreach(App\Services\CommandCenter::QUESTIONS as $example)<option value="{{ $example }}"></option>@endforeach</datalist>
         <p class="small my-2">Try “How profitable are we?” or “What looks unusual?”</p>
         @if($online)
-            <label class="small"><input type="checkbox" name="consent" value="1"> Allow OpenAI to interpret this question using one AI request. Omit private details.</label>
+            <label class="small"><input type="checkbox" name="consent" value="1"> Allow OpenAI to interpret this question using one AI request (recognized follow-ups stay local). Omit private details.</label>
             <button class="btn btn-outline-primary btn-sm" name="action" value="interpret">Ask with AI</button>
         @endif
     </form>

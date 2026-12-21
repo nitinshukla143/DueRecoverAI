@@ -8,6 +8,7 @@ return [
         'owner' => env('PLAN_WHATSAPP_OWNER_ID'),
         'number' => env('PLAN_WHATSAPP_NUMBER'),
         'template' => env('PLAN_WHATSAPP_TEMPLATE'),
+        'summary_template' => env('FINANCE_SUMMARY_TEMPLATE'),
     ],
     'global_bank_live' => env('GLOBAL_BANK_LIVE', false),
     'bank_sources' => [
