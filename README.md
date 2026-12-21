@@ -2,6 +2,10 @@
 
 A payment follow-up tool for businesses working across currencies and time zones. Schedule reviewed multilingual invoice follow-ups by email or WhatsApp, track promises and disputes, and reconcile verified receipts. Select either scenario to see how a promise differs from a verified receipt. The sample is fictional and changes nothing in the database.
 
+## Phase 35 · Public website
+
+The responsive site includes the interactive invoice homepage, /features, /demo, /plans, /help, /contact, /privacy and /terms. The narrated tour includes chapter navigation, burned-in captions and a transcript. Configure PUBLIC_BUSINESS_NAME and PUBLIC_SUPPORT_EMAIL before launch. Review the [public website checklist](docs/launch-readiness.md#public-website) before deploying. The published Phase 34 release predates this interface.
+
 ## Phase 34 · Public challenge release
 
 [Download the runnable ZIP](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.1/DueRecoverAI-815910c.zip) · [Release notes](https://github.com/nitinshukla143/DueRecoverAI/releases/tag/v1.0.0-rc.1) · [Narrated demo](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.1/phase-33-demo.mp4) · [Submission links](docs/submission.md)

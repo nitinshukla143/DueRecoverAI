@@ -1,3 +1,7 @@
+@php
+    $site = request()->routeIs('home','features','demo','plans','help','contact','privacy','terms','login','register','password.request','password.reset');
+    $links = ['features'=>'Features','demo'=>'Product tour','plans'=>'Pricing','help'=>'Help'];
+@endphp
 @php($portalBrand=request()->routeIs('portal.*')?($workspace->brand_name??null):null)
 <!doctype html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ app()->getLocale()==='ar'?'rtl':'ltr' }}">
@@ -5,12 +9,21 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $portalBrand??config('app.name') }} · @yield('title')</title>
+    @if($site)
+        <link rel="icon" type="image/svg+xml" href="{{ asset('mark.svg') }}">
+        @if(request()->routeIs('login','register','password.*'))
+            <meta name="robots" content="noindex">
+        @else
+            <meta name="description" content="@yield('description', 'Review overdue invoices, track client replies and record verified payments with DueRecover AI.')">
+            <link rel="canonical" href="{{ url()->current() }}">
+        @endif
+    @endif
     <script src="{{ asset('theme.js') }}"></script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body>
+<body class="{{ $site?'public-site':'' }}">
     <a href="#main" class="visually-hidden-focusable btn btn-primary position-absolute top-0 start-0 z-3">Skip to content</a>
-    <header class="container py-4 d-flex justify-content-between align-items-center">
+    <header class="container d-flex justify-content-between align-items-center {{ $site?'site-header':'py-4' }}">
         @if($portalBrand)
             <div class="d-flex gap-2 align-items-center text-break fw-bold">@include('brand-mark')<div>{{ $portalBrand }}<div class="small fw-normal">{{ $workspace->brand?->tagline }}</div></div></div>
         @else
@@ -22,21 +35,36 @@
             {{ $portalBrand??config('app.name') }}
         </a>
         @endif
+        @if($site)
+            <nav id="site-links" aria-label="Main navigation" class="site-links">
+                @foreach($links as $key=>$label)
+                    <a href="{{ route($key) }}" @if(request()->routeIs($key)) aria-current="page" @endif>{{ $label }}</a>
+                @endforeach
+            </nav>
+        @endif
         <nav class="d-flex gap-2 align-items-center" aria-label="Account">
             <button id="theme" aria-label="Toggle dark mode" class="btn border rounded-circle" type="button">◐</button>
             @unless(request()->routeIs('portal.*'))
             @guest
+                @if($site && !request()->routeIs('register','login','password.*'))
+                    <a class="btn btn-primary d-none d-lg-inline-flex order-last" href="{{ route('register') }}">Start free</a>
+                @endif
                 @unless(request()->routeIs('login'))
                     <a class="btn btn-link" href="{{ route('login') }}">Sign in</a>
                 @endunless
             @else
-                @if(request()->routeIs('home'))
+                @if($site)
                     <a class="btn btn-primary" href="{{ route('dashboard') }}">Dashboard</a>
                 @else
                     <form method="post" action="{{ route('logout') }}">@csrf<button class="btn border">{{ __('Sign out') }}</button></form>
                 @endif
             @endguest
             @endunless
+            @if($site)
+                <button type="button" class="btn site-toggle d-lg-none" aria-label="Navigation menu" aria-controls="site-links" aria-expanded="false" hidden>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+                </button>
+            @endif
         </nav>
     </header>
     <main id="main" tabindex="-1" class="container pb-5">
@@ -50,5 +78,8 @@
         @endif
         @yield('content')
     </main>
+    @if($site)
+        @include('site-footer')
+    @endif
 </body>
 </html>

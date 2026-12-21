@@ -1,0 +1,28 @@
+@extends('layouts.app')
+@section('title','Contact and support')
+@section('description','Get help with your workspace, report an invoice issue or find the right contact for a privacy request.')
+@section('content')
+<header class="page-intro"><p class="eyebrow">Contact</p><h1>Get help from the <span>right team.</span></h1></header>
+<div class="row g-4">
+    <section class="col-lg-6">
+        <div class="panel p-4 p-md-5 h-100">
+            <h2 class="h4 fw-bold">Workspace and account support</h2>
+            @if(config('app.support_email'))
+                <p>Contact {{ config('app.operator') ?: config('app.name') }} about your account, billing or privacy. Include the page name and a short description of the issue.</p>
+                <a href="mailto:{{ config('app.support_email') }}" class="text-break fw-bold">{{ config('app.support_email') }}</a>
+            @else
+                <p>Direct email support is unavailable. For a team invitation or access issue, ask your workspace owner. For sign-in and billing instructions, use the help center.</p>
+            @endif
+            <div class="mt-4"><a class="btn btn-primary" href="{{ route('help') }}">Visit the help center</a></div>
+        </div>
+    </section>
+    <section class="col-lg-6">
+        <div class="panel p-4 p-md-5 h-100">
+            <h2 class="h4 fw-bold">Questions about an invoice</h2>
+            <p>Contact the business named on the invoice about an incorrect charge, a payment you already made or a refund. Use a contact method you recognize.</p>
+            <p>Include your invoice number and payment date. Keep private payment links, passwords, card numbers and bank details out of email.</p>
+            <a href="{{ route('privacy') }}">How we handle data →</a>
+        </div>
+    </section>
+</div>
+@endsection

@@ -24,7 +24,7 @@ class LaunchReadinessTest extends TestCase
     public function test_only_reviewed_application_endpoints_are_public(): void
     {
         $public = [
-            'GET' => ['/', 'plans', 'login', 'register', 'forgot-password', 'reset-password/{token}', 'payment-return', 'client/{token}', 'pay/{token}', 'pay/{token}/pdf', 'pay/{token}/receipts/{receipt}', 'webhooks/inbox/whatsapp'],
+            'GET' => ['/', 'plans', 'features', 'demo', 'demo/video', 'help', 'contact', 'privacy', 'terms', 'login', 'register', 'forgot-password', 'reset-password/{token}', 'payment-return', 'client/{token}', 'pay/{token}', 'pay/{token}/pdf', 'pay/{token}/receipts/{receipt}', 'webhooks/inbox/whatsapp'],
             'POST' => ['login', 'register', 'forgot-password', 'reset-password', 'pay/{token}/checkout', 'pay/{token}/mandate', 'pay/{token}/plan', 'pay/{token}/reply', 'pay/{token}/unsubscribe', 'webhooks/agency/{provider}', 'webhooks/bank/truelayer', 'webhooks/billing/{provider}', 'webhooks/inbox/email', 'webhooks/inbox/whatsapp', 'webhooks/invoices/{provider}', 'webhooks/voice/{call}/{step}'],
         ];
         foreach (Route::getRoutes() as $route) {

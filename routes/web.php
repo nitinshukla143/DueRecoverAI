@@ -19,6 +19,7 @@ use App\Http\Controllers\InvoicePortalController;
 use App\Http\Controllers\LedgerController;
 use App\Http\Controllers\NegotiationController;
 use App\Http\Controllers\PaymentReviewController;
+use App\Http\Controllers\ProductTourController;
 use App\Http\Controllers\RecoveryController;
 use App\Http\Controllers\RecurringPaymentController;
 use App\Http\Controllers\RegionalController;
@@ -33,6 +34,14 @@ use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome')->name('home');
 Route::view('/plans', 'plans')->name('plans');
+
+Route::view('/features', 'features')->name('features');
+Route::view('/demo', 'demo')->name('demo');
+Route::get('/demo/video', ProductTourController::class)->name('demo.video');
+Route::view('/help', 'help')->name('help');
+Route::view('/contact', 'contact')->name('contact');
+Route::view('/privacy', 'privacy')->name('privacy');
+Route::view('/terms', 'terms')->name('terms');
 
 Route::view('/payment-return', 'payment-return')->name('portal.return');
 Route::prefix('pay/{token}')->where(['token' => '[a-f0-9]{64}'])->middleware('throttle:40,1,portal')->group(function (): void {

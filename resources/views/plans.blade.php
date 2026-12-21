@@ -1,16 +1,16 @@
 @extends('layouts.app')
 @section('title','Plans and pricing')
 @section('content')
-<header class="text-center py-4">
+<header class="page-intro">
     <p class="eyebrow">Plans and pricing</p>
-    <h1 class="fw-bold">How many invoices do you send?</h1>
+    <h1 class="fw-bold">How many invoices <span>do you send?</span></h1>
     <p class="text-body-secondary">Start free. Compare monthly limits per workspace before upgrading.</p>
 </header>
 <div class="row g-3">
     @foreach(config('billing.plans') as $key=>$plan)
         <div class="col-md-6 col-xl-4">
-            <article class="panel p-4 h-100 d-flex flex-column {{ $key==='free'?'featured':'' }}">
-                <h2 class="h5">{{ ucfirst($key) }}</h2>
+            <article class="panel plan-option p-4 h-100 d-flex flex-column {{ $key==='free'?'featured':'' }}">
+                <h2 class="h4 fw-bold">{{ ucfirst($key) }}</h2>
                 <p><strong class="fs-3">{{ $key==='free'?'$0 / month':'$'.number_format($plan['usd']) }}</strong>
                     @if($key!=='free') or ₹{{ number_format($plan['inr']) }} / month @endif
                 </p>
@@ -34,4 +34,5 @@
     @endforeach
 </div>
 <p class="text-body-secondary small text-center mt-4">USD via Stripe and INR via Razorpay where available. Confirm the currency and recurring price in Billing. AI requests require an enabled provider.</p>
+<div class="text-center mt-4"><a href="{{ route('help') }}">Questions about limits or renewals?</a></div>
 @endsection

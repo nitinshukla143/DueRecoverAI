@@ -15,6 +15,9 @@ return [
 
     'name' => env('APP_NAME', 'DueRecover AI'),
 
+    'operator' => env('PUBLIC_BUSINESS_NAME'),
+    'support_email' => filter_var(env('PUBLIC_SUPPORT_EMAIL'), FILTER_VALIDATE_EMAIL) ?: null,
+
     /*
     |--------------------------------------------------------------------------
     | Application Environment

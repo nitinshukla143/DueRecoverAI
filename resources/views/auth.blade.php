@@ -9,7 +9,14 @@
 @endphp
 @section('title', $title)
 @section('content')
-<section class="preview bg-body mx-auto account rounded-5 p-4 p-sm-5 mt-4">
+<div class="access-grid">
+<aside class="access-intro">
+    <p class="eyebrow">DueRecover AI</p>
+    <h2>{{ $mode==='register'?'Start with one client.':'Your invoice workspace.' }}</h2>
+    <p>{{ $mode==='register'?'Add your business details next. Your free workspace includes '.config('billing.plans.free.invoices').' invoices per month.':'Review client replies, check balances and decide who needs a reminder today.' }}</p>
+    <a href="{{ route('demo') }}">Watch the product tour →</a>
+</aside>
+<section class="preview bg-body mx-auto w-100 account rounded-5 p-4 p-sm-5">
     <p class="eyebrow">{{ $mode === 'register' ? 'STEP 1 OF 2 · ACCOUNT' : 'ACCOUNT ACCESS' }}</p>
     <h1>{{ $title }}</h1>
     @if($mode === 'forgot')<p>Enter your account email to request a single-use link.</p>@endif
@@ -32,6 +39,9 @@
                 <label>Confirm password<input class="form-control" type="password" name="password_confirmation" autocomplete="new-password" required></label>
             @endif
         @endif
+        @if($mode==='register')
+            <small class="text-body-secondary">Before you continue, review our <a href="{{ route('terms') }}">terms of use</a> and <a href="{{ route('privacy') }}">privacy information</a>.</small>
+        @endif
         <button class="btn btn-primary py-3">{{ $submit }} →</button>
     </form>
     <div class="text-center mt-4 small">
@@ -39,4 +49,5 @@
         @else<a href="{{ route('login') }}">Back to sign in</a>@endif
     </div>
 </section>
+</div>
 @endsection
