@@ -15,7 +15,7 @@
 | Business pitch | [Business presentation (PDF)](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.4/phase-35-pitch.pdf) |
 | Reproduction | [Guided tour](https://github.com/nitinshukla143/DueRecoverAI/blob/main/docs/walkthrough.md) |
 | Optional server setup | [Environment, cron and queues](https://github.com/nitinshukla143/DueRecoverAI/blob/main/docs/environment.md) and [variable inventory](https://github.com/nitinshukla143/DueRecoverAI/blob/main/docs/environment.csv) |
-| Release test results | [SQLite and MySQL CI](https://github.com/nitinshukla143/DueRecoverAI/actions/workflows/release.yml) |
+| Release test results | [SQLite and MySQL CI](https://github.com/nitinshukla143/DueRecoverAI/actions/runs/51049079619) |
 
 Use the runnable release link in the working-result field. There is no hosted app URL. The v1.0.0-rc.4 tag pins Phase 35 with the CommonMark security fix, refreshed recording and pitch. Choose DueRecoverAI-v1.0.0-rc.4.zip under Assets. Use main for the publication record and updated challenge documents.
 

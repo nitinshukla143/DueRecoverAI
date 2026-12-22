@@ -84,3 +84,16 @@ The owner requested GitHub publication of the configuration reference. Codex com
 The owner authorized a targeted dependency fix after [the failed install and audit step](https://github.com/nitinshukla143/DueRecoverAI/actions/runs/51047918506). Composer identified PKSA-pfdn-kcbw-n4m7 in league/commonmark 2.10.12. Laravel 13.46 already permits the [patched version](https://github.com/thephpleague/commonmark/security/advisories/GHSA-3jp3-hwvj-8g9p). Codex used a package-specific Composer update to preserve all other locked versions. Only league/commonmark changed, to 2.11.1. No advisory exclusions or CI changes were needed.
 
 Strict Composer validation passed. Composer audit --locked and npm audit returned no advisories. The full PHPUnit suite passed independently on in-memory SQLite and a disposable socket-only MySQL instance, each with 249 tests and 3,002 assertions. The rc.3 files remain historical. Use rc.4 for evaluation. Hosting and live integrations remain outside this update.
+
+#### Public release verification
+
+[Patch fdba5dd](https://github.com/nitinshukla143/DueRecoverAI/commit/fdba5ddfe26c59dcbcc7be8bd7c45cf3e21fd88e) passed [GitHub Actions](https://github.com/nitinshukla143/DueRecoverAI/actions/runs/51049079619) on SQLite and MySQL. Deployment was skipped. After a network timeout, Codex verified the draft contents, retried the uploads and checked GitHub's asset digests before publishing [v1.0.0-rc.4](https://github.com/nitinshukla143/DueRecoverAI/releases/tag/v1.0.0-rc.4).
+
+All four signed-out downloads matched SHA-256. A clean Composer install from the published ZIP installed league/commonmark 2.11.1 and passed the full SQLite suite again with 249 tests and 3,002 assertions.
+
+| File | SHA-256 |
+| --- | --- |
+| DueRecoverAI-v1.0.0-rc.4.zip | `969cf474095ee3b9d8006901467e82363b571402dc7d2f0a2d462766a2e403d9` |
+| phase-35-demo.mp4 | `6b68717e79906c7bf080e006f6b4ff04e2bdd1dfe3c7b61e52fd1dfb433340fa` |
+| phase-35-demo.srt | `58aa7576a986a2e4521311ee2c8a4cbaabb2de5ffee572a4ae3d2b372b0905d6` |
+| phase-35-pitch.pdf | `25ed3d85181f410f7172ea361f987ea91b86c1d1bab60e07209d74f3f61478c3` |

@@ -33,7 +33,7 @@
 | Business pitch | [Business presentation (PDF)](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.4/phase-35-pitch.pdf) |
 | Reproduction | [Guided tour](https://github.com/nitinshukla143/DueRecoverAI/blob/main/docs/walkthrough.md) |
 | Optional server setup | [Environment, cron and queues](https://github.com/nitinshukla143/DueRecoverAI/blob/main/docs/environment.md) and [variable inventory](https://github.com/nitinshukla143/DueRecoverAI/blob/main/docs/environment.csv) |
-| Release test results | [SQLite and MySQL CI](https://github.com/nitinshukla143/DueRecoverAI/actions/workflows/release.yml) |
+| Release test results | [SQLite and MySQL CI](https://github.com/nitinshukla143/DueRecoverAI/actions/runs/51049079619) |
 
 Use the runnable release for the working result. Choose the named application ZIP under Assets. On macOS or Linux with Bash, Composer 2 and PHP 8.4 with PDO SQLite, GD, ZIP, XML, intl and mbstring, extract the ZIP and run these commands beside artisan.
 
