@@ -2,11 +2,11 @@
 
 The disposable demo uses its own launcher. For a persistent MySQL installation, follow the [environment and worker guide](environment.md).
 
-[Video with English narration and open captions](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.3/phase-35-demo.mp4) · [Timed transcript](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.3/phase-35-demo.srt) · [Desktop](../codex-evidence/overview-1440.png) · [Mobile dark mode](../codex-evidence/overview-390.png)
+[Video with English narration and open captions](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.4/phase-35-demo.mp4) · [Timed transcript](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.4/phase-35-demo.srt) · [Desktop](../codex-evidence/overview-1440.png) · [Mobile dark mode](../codex-evidence/overview-390.png)
 
 ## Phase 35 website
 
-Use the [compiled release ZIP](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.3/DueRecoverAI-v1.0.0-rc.3.zip) under Assets. The GitHub source ZIP requires an additional frontend build. After starting the demo, choose Product tour to play the self-hosted video or jump to a chapter. Pricing, Features and Help are in the main menu. Use the footer for Contact, Privacy and Terms. The demo uses self-service help unless an operator configures a public email address.
+Use the [compiled release ZIP](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.4/DueRecoverAI-v1.0.0-rc.4.zip) under Assets. The GitHub source ZIP requires an additional frontend build. After starting the demo, choose Product tour to play the self-hosted video or jump to a chapter. Pricing, Features and Help are in the main menu. Use the footer for Contact, Privacy and Terms. The demo uses self-service help unless an operator configures a public email address.
 
 ## Start a clean demo
 
@@ -19,7 +19,7 @@ bash scripts/demo.sh --walkthrough
 
 Open the address printed by the launcher. Keep the temporary login outside screenshots. The launcher prints a path to studio.csv for the bank import. Copy the path before switching to the browser. On macOS use Command+Shift+G in the file chooser. The walkthrough checks for due finance reviews every five seconds within the disposable environment. External summary delivery is disabled. The ordinary demo command omits the file and polling.
 
-[Business presentation (PDF)](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.3/phase-35-pitch.pdf)
+[Business presentation (PDF)](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.4/phase-35-pitch.pdf)
 
 ## Follow the 125-second recording
 

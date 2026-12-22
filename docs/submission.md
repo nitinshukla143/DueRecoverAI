@@ -8,18 +8,18 @@
 | --- | --- |
 | Project and code | [DueRecover AI](https://github.com/nitinshukla143/DueRecoverAI) |
 | Commit history and instructions | [History](https://github.com/nitinshukla143/DueRecoverAI/commits/main/) and [AGENTS.md](https://github.com/nitinshukla143/DueRecoverAI/blob/main/AGENTS.md) |
-| Runnable release | [v1.0.0-rc.3](https://github.com/nitinshukla143/DueRecoverAI/releases/tag/v1.0.0-rc.3) |
-| Compiled application | [DueRecoverAI-v1.0.0-rc.3.zip](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.3/DueRecoverAI-v1.0.0-rc.3.zip) |
+| Runnable release | [v1.0.0-rc.4](https://github.com/nitinshukla143/DueRecoverAI/releases/tag/v1.0.0-rc.4) |
+| Compiled application | [DueRecoverAI-v1.0.0-rc.4.zip](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.4/DueRecoverAI-v1.0.0-rc.4.zip) |
 | Codex evidence pack | [Stage index and dated logs](https://github.com/nitinshukla143/DueRecoverAI/blob/main/codex-evidence/README.md) |
-| Product video | [Narrated MP4](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.3/phase-35-demo.mp4) and [English captions](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.3/phase-35-demo.srt) |
-| Business pitch | [Business presentation (PDF)](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.3/phase-35-pitch.pdf) |
+| Product video | [Narrated MP4](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.4/phase-35-demo.mp4) and [English captions](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.4/phase-35-demo.srt) |
+| Business pitch | [Business presentation (PDF)](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.4/phase-35-pitch.pdf) |
 | Reproduction | [Guided tour](https://github.com/nitinshukla143/DueRecoverAI/blob/main/docs/walkthrough.md) |
 | Optional server setup | [Environment, cron and queues](https://github.com/nitinshukla143/DueRecoverAI/blob/main/docs/environment.md) and [variable inventory](https://github.com/nitinshukla143/DueRecoverAI/blob/main/docs/environment.csv) |
-| Release test results | [SQLite and MySQL CI](https://github.com/nitinshukla143/DueRecoverAI/actions/runs/50887540728) |
+| Release test results | [SQLite and MySQL CI](https://github.com/nitinshukla143/DueRecoverAI/actions/workflows/release.yml) |
 
-Use the runnable release link in the working-result field. There is no hosted app URL. The v1.0.0-rc.3 tag pins Phase 35 at 9520d78 with the refreshed recording and pitch. Choose DueRecoverAI-v1.0.0-rc.3.zip under Assets. Use main for the publication record and updated challenge documents.
+Use the runnable release link in the working-result field. There is no hosted app URL. The v1.0.0-rc.4 tag pins Phase 35 with the CommonMark security fix, refreshed recording and pitch. Choose DueRecoverAI-v1.0.0-rc.4.zip under Assets. Use main for the publication record and updated challenge documents.
 
-[Release checksums and download verification](../codex-evidence/phase-35.md#phase-35-media-release)
+[Release checksums and download verification](../codex-evidence/phase-35.md#commonmark-security-update)
 
 ## Website preview
 
@@ -31,7 +31,7 @@ Start the downloaded app and open /demo for chapter navigation and the transcrip
 
 **One-line pitch** — Small studios can track a client’s promise, pause reminders on a dispute and follow up only on the balance they still owe.
 
-[Watch the 125-second demo](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.3/phase-35-demo.mp4) · [Read the guided tour](walkthrough.md) · [Review evidence](../codex-evidence/README.md) · [See the operational limits](launch-readiness.md)
+[Watch the 125-second demo](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.4/phase-35-demo.mp4) · [Read the guided tour](walkthrough.md) · [Review evidence](../codex-evidence/README.md) · [See the operational limits](launch-readiness.md)
 
 The separate seven-slide business presentation covers the client problem, studio workflow, pricing and a proposed pilot. The video and screen captures use fictional data. No customer results or live integrations are claimed.
 
@@ -159,7 +159,7 @@ Use the login printed in the terminal at [the local demo](http://127.0.0.1:8176)
 3. Open DR-105 in Invoices. Record USD 250 using a unique fictional reference. The remaining balance falls to USD 500. Choose Spanish in Recovery assistant and draft a reminder. Leave it pending.
 4. Review Analytics and Overview. The overdue total falls from USD 3,425 to USD 3,175. The promise still awaits verification.
 
-[Watch the current 125-second walkthrough](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.3/phase-35-demo.mp4). All records are fictional. No external messages, provider charges or real bank transfers occur.
+[Watch the current 125-second walkthrough](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.4/phase-35-demo.mp4). All records are fictional. No external messages, provider charges or real bank transfers occur.
 
 ## Additional customer demonstration
 

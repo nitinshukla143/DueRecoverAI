@@ -1,5 +1,11 @@
 # Phase 8 operations and security review
 
+## CommonMark security update
+
+The v1.0.0-rc.4 lockfile upgrades league/commonmark from 2.10.12 to 2.11.1 to address [GHSA-3jp3-hwvj-8g9p](https://github.com/thephpleague/commonmark/security/advisories/GHSA-3jp3-hwvj-8g9p). Use the patched release or current main. Installing from the old rc.3 lockfile restores the affected package.
+
+Deploy the updated composer.lock with the application. Run `composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader` for production, then `composer audit --locked` and `composer show league/commonmark`. Confirm the installed patch, restart long-running workers and reload persistent PHP processes through your deployment manager. This dependency change requires no schema or environment edits.
+
 ## Run a disposable demo
 
 From a local checkout with dependencies installed and an application environment configured, stop the Vite server, run `npm run build`, then run `bash scripts/demo.sh`. Open [the demo](http://127.0.0.1:8176) and use the credentials printed in that terminal. Keep the terminal out of recordings. Ctrl+C ends the demo. The launcher attempts to unlink its temporary SQLite database on exit. An abrupt process kill can leave temporary files.

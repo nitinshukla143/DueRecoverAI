@@ -76,3 +76,11 @@ The owner requested variable sources, cron tasks and queue jobs. Codex used the 
 22 December 2026 IST · Codex with GPT-6 · Reasoning effort unavailable · Base 2c6fbcb
 
 The owner requested GitHub publication of the configuration reference. Codex compared every CSV key with the union of the example file and configuration reads. All 230 rows matched, including 83 advanced overrides. Example values matched the template and credential fields checked were empty or null. The guide covers all 14 scheduler entries and five job classes. Linked the guide from setup, operations, walkthrough and challenge documents. This documentation update leaves rc.3 unchanged. No private environment file, provider operation or worker startup was needed.
+
+### CommonMark security update
+
+22 December 2026 IST · Codex with GPT-6 · Reasoning effort unavailable · Base f3b2582
+
+The owner authorized a targeted dependency fix after [the failed install and audit step](https://github.com/nitinshukla143/DueRecoverAI/actions/runs/51047918506). Composer identified PKSA-pfdn-kcbw-n4m7 in league/commonmark 2.10.12. Laravel 13.46 already permits the [patched version](https://github.com/thephpleague/commonmark/security/advisories/GHSA-3jp3-hwvj-8g9p). Codex used a package-specific Composer update to preserve all other locked versions. Only league/commonmark changed, to 2.11.1. No advisory exclusions or CI changes were needed.
+
+Strict Composer validation passed. Composer audit --locked and npm audit returned no advisories. The full PHPUnit suite passed independently on in-memory SQLite and a disposable socket-only MySQL instance, each with 249 tests and 3,002 assertions. The rc.3 files remain historical. Use rc.4 for evaluation. Hosting and live integrations remain outside this update.

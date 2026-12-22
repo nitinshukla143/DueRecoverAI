@@ -4,6 +4,8 @@ Before deploying, review the [production settings](environment.md#production-cha
 
 **Decision on 21 December 2026 — hold public release.** The local build and disposable production rehearsal passed. The development environment intentionally lacks production configuration. No live provider requests, deployments, customer messages or payment operations were authorized for this phase.
 
+See the [CommonMark upgrade steps](production.md#commonmark-security-update) before using an existing installation.
+
 ## Application audit
 
 | Area | Evidence and result | Remaining acceptance work |
@@ -51,4 +53,4 @@ The walkthrough uses fictional data and shows the Phase 35 website. Verify the 2
 
 ## Release candidate 2
 
-[Phase 35 distribution](https://github.com/nitinshukla143/DueRecoverAI/releases/tag/v1.0.0-rc.3) includes compiled assets and the self-hosted tour. Follow the [fresh install steps](walkthrough.md#start-a-clean-demo). Verify chapter seeking and responsive navigation, then sign in to the fictional studio. This distribution is for evaluation. The production hold remains in place.
+[Phase 35 distribution](https://github.com/nitinshukla143/DueRecoverAI/releases/tag/v1.0.0-rc.4) includes compiled assets and the self-hosted tour. Follow the [fresh install steps](walkthrough.md#start-a-clean-demo). Verify chapter seeking and responsive navigation, then sign in to the fictional studio. This distribution is for evaluation. The production hold remains in place.
