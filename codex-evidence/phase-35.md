@@ -64,3 +64,15 @@ The local PHPUnit rerun passed 249 tests and 3,002 assertions. Signed-out checks
 The owner requested publication of the [final audit](../docs/challenge-entry.md), [submission guide](../docs/submission.md) and evidence from base f31ca68. Codex used GPT-6 in the existing session to compare the documents with the release history. Reasoning effort was unavailable. The documentation update leaves application snapshot 9520d78 and rc.3 unchanged.
 
 Across the README, audit, submission guide, walkthrough, evidence index and this log, the pre-publication check resolved 133 distinct file targets, checked heading anchors and confirmed 36 referenced commits in the repository history. The four local development URLs require a running app. Eleven HTTPS destinations returned HTTP 200, including both release pages, the challenge brief and both workflow reports. The four rc.3 asset downloads matched the recorded digests. The official Google Form returned HTTP 401 without sign-in. No participant information was entered or submitted.
+
+### Environment and worker audit
+
+22 December 2026 IST · Codex with GPT-6 · Reasoning effort unavailable · Base 2c6fbcb
+
+The owner requested variable sources, cron tasks and queue jobs. Codex used the project configuration and Laravel 13.46 scheduler listing to prepare the [setup guide](../docs/environment.md) and [inventory](../docs/environment.csv). Verified 147 template variables plus 83 extra configuration overrides, 14 schedule entries, five job classes and guide links. The scheduler listing required local MySQL cache-lock access. Values came from the example file. No private environment values were copied, no tasks or workers were started and no provider credentials were tested.
+
+### Environment guide publication
+
+22 December 2026 IST · Codex with GPT-6 · Reasoning effort unavailable · Base 2c6fbcb
+
+The owner requested GitHub publication of the configuration reference. Codex compared every CSV key with the union of the example file and configuration reads. All 230 rows matched, including 83 advanced overrides. Example values matched the template and credential fields checked were empty or null. The guide covers all 14 scheduler entries and five job classes. Linked the guide from setup, operations, walkthrough and challenge documents. This documentation update leaves rc.3 unchanged. No private environment file, provider operation or worker startup was needed.

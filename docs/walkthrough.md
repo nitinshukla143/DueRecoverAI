@@ -1,5 +1,7 @@
 # DueRecover AI product walkthrough
 
+The disposable demo uses its own launcher. For a persistent MySQL installation, follow the [environment and worker guide](environment.md).
+
 [Video with English narration and open captions](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.3/phase-35-demo.mp4) · [Timed transcript](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.3/phase-35-demo.srt) · [Desktop](../codex-evidence/overview-1440.png) · [Mobile dark mode](../codex-evidence/overview-390.png)
 
 ## Phase 35 website

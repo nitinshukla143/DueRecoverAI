@@ -1,5 +1,7 @@
 # Phase 32 · Commercial launch review
 
+Before deploying, review the [production settings](environment.md#production-changes), [variable inventory](environment.csv) and [cron and worker setup](environment.md#one-scheduler-and-one-worker).
+
 **Decision on 21 December 2026 — hold public release.** The local build and disposable production rehearsal passed. The development environment intentionally lacks production configuration. No live provider requests, deployments, customer messages or payment operations were authorized for this phase.
 
 ## Application audit

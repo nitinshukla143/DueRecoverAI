@@ -1,5 +1,7 @@
 # Scheduling and delivery
 
+See the [scheduler and worker setup](environment.md#one-scheduler-and-one-worker) for local commands, server cron and Supervisor configuration.
+
 ## Demo
 
 1. Run migrations and start the web server. Use a fictional workspace. Leave REMINDER_EMAIL_LIVE and REMINDER_WHATSAPP_LIVE false. Clear cached configuration after changing environment values.

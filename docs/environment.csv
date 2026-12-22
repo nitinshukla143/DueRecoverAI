@@ -1,0 +1,231 @@
+Variable,Type,Area,Where to get it or how to choose,Example file value (blank if unset),Configuration references
+APP_NAME,text,Branding,Choose product name. VITE values are public at build time.,"""DueRecover AI""","config/app.php, config/cache.php, config/database.php, config/logging.php, config/mail.php, config/session.php"
+PUBLIC_BUSINESS_NAME,public text or email,Website,Your legal operator name and monitored support address,,config/app.php
+PUBLIC_SUPPORT_EMAIL,public text or email,Website,Your legal operator name and monitored support address,,config/app.php
+APP_ENV,enum,Core,Deployment environment. Use local or production.,local,"config/app.php, config/session.php"
+APP_KEY,secret,Core,Generate once on a new install with php artisan key:generate. Preserve for existing data.,,config/app.php
+APP_DEBUG,boolean,Core,Developer setting. Always false in production.,true,config/app.php
+APP_URL,URL,Core,Canonical root address from hosting. Use HTTPS without path in production.,http://localhost:8000,"config/app.php, config/filesystems.php, config/mail.php"
+APP_LOCALE,locale,Defaults,Language codes and sample data locale. Use supplied defaults.,en,config/app.php
+APP_FALLBACK_LOCALE,locale,Defaults,Language codes and sample data locale. Use supplied defaults.,en,config/app.php
+APP_FAKER_LOCALE,locale,Defaults,Language codes and sample data locale. Use supplied defaults.,en_US,config/app.php
+APP_MAINTENANCE_DRIVER,driver,Defaults,Laravel maintenance mode. Store applies to cache driver.,file,config/app.php
+APP_MAINTENANCE_STORE,driver,Defaults,Laravel maintenance mode. Store applies to cache driver.,database,config/app.php
+PHP_CLI_SERVER_WORKERS,integer,Defaults,Local PHP worker count or password hashing cost. Keep defaults.,4,Template or framework setting
+BCRYPT_ROUNDS,integer,Defaults,Local PHP worker count or password hashing cost. Keep defaults.,12,Template or framework setting
+LOG_CHANNEL,text,Defaults,Laravel logging channels and minimum severity. Avoid debug logs in production.,stack,config/logging.php
+LOG_STACK,text,Defaults,Laravel logging channels and minimum severity. Avoid debug logs in production.,single,config/logging.php
+LOG_DEPRECATIONS_CHANNEL,text,Defaults,Laravel logging channels and minimum severity. Avoid debug logs in production.,null,config/logging.php
+LOG_LEVEL,text,Defaults,Laravel logging channels and minimum severity. Avoid debug logs in production.,debug,config/logging.php
+DB_CONNECTION,driver,Core,Use mysql for normal operation.,mysql,"config/database.php, config/queue.php"
+DB_HOST,text,Core,"MySQL host, schema and dedicated application user from hosting database panel",127.0.0.1,config/database.php
+DB_PORT,integer,Core,"MySQL host port, typically 3306",3306,config/database.php
+DB_DATABASE,text,Core,"MySQL host, schema and dedicated application user from hosting database panel",due_recover,config/database.php
+DB_USERNAME,text,Core,"MySQL host, schema and dedicated application user from hosting database panel",root,config/database.php
+DB_PASSWORD,secret,Core,Password set for the dedicated MySQL user,,config/database.php
+SESSION_DRIVER,driver,Core,Use database with migrations or provision Redis.,database,config/session.php
+SESSION_LIFETIME,minutes,Defaults,Choose session inactivity limit.,120,config/session.php
+SESSION_ENCRYPT,boolean,Core,Set true in production.,false,config/session.php
+SESSION_PATH,host or path,Defaults,Cookie scope. Keep domain null for host-only cookies.,/,config/session.php
+SESSION_DOMAIN,host or path,Defaults,Cookie scope. Keep domain null for host-only cookies.,null,config/session.php
+BROADCAST_CONNECTION,driver,Defaults,Keep example defaults. No external broadcasting needed.,log,Template or framework setting
+FILESYSTEM_DISK,driver,Defaults,Keep example defaults. No external broadcasting needed.,local,config/filesystems.php
+QUEUE_CONNECTION,driver,Core,Use database with migrations or provision Redis.,database,config/queue.php
+CACHE_STORE,driver,Core,Use database with migrations or provision Redis.,database,config/cache.php
+CACHE_PREFIX,text,Defaults,Choose an app-specific prefix when sharing cache infrastructure.,,config/cache.php
+MEMCACHED_HOST,"host, port or driver",Optional cache,Cache service settings from host. Redis client must be installed.,127.0.0.1,config/cache.php
+REDIS_CLIENT,"host, port or driver",Optional cache,Cache service settings from host. Redis client must be installed.,phpredis,config/database.php
+REDIS_HOST,"host, port or driver",Optional cache,Cache service settings from host. Redis client must be installed.,127.0.0.1,config/database.php
+REDIS_PASSWORD,secret,Optional cache,Redis service credential,null,config/database.php
+REDIS_PORT,"host, port or driver",Optional cache,Cache service settings from host. Redis client must be installed.,6379,config/database.php
+MAIL_MAILER,driver,Email,"log for local simulation, smtp for commercial launch check",log,config/mail.php
+MAIL_SCHEME,"host, number or scheme",Email,SMTP provider settings. Use its documented TLS mode.,null,config/mail.php
+MAIL_HOST,"host, number or scheme",Email,SMTP provider settings. Use its documented TLS mode.,127.0.0.1,config/mail.php
+MAIL_PORT,"host, number or scheme",Email,SMTP provider settings. Use its documented TLS mode.,2525,config/mail.php
+MAIL_USERNAME,private credentials,Email,SMTP credentials issued by mail provider,null,config/mail.php
+MAIL_PASSWORD,private credentials,Email,SMTP credentials issued by mail provider,null,config/mail.php
+MAIL_FROM_ADDRESS,email or text,Email,Verified sender address and display name,"""hello@example.com""",config/mail.php
+MAIL_FROM_NAME,email or text,Email,Verified sender address and display name,"""${APP_NAME}""",config/mail.php
+AWS_ACCESS_KEY_ID,private credentials,Optional AWS,AWS IAM credentials if using AWS services,,"config/cache.php, config/filesystems.php, config/queue.php, config/services.php"
+AWS_SECRET_ACCESS_KEY,private credentials,Optional AWS,AWS IAM credentials if using AWS services,,"config/cache.php, config/filesystems.php, config/queue.php, config/services.php"
+AWS_DEFAULT_REGION,"region, bucket or boolean",Optional AWS,AWS service region and S3 storage settings,us-east-1,"config/cache.php, config/filesystems.php, config/queue.php, config/services.php"
+AWS_BUCKET,"region, bucket or boolean",Optional AWS,AWS service region and S3 storage settings,,config/filesystems.php
+AWS_USE_PATH_STYLE_ENDPOINT,"region, bucket or boolean",Optional AWS,AWS service region and S3 storage settings,false,config/filesystems.php
+VITE_APP_NAME,text,Branding,Choose product name. VITE values are public at build time.,"""${APP_NAME}""",Template or framework setting
+OPENAI_API_KEY,secret,OpenAI,Create a project API key in the OpenAI Platform for server-side use.,,config/services.php
+OPENAI_MODEL,model ID,OpenAI,Select an available API model compatible with the app.,gpt-4.1-mini,config/services.php
+REMINDER_EMAIL_LIVE,boolean,Live switches,Operator choice. Leave false until the corresponding channel or bank connection is approved and tested.,false,config/services.php
+REMINDER_WHATSAPP_LIVE,boolean,Live switches,Operator choice. Leave false until the corresponding channel or bank connection is approved and tested.,false,config/services.php
+WHATSAPP_PHONE_ID,ID string,WhatsApp,"Meta WhatsApp API setup phone number ID, distinct from the telephone number",,config/services.php
+WHATSAPP_TOKEN,secret,WhatsApp,Meta business system user access token for the authorized WhatsApp account,,config/services.php
+WHATSAPP_VERSION,version string,WhatsApp,Graph API version supported by the Meta app,v27.0,config/services.php
+WHATSAPP_TEMPLATE,template name,WhatsApp,"Approved Meta template for invoice reminders, plan alerts or finance summaries respectively",invoice_reminder,config/services.php
+SUPER_ADMIN_IDS,comma-separated integers,Admin,Trusted internal users.id values only. Blank grants none.,,config/billing.php
+STRIPE_SECRET,secret,Stripe,Stripe API secret for SaaS subscriptions or the designated invoice merchant respectively,,config/billing.php
+STRIPE_WEBHOOK_SECRET,secret,Stripe,"Stripe signing secret for the matching billing, invoice or agency webhook endpoint",,config/billing.php
+STRIPE_STARTER_PRICE,price ID,Stripe,Create matching recurring prices in Stripe catalog and copy each price ID.,,config/billing.php
+STRIPE_PROFESSIONAL_PRICE,price ID,Stripe,Create matching recurring prices in Stripe catalog and copy each price ID.,,config/billing.php
+STRIPE_BUSINESS_PRICE,price ID,Stripe,Create matching recurring prices in Stripe catalog and copy each price ID.,,config/billing.php
+RAZORPAY_KEY_ID,ID string,Razorpay,"API key ID from subscription, merchant or RazorpayX dashboard respectively",,config/billing.php
+RAZORPAY_KEY_SECRET,secret,Razorpay,Secret paired with the matching API key ID,,config/billing.php
+RAZORPAY_WEBHOOK_SECRET,secret,Razorpay,Choose a distinct random secret per endpoint and configure the same value in its provider webhook settings.,,config/billing.php
+RAZORPAY_STARTER_PLAN,plan ID,Razorpay,Create matching subscription plans and copy each plan ID.,,config/billing.php
+RAZORPAY_PROFESSIONAL_PLAN,plan ID,Razorpay,Create matching subscription plans and copy each plan ID.,,config/billing.php
+RAZORPAY_BUSINESS_PLAN,plan ID,Razorpay,Create matching subscription plans and copy each plan ID.,,config/billing.php
+INVOICE_WORKSPACE_ID,integer,Workspace binding,Internal workspaces.id for the corresponding feature. Use the authorized billing home for payouts. Leave unbound features blank.,,config/collections.php
+INVOICE_STRIPE_SECRET,secret,Stripe,Stripe API secret for SaaS subscriptions or the designated invoice merchant respectively,,config/collections.php
+INVOICE_STRIPE_WEBHOOK_SECRET,secret,Stripe,"Stripe signing secret for the matching billing, invoice or agency webhook endpoint",,config/collections.php
+INVOICE_RAZORPAY_KEY_ID,ID string,Razorpay,"API key ID from subscription, merchant or RazorpayX dashboard respectively",,config/collections.php
+INVOICE_RAZORPAY_KEY_SECRET,secret,Razorpay,Secret paired with the matching API key ID,,config/collections.php
+INVOICE_RAZORPAY_ACCOUNT_ID,account ID,Razorpay,Authorized Razorpay merchant account identifier,,config/collections.php
+INVOICE_RAZORPAY_WEBHOOK_SECRET,secret,Razorpay,Choose a distinct random secret per endpoint and configure the same value in its provider webhook settings.,,config/collections.php
+INBOX_WORKSPACE_ID,integer,Workspace binding,Internal workspaces.id for the corresponding feature. Use the authorized billing home for payouts. Leave unbound features blank.,,config/services.php
+WHATSAPP_APP_SECRET,secret,WhatsApp,Meta developer app secret for callback signature validation,,config/services.php
+WHATSAPP_VERIFY_TOKEN,secret,WhatsApp,Generate a random string and enter it in both Meta callback verification and Laravel.,,config/services.php
+POSTMARK_INBOUND_ADDRESS,address or numeric ID,Postmark,Postmark inbound stream address and matching server ID,,config/services.php
+POSTMARK_WEBHOOK_USERNAME,private credentials,Postmark,Create dedicated HTTP Basic Auth credentials for inbound webhook delivery.,,config/services.php
+POSTMARK_WEBHOOK_PASSWORD,private credentials,Postmark,Create dedicated HTTP Basic Auth credentials for inbound webhook delivery.,,config/services.php
+POSTMARK_SERVER_ID,address or numeric ID,Postmark,Postmark inbound stream address and matching server ID,,config/services.php
+POSTMARK_API_KEY,secret,Postmark,Postmark server API token,,config/services.php
+REMINDER_POSTMARK_API,boolean,Postmark,Choose Postmark API for reminder delivery after server setup.,false,config/services.php
+ACCOUNTING_WORKSPACE_ID,integer,Workspace binding,Internal workspaces.id for the corresponding feature. Use the authorized billing home for payouts. Leave unbound features blank.,,config/accounting.php
+QBO_REALM_ID,ID string,Accounting,"Authorized QuickBooks company realm, Xero tenant or Zoho Books organization",,config/accounting.php
+QBO_CLIENT_ID,ID string,Accounting,"Register an OAuth application in Intuit Developer, Xero Developer or Zoho API Console.",,config/accounting.php
+QBO_CLIENT_SECRET,secret,Accounting,OAuth app credentials issued by the corresponding developer portal,,config/accounting.php
+QBO_REFRESH_TOKEN,secret,Accounting,Complete provider OAuth consent and exchange the authorization code for tokens with offline access.,,config/accounting.php
+QBO_SANDBOX,boolean,Accounting,Keep true for a QuickBooks sandbox company.,true,config/accounting.php
+XERO_TENANT_ID,ID string,Accounting,"Authorized QuickBooks company realm, Xero tenant or Zoho Books organization",,config/accounting.php
+XERO_CLIENT_ID,ID string,Accounting,"Register an OAuth application in Intuit Developer, Xero Developer or Zoho API Console.",,config/accounting.php
+XERO_CLIENT_SECRET,secret,Accounting,OAuth app credentials issued by the corresponding developer portal,,config/accounting.php
+XERO_REFRESH_TOKEN,secret,Accounting,Complete provider OAuth consent and exchange the authorization code for tokens with offline access.,,config/accounting.php
+ZOHO_ORGANIZATION_ID,ID string,Accounting,"Authorized QuickBooks company realm, Xero tenant or Zoho Books organization",,config/accounting.php
+ZOHO_CLIENT_ID,ID string,Accounting,"Register an OAuth application in Intuit Developer, Xero Developer or Zoho API Console.",,config/accounting.php
+ZOHO_CLIENT_SECRET,secret,Accounting,OAuth app credentials issued by the corresponding developer portal,,config/accounting.php
+ZOHO_REFRESH_TOKEN,secret,Accounting,Complete provider OAuth consent and exchange the authorization code for tokens with offline access.,,config/accounting.php
+ZOHO_REGION,suffix,Accounting,"Zoho account region. Adapter accepts com, in, eu, com.au, jp or sa.",com,config/accounting.php
+VOICE_WORKSPACE_ID,integer,Workspace binding,Internal workspaces.id for the corresponding feature. Use the authorized billing home for payouts. Leave unbound features blank.,,config/services.php
+TWILIO_ACCOUNT_SID,ID and secret,Voice,Twilio Console account credentials,,config/services.php
+TWILIO_AUTH_TOKEN,ID and secret,Voice,Twilio Console account credentials,,config/services.php
+TWILIO_VOICE_FROM,E.164 phone,Voice,Twilio voice-enabled outbound number,,config/services.php
+CLIENT_PORTAL_DOMAINS,mapping,Portals,"Verified DNS and TLS hostnames mapped to internal workspace IDs as host:123,other-host:456",,config/billing.php
+STRIPE_RESELLER_PRICE,price ID,Stripe,Create matching recurring prices in Stripe catalog and copy each price ID.,,config/billing.php
+STRIPE_ENTERPRISE_PRICE,price ID,Stripe,Create matching recurring prices in Stripe catalog and copy each price ID.,,config/billing.php
+RAZORPAY_RESELLER_PLAN,plan ID,Razorpay,Create matching subscription plans and copy each plan ID.,,config/billing.php
+RAZORPAY_ENTERPRISE_PLAN,plan ID,Razorpay,Create matching subscription plans and copy each plan ID.,,config/billing.php
+AGENCY_PAYOUT_WORKSPACE_ID,integer,Workspace binding,Internal workspaces.id for the corresponding feature. Use the authorized billing home for payouts. Leave unbound features blank.,,config/billing.php
+RAZORPAYX_KEY_ID,ID string,Razorpay,"API key ID from subscription, merchant or RazorpayX dashboard respectively",,config/billing.php
+RAZORPAYX_KEY_SECRET,secret,Razorpay,Secret paired with the matching API key ID,,config/billing.php
+RAZORPAYX_ACCOUNT_NUMBER,private string,Payouts,RazorpayX payout source account number. Preserve leading zeros.,,config/billing.php
+RAZORPAYX_RESELLER_FUNDS,private mapping,Payouts,"RazorpayX verified partner fund account IDs as PARTNER_A:fa_exampleA,PARTNER_B:fa_exampleB",,config/billing.php
+AGENCY_STRIPE_WEBHOOK_SECRET,secret,Stripe,"Stripe signing secret for the matching billing, invoice or agency webhook endpoint",,config/collections.php
+RAZORPAYX_WEBHOOK_SECRET,secret,Razorpay,Choose a distinct random secret per endpoint and configure the same value in its provider webhook settings.,,config/billing.php
+TRUELAYER_CLIENT_ID,ID and secret,TrueLayer,TrueLayer Console application credentials for selected environment,,config/services.php
+TRUELAYER_CLIENT_SECRET,ID and secret,TrueLayer,TrueLayer Console application credentials for selected environment,,config/services.php
+TRUELAYER_LIVE,boolean,Live switches,Operator choice. Leave false until the corresponding channel or bank connection is approved and tested.,false,config/services.php
+TRUELAYER_PROVIDERS,provider list,TrueLayer,Enabled provider group for the region and environment,uk-ob-all,config/services.php
+GLOBAL_BANK_LIVE,boolean,Live switches,Operator choice. Leave false until the corresponding channel or bank connection is approved and tested.,false,config/services.php
+PLAID_WORKSPACE_ID,integer,Workspace binding,Internal workspaces.id for the corresponding feature. Use the authorized billing home for payouts. Leave unbound features blank.,,config/services.php
+PLAID_CLIENT_ID,ID and secret,Plaid,Plaid application credentials for selected environment,,config/services.php
+PLAID_SECRET,ID and secret,Plaid,Plaid application credentials for selected environment,,config/services.php
+PLAID_ACCESS_TOKEN,secret token or ID,Plaid,Exchange authorized Plaid Link public token for access token and select account ID.,,config/services.php
+PLAID_ACCOUNT_ID,secret token or ID,Plaid,Exchange authorized Plaid Link public token for access token and select account ID.,,config/services.php
+GOCARDLESS_WORKSPACE_ID,integer,Workspace binding,Internal workspaces.id for the corresponding feature. Use the authorized billing home for payouts. Leave unbound features blank.,,config/services.php
+GOCARDLESS_SECRET_ID,private credentials,GoCardless,Bank Account Data portal API credentials,,config/services.php
+GOCARDLESS_SECRET_KEY,private credentials,GoCardless,Bank Account Data portal API credentials,,config/services.php
+GOCARDLESS_ACCOUNT_ID,ID string,GoCardless,Authorized bank account ID after bank consent,,config/services.php
+SETU_WORKSPACE_ID,integer,Workspace binding,Internal workspaces.id for the corresponding feature. Use the authorized billing home for payouts. Leave unbound features blank.,,config/services.php
+SETU_ACCESS_TOKEN,secret,Setu,Access token from authorized Account Aggregator integration,,config/services.php
+SETU_PRODUCT_INSTANCE,private identifiers,Setu,"Product instance from Setu and matching consent, data session and account reference from the authorized AA flow",,config/services.php
+SETU_CONSENT_ID,private identifiers,Setu,"Product instance from Setu and matching consent, data session and account reference from the authorized AA flow",,config/services.php
+SETU_SESSION_ID,private identifiers,Setu,"Product instance from Setu and matching consent, data session and account reference from the authorized AA flow",,config/services.php
+SETU_ACCOUNT_REF,private identifiers,Setu,"Product instance from Setu and matching consent, data session and account reference from the authorized AA flow",,config/services.php
+PLAN_EMAIL_LIVE,boolean,Live switches,Operator choice. Leave false until the corresponding channel or bank connection is approved and tested.,false,config/services.php
+PLAN_WHATSAPP_LIVE,boolean,Live switches,Operator choice. Leave false until the corresponding channel or bank connection is approved and tested.,false,config/services.php
+PLAN_WHATSAPP_WORKSPACE_ID,integer,Workspace binding,Internal workspaces.id for the corresponding feature. Use the authorized billing home for payouts. Leave unbound features blank.,,config/services.php
+PLAN_WHATSAPP_OWNER_ID,integer,Owner alerts,Workspace owner's internal users.id,,config/services.php
+PLAN_WHATSAPP_NUMBER,private E.164 phone,Owner alerts,Consenting owner's verified phone including country prefix and plus sign,,config/services.php
+PLAN_WHATSAPP_TEMPLATE,template name,WhatsApp,"Approved Meta template for invoice reminders, plan alerts or finance summaries respectively",,config/services.php
+FINANCE_SUMMARY_TEMPLATE,template name,WhatsApp,"Approved Meta template for invoice reminders, plan alerts or finance summaries respectively",,config/services.php
+APP_PREVIOUS_KEYS,secret list,Advanced override,Existing deployment key archive for planned rotations only,,config/app.php
+AUTH_GUARD,name or class,Advanced override,Laravel auth configuration and installed schema,,config/auth.php
+AUTH_MODEL,name or class,Advanced override,Laravel auth configuration and installed schema,,config/auth.php
+AUTH_PASSWORD_BROKER,name or class,Advanced override,Laravel auth configuration and installed schema,,config/auth.php
+AUTH_PASSWORD_RESET_TOKEN_TABLE,name or class,Advanced override,Laravel auth configuration and installed schema,,config/auth.php
+AUTH_PASSWORD_TIMEOUT,seconds,Advanced override,Password confirmation policy,,config/auth.php
+AWS_ENDPOINT,URL,Advanced override,AWS or storage service endpoint,,config/filesystems.php
+AWS_URL,URL,Advanced override,AWS or storage service endpoint,,config/filesystems.php
+BEANSTALKD_QUEUE,name or address,Advanced override,Provisioned queue service. Outside production preflight choices.,,config/queue.php
+BEANSTALKD_QUEUE_HOST,name or address,Advanced override,Provisioned queue service. Outside production preflight choices.,,config/queue.php
+BEANSTALKD_QUEUE_RETRY_AFTER,seconds,Advanced override,Queue reservation timeout. Database and Redis default to 90.,,config/queue.php
+CACHE_STORAGE_DISK,disk or path,Advanced override,Configured filesystem,,config/cache.php
+CACHE_STORAGE_PATH,disk or path,Advanced override,Configured filesystem,,config/cache.php
+DB_CACHE_CONNECTION,name,Advanced override,"Laravel connection, driver, table or queue name. Use migration defaults.",,config/cache.php
+DB_CACHE_LOCK_CONNECTION,name,Advanced override,"Laravel connection, driver, table or queue name. Use migration defaults.",,config/cache.php
+DB_CACHE_LOCK_TABLE,name,Advanced override,"Laravel connection, driver, table or queue name. Use migration defaults.",,config/cache.php
+DB_CACHE_TABLE,name,Advanced override,"Laravel connection, driver, table or queue name. Use migration defaults.",,config/cache.php
+DB_CHARSET,text,Advanced override,Database driver and host connection settings,,config/database.php
+DB_COLLATION,text,Advanced override,Database driver and host connection settings,,config/database.php
+DB_ENCRYPT,text,Advanced override,Database driver and host connection settings,,config/database.php
+DB_FOREIGN_KEYS,boolean,Advanced override,Driver-specific database policy,,config/database.php
+DB_QUEUE,name,Advanced override,"Laravel connection, driver, table or queue name. Use migration defaults.",,config/queue.php
+DB_QUEUE_CONNECTION,name,Advanced override,"Laravel connection, driver, table or queue name. Use migration defaults.",,config/queue.php
+DB_QUEUE_RETRY_AFTER,seconds,Advanced override,Queue reservation timeout. Database and Redis default to 90.,,config/queue.php
+DB_QUEUE_TABLE,name,Advanced override,"Laravel connection, driver, table or queue name. Use migration defaults.",,config/queue.php
+DB_SOCKET,text,Advanced override,Database driver and host connection settings,,config/database.php
+DB_SSLMODE,text,Advanced override,Database driver and host connection settings,,config/database.php
+DB_TRUST_SERVER_CERTIFICATE,boolean,Advanced override,Driver-specific database policy,,config/database.php
+DB_URL,private URL,Advanced override,Host connection string. May include passwords and override individual fields.,,config/database.php
+DYNAMODB_CACHE_TABLE,name,Advanced override,Provisioned DynamoDB table,,config/cache.php
+DYNAMODB_ENDPOINT,URL,Advanced override,AWS or storage service endpoint,,config/cache.php
+LOG_DAILY_DAYS,integer,Advanced override,Log retention policy,,config/logging.php
+LOG_DEPRECATIONS_TRACE,boolean,Advanced override,Diagnostics setting,,config/logging.php
+LOG_PAPERTRAIL_HANDLER,text or class,Advanced override,Logging channel configuration,,config/logging.php
+LOG_SLACK_EMOJI,text or class,Advanced override,Logging channel configuration,,config/logging.php
+LOG_SLACK_USERNAME,text or class,Advanced override,Logging channel configuration,,config/logging.php
+LOG_SLACK_WEBHOOK_URL,secret,Advanced override,Slack app credentials for webhook or bot,,config/logging.php
+LOG_STDERR_FORMATTER,text or class,Advanced override,Logging channel configuration,,config/logging.php
+LOG_SYSLOG_FACILITY,text or class,Advanced override,Logging channel configuration,,config/logging.php
+MAIL_EHLO_DOMAIN,text,Advanced override,"Mail server domain, logging channel, executable path or Postmark stream",,config/mail.php
+MAIL_LOG_CHANNEL,text,Advanced override,"Mail server domain, logging channel, executable path or Postmark stream",,config/mail.php
+MAIL_SENDMAIL_PATH,text,Advanced override,"Mail server domain, logging channel, executable path or Postmark stream",,config/mail.php
+MAIL_URL,private URL,Advanced override,Host connection string. May include passwords and override individual fields.,,config/mail.php
+MEMCACHED_PASSWORD,"credentials, ID or port",Advanced override,Private Memcached service settings,,config/cache.php
+MEMCACHED_PERSISTENT_ID,"credentials, ID or port",Advanced override,Private Memcached service settings,,config/cache.php
+MEMCACHED_PORT,"credentials, ID or port",Advanced override,Private Memcached service settings,,config/cache.php
+MEMCACHED_USERNAME,"credentials, ID or port",Advanced override,Private Memcached service settings,,config/cache.php
+MYSQL_ATTR_SSL_CA,file path,Advanced override,CA certificate supplied by MySQL host,,config/database.php
+PAPERTRAIL_PORT,port or host,Advanced override,Papertrail destination settings,,config/logging.php
+PAPERTRAIL_URL,port or host,Advanced override,Papertrail destination settings,,config/logging.php
+POSTMARK_MESSAGE_STREAM_ID,text,Advanced override,"Mail server domain, logging channel, executable path or Postmark stream",,config/mail.php
+QUEUE_FAILED_DRIVER,name,Advanced override,"Laravel connection, driver, table or queue name. Use migration defaults.",,config/queue.php
+REDIS_BACKOFF_ALGORITHM,text,Advanced override,Provisioned Redis service and Laravel connection names,,config/database.php
+REDIS_BACKOFF_BASE,integer,Advanced override,Redis retry policy or selected database index,,config/database.php
+REDIS_BACKOFF_CAP,integer,Advanced override,Redis retry policy or selected database index,,config/database.php
+REDIS_CACHE_CONNECTION,text,Advanced override,Provisioned Redis service and Laravel connection names,,config/cache.php
+REDIS_CACHE_DB,integer,Advanced override,Redis retry policy or selected database index,,config/database.php
+REDIS_CACHE_LOCK_CONNECTION,text,Advanced override,Provisioned Redis service and Laravel connection names,,config/cache.php
+REDIS_CLUSTER,text,Advanced override,Provisioned Redis service and Laravel connection names,,config/database.php
+REDIS_DB,integer,Advanced override,Redis retry policy or selected database index,,config/database.php
+REDIS_MAX_RETRIES,integer,Advanced override,Redis retry policy or selected database index,,config/database.php
+REDIS_PERSISTENT,boolean,Advanced override,Redis connection policy,,config/database.php
+REDIS_PREFIX,text,Advanced override,Provisioned Redis service and Laravel connection names,,config/database.php
+REDIS_QUEUE,text,Advanced override,Provisioned Redis service and Laravel connection names,,config/queue.php
+REDIS_QUEUE_CONNECTION,text,Advanced override,Provisioned Redis service and Laravel connection names,,config/queue.php
+REDIS_QUEUE_RETRY_AFTER,seconds,Advanced override,Queue reservation timeout. Database and Redis default to 90.,,config/queue.php
+REDIS_URL,private URL,Advanced override,Host connection string. May include passwords and override individual fields.,,config/database.php
+REDIS_USERNAME,text,Advanced override,Provisioned Redis service and Laravel connection names,,config/database.php
+RESEND_API_KEY,secret,Advanced override,Resend developer API key,,config/services.php
+SESSION_CONNECTION,text,Advanced override,Session backend or cookie policy. Use lax or strict for SameSite.,,config/session.php
+SESSION_COOKIE,text,Advanced override,Session backend or cookie policy. Use lax or strict for SameSite.,,config/session.php
+SESSION_EXPIRE_ON_CLOSE,boolean,Advanced override,Cookie policy. Production forces secure and HTTP-only cookies.,,config/session.php
+SESSION_HTTP_ONLY,boolean,Advanced override,Cookie policy. Production forces secure and HTTP-only cookies.,,config/session.php
+SESSION_PARTITIONED_COOKIE,boolean,Advanced override,Cookie policy. Production forces secure and HTTP-only cookies.,,config/session.php
+SESSION_SAME_SITE,text,Advanced override,Session backend or cookie policy. Use lax or strict for SameSite.,,config/session.php
+SESSION_SECURE_COOKIE,boolean,Advanced override,Cookie policy. Production forces secure and HTTP-only cookies.,,config/session.php
+SESSION_STORE,text,Advanced override,Session backend or cookie policy. Use lax or strict for SameSite.,,config/session.php
+SESSION_TABLE,text,Advanced override,Session backend or cookie policy. Use lax or strict for SameSite.,,config/session.php
+SLACK_BOT_USER_DEFAULT_CHANNEL,channel ID,Advanced override,Slack destination,,config/services.php
+SLACK_BOT_USER_OAUTH_TOKEN,secret,Advanced override,Slack app credentials for webhook or bot,,config/services.php
+SQS_PREFIX,name or address,Advanced override,Provisioned queue service. Outside production preflight choices.,,config/queue.php
+SQS_QUEUE,name or address,Advanced override,Provisioned queue service. Outside production preflight choices.,,config/queue.php
+SQS_SUFFIX,name or address,Advanced override,Provisioned queue service. Outside production preflight choices.,,config/queue.php

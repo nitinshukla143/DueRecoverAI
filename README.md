@@ -131,6 +131,8 @@ Run `bash scripts/demo.sh` after installing dependencies and building assets for
 
 ## Run locally
 
+[Environment variables, cron and queues](docs/environment.md) · [Variable inventory](docs/environment.csv)
+
 Use PHP 8.4 with PDO MySQL, SQLite, GD, ZIP, XML and mbstring, Composer 2, MySQL 8 and a current Node.js with npm. This build was tested with Node 26.
 
 1. Run `composer install`. For a new checkout only, copy `.env.example` to `.env` and run `php artisan key:generate`. Preserve existing keys.
