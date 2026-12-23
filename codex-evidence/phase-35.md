@@ -105,3 +105,13 @@ All four signed-out downloads matched SHA-256. A clean Composer install from the
 The owner requested publication of the [plain-text rc.4 entry](../docs/submission-rc4.txt) and verification of its links. Codex used the existing release records to check the demo, English captions, pitch and compiled application against their SHA-256 digests. All four signed-out downloads matched. The submission references the existing release without changing its assets.
 
 All 51 distinct URLs in the text file returned HTTP 200 without authentication, including the 35 numbered phase records. The documentation check resolved 136 distinct file targets and heading anchors and confirmed 37 referenced commits in the current history. The official challenge page linked the same Google Form as the guide. Google returned HTTP 401 without sign-in. The private fields, eligibility and workshop deadline remain for the participant to confirm. No entry was submitted.
+
+### Evidence pack publication
+
+23 December 2026 IST · Codex with GPT-6 · Publication session effort unavailable · Base 8e6a1b8
+
+The owner requested a public copy of the reviewed [Codex Evidence Pack PDF](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.4/DueRecover-AI-Codex-Evidence-Pack-rc4.pdf). Codex inspected the PDF text, metadata and 172 GitHub annotations, then attached the original PDF to rc.4 without rebuilding the ZIP. The raw session records remain private. Earlier logs reflect the settings visible when written. The exported context identifies gpt-6.3-astra and low effort across 55 completed turns through the original submission-file publication.
+
+A signed-out download returned HTTP 200. The 579,367-byte file matched the local original and GitHub upload digest. Parsing the download confirmed 127 pages and 383 numbered messages. The eight stage names now follow the participant’s form. No form submission or hosting change occurred.
+
+SHA-256 `f240ab0d19d0c17b3cb883e78fb5466e4089dd2b307eb54b836791bcfe955708`

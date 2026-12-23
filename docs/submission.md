@@ -10,7 +10,8 @@
 | Commit history and instructions | [History](https://github.com/nitinshukla143/DueRecoverAI/commits/main/) and [AGENTS.md](https://github.com/nitinshukla143/DueRecoverAI/blob/main/AGENTS.md) |
 | Runnable release | [v1.0.0-rc.4](https://github.com/nitinshukla143/DueRecoverAI/releases/tag/v1.0.0-rc.4) |
 | Compiled application | [DueRecoverAI-v1.0.0-rc.4.zip](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.4/DueRecoverAI-v1.0.0-rc.4.zip) |
-| Codex evidence pack | [Stage index and dated logs](https://github.com/nitinshukla143/DueRecoverAI/blob/main/codex-evidence/README.md) |
+| Codex Evidence Pack File | [Download the Codex Evidence Pack (PDF)](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.4/DueRecover-AI-Codex-Evidence-Pack-rc4.pdf) |
+| Supporting evidence | [Stage index and dated logs](https://github.com/nitinshukla143/DueRecoverAI/blob/main/codex-evidence/README.md) |
 | Product video | [Narrated MP4](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.4/phase-35-demo.mp4) and [English captions](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.4/phase-35-demo.srt) |
 | Business pitch | [Business presentation (PDF)](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.4/phase-35-pitch.pdf) |
 | Reproduction | [Guided tour](https://github.com/nitinshukla143/DueRecoverAI/blob/main/docs/walkthrough.md) |
@@ -49,7 +50,7 @@ Codex traced invoice balances through Laravel services and Blade views, helped i
 | --- | ---: | --- |
 | Lifecycle coverage and depth | 30 | [Day one](../codex-evidence/day-01.md), [architecture](architecture.md), [release review](launch-readiness.md) and dated phase logs |
 | Codex capability use and fit | 25 | [AI classification and approval](../codex-evidence/phase-31.md), [route audit and browser checks](../codex-evidence/phase-32.md) |
-| Model and reasoning-effort discipline | 20 | [Session index](../codex-evidence/README.md) and individual logs. Reasoning effort was unavailable in the session. |
+| Model and reasoning-effort discipline | 20 | [Session index](../codex-evidence/README.md) and individual logs. Page 3 of the PDF explains the recovered model and effort metadata. |
 | Working result and engineering craft | 15 | [Reproduction steps](walkthrough.md), [access tests](../tests/Feature/LaunchReadinessTest.php) and both database suites |
 | Problem worth solving and originality | 10 | Video scenes 5–11 and the proposed pilot below |
 
@@ -175,7 +176,7 @@ Start with small design studios and agencies that invoice across borders. Recrui
 
 ## Codex and engineering evidence
 
-Use the [lifecycle index](../codex-evidence/README.md), [project instructions](../AGENTS.md) and [architecture](architecture.md). A reproducible example of Codex iteration is the import regression test. It started at 705 SQL statements for 100 invoices and measured 12 after batching. Model entries report only available session information. The workshop's intermediate stage names require confirmation.
+Use the [lifecycle index](../codex-evidence/README.md), [project instructions](../AGENTS.md) and [architecture](architecture.md). A reproducible example of Codex iteration is the import regression test. It started at 705 SQL statements for 100 invoices and measured 12 after batching. The original logs used GPT-6 as a family label. The saved turn context later identified gpt-6.3-astra with low effort. The PDF maps the work to Understand, Plan, Build, Test, Review, Document, Ship and Automate.
 
 ## Before submitting
 
@@ -183,5 +184,7 @@ The [GeeksforGeeks challenge brief](https://www.geeksforgeeks.org/build-with-cod
 
 - [x] Publish the reviewed commits. Verify AGENTS.md, the evidence index, the Phase 35 log, a screenshot and the tour from the public tag without authentication.
 - [x] Publish the runnable ZIP, demo, captions and pitch. Download all four anonymously and compare SHA-256 digests. Confirm the clean rc.4 installation uses CommonMark 2.11.1 and passes the SQLite suite.
+- [x] Verify the standalone 127-page PDF against the [published checksum](../codex-evidence/phase-35.md#evidence-pack-publication).
+- [ ] Download the PDF and attach it to the required **Codex Evidence Pack File** field. The separate business presentation is optional supporting material.
 - [ ] Confirm workshop eligibility and inspect the [submission form](https://docs.google.com/forms/d/e/1FAIpQLScmhNGybHj5MBDIqfYy_u_bZWBR7xec9_VbiInaSVbRYESVjg/viewform) for current fields. Google requires sign-in to view the form. Its exact fields remain unverified.
 - [ ] Review public materials for personal information and secrets, then submit with authorization. No entry has been sent.

@@ -4,7 +4,7 @@ The disposable demo uses its own launcher. For a persistent MySQL installation, 
 
 [Video with English narration and open captions](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.4/phase-35-demo.mp4) · [Timed transcript](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.4/phase-35-demo.srt) · [Desktop](../codex-evidence/overview-1440.png) · [Mobile dark mode](../codex-evidence/overview-390.png)
 
-For the challenge, use the [plain-text submission](submission-rc4.txt) and [phase audit](challenge-entry.md) alongside this walkthrough.
+For the challenge, [Download the Codex Evidence Pack (PDF)](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.4/DueRecover-AI-Codex-Evidence-Pack-rc4.pdf) for the file upload. Use the [plain-text submission](submission-rc4.txt) and [phase audit](challenge-entry.md) alongside this walkthrough.
 
 ## Phase 35 website
 

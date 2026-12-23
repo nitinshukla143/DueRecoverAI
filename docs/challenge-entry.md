@@ -18,7 +18,7 @@
 
 **How I used Codex** — I used Codex to trace payments through the Laravel services, build the owner review screens, test workspace isolation and check the workflow in Chrome. A [100-invoice import](https://github.com/nitinshukla143/DueRecoverAI/blob/main/codex-evidence/phase-08.md) initially ran 705 SQL statements. Batching reduced that measured run to 12. Another browser check caught a broken video seek. A route supporting HTTP byte ranges fixed chapter playback.
 
-**Model and effort** — The 35 dated logs identify GPT-6 in Codex. Continuing the project session kept prior decisions and tests available. The session did not expose a reasoning-effort setting. No comparative model benchmark is claimed. Laravel calculates balances and enforces approvals. Model suggestions alone cannot confirm a payment.
+**Model and effort** — The 35 dated logs identify GPT-6 in Codex. Continuing the project session kept prior decisions and tests available. The later export recovered gpt-6.3-astra with low effort for all 55 recorded turns. No comparative model benchmark is claimed. Laravel calculates balances and enforces approvals. Model suggestions alone cannot confirm a payment.
 
 **Business proposal** — Offer ten invoices a month free and test a $9 monthly plan for 100 invoices. A proposed four-week pilot with five studios would measure follow-up time, reminders sent during disputes and willingness to pay. No pilot results or revenue gains are claimed.
 
@@ -30,7 +30,8 @@
 | Commit history and instructions | [History](https://github.com/nitinshukla143/DueRecoverAI/commits/main/) and [AGENTS.md](https://github.com/nitinshukla143/DueRecoverAI/blob/main/AGENTS.md) |
 | Runnable release | [v1.0.0-rc.4](https://github.com/nitinshukla143/DueRecoverAI/releases/tag/v1.0.0-rc.4) |
 | Compiled application | [DueRecoverAI-v1.0.0-rc.4.zip](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.4/DueRecoverAI-v1.0.0-rc.4.zip) |
-| Codex evidence pack | [Stage index and dated logs](https://github.com/nitinshukla143/DueRecoverAI/blob/main/codex-evidence/README.md) |
+| Codex Evidence Pack File | [Download the Codex Evidence Pack (PDF)](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.4/DueRecover-AI-Codex-Evidence-Pack-rc4.pdf) |
+| Supporting evidence | [Stage index and dated logs](https://github.com/nitinshukla143/DueRecoverAI/blob/main/codex-evidence/README.md) |
 | Product video | [Narrated MP4](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.4/phase-35-demo.mp4) and [English captions](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.4/phase-35-demo.srt) |
 | Business pitch | [Business presentation (PDF)](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.4/phase-35-pitch.pdf) |
 | Reproduction | [Guided tour](https://github.com/nitinshukla143/DueRecoverAI/blob/main/docs/walkthrough.md) |
@@ -52,7 +53,7 @@ The public brief requires solo work and submission within one month of the works
 
 ## Phase audit | 22 December 2026 IST
 
-All 35 phases have dated evidence and a representative commit in the released history. Each phase number links to its log. The last column points to a related test or deliverable. The release passed GitHub CI and the local rerun passed 249 tests with 3,002 assertions. All four signed-out downloads matched GitHub’s SHA-256 digests.
+All 35 phases have dated evidence and a representative commit in the released history. Each phase number links to its log. The last column points to a related test or deliverable. The release passed GitHub CI and the local rerun passed 249 tests with 3,002 assertions. The ZIP, video, captions and pitch matched GitHub’s SHA-256 digests. The separately published evidence PDF also matched its original file byte for byte.
 
 This is an evaluation release. The audit checks implementation evidence and regression coverage. It does not certify every provider, country, translation or forecast. Production hosting, real provider acceptance and commercial launch remain open. The public brief accepts a runnable release. See the [operational checklist](https://github.com/nitinshukla143/DueRecoverAI/blob/main/docs/launch-readiness.md).
 

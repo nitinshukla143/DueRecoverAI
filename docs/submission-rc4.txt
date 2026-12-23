@@ -14,7 +14,7 @@ HOW I USED CODEX
 I used Codex across 35 documented phases. It helped me trace payment rules through the Laravel services and Blade screens, test workspace isolation and reproduce browser issues. In a measured SQLite import of 100 invoices, batching reduced SQL statements from 705 to 12. A regression test now checks the query count. When the demo video failed to seek to a chapter, Codex helped trace the problem to byte-range handling and verify the fix in Chrome.
 
 MODEL AND REASONING EFFORT
-The dated logs identify GPT-6 in Codex. I continued in the project session to retain context about earlier design decisions and tests. The reasoning-effort setting was unavailable. I used deterministic application logic for money and approvals. AI can suggest language and classify replies, but a suggestion cannot count as a payment.
+The dated logs identify GPT-6 in Codex. I continued in the project session to retain context about earlier design decisions and tests. The exported session metadata later identified gpt-6.3-astra with low effort for all 55 turns. I did not benchmark different models. I used deterministic application logic for money and approvals. AI can suggest language and classify replies, but a suggestion cannot count as a payment.
 
 TECHNOLOGY
 Laravel 13, PHP 8.4, MySQL, Blade, Bootstrap, vanilla JavaScript, Chart.js, Laravel queues and scheduled tasks. OpenAI integration is optional. The local evaluation uses SQLite, fictional records, local templates and simulated delivery. No provider keys are required for the walkthrough.
@@ -41,6 +41,9 @@ https://github.com/nitinshukla143/DueRecoverAI/releases/tag/v1.0.0-rc.4
 
 DueRecoverAI-v1.0.0-rc.4.zip
 https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.4/DueRecoverAI-v1.0.0-rc.4.zip
+
+Codex Evidence Pack File — download and upload this PDF
+https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.4/DueRecover-AI-Codex-Evidence-Pack-rc4.pdf
 
 Stage index and dated logs
 https://github.com/nitinshukla143/DueRecoverAI/blob/main/codex-evidence/README.md
@@ -86,10 +89,10 @@ Open the address printed in the terminal and use the temporary credentials. Sele
 LIFECYCLE EVIDENCE
 Understand — Identify why an overdue status alone cannot determine the right reminder.
 Plan — Split the work into 35 phases with checks and limitations.
-Design — Separate workspaces, promises, disputes and verified payments.
 Build — Implement invoice workflows, reviewed messages and financial reporting.
 Test — Run database suites, simulated provider callbacks and browser checks.
 Review — Inspect access boundaries, query counts and dependency advisories.
+Document — Record decisions, tests and limitations in dated logs and a reproducible walkthrough.
 Ship — Publish a compiled release, narrated video, captions and business pitch.
 Automate — Configure scheduled tasks, queued jobs and GitHub Actions.
 
