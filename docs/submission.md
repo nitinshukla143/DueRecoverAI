@@ -1,6 +1,6 @@
 # DueRecover AI challenge submission
 
-[Copy-ready entry and 35-phase audit](challenge-entry.md) · [Official brief](https://www.geeksforgeeks.org/build-with-codex-access-code)
+[Plain text for the form](submission-rc4.txt) · [35-phase audit](challenge-entry.md) · [Official brief](https://www.geeksforgeeks.org/build-with-codex-access-code)
 
 ## Submission links
 
@@ -182,6 +182,6 @@ Use the [lifecycle index](../codex-evidence/README.md), [project instructions](.
 The [GeeksforGeeks challenge brief](https://www.geeksforgeeks.org/build-with-codex-access-code) calls for a public repository with commit history and AGENTS.md, a Codex evidence pack and a live URL or runnable release. It sets a one-month window from the workshop. The workshop date remains unspecified.
 
 - [x] Publish the reviewed commits. Verify AGENTS.md, the evidence index, the Phase 35 log, a screenshot and the tour from the public tag without authentication.
-- [x] Publish the runnable ZIP, demo, captions and pitch. Download all four anonymously and compare SHA-256 digests. Install the ZIP in a fresh folder and exercise the simulated review, chat and approval flow.
+- [x] Publish the runnable ZIP, demo, captions and pitch. Download all four anonymously and compare SHA-256 digests. Confirm the clean rc.4 installation uses CommonMark 2.11.1 and passes the SQLite suite.
 - [ ] Confirm workshop eligibility and inspect the [submission form](https://docs.google.com/forms/d/e/1FAIpQLScmhNGybHj5MBDIqfYy_u_bZWBR7xec9_VbiInaSVbRYESVjg/viewform) for current fields. Google requires sign-in to view the form. Its exact fields remain unverified.
 - [ ] Review public materials for personal information and secrets, then submit with authorization. No entry has been sent.

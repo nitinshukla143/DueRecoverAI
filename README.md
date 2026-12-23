@@ -10,6 +10,8 @@ The responsive site includes the interactive invoice homepage, /features, /demo,
 
 ### Runnable challenge release
 
+[Copy the rc.4 submission text](docs/submission-rc4.txt) · [Review all 35 phases](docs/challenge-entry.md)
+
 [Download the runnable ZIP](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.4/DueRecoverAI-v1.0.0-rc.4.zip) · [Release notes](https://github.com/nitinshukla143/DueRecoverAI/releases/tag/v1.0.0-rc.4) · [Narrated demo](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.4/phase-35-demo.mp4) · [Submission links](docs/submission.md)
 
 Use **DueRecoverAI-v1.0.0-rc.4.zip** for the compiled frontend. The automatic GitHub source downloads require a separate Node.js build. Extract the application ZIP and run these commands from the directory containing `artisan` on macOS or Linux with [the listed prerequisites](docs/walkthrough.md#start-a-clean-demo).

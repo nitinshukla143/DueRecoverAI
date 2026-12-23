@@ -1,5 +1,7 @@
 # Codex evidence pack
 
+[Final rc.4 submission](../docs/submission-rc4.txt) · [Submission link verification](phase-35.md#final-submission-link-check)
+
 [Environment and worker audit](phase-35.md#environment-and-worker-audit)
 
 [Challenge brief](https://www.geeksforgeeks.org/build-with-codex-access-code) · [Day one](day-01.md) · [Phase 2](phase-02.md) · [Phase 3](phase-03.md) · [Phase 4](phase-04.md) · [Phase 5](phase-05.md) · [Phase 6](phase-06.md) · [Phase 7](phase-07.md) · [Phase 8](phase-08.md) · [Phase 9](phase-09.md) · [Phase 10](phase-10.md) · [Phase 11](phase-11.md) · [Phase 12](phase-12.md) · [Phase 13](phase-13.md) · [Phase 14](phase-14.md) · [Phase 15](phase-15.md) · [Phase 16](phase-16.md) · [Phase 17](phase-17.md) · [Phase 18](phase-18.md) · [Phase 19](phase-19.md) · [Phase 20](phase-20.md) · [Phase 21](phase-21.md) · [Phase 22](phase-22.md) · [Phase 23](phase-23.md) · [Phase 24](phase-24.md) · [Phase 25](phase-25.md) · [Phase 26](phase-26.md) · [Phase 27](phase-27.md) · [Phase 28](phase-28.md) · [Phase 29](phase-29.md) · [Phase 30](phase-30.md) · [Phase 31](phase-31.md) · [Phase 32](phase-32.md) · [Phase 33](phase-33.md) · [Phase 34](phase-34.md) · [Phase 35](phase-35.md) · [Design decisions](../docs/architecture.md)

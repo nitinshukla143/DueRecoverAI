@@ -4,6 +4,8 @@
 
 ## Project details for the form
 
+[Open the plain-text entry](submission-rc4.txt) or [copy from the raw file](https://raw.githubusercontent.com/nitinshukla143/DueRecoverAI/main/docs/submission-rc4.txt). The public links section includes the runnable release. The last section links each phase to its evidence.
+
 **Title** — DueRecover AI
 
 **Short pitch** — Small studios can see who still owes money, pause reminders during disputes and follow up in the client’s language after a partial payment.

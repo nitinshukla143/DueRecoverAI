@@ -4,6 +4,8 @@ The disposable demo uses its own launcher. For a persistent MySQL installation, 
 
 [Video with English narration and open captions](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.4/phase-35-demo.mp4) · [Timed transcript](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.4/phase-35-demo.srt) · [Desktop](../codex-evidence/overview-1440.png) · [Mobile dark mode](../codex-evidence/overview-390.png)
 
+For the challenge, use the [plain-text submission](submission-rc4.txt) and [phase audit](challenge-entry.md) alongside this walkthrough.
+
 ## Phase 35 website
 
 Use the [compiled release ZIP](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.4/DueRecoverAI-v1.0.0-rc.4.zip) under Assets. The GitHub source ZIP requires an additional frontend build. After starting the demo, choose Product tour to play the self-hosted video or jump to a chapter. Pricing, Features and Help are in the main menu. Use the footer for Contact, Privacy and Terms. The demo uses self-service help unless an operator configures a public email address.

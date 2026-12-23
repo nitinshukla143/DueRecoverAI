@@ -97,3 +97,11 @@ All four signed-out downloads matched SHA-256. A clean Composer install from the
 | phase-35-demo.mp4 | `6b68717e79906c7bf080e006f6b4ff04e2bdd1dfe3c7b61e52fd1dfb433340fa` |
 | phase-35-demo.srt | `58aa7576a986a2e4521311ee2c8a4cbaabb2de5ffee572a4ae3d2b372b0905d6` |
 | phase-35-pitch.pdf | `25ed3d85181f410f7172ea361f987ea91b86c1d1bab60e07209d74f3f61478c3` |
+
+### Final submission link check
+
+23 December 2026 IST · Codex with GPT-6 · Reasoning effort unavailable · Base 3d151a0
+
+The owner requested publication of the [plain-text rc.4 entry](../docs/submission-rc4.txt) and verification of its links. Codex used the existing release records to check the demo, English captions, pitch and compiled application against their SHA-256 digests. All four signed-out downloads matched. The submission references the existing release without changing its assets.
+
+All 51 distinct URLs in the text file returned HTTP 200 without authentication, including the 35 numbered phase records. The documentation check resolved 136 distinct file targets and heading anchors and confirmed 37 referenced commits in the current history. The official challenge page linked the same Google Form as the guide. Google returned HTTP 401 without sign-in. The private fields, eligibility and workshop deadline remain for the participant to confirm. No entry was submitted.

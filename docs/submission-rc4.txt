@@ -1,0 +1,201 @@
+PROJECT NAME
+DueRecover AI
+
+ONE-LINE PITCH
+DueRecover AI helps small studios decide which clients to remind, which invoices to pause and how much is still due after a partial payment.
+
+SHORT DESCRIPTION
+I built DueRecover AI for small studios that invoice across borders. An overdue invoice can hide three very different situations. A client promised to pay, disputed a charge or paid part of the balance. DueRecover AI brings replies and verified receipts into the invoice record. A promise leaves the balance open. A dispute pauses reminders. A verified receipt reduces what the client owes.
+
+DEMO AND DIFFERENTIATOR
+At 00:44 in the demo, Juniper Books owes $750. The studio records a verified $250 receipt. The invoice balance falls to $500 and the studio’s overdue total drops from $3,425 to $3,175. The owner reviews a Spanish reminder for the remaining $500. A different client’s disputed invoice stays on hold. The owner can also ask how cash profit was calculated and approve an internal follow-up task.
+
+HOW I USED CODEX
+I used Codex across 35 documented phases. It helped me trace payment rules through the Laravel services and Blade screens, test workspace isolation and reproduce browser issues. In a measured SQLite import of 100 invoices, batching reduced SQL statements from 705 to 12. A regression test now checks the query count. When the demo video failed to seek to a chapter, Codex helped trace the problem to byte-range handling and verify the fix in Chrome.
+
+MODEL AND REASONING EFFORT
+The dated logs identify GPT-6 in Codex. I continued in the project session to retain context about earlier design decisions and tests. The reasoning-effort setting was unavailable. I used deterministic application logic for money and approvals. AI can suggest language and classify replies, but a suggestion cannot count as a payment.
+
+TECHNOLOGY
+Laravel 13, PHP 8.4, MySQL, Blade, Bootstrap, vanilla JavaScript, Chart.js, Laravel queues and scheduled tasks. OpenAI integration is optional. The local evaluation uses SQLite, fictional records, local templates and simulated delivery. No provider keys are required for the walkthrough.
+
+TESTING AND RELEASE
+The full suite passed on SQLite and MySQL with 249 tests and 3,002 assertions per database. GitHub Actions passed both jobs. The rc.4 release updates league/commonmark to 2.11.1. A clean installation from the public ZIP passed the SQLite suite again. Live integrations and hosting remain outside the demo.
+
+BUSINESS MODEL
+The free plan covers 10 invoices per month. I propose testing a $9 monthly Starter plan for 100 invoices with five studios over four weeks. I would compare follow-up time per overdue invoice against the preceding four weeks, investigate any reminders sent during disputes and ask which owners would pay to continue. These are proposed pilot measures.
+
+PUBLIC LINKS
+
+DueRecover AI
+https://github.com/nitinshukla143/DueRecoverAI
+
+History
+https://github.com/nitinshukla143/DueRecoverAI/commits/main/
+
+AGENTS.md
+https://github.com/nitinshukla143/DueRecoverAI/blob/main/AGENTS.md
+
+v1.0.0-rc.4
+https://github.com/nitinshukla143/DueRecoverAI/releases/tag/v1.0.0-rc.4
+
+DueRecoverAI-v1.0.0-rc.4.zip
+https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.4/DueRecoverAI-v1.0.0-rc.4.zip
+
+Stage index and dated logs
+https://github.com/nitinshukla143/DueRecoverAI/blob/main/codex-evidence/README.md
+
+Narrated MP4
+https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.4/phase-35-demo.mp4
+
+English captions
+https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.4/phase-35-demo.srt
+
+Business presentation (PDF)
+https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.4/phase-35-pitch.pdf
+
+Guided tour
+https://github.com/nitinshukla143/DueRecoverAI/blob/main/docs/walkthrough.md
+
+Environment, cron and queues
+https://github.com/nitinshukla143/DueRecoverAI/blob/main/docs/environment.md
+
+variable inventory
+https://github.com/nitinshukla143/DueRecoverAI/blob/main/docs/environment.csv
+
+SQLite and MySQL CI
+https://github.com/nitinshukla143/DueRecoverAI/actions/runs/51049079619
+
+35-phase audit with commits and tests
+https://github.com/nitinshukla143/DueRecoverAI/blob/main/docs/challenge-entry.md
+
+Detailed project guide
+https://github.com/nitinshukla143/DueRecoverAI/blob/main/docs/submission.md
+
+Release checksums and security update
+https://github.com/nitinshukla143/DueRecoverAI/blob/main/codex-evidence/phase-35.md#commonmark-security-update
+
+HOW TO RUN
+Extract DueRecoverAI-v1.0.0-rc.4.zip on macOS or Linux with Bash, Composer 2 and PHP 8.4 with PDO SQLite, GD, ZIP, XML, intl and mbstring. In the folder containing artisan run
+
+composer install --prefer-dist --no-interaction
+bash scripts/demo.sh --walkthrough
+
+Open the address printed in the terminal and use the temporary credentials. Select Product tour or open /demo. Stop with Ctrl+C.
+
+LIFECYCLE EVIDENCE
+Understand — Identify why an overdue status alone cannot determine the right reminder.
+Plan — Split the work into 35 phases with checks and limitations.
+Design — Separate workspaces, promises, disputes and verified payments.
+Build — Implement invoice workflows, reviewed messages and financial reporting.
+Test — Run database suites, simulated provider callbacks and browser checks.
+Review — Inspect access boundaries, query counts and dependency advisories.
+Ship — Publish a compiled release, narrated video, captions and business pitch.
+Automate — Configure scheduled tasks, queued jobs and GitHub Actions.
+
+PHASE-BY-PHASE EVIDENCE
+
+Phase 1 — MySQL foundation and Blade payment example (Implemented for evaluation)
+https://github.com/nitinshukla143/DueRecoverAI/blob/main/codex-evidence/day-01.md
+
+Phase 2 — Authentication and business onboarding (Implemented for evaluation)
+https://github.com/nitinshukla143/DueRecoverAI/blob/main/codex-evidence/phase-02.md
+
+Phase 3 — Invoices, imports, PDF and partial receipts (Implemented for evaluation)
+https://github.com/nitinshukla143/DueRecoverAI/blob/main/codex-evidence/phase-03.md
+
+Phase 4 — Multilingual AI drafts, replies, promises and disputes (Provider checks simulated)
+https://github.com/nitinshukla143/DueRecoverAI/blob/main/codex-evidence/phase-04.md
+
+Phase 5 — Queued email and WhatsApp scheduling (Provider checks simulated)
+https://github.com/nitinshukla143/DueRecoverAI/blob/main/codex-evidence/phase-05.md
+
+Phase 6 — Analytics, forecasts and report exports (Implemented for evaluation)
+https://github.com/nitinshukla143/DueRecoverAI/blob/main/codex-evidence/phase-06.md
+
+Phase 7 — Subscription limits, billing and admin (Provider checks simulated)
+https://github.com/nitinshukla143/DueRecoverAI/blob/main/codex-evidence/phase-07.md
+
+Phase 8 — Hardening, import performance, CI and demo data (Implemented for evaluation)
+https://github.com/nitinshukla143/DueRecoverAI/blob/main/codex-evidence/phase-08.md
+
+Phase 9 — Initial demo and launch preparation (Demo delivered, hosting deferred)
+https://github.com/nitinshukla143/DueRecoverAI/blob/main/codex-evidence/phase-09.md
+
+Phase 10 — Invoice portal and payment reconciliation (Provider checks simulated)
+https://github.com/nitinshukla143/DueRecoverAI/blob/main/codex-evidence/phase-10.md
+
+Phase 11 — Collection priorities and payment estimates (Implemented for evaluation)
+https://github.com/nitinshukla143/DueRecoverAI/blob/main/codex-evidence/phase-11.md
+
+Phase 12 — Unified inbox, matching and opt-outs (Provider checks simulated)
+https://github.com/nitinshukla143/DueRecoverAI/blob/main/codex-evidence/phase-12.md
+
+Phase 13 — Roles, assignments, audit and escalations (Implemented for evaluation)
+https://github.com/nitinshukla143/DueRecoverAI/blob/main/codex-evidence/phase-13.md
+
+Phase 14 — Workflow rules and simulation (Implemented for evaluation)
+https://github.com/nitinshukla143/DueRecoverAI/blob/main/codex-evidence/phase-14.md
+
+Phase 15 — Accounting connectors and Tally import (Provider checks simulated)
+https://github.com/nitinshukla143/DueRecoverAI/blob/main/codex-evidence/phase-15.md
+
+Phase 16 — Installments, settlements and owner approval (Provider checks simulated)
+https://github.com/nitinshukla143/DueRecoverAI/blob/main/codex-evidence/phase-16.md
+
+Phase 17 — Core localization, tax, currency and consent (Core labels only)
+https://github.com/nitinshukla143/DueRecoverAI/blob/main/codex-evidence/phase-17.md
+
+Phase 18 — Consent-based voice scheduling and escalation (Provider checks simulated)
+https://github.com/nitinshukla143/DueRecoverAI/blob/main/codex-evidence/phase-18.md
+
+Phase 19 — Financial copilot and executive reports (Provider checks simulated)
+https://github.com/nitinshukla143/DueRecoverAI/blob/main/codex-evidence/phase-19.md
+
+Phase 20 — Agency workspaces, branding and portals (DNS and TLS pending)
+https://github.com/nitinshukla143/DueRecoverAI/blob/main/codex-evidence/phase-20.md
+
+Phase 21 — Rebilling, commissions and payouts (Provider checks simulated)
+https://github.com/nitinshukla143/DueRecoverAI/blob/main/codex-evidence/phase-21.md
+
+Phase 22 — Mandates, retries and webhook reconciliation (Provider checks simulated)
+https://github.com/nitinshukla143/DueRecoverAI/blob/main/codex-evidence/phase-22.md
+
+Phase 23 — Refunds, chargebacks and fraud flags (Provider checks simulated)
+https://github.com/nitinshukla143/DueRecoverAI/blob/main/codex-evidence/phase-23.md
+
+Phase 24 — Statement matching and settlement reports (Implemented for evaluation)
+https://github.com/nitinshukla143/DueRecoverAI/blob/main/codex-evidence/phase-24.md
+
+Phase 25 — Read-only bank connection and sync (Provider checks simulated)
+https://github.com/nitinshukla143/DueRecoverAI/blob/main/codex-evidence/phase-25.md
+
+Phase 26 — Global bank adapters and categorization (Provider checks simulated)
+https://github.com/nitinshukla143/DueRecoverAI/blob/main/codex-evidence/phase-26.md
+
+Phase 27 — Cash forecast, budgets and alerts (Implemented for evaluation)
+https://github.com/nitinshukla143/DueRecoverAI/blob/main/codex-evidence/phase-27.md
+
+Phase 28 — Scenarios, expense recommendations and alerts (Provider checks simulated)
+https://github.com/nitinshukla143/DueRecoverAI/blob/main/codex-evidence/phase-28.md
+
+Phase 29 — Virtual CFO, goals, profit and runway (Implemented for evaluation)
+https://github.com/nitinshukla143/DueRecoverAI/blob/main/codex-evidence/phase-29.md
+
+Phase 30 — Command Center, anomalies and tasks (Implemented for evaluation)
+https://github.com/nitinshukla143/DueRecoverAI/blob/main/codex-evidence/phase-30.md
+
+Phase 31 — Daily monitoring, chat and approvals (Provider checks simulated)
+https://github.com/nitinshukla143/DueRecoverAI/blob/main/codex-evidence/phase-31.md
+
+Phase 32 — Launch checks and route audit (Local checks only, launch on hold)
+https://github.com/nitinshukla143/DueRecoverAI/blob/main/codex-evidence/phase-32.md
+
+Phase 33 — Product walkthrough and pitch (Superseded by Phase 35)
+https://github.com/nitinshukla143/DueRecoverAI/blob/main/codex-evidence/phase-33.md
+
+Phase 34 — Public GitHub release (Runnable option delivered)
+https://github.com/nitinshukla143/DueRecoverAI/blob/main/codex-evidence/phase-34.md
+
+Phase 35 — Public website, tour and refreshed pitch (Published and verified)
+https://github.com/nitinshukla143/DueRecoverAI/blob/main/codex-evidence/phase-35.md
