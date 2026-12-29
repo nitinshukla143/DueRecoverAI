@@ -6,6 +6,31 @@ Before deploying, review the [production settings](environment.md#production-cha
 
 See the [CommonMark upgrade steps](production.md#commonmark-security-update) before using an existing installation.
 
+## Private staging decision
+
+29 December 2026 · **Go for isolated acceptance testing with fictional data. Hold public production and live transactions.** This is a review of local source, not a deployment. Build from the current commit with locked dependencies. The historic rc.4 ZIP predates this candidate.
+
+A fresh disposable MySQL installation passed migrations and the seven production checks using temporary production-mode settings, a placeholder HTTPS origin and encrypted secure sessions. Config, routes and views cached successfully. The empty worker exited and the scheduler listed its tasks. These checks do not test real TLS, running supervisors or delivery. The developer environment itself failed production mode, HTTPS, session, SMTP, cached configuration and live Stripe and Razorpay checks. No provider verification was attempted.
+
+### Acceptance checklist
+
+Record the candidate SHA, tester, host, date, result and redacted evidence for each row. All host checks are pending.
+
+| Gate | Acceptance test |
+| --- | --- |
+| Isolation | Restrict access to testers. Use a dedicated origin, key, database, queue, cache, private document storage and cookies. Disable debug and live delivery. Route mail to a test inbox. Do not copy production credentials or customer records. |
+| Installation | Use the [deployment guide](production.md). Run migrations, build assets and cache configuration, views and routes. Verify HTTPS, secure cookies, the health endpoint and app logs. Run `php artisan app:production-check --no-interaction` for production-mode rehearsal. |
+| First use | Register, verify email, reset a password, create a workspace, import a sample invoice and download its PDF. Check that a second owner cannot read the invoice, files or reports. |
+| Order to cash | Follow the [current walkthrough](walkthrough.md#current-84-second-product-tour). Confirm 7 prints, USD 140 stock, USD 90 gross profit and USD 100 receivable. Repeat the receipt reference and confirm no extra money is counted. |
+| Recovery | Record a promise without reducing the balance. Test disputes, opt-outs and a paid invoice against queued reminders. Require zero unwanted messages and zero duplicates. |
+| Books | Compare the trial balance with source records. Test a partial supplier payment, return and overpayment refusal. Close a fictional past year, then verify a late change triggers a warning. Treat tax and year-end outputs as review tools. |
+| Pricing and billing | Compare plan results to configured limits. With sandbox credentials only, test checkout, cancellation, failed renewal, delayed or repeated callbacks and reconciliation. No duplicate charges or entitlements. |
+| Operations | Run a real scheduled canary and queued job. Check worker restarts, alerting and failed jobs. Restore the database and encrypted files to a separate environment, verify access, rehearse rollback and record recovery time. |
+
+### Production decision
+
+Resolve all blocking defects and repeat acceptance with representative data volumes. Require operator sign-off for domain, mail delivery, security, privacy, backup recovery, support and accounting review. Verify each enabled integration separately. Before taking paid traffic, run the live provider check documented below in the authorized target environment, confirm actual checkout prices and reconcile a controlled transaction. Keep any unverified channel disabled. No deployment or live sign-off has taken place.
+
 ## Local follow-up
 
 The updated working tree addresses the Carbon advisories and verification gate. Review [local checks and outstanding gates](product-audit.md#local-implementation-follow-up). Live provider approval remains pending. The historical counts below describe earlier builds.

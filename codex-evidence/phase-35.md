@@ -281,3 +281,13 @@ Reviewed Laravel Boost schema and docs, inventory allocation, receipts, invoice 
 Seven focused accounting and inventory tests passed with 141 assertions. Full SQLite and disposable socket-only MySQL suites each passed 333 tests with 4,192 assertions. Five JavaScript tests passed. Verified Pint, Vite, whitespace, routes and local MySQL migration batch 43. Isolated Chrome posted a fictional journal entry and checked widths at 390 and 1440 pixels. No statutory filing, live payments or stress tests.
 
 The earlier uncommitted work was grouped retrospectively by feature from 9dd1d29 through e955f8a, followed by shared integration c48ffd0 and inventory 97ca04c. Those intermediate feature commits depend on shared integration. Verification covers the combined tree. These commits record the grouping date, not the original work dates.
+
+## Private staging review and public refresh
+
+29 December 2026 IST · Codex GPT-6 · Base 74adb41, public pages and estimator 18c3455, narrated tour 86872c1. Effort and token totals unavailable. Local commits only.
+
+Reviewed provider gates, quota enforcement, agency coverage and deployment requirements. Updated public copy, support articles and pricing estimates without changing charges. Captured 12 Chrome screens from a disposable fictional workspace. Rendered 84 seconds of H.264/AAC with locally synthesized English narration and visible captions. FFmpeg decoded the file, and Chrome sought to the ledger chapter. A first browser check used an invalid selector in the temporary verification script. The corrected check passed. All eight public pages fit a 390-pixel viewport. Confirmed USD 18 and INR 1,598 for two identical Starter workspaces.
+
+Both SQLite and disposable MySQL passed 334 tests with 4,204 assertions each. Five mobile tests passed. Vite, Pint and whitespace checks passed. Composer production audit and npm audit returned no known advisories. Rehearsed a fresh MySQL migration, route, configuration and view caches, empty worker and scheduler listing. All seven production checks passed with temporary production-like settings. The actual local environment lacks production settings and provider configuration. No live credentials, deployment, customer data or external delivery were used for the walkthrough.
+
+Decision and outstanding checks are in the [private staging review](../docs/launch-readiness.md#private-staging-decision). Video SHA-256 is `7d4985f2faa415f5e3972341ba3eef240d87b93ccf04b0876ef57e67aef495f5`.

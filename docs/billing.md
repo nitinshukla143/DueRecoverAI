@@ -1,5 +1,9 @@
 # Subscription and administrator guide
 
+## Public plan finder
+
+The public pricing page estimates monthly cost from the configured plan catalog. Enter saved customer count, monthly invoices and AI requests for the busiest workspace, plus the number of businesses. For two businesses it compares identical individual plans against one shared portfolio subscription. More than two businesses require portfolio coverage. The estimate selects the lowest eligible USD total and displays its INR equivalent from the same configured tier. It does not account for mixed plans, trials, promotions or communication credits. Checkout availability depends on configured providers. The estimator does not contact providers or create a subscription. No billing rates or provider price IDs changed.
+
 ## Plan defaults
 
 The following prices and quotas are configurable product assumptions. Stripe uses USD and Razorpay uses INR. Prices are independent monthly amounts. Edit config/billing.php and the provider catalog together. Never reuse a catalog ID for a different tier.

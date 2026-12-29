@@ -4,11 +4,15 @@ A payment follow-up tool for businesses working across currencies and time zones
 
 **Security update** — This unreleased checkout updates four dependencies after the rc.4 release. Use the updated lockfile and rerun Composer audit before deploying. [Upgrade instructions](docs/production.md#commonmark-security-update)
 
+## Staging candidate · 29 December 2026
+
+Ready for private testing with fictional data. Production remains on hold. Use this checkout for the latest [84-second product tour](resources/product-tour.mp4), the usage-based plan finder at `/plans` and the [staging checklist](docs/launch-readiness.md#private-staging-decision). The rc.4 links below refer to the older release.
+
 ## Documents and electronic signatures
 
 After migrating, open **Receivables → Documents** to upload a file or create an agreement. Use **Attachments** on an invoice for an invoice-specific document. Customers review time-limited shares from **My invoices → Shared documents**. The [document guide](docs/invoice-payments.md#documents-and-electronic-signatures) explains signing, renewals, access and storage limits.
 
-## Invoice automation
+## Accounting, inventory and invoice automation
 
 Open **Finance → General ledger** for per-currency journals, supplier payments and returns, annual statements and GST/VAT review. [Accounting guide](docs/invoice-payments.md#general-ledger)
 
