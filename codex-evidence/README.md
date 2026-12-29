@@ -1,5 +1,7 @@
 # Codex evidence pack
 
+[Private staging kit verification](phase-35.md#private-staging-kit-verification) · [Deployment guide](../docs/staging-rc5.md) · [Testing accounts](../docs/staging-rc5.md#6-create-the-nine-role-accounts) · 29 December 2026
+
 [Staging release rc.5](phase-35.md#staging-release-rc5) · [Release artifacts](https://github.com/nitinshukla143/DueRecoverAI/releases/tag/v1.0.0-rc.5) · [GitHub Actions](https://github.com/nitinshukla143/DueRecoverAI/actions/workflows/release.yml)
 
 [Large lists and role checks](phase-35.md#large-lists-and-role-checks) · 29 December 2026 · rc.5
