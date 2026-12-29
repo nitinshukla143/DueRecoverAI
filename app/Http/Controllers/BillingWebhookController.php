@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\Affiliates;
+use App\Services\CommunicationCredits;
+use App\Services\Retention;
 use App\Services\Subscriptions;
 use App\Services\WebhookSignature;
 use Illuminate\Http\Request;
@@ -19,6 +22,11 @@ class BillingWebhookController extends Controller
         if ($provider === 'stripe' && isset($event['livemode'])) {
             $isLive = str_starts_with((string) config('billing.stripe.secret'), 'sk_live_') || str_starts_with((string) config('billing.stripe.secret'), 'rk_live_');
             abort_unless($event['livemode'] === $isLive, 400);
+        }
+        if (($provider === 'stripe' && data_get($event, 'data.object.mode') === 'payment') || ($provider === 'razorpay' && ($event['event'] ?? null) === 'payment_link.paid')) {
+            CommunicationCredits::receive($event, $provider);
+
+            return response()->noContent();
         }
         $data = $provider === 'stripe' ? $this->stripe($event) : $this->razorpay($event);
         if (! $data) {
@@ -49,13 +57,23 @@ class BillingWebhookController extends Controller
             $changes = ['provider_id' => $data['id'], 'updated_at' => now(), 'checkout_url' => null];
             if ($type === 'paid') {
                 $currency = $provider === 'stripe' ? 'USD' : 'INR';
-                abort_unless($data['price'] === $row->price_id && $data['currency'] === $currency && is_int($data['amount']) && $data['amount'] > 0
+                $changing = $row->next_price !== null && $data['price'] === $row->next_price;
+                $target = $changing ? $row->next_plan : $row->plan;
+                $expected = config('billing.plans.'.$target.'.'.strtolower($currency)) * 100 * ($row->cycle === 'annual' ? 12 : 1);
+                abort_unless(($changing || $data['price'] === $row->price_id) && $data['amount'] === $expected && $data['currency'] === $currency && is_int($data['amount']) && $data['amount'] > 0
                     && is_int($data['end']) && is_string($data['payment']) && $data['payment'] !== '', 400);
                 if ((clone $events)->where('payment_id', $data['payment'])->exists()) {
                     return;
                 }
                 $until = Carbon::createFromTimestampUTC($data['end'])->toDateTimeString();
                 if ($row->status !== 'ended' && (! $row->paid_until || $until > $row->paid_until)) {
+                    if ($changing) {
+                        DB::table('workspace_billing_events')->where('subscription_id', $row->id)->whereNull('event_plan')->update(['event_plan' => $row->plan]);
+                        $changes += ['plan' => $row->next_plan, 'price_id' => $row->next_price, 'next_plan' => null, 'next_price' => null, 'change_state' => null];
+                    }
+                    if ($until > now()->toDateTimeString()) {
+                        Retention::award($row);
+                    }
                     $changes['paid_until'] = $until;
                     $changes['status'] = $row->status === 'completed' ? 'completed' : 'active';
                 }
@@ -68,11 +86,14 @@ class BillingWebhookController extends Controller
                 $changes['status'] = 'awaiting';
             }
             DB::table('workspace_subscriptions')->where('id', $row->id)->update($changes);
-            DB::table('workspace_billing_events')->insert([
-                'subscription_id' => $row->id, 'provider' => $provider, 'event_id' => $eventId, 'type' => $type,
-                'payment_id' => $data['payment'] ?? null, 'amount' => $data['amount'] ?? null, 'currency' => $data['currency'] ?? null,
+            $billingEvent = DB::table('workspace_billing_events')->insertGetId([
+                'event_plan' => $changes['plan'] ?? $row->plan, 'subscription_id' => $row->id, 'provider' => $provider, 'event_id' => $eventId, 'type' => $type,
+                'failed_invoice' => $data['failed_invoice'] ?? null, 'payment_id' => $data['payment'] ?? null, 'amount' => $data['amount'] ?? null, 'currency' => $data['currency'] ?? null,
                 'occurred_at' => Carbon::createFromTimestampUTC($created), 'created_at' => now(), 'updated_at' => now(),
             ]);
+            if ($type === 'paid' && isset($changes['paid_until']) && $changes['paid_until'] > now()->toDateTimeString()) {
+                Affiliates::convert($row->workspace_id, $billingEvent, $currency, $data['amount']);
+            }
         });
 
         return response()->noContent();
@@ -98,7 +119,7 @@ class BillingWebhookController extends Controller
             return null;
         }
         if ($type === 'invoice.payment_failed') {
-            return $result + ['type' => 'failed'];
+            return $result + ['type' => 'failed', 'failed_invoice' => $object['id'] ?? null];
         }
         abort_unless(($object['status'] ?? null) === 'paid', 400);
 
