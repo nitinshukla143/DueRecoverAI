@@ -23,7 +23,24 @@ Open the address printed by the launcher. Keep the temporary login outside scree
 
 [Business presentation (PDF)](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.4/phase-35-pitch.pdf)
 
-## Follow the 125-second recording
+## Current 84-second product tour
+
+[Play the current narrated walkthrough](../resources/product-tour.mp4) or open Product tour in the app. The recording uses isolated fictional data created during capture. For a fresh demo, add a print at USD 50 and supplier North Press. Order ten units at USD 20 each, receive all ten, invoice three to Blue Peak and record a USD 50 receipt. Expect USD 100 outstanding, USD 140 remaining inventory and USD 90 gross profit. No provider is needed.
+
+- 00:00 Payment promises
+- 00:07 Collections
+- 00:14 Purchasing
+- 00:21 Receiving stock
+- 00:28 Catalog sales
+- 00:35 Itemized invoices
+- 00:42 Partial payments
+- 00:49 Outstanding balance
+- 00:56 Gross margin
+- 01:03 Supplier balances
+- 01:10 General ledger
+- 01:17 Choosing a plan
+
+## Archived rc.4 recording (125 seconds)
 
 | Start | Action | What to verify |
 | --- | --- | --- |

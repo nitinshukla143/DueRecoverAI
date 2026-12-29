@@ -1,11 +1,11 @@
 @extends('layouts.app')
 @section('title','Product tour')
-@section('description','Watch a fictional studio reconcile a partial payment, review a Spanish reminder and check its cash profit in just over two minutes.')
+@section('description','Watch a studio receive stock, invoice a client, verify a partial payment and review gross profit in 84 seconds.')
 @section('content')
 <header class="page-intro">
     <p class="eyebrow">Product tour</p>
-    <h1>Follow a payment in <span>2 min 5 sec.</span></h1>
-    <p>Watch a fictional studio record a receipt and decide who needs a reminder. No live payments or messages take place.</p>
+    <h1>From stock to sale in <span>84 seconds.</span></h1>
+    <p>Follow a fictional print sale through a $150 invoice, a $50 receipt and $90 of gross profit. No real money moves.</p>
 </header>
 <section class="row g-4 align-items-start">
     <div class="col-lg-8">
@@ -13,31 +13,24 @@
             <a href="{{ route('demo.video') }}">Download the video</a>
         </video>
         <details class="mt-3"><summary>Read the transcript</summary><div class="p-3">
-            <p>A client promises a thousand pounds. The full three thousand remains due.</p>
-            <p>Once the studio verifies the payment, the balance falls to two thousand pounds.</p>
-            <p>A studio can import invoices and keep each client’s reply with the right balance.</p>
-            <p>Create an account, then choose a business currency and time zone.</p>
-            <p>In our fictional studio, $3,425 is overdue. Which clients need a reminder?</p>
-            <p>Collection priorities separate invoices ready for follow-up from those needing review.</p>
-            <p>One client disputes a charge. The studio pauses reminders while it investigates.</p>
-            <p>Juniper Books owes $750. The owner checks a new $250 receipt.</p>
-            <p>Recording that receipt leaves $500 outstanding on this invoice.</p>
-            <p>A local template drafts a Spanish reminder for review. Nothing goes to the client.</p>
-            <p>The receipt brings overdue balances down to $3,175. The other client’s promise stays open.</p>
-            <p>Now the studio imports eight weeks of fictional bank activity to review cash flow.</p>
-            <p>The cash profit estimate uses sales receipts and operating expenses over thirty days.</p>
-            <p>Spending rose against the previous period. The owner can review the largest expenses.</p>
-            <p>The owner asks why. The assistant shows which sales and expenses make up cash profit.</p>
-            <p>A daily review proposes a task. Both delivery channels are in simulation.</p>
-            <p>Approval adds an internal task. The owner can mark it complete after checking the records.</p>
-            <p>The help center walks new teammates through setup, imports and payment questions.</p>
-            <p>The free plan covers ten invoices per month. Starter raises that limit to one hundred.</p>
+            <p>A promise leaves the full balance due. Only record money you have verified.</p>
+            <p>Harbor Design Studio checks overdue invoices before deciding who needs a reminder.</p>
+            <p>The studio orders ten art prints at twenty dollars each. Stock stays at zero until delivery.</p>
+            <p>The prints arrive. Receiving the order puts two hundred dollars of inventory on the books.</p>
+            <p>A client buys three prints at fifty dollars each. Issuing the invoice takes them out of stock.</p>
+            <p>The invoice shows three prints and a total of one hundred fifty dollars.</p>
+            <p>The bank confirms a fifty dollar payment. The studio adds the date and a receipt reference.</p>
+            <p>One hundred dollars is still due. The next reminder should cover only that amount.</p>
+            <p>Seven prints remain. The sale earned ninety dollars in gross profit, even with a balance due.</p>
+            <p>The studio owes its supplier two hundred dollars. Recording a payment here never sends money.</p>
+            <p>The ledger combines these entries with earlier sales and receipts in the same currency.</p>
+            <p>Enter your monthly volume to compare plans. This studio fits the Starter limits.</p>
         </div></details>
     </div>
     <div class="col-lg-4">
         <div class="panel p-4">
             <h2 class="h5 fw-bold">Jump to a chapter</h2>
-            @foreach([0=>'Promise or payment?',12=>'Explore features and setup',23=>'Review overdue invoices',44=>'Record a partial payment',58=>'Draft a Spanish reminder',73=>'Check cash profit',99=>'Approve a task',112=>'Find help',118=>'Compare plans'] as $seconds=>$label)
+            @foreach([0=>'Payment promises',7=>'Collections',14=>'Purchasing',21=>'Receiving stock',28=>'Catalog sales',35=>'Itemized invoices',42=>'Partial payments',49=>'Outstanding balance',56=>'Gross margin',63=>'Supplier balances',70=>'General ledger',77=>'Choosing a plan'] as $seconds=>$label)
                 <a class="chapter" href="{{ route('demo.video') }}#t={{ $seconds }}" data-seek="{{ $seconds }}"><span>{{ gmdate('i:s',$seconds) }}</span>{{ $label }}</a>
             @endforeach
         </div>
