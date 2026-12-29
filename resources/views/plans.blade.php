@@ -3,14 +3,36 @@
 @section('content')
 <header class="page-intro">
     <p class="eyebrow">Plans and pricing</p>
-    <h1 class="fw-bold">How many invoices <span>do you send?</span></h1>
-    <p class="text-body-secondary">Start free. Compare monthly limits per workspace before upgrading.</p>
+    <h1 class="fw-bold">Find a plan for <span>your workload.</span></h1>
+    <p class="text-body-secondary">Start free with invoicing, inventory, supplier tracking and the general ledger. Upgrade for higher limits or to manage client businesses together.</p>
 </header>
+<section class="panel p-4 mb-4" id="estimate">
+    <h2 class="h4 fw-bold">Estimate your monthly price</h2>
+    <p>Use your busiest workspace. For two businesses we compare two identical workspace plans with a shared agency plan. Larger portfolios use shared plans.</p>
+    <form action="{{ route('plans') }}#estimate" method="get" class="row g-3 align-items-end">
+        @foreach($limits as $name=>$label)
+            <label class="col-6 col-lg-3">{{ $label }}<input class="form-control mt-1" type="number" name="{{ $name }}" required min="{{ $name==='workspaces'?1:0 }}" max="999999" value="{{ $estimate[$name]??($name==='workspaces'?1:0) }}"></label>
+        @endforeach
+        <div class="col-12 d-flex flex-wrap align-items-center gap-3">
+            <button class="btn btn-primary">Find my plan</button>
+            @if($invalid)
+                <span role="alert">Use whole numbers from 0 to 999,999 and at least one business.</span>
+            @elseif($match)
+                <strong>{{ ucfirst($match) }} {{ $quantity===2?'× 2 workspaces':'fits your usage' }} · USD {{ number_format($plans[$match]['usd']*$quantity) }} or ₹{{ number_format($plans[$match]['inr']*$quantity) }} per month</strong>
+                <a href="#plan-{{ $match }}">See limits ↓</a>
+            @elseif($estimate)
+                <span>These needs exceed the listed plans. <a href="{{ route('contact') }}">Discuss capacity</a></span>
+            @endif
+        </div>
+    </form>
+</section>
+<p class="small text-body-secondary">Customer limits count saved records. Invoice and AI allowances reset monthly in your workspace time zone. Annual billing, where enabled, charges twelve months upfront.</p>
 <div class="row g-3">
-    @foreach(config('billing.plans') as $key=>$plan)
+    @foreach($plans as $key=>$plan)
         <div class="col-md-6 col-xl-4">
-            <article class="panel plan-option p-4 h-100 d-flex flex-column {{ $key==='free'?'featured':'' }}">
+            <article id="plan-{{ $key }}" class="panel plan-option {{ $key===$match?'border border-2 border-primary':'' }} p-4 h-100 d-flex flex-column {{ $key==='free'?'featured':'' }}">
                 <h2 class="h4 fw-bold">{{ ucfirst($key) }}</h2>
+                <p>{{ ['free'=>'Test your first invoices','starter'=>'Run a small client list','professional'=>'Manage recurring client work','business'=>'Handle higher invoice volume','reseller'=>'Manage a client portfolio','enterprise'=>'Support a larger agency'][$key] ?? 'Workspace subscription' }}</p>
                 <p><strong class="fs-3">{{ $key==='free'?'$0 / month':'$'.number_format($plan['usd']) }}</strong>
                     @if($key!=='free') or ₹{{ number_format($plan['inr']) }} / month @endif
                 </p>
@@ -40,6 +62,6 @@
         </div>
     @endforeach
 </div>
-<p class="text-body-secondary small text-center mt-4">USD via Stripe and INR via Razorpay where available. Confirm the currency and recurring price in Billing. AI requests require an enabled provider.</p>
+<p class="text-body-secondary small text-center mt-4">Optional WhatsApp and voice credits are separate where enabled. USD via Stripe and INR via Razorpay where available. Confirm the currency and recurring price in Billing. AI requests require an enabled provider.</p>
 <div class="text-center mt-4"><a href="{{ route('help') }}">Questions about limits or renewals?</a></div>
 @endsection

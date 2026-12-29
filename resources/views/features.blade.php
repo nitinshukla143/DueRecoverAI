@@ -4,8 +4,8 @@
 @section('content')
 <header class="page-intro">
     <p class="eyebrow">Product features</p>
-    <h1>From the first invoice to the <span>last payment.</span></h1>
-    <p>Keep the conversation, payment history and next action with the invoice your team is working on.</p>
+    <h1>From purchase order to <span>paid invoice.</span></h1>
+    <p>Track what you bought, what you sold and what customers still owe. Review the numbers in a separate ledger for each currency.</p>
 </header>
 @php
     $sectors=['bookkeepers'=>['Bookkeepers','Review each business separately, match statement entries and share a weekly review with the owner.'],'agencies'=>['Agencies','Track retainers across clients, assign overdue invoices and review disputes before following up.'],'freelancers'=>['Freelancers','Add your first customer while creating an invoice. Record partial receipts and follow up on the remaining balance.']];
@@ -22,6 +22,9 @@
     ['Invoice management','See what each client owes','Create a PDF invoice or import a CSV or Excel file. Record partial payments with a date and reference, then check the balance in the invoice currency.','A client pays $250 against a $750 balance. The next reminder shows $500.'],
     ['Follow-up','Give each reply the right response','Draft multilingual reminders and review replies in the inbox. Track promises separately and pause reminders when a client disputes a charge.','A client questions a duplicate fee. Put the invoice on hold while a teammate reviews it.'],
     ['Reconciliation','Check a payment against the bank','Import statement entries and review proposed invoice matches. Resolve exceptions before treating uncertain transactions as receipts.','Two invoices have the same total. Check the reference and customer before matching either one.'],
+    ['Inventory','See what is ready to sell','Receive whole purchase orders, track weighted costs and check reorder warnings. Itemized invoices deduct products when issued. Services leave stock unchanged.','Receive ten prints and sell three. Seven remain, even before the customer pays.'],
+    ['Client records','Keep the agreement with the invoice','Share versioned documents, collect typed acceptance and let customers save verified invoice links. Schedule recurring invoices and monthly statements.','A client can revisit the accepted proposal and check the balance before paying.'],
+    ['General ledger','Separate profit from money received','Review the trial balance, profit and loss, balance sheet and GST or VAT activity. Record supplier payments and credits against unpaid purchases.','A $150 sale with $60 of product costs earns $90 gross profit. A $50 receipt leaves $100 due.'],
     ['Finance assistant','Understand the numbers behind a decision','Compare cash sales and expenses, track goals and review projected cash runway. Ask follow-up questions, then approve or dismiss a proposed internal task.','Spending rose this week. Ask what changed and assign yourself a review before making a decision.']
 ] as [$area,$heading,$detail,$example])
     <section class="feature-row row gy-3">

@@ -19,6 +19,23 @@ class PublicSiteTest extends TestCase
         Http::assertNothingSent();
     }
 
+    public function test_plan_estimates_use_configured_limits_and_distinguish_customer_and_monthly_usage(): void
+    {
+        $this->withoutVite();
+        config(['billing.plans.starter.usd' => 17]);
+        $url = '/plans?customers=5&invoices=10&ai=10&workspaces=';
+        $this->get($url.'1')->assertOk()->assertSee('Free fits your usage');
+        $this->get('/plans?customers=6&invoices=10&ai=10&workspaces=1')->assertSee('Starter fits your usage · USD 17');
+        $this->get('/plans?customers=1&invoices=101&ai=0&workspaces=1')->assertSee('Professional fits your usage');
+        $this->get('/plans?customers=1&invoices=0&ai=501&workspaces=1')->assertSee('Business fits your usage');
+        $this->get('/plans?customers=6&invoices=10&ai=10&workspaces=2')->assertSee('Starter × 2 workspaces · USD 34');
+        $this->get($url.'3')->assertSee('Reseller fits your usage');
+        $this->get($url.'11')->assertSee('Enterprise fits your usage');
+        $this->get($url.'51')->assertSee('exceed the listed plans');
+        $this->get($url.'0')->assertOk()->assertSee('Use whole numbers');
+        Http::assertNothingSent();
+    }
+
     public function test_local_video_supports_chapter_seeking(): void
     {
         $this->get('/demo/video', ['Range' => 'bytes=1024-2047'])->assertStatus(206)->assertHeader('Content-Type', 'video/mp4')->assertHeader('Content-Length', '1024')->assertHeader('Content-Range', 'bytes 1024-2047/'.filesize(resource_path('product-tour.mp4')));

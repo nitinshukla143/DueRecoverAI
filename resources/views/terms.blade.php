@@ -12,6 +12,7 @@
     <p>Use accurate records and contact only people you have permission to reach. Respect opt-outs and disputes. Review drafts, recipients and schedules before enabling delivery. Do not use the service to harass or mislead anyone.</p>
     <h2>Payments and financial estimates</h2>
     <p>Record confirmed receipts separately from promises. Verify payment details with the relevant provider. Review AI suggestions and forecasts against your own records before acting. Estimated cash flow and collection scores cannot guarantee payment.</p>
+    <p>Supplier payment entries record past activity. They do not transfer funds. Review ledger and tax summaries with your accountant before closing a year or filing a return.</p>
     <h2>Plans and renewals</h2>
     <p>Check <a href="{{ route('plans') }}">plan limits and prices</a> and confirm the recurring amount and currency at checkout. Manage eligible renewals in Billing. Contact the issuing business for questions about an invoice it sent you.</p>
     <h2>Questions</h2>

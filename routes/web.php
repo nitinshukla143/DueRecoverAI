@@ -30,6 +30,7 @@ use App\Http\Controllers\LedgerController;
 use App\Http\Controllers\MobileController;
 use App\Http\Controllers\NegotiationController;
 use App\Http\Controllers\PaymentReviewController;
+use App\Http\Controllers\PlanFinderController;
 use App\Http\Controllers\ProductTourController;
 use App\Http\Controllers\RecoveryController;
 use App\Http\Controllers\RecurringPaymentController;
@@ -52,7 +53,7 @@ use Laravel\Passkeys\Http\Controllers\PasskeyLoginController;
 use Laravel\Passkeys\Http\Controllers\PasskeyRegistrationController;
 
 Route::view('/', 'welcome')->name('home');
-Route::view('/plans', 'plans')->name('plans');
+Route::get('/plans', PlanFinderController::class)->name('plans');
 
 Route::view('/features', 'features')->name('features');
 Route::view('/demo', 'demo')->name('demo');

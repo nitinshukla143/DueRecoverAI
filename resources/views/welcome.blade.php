@@ -4,9 +4,9 @@
 @section('content')
 <div class="row align-items-center row-gap-5 hero">
     <section class="col-lg-6 pe-xl-5">
-        <p class="eyebrow d-flex align-items-center gap-2"><span class="status-dot"></span> For studios and agencies</p>
+        <p class="eyebrow d-flex align-items-center gap-2"><span class="status-dot"></span> For small businesses and agencies</p>
         <h1>Know when to <span>follow up.</span></h1>
-        <p class="lead text-body-secondary my-4">See what clients promised, what they paid and what’s still due. Review each reminder before it goes out.</p>
+        <p class="lead text-body-secondary my-4">Issue invoices, track promises and record payments. See what’s still due before you send a reminder.</p>
         <div class="d-flex gap-3 flex-wrap">
             <a class="btn btn-primary px-4 py-3" href="{{ auth()->check() ? route('dashboard') : route('register') }}">{{ auth()->check() ? 'Open dashboard' : 'Create free workspace' }} →</a>
             <a class="btn border bg-body px-4 py-3" href="{{ route('demo') }}"><span aria-hidden="true">▷</span> Watch the tour</a>
@@ -53,6 +53,12 @@
             <div class="col-md-4"><article class="border-top pt-4"><span class="step-index">0{{ $loop->iteration }}</span><h3 class="h5 fw-bold mt-3">{{ $heading }}</h3><p class="text-body-secondary">{{ $detail }}</p></article></div>
         @endforeach
     </div>
+</section>
+<section class="site-band">
+    <p class="eyebrow">Inventory and accounting</p>
+    <h2>What did that sale earn?</h2>
+    <p class="lead">Buy ten prints at $20 each. Sell three at $50 each. Your catalog shows seven left and $90 in gross profit, even if the customer has only paid part of the invoice.</p>
+    <a href="{{ route('demo') }}">Watch the sale and partial payment →</a>
 </section>
 <section class="site-cta">
     <div><h2>Start with your first invoice.</h2><p class="mb-0">Create it by hand or bring in your spreadsheet.</p></div>

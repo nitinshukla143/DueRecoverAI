@@ -17,6 +17,11 @@ class SupportLibrary
             'What happens when I reach a plan limit?' => 'Open Billing to review usage and renewal dates. Monthly invoice and AI allowances reset at the start of the month in your workspace time zone. Customer limits apply to the current number of customer records.',
             'How do I stop a subscription renewal?' => 'In Billing, open Manage renewal for an eligible subscription. Confirm cancellation and check the resulting status. Your subscription and your clients’ invoice payments are separate.',
             'Can I keep AI questions local?' => 'A workspace owner can enable private AI in Region & privacy. Use local questions in Command Center. External AI interpretation requires configuration and permission.'],
+        'Inventory and accounting' => [
+            'When does inventory change?' => 'Receive an entire purchase order to add products. Issuing a catalog invoice deducts stock immediately and locks edits. Services do not move stock.',
+            'How do I record a supplier payment or return?' => 'Open Finance → General ledger, select the purchase currency and expand a supplier balance. Record money already paid or return available units against the unpaid balance. No transfer takes place.',
+            'What happens at year end?' => 'Closing freezes the selected annual statement and journal for one currency. Review source records and tax adjustments first. The app does not file returns.',
+        ],
         'Workspace tools' => [
             'How do I check my WhatsApp or voice credits?' => 'Open Billing and choose Communication credits. Check the usage history for held credits before retrying an uncertain delivery.',
             'Where can I see referral commission status?' => 'Open Affiliates to review the commission hold and payout status. Both accounts must verify their email before payout.',
