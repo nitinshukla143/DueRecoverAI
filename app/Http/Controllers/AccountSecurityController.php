@@ -17,10 +17,10 @@ class AccountSecurityController extends Controller
     public function index(Request $request, array $codes = [], ?string $setup = null): View
     {
         $user = $request->user();
-        $sessions = DB::table('account_sessions')->where('user_id', $user->id)->whereNull('revoked_at')->where('last_seen', '>=', now()->subMinutes(config('session.lifetime')))->latest('last_seen')->get();
-        $events = DB::table('account_events')->where('user_id', $user->id)->latest('id')->limit(30)->get();
+        $sessions = DB::table('account_sessions')->where('user_id', $user->id)->whereNull('revoked_at')->where('last_seen', '>=', now()->subMinutes(config('session.lifetime')))->latest('last_seen')->latest('id')->paginate(10, ['*'], 'session_page');
+        $events = DB::table('account_events')->where('user_id', $user->id)->latest('id')->paginate(20, ['*'], 'event_page');
 
-        $devices = $user->passkeys()->get(['id', 'name', 'last_used_at']);
+        $devices = $user->passkeys()->latest('id')->paginate(10, ['id', 'name', 'last_used_at'], 'device_page');
 
         return view('security', compact('devices', 'user', 'sessions', 'events', 'codes', 'setup'));
     }

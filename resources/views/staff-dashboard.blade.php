@@ -34,7 +34,7 @@
                 </tbody>
             </table></div>
         @endif
-        {{ $rows->fragment($key)->links() }}
+        {{ $rows->fragment($key)->links('pager') }}
     </section>
 @endforeach
 @endsection

@@ -30,6 +30,7 @@
             <button class="btn border" name="action" value="{{ $template->next_on?'pause':'issue' }}">{{ $template->next_on?'Stop monthly':'Issue today' }}</button>
         </form>
     @endforeach
+    {{ $templates->withQueryString()->links('pager') }}
     <details class="border-top pt-3" @if($templates->isEmpty()) open @endif>
         <summary class="fw-bold">Create template</summary>
         <form class="row g-3 mt-1" method="post" action="{{ route('invoice-automation.store') }}">
@@ -56,7 +57,7 @@
         </form>
     </details>
 </section>
-@if($fees->isNotEmpty())
+@if($fees->total())
 <section class="panel p-4 mb-4">
     <h2 class="h5">Pending late fees</h2>
     <p class="small">Open disputes, payment plans and active checkouts defer fees. Stopping monthly billing preserves existing terms.</p>
@@ -68,7 +69,7 @@
             <button class="btn border" name="action" value="waive">Waive fee</button>
         </form>
     @endforeach
-    {{ $fees->links() }}
+    {{ $fees->withQueryString()->links('pager') }}
 </section>
 @endif
 <section class="panel p-4 mb-4">
@@ -77,6 +78,7 @@
     @foreach($policies as $policy)
         <div class="border-top py-2">{{ $policy->name }} · {{ $policy->credit_limit?$money($policy->credit_limit,$policy->currency):$policy->currency.' unlimited' }} · Statements {{ $policy->statements?'on':'off' }}</div>
     @endforeach
+    {{ $policies->withQueryString()->links('pager') }}
     <form method="post" action="{{ route('invoice-automation.store') }}" class="row g-3 mt-1">
         @csrf
         <label class="col-md-5">Customer<select name="customer_id" class="form-select">
@@ -95,7 +97,7 @@
     @forelse($statements as $statement)
         <a class="d-block py-2 border-top" href="{{ route('invoice-automation.statement',$statement->id) }}">{{ $statement->name }} · {{ $statement->currency }} · {{ substr($statement->period,0,7) }} PDF ↓</a>
     @empty No snapshots yet. @endforelse
-    {{ $statements->links() }}
+    {{ $statements->withQueryString()->links('pager') }}
 </section>
 @endif
 @endsection

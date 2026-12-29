@@ -133,5 +133,5 @@
 @empty
     <div class="panel p-4">No recovery activity yet. {{ $invoice ? 'Start with a draft or a customer reply.' : 'Choose an invoice and open Recovery assistant.' }}</div>
 @endforelse
-{{ $entries->links('pagination::simple-bootstrap-5') }}
+{{ $entries->withQueryString()->links('pager') }}
 @endsection

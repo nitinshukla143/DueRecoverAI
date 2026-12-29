@@ -29,7 +29,7 @@
     @empty
         <p class="mb-0">No mandates yet.</p>
     @endforelse
-    {{ $mandates->links('pagination::simple-bootstrap-5') }}
+    {{ $mandates->withQueryString()->links('pager') }}
 </section>
 <section class="panel p-4">
     <h2 class="h5">Collection history</h2>
@@ -50,6 +50,6 @@
     @empty
         <p class="mb-0">New eligible invoices will appear here after authorization.</p>
     @endforelse
-    {{ $charges->links('pagination::simple-bootstrap-5') }}
+    {{ $charges->withQueryString()->links('pager') }}
 </section>
 @endsection

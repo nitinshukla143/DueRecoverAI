@@ -2,62 +2,31 @@
 @section('title', 'Overview')
 @section('workspace')
 @php($sample = request()->boolean('sample'))
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+<header class="overview-heading">
     <div>
-        <p class="eyebrow mb-2">{{ App\Services\Regional::date($today) }} · {{ $workspace->timezone }}</p>
-        <h1 class="mb-0 text-break">{{ $sample ? 'Sample overview' : $workspace->name }}</h1>
+        <h1>{{ $sample?'Sample overview':__('Overview') }}</h1>
+        <p>{{ App\Services\Regional::date($today) }} · {{ $workspace->timezone }}</p>
     </div>
-    <a class="btn btn-outline-primary" href="{{ route('dashboard', $sample ? [] : ['sample'=>1]) }}">{{ __($sample ? 'Exit sample' : 'Explore sample data') }}</a>
-</div>
+    <div class="d-flex gap-2 align-items-center flex-wrap">
+        @if(!$sample)
+            <details class="action-menu">
+                <summary class="btn border">{{ __('Quick actions') }} ⌄</summary>
+                <div class="panel">
+                    <a href="{{ route('invoices.create',['quick'=>1]) }}">+ Quick invoice</a>
+                    <a href="{{ route('customers',['new'=>1]) }}">{{ __('Add customer') }}</a>
+                    <a href="{{ route('imports') }}">{{ __('Import invoices') }}</a>
+                    <a href="{{ route('inventory') }}">Catalog invoice</a>
+                    <a href="{{ route('dashboard',['sample'=>1]) }}">{{ __('Explore sample data') }}</a>
+                </div>
+            </details>
+            <a class="btn btn-primary" href="{{ route('invoices.create') }}">+ {{ __('New invoice') }}</a>
+        @else
+            <a class="btn border" href="{{ route('dashboard') }}">{{ __('Exit sample') }}</a>
+        @endif
+    </div>
+</header>
 @if($sample)<div class="alert alert-info">Fictional invoices shown in {{ $workspace->currency }}. These figures are never saved.</div>@endif
 @if(!$sample)
-    @if($lowStock)
-        <div class="alert alert-warning">{{ $lowStock }} product(s) at or below reorder level. <a href="{{ route('inventory') }}">Review inventory</a></div>
-    @endif
-    @if($renewals)
-        <div class="alert alert-warning">{{ $renewals }} document(s) overdue or due for renewal within 30 days. <a href="{{ route('documents',['renewals'=>1]) }}">Review renewals</a></div>
-    @endif
-    <section class="panel p-3 mb-3" data-mobile-tools data-activity="{{ route('dashboard.activity',['workspace'=>$workspace->id],false) }}" data-key="{{ hash('sha256',auth()->id().':'.$workspace->id.':'.session('account_session.fingerprint')) }}">
-        <div class="d-flex align-items-center gap-2 flex-wrap">
-            <a class="btn btn-primary" href="{{ route('invoices.create',['quick'=>1]) }}">+ Quick invoice</a>
-            <a class="btn border" href="{{ route('invoices') }}">Invoices</a>
-            <button type="button" class="btn btn-outline-primary ms-auto" data-install hidden>Install app</button>
-        </div>
-        <details class="mt-3">
-            <summary class="fw-semibold">Mobile alerts &amp; offline access</summary>
-            <p class="small mt-2">Install from your browser menu or choose Share → Add to Home Screen. While this dashboard is visible, alerts check for new receipts and increases in overdue invoices every 30 seconds.</p>
-            @if(App\Services\MobileAlerts::enabled())
-                <button class="btn btn-outline-primary" type="button" data-push="{{ config('services.push.public') }}" data-workspace="{{ $workspace->id }}" disabled>Enable background alerts</button>
-                <p class="small mt-2">Background alerts follow this workspace until your session expires or is revoked. Choose one alert mode to avoid duplicates.</p>
-            @endif
-            <button class="btn border" type="button" data-alerts disabled>Enable alerts</button>
-            <p class="small mt-3">Save open, overdue and receipt counts for 24 hours on this device. Anyone using this browser can see them offline. Saving replaces the previous snapshot.</p>
-            <div class="d-flex flex-wrap gap-2">
-                <button class="btn border" type="button" data-save-counts disabled>Save counts offline</button>
-                <button class="btn border" type="button" data-clear-counts>Clear saved counts</button>
-            </div>
-        </details>
-        <div role="status" class="small mt-2" data-mobile-status></div>
-    </section>
-    @if($progress && $progress['done']<count($progress['checks']))
-    <section class="panel p-3 mb-3 d-flex flex-wrap align-items-center gap-3">
-        <div class="me-auto">
-            <a href="{{ route('guide') }}" class="fw-semibold">Setup checklist · {{ $progress['done'] }} of {{ count($progress['checks']) }} complete</a>
-            <div class="progress mt-2" role="progressbar" aria-label="Workspace setup" aria-valuenow="{{ $progress['done'] }}" aria-valuemin="0" aria-valuemax="{{ count($progress['checks']) }}" style="height:6px">
-                <div class="progress-bar" style="width:{{ 100*$progress['done']/count($progress['checks']) }}%"></div>
-            </div>
-        </div>
-        @if($stats->isEmpty())
-            <a class="btn btn-outline-primary" href="{{ route('guide',['step'=>1]) }}">Try the practice tour</a>
-        @else
-            <a class="btn btn-outline-primary" href="{{ $progress['next'][1] }}">{{ $progress['next'][0] }}</a>
-        @endif
-        <form action="{{ route('guide.update') }}" method="post">@csrf
-            <input type="hidden" name="workspace" value="{{ $workspace->id }}">
-            <button name="action" value="hide" class="btn btn-link btn-sm">Hide checklist</button>
-        </form>
-    </section>
-    @endif
     @if($stats->isEmpty())
     <section class="panel p-4 mb-4">
         <p class="eyebrow">Get started · Workspace ready</p>
@@ -68,55 +37,44 @@
             <a class="btn btn-outline-primary" href="{{ route('imports') }}">Import invoices</a>
         </div>
     </section>
-    @else
-    <section class="panel p-3 mb-3">
-        <h2 class="h5">Today’s collections</h2>
-        @foreach($stats as $stat)
-        <div class="d-flex flex-wrap justify-content-between gap-2 py-1">
-            <span>{{ $stat->currency }} · {{ $stat->late_count }} past due · {{ $stat->open_count }} open</span>
-            <a href="{{ route('intelligence',['currency'=>$stat->currency]) }}">Review priorities →</a>
-        </div>
-        @endforeach
-        <a class="small" href="{{ route('weekly') }}">Review this week’s receipts and reminders</a>
-    </section>
-    <div class="overview-tools mb-4">
-        <a class="btn btn-primary" href="{{ route('invoices.create') }}">+ {{ __('New invoice') }}</a>
-        <a class="btn border" href="{{ route('customers') }}">{{ __('Add customer') }}</a>
-        <a class="btn btn-outline-primary" href="{{ route('copilot') }}">{{ __('Financial copilot') }}</a>
-        <a class="btn btn-outline-primary" href="{{ route('intelligence') }}">{{ __('Collection priorities') }}</a>
-        <a class="btn border" href="{{ route('command') }}">{{ __('Command Center') }}</a>
-        <a class="btn border" href="{{ route('analytics') }}">{{ __('View analytics') }} →</a>
-    </div>
     @endif
     @foreach($stats as $stat)
-        <div class="row g-3 mb-4">
-            @foreach([['Outstanding',$stat->outstanding,$stat->open_count.' '.__('open')],['Overdue',$stat->overdue,$stat->late_count.' '.__('past due')],['Verified receipts',$stat->paid,$stat->receipts.' '.__(Str::plural('payment',(int)$stat->receipts))]] as [$label,$amount,$note])
-                <div class="col-md-4">
-                    <div class="panel overview-total h-100 p-3 {{ $loop->first ? 'featured' : '' }}">
-                        <div>{{ __($label) }}</div>
-                        <div class="fs-4 fw-bold text-break my-2 amount">{{ $stat->currency }} {{ App\Services\Regional::money($amount,$stat->currency) }}</div>
-                        <small>{{ $note }}</small>
-                        @if($label === 'Outstanding' && $stat->outstanding > 0)
-                            <div class="mt-2 small">
-                                <progress class="w-100" aria-label="Overdue share of outstanding balance" value="{{ $stat->overdue }}" max="{{ $stat->outstanding }}"></progress>
-                                {{ number_format(100 * $stat->overdue / $stat->outstanding, 1) }}% {{ __("overdue") }}
-                            </div>
-                        @endif
-                    </div>
-                </div>
+        <div class="metric-grid">
+            @foreach([['Outstanding',$stat->outstanding,$stat->open_count.' '.__('open'),'wallet'],['Overdue',$stat->overdue,$stat->late_count.' '.__('past due'),'clock'],['Verified receipts',$stat->paid,$stat->receipts.' '.__(Str::plural('payment',(int)$stat->receipts)),'check']] as [$label,$amount,$note,$symbol])
+                <a class="panel metric metric-{{ $symbol }}" href="{{ $symbol==='check'?route('weekly'):route('invoices',['status'=>$symbol==='clock'?'overdue':'open','currency'=>$stat->currency]) }}">
+                    <div><span>@include('tool-icon',['icon'=>$symbol])</span>{{ __($label) }}</div>
+                    <strong>{{ $stat->currency }} {{ App\Services\Regional::money($amount,$stat->currency) }}</strong>
+                    <small>{{ $note }} @if($symbol==='clock' && $stat->outstanding>0) · {{ number_format(100*$stat->overdue/$stat->outstanding,1) }}% {{ __('overdue') }} @endif</small>
+                </a>
             @endforeach
         </div>
-        @if($stat->late_count)
-            <details class="panel p-3 mb-4">
-                <summary class="fw-semibold">{{ __('Overdue balances by age') }} · {{ $stat->currency }}</summary>
-                <div class="row gy-2 mt-1">
-                    @foreach(['1–30 days'=>$stat->recent,'31–60 days'=>$stat->middle,'61+ days'=>$stat->oldest] as $age=>$value)
-                        <div class="col-sm-4">{{ $age }}<br><strong>{{ App\Services\Regional::money($value,$stat->currency) }}</strong></div>
+        <div class="overview-split">
+            <section class="panel aging">
+                <div class="d-flex justify-content-between align-items-center gap-2"><h2>{{ __('Overdue balances by age') }}</h2><small>{{ $stat->currency }}</small></div>
+                @php($buckets=['1–30 days'=>$stat->recent,'31–60 days'=>$stat->middle,'61+ days'=>$stat->oldest])
+                <div class="age-bar" aria-hidden="true">
+                    @foreach($buckets as $value)<i style="width:{{ $stat->overdue?100*$value/$stat->overdue:0 }}%"></i>@endforeach
+                </div>
+                <div class="age-labels">
+                    @foreach($buckets as $age=>$value)
+                        <div><small><i></i>{{ $age }}</small><strong>{{ App\Services\Regional::money($value,$stat->currency) }}</strong></div>
                     @endforeach
                 </div>
-            </details>
-        @endif
+            </section>
+            <section class="panel next-actions">
+                <h2>Today’s collections</h2>
+                <a href="{{ route('intelligence',['currency'=>$stat->currency]) }}">Review priorities <span>{{ $stat->late_count }} {{ __('past due') }} →</span></a>
+                <a href="{{ route('weekly') }}">Review this week’s receipts and reminders →</a>
+            </section>
+        </div>
     @endforeach
+    <div class="attention-list">
+    @if($lowStock)
+        <div class="alert alert-warning">{{ $lowStock }} product(s) at or below reorder level. <a href="{{ route('inventory') }}">Review inventory</a></div>
+    @endif
+    @if($renewals)
+        <div class="alert alert-warning">{{ $renewals }} document(s) overdue or due for renewal within 30 days. <a href="{{ route('documents',['renewals'=>1]) }}">Review renewals</a></div>
+    @endif
     @if($cashAlerts)
         <a class="alert alert-warning d-block" href="{{ route('cash.plan') }}">{{ $workspace->currency }} · {{ $cashAlerts[0] }} View cash plan →</a>
     @endif
@@ -145,6 +103,7 @@
             <span class="text-body">{{ $recovery->disputes }} {{ __(Str::plural('dispute flag', (int) $recovery->disputes)) }}</span>
         </a>
     @endif
+    </div>
     @if($stats->contains(fn($row)=>$row->currency!==$workspace->currency))
         <section class="panel p-3 mb-4">
             <h2 class="h5">{{ __('Estimated outstanding') }} · {{ $workspace->currency }}</h2>
@@ -179,7 +138,10 @@
 </div>
 @endif
 <section class="panel p-4">
-    <h2 class="h5 fw-bold">{{ __('Payment follow-ups') }}</h2>
+    <div class="d-flex justify-content-between align-items-center gap-2">
+        <h2 class="h5 fw-bold mb-0">{{ __('Payment follow-ups') }}</h2>
+        @unless($sample)<a href="{{ route('invoices',['status'=>'open']) }}">{{ __('View all') }} →</a>@endunless
+    </div>
     @if($sample)
         <p class="text-body-secondary small">Overdue invoices · Promises do not reduce the balance.</p>
         @foreach([['Northstar Studio','Payment promised','2,000'],['Atlas Works','Awaiting reply','1,200']] as [$name,$status,$balance])
@@ -190,7 +152,7 @@
             </div>
         @endforeach
     @elseif($stats->isNotEmpty())
-        <p class="text-body-secondary">{{ __('Open invoices by earliest due date') }}</p>
+        <p class="text-body-secondary small mt-1">{{ __('Open invoices by earliest due date') }}</p>
         @forelse($pending as $invoice)
             @include('invoice-row')
         @empty
@@ -200,4 +162,46 @@
         <p class="mt-3">Your open invoices will appear here, ordered by due date.</p>
     @endif
 </section>
+
+@unless($sample)
+<div class="mt-4">
+    @if($progress && $progress['done']<count($progress['checks']))
+    <section class="panel p-3 mb-3 d-flex flex-wrap align-items-center gap-3">
+        <div class="me-auto">
+            <a href="{{ route('guide') }}" class="fw-semibold">Setup checklist · {{ $progress['done'] }} of {{ count($progress['checks']) }} complete</a>
+            <div class="progress mt-2" role="progressbar" aria-label="Workspace setup" aria-valuenow="{{ $progress['done'] }}" aria-valuemin="0" aria-valuemax="{{ count($progress['checks']) }}" style="height:6px">
+                <div class="progress-bar" style="width:{{ 100*$progress['done']/count($progress['checks']) }}%"></div>
+            </div>
+        </div>
+        @if($stats->isEmpty())
+            <a class="btn btn-outline-primary" href="{{ route('guide',['step'=>1]) }}">Try the practice tour</a>
+        @else
+            <a class="btn btn-outline-primary" href="{{ $progress['next'][1] }}">{{ $progress['next'][0] }}</a>
+        @endif
+        <form action="{{ route('guide.update') }}" method="post">@csrf
+            <input type="hidden" name="workspace" value="{{ $workspace->id }}">
+            <button name="action" value="hide" class="btn btn-link btn-sm">Hide checklist</button>
+        </form>
+    </section>
+    @endif
+    <section class="panel p-3 mb-3" data-mobile-tools data-activity="{{ route('dashboard.activity',['workspace'=>$workspace->id],false) }}" data-key="{{ hash('sha256',auth()->id().':'.$workspace->id.':'.session('account_session.fingerprint')) }}">
+        <button type="button" class="btn btn-outline-primary float-end" data-install hidden>Install app</button>
+        <details>
+            <summary class="fw-semibold">Mobile alerts &amp; offline access</summary>
+            <p class="small mt-2">Install from your browser menu or choose Share → Add to Home Screen. While this dashboard is visible, alerts check for new receipts and increases in overdue invoices every 30 seconds.</p>
+            @if(App\Services\MobileAlerts::enabled())
+                <button class="btn btn-outline-primary" type="button" data-push="{{ config('services.push.public') }}" data-workspace="{{ $workspace->id }}" disabled>Enable background alerts</button>
+                <p class="small mt-2">Background alerts follow this workspace until your session expires or is revoked. Choose one alert mode to avoid duplicates.</p>
+            @endif
+            <button class="btn border" type="button" data-alerts disabled>Enable alerts</button>
+            <p class="small mt-3">Save open, overdue and receipt counts for 24 hours on this device. Anyone using this browser can see them offline. Saving replaces the previous snapshot.</p>
+            <div class="d-flex flex-wrap gap-2">
+                <button class="btn border" type="button" data-save-counts disabled>Save counts offline</button>
+                <button class="btn border" type="button" data-clear-counts>Clear saved counts</button>
+            </div>
+        </details>
+        <div role="status" class="small mt-2" data-mobile-status></div>
+    </section>
+</div>
+@endunless
 @endsection

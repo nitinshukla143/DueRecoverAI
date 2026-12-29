@@ -43,7 +43,7 @@
         @empty
             <p>No active shares. For an invoice attachment, save the private invoice link first.</p>
         @endforelse
-        {{ $documents->links() }}
+        {{ $documents->withQueryString()->links('pager') }}
     @endisset
 </div>
 @endsection

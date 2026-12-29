@@ -60,7 +60,7 @@
                 </form>
             </article>
         @endforeach
-        {{ $invoices->links() }}
+        {{ $invoices->withQueryString()->links('pager') }}
         <h2 class="h4 mt-4">Payment history</h2>
         @forelse($payments as $payment)
             <div class="border-bottom py-3 d-flex align-items-center flex-wrap gap-3">
@@ -71,7 +71,7 @@
         @empty
             <p>No confirmed payments for your saved invoices.</p>
         @endforelse
-        {{ $payments->links() }}
+        {{ $payments->withQueryString()->links('pager') }}
     @endif
 @endif
 @endsection

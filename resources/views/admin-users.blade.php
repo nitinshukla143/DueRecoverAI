@@ -45,7 +45,7 @@
             @endunless
         </article>
     @endforeach
-    {{ $users->links() }}
+    {{ $users->withQueryString()->links('pager') }}
 </section>
 <section class="panel p-3" id="events">
     <h2 class="h4">{{ request()->boolean('flagged')?'Flagged activity':'Sign-ins and security events' }}</h2>
@@ -59,6 +59,6 @@
         @endforelse
         </tbody>
     </table></div>
-    {{ $events->fragment('events')->links() }}
+    {{ $events->fragment('events')->links('pager') }}
 </section>
 @endsection

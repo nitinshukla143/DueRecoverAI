@@ -39,5 +39,5 @@
 @empty
     <section class="panel p-4"><h2 class="h5">No scheduled reminders yet</h2><p>Approve a reminder in Recovery, then choose Schedule follow-ups.</p><a href="{{ route('recovery') }}">Open Recovery →</a></section>
 @endforelse
-{{ $history->links('pagination::simple-bootstrap-5') }}
+{{ $history->withQueryString()->links('pager') }}
 @endsection

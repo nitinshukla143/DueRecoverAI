@@ -114,6 +114,6 @@
             <a class="btn btn-outline-primary btn-sm" href="{{ route('cfo.download',$report->id) }}">Download PDF</a>
         </div>
     @endforeach
-    {{ $reports->links() }}
+    {{ $reports->withQueryString()->links('pager') }}
 </section>
 @endsection

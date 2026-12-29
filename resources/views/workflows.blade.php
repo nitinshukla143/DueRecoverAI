@@ -70,11 +70,12 @@
 @empty
     <div class="panel p-3">Save a paused workflow to review and activate it here.</div>
 @endforelse
-{{ $rules->links('pagination::simple-bootstrap-5') }}
-@if($history->isNotEmpty())
+{{ $rules->withQueryString()->links('pager') }}
+@if($history->total())
 <section class="panel p-3 mt-4 text-break">
     <h2 class="h5">Recent actions</h2>
     @foreach($history as $entry)<div class="border-top py-2"><small>{{ $entry->created_at }} UTC · {{ $entry->number }}</small><div>{{ $entry->action }}</div></div>@endforeach
+    {{ $history->withQueryString()->links('pager') }}
 </section>
 @endif
 @endsection

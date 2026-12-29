@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Services\Books;
 use App\Services\Ledger;
+use App\Services\ListPages;
 use App\Services\Regional;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -21,11 +22,13 @@ class BooksController extends Controller
         $year = (int) ($input['year'] ?? $current);
         $currency = $input['currency'] ?? $workspace->currency;
         $books = new Books($ledger, $currency);
-        $orders = $books->orders();
+        $orders = ListPages::slice($books->orders(), 'supplier_page');
+        $report = $books->report($year);
+        $journal = ListPages::slice(collect($report['statement']['journal'])->reverse(), 'journal_page', 25);
         $manual = Books::MANUAL;
         $currencies = Regional::CURRENCIES;
 
-        return view('books', compact('workspace', 'today', 'current', 'year', 'currency', 'orders', 'manual', 'currencies') + $books->report($year));
+        return view('books', compact('workspace', 'today', 'current', 'year', 'currency', 'orders', 'manual', 'currencies', 'journal') + $report);
     }
 
     public function store(Request $request, Ledger $ledger): RedirectResponse

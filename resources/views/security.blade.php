@@ -20,6 +20,7 @@
                     <button class="btn btn-outline-danger btn-sm" data-remove="{{ $device->id }}">Remove</button>
                 </div>
             @endforeach
+        {{ $devices->withQueryString()->links('pager') }}
             <label>Device name<input class="form-control" name="name" maxlength="60" placeholder="My phone"></label>
             <button class="btn btn-outline-primary" data-device-add disabled>Add passkey</button>
         </form>
@@ -83,11 +84,12 @@
                     @endif
                 </div>
             @endforeach
+        {{ $sessions->withQueryString()->links('pager') }}
             <button class="btn btn-outline-danger mt-3" name="action" value="others">Sign out all other devices</button>
         </section>
     </form>
     <h2 class="h4 mt-5">Recent activity</h2>
-    <p>Latest 30 events · {{ config('app.timezone') }} · Review unfamiliar sign-ins and repeated failures.</p>
+    <p>Security events · {{ config('app.timezone') }} · Review unfamiliar sign-ins and repeated failures.</p>
     @foreach($events as $event)
         <div class="border-top py-3 text-break">
             @if($event->flagged)<span class="badge text-bg-warning">Review</span>@endif
@@ -95,5 +97,6 @@
             <div class="small text-body-secondary">{{ $event->agent }}</div>
         </div>
     @endforeach
+        {{ $events->withQueryString()->links('pager') }}
 </div>
 @endsection

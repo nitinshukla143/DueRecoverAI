@@ -116,5 +116,5 @@
         <a href="{{ route('invoices') }}">View all invoices</a>
     </div>
 @endforelse
-{{ $rows->links('pagination::bootstrap-5') }}
+{{ $rows->withQueryString()->links('pager') }}
 @endsection

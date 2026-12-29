@@ -120,7 +120,7 @@
             @endif
         </div>
     @empty<p>No service invoices yet.</p>@endforelse
-    {{ $cycles->links('pagination::bootstrap-5') }}
+    {{ $cycles->withQueryString()->links('pager') }}
 </section>
 <section class="panel p-4">
     <h2 class="h5">Payout history</h2>
@@ -151,6 +151,6 @@
             @endif
         </article>
     @empty<p>No payouts yet.</p>@endforelse
-    {{ $payouts->links('pagination::simple-bootstrap-5') }}
+    {{ $payouts->withQueryString()->links('pager') }}
 </section>
 @endsection

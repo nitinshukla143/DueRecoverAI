@@ -14,7 +14,7 @@
             @if($partner->status!=='suspended')<button class="btn btn-outline-danger" name="status" value="suspended">Suspend</button>@endif
         </form>
     @empty<p>No applications yet.</p>@endforelse
-    {{ $partners->withQueryString()->links() }}
+    {{ $partners->withQueryString()->links('pager') }}
 </section>
 <section class="panel p-4 mb-4">
     <h2 class="h4">Payout review</h2>
@@ -40,13 +40,13 @@
             @endif
         </div>
     @empty<p>No commissions yet.</p>@endforelse
-    {{ $payments->withQueryString()->links() }}
+    {{ $payments->withQueryString()->links('pager') }}
 </section>
 <section class="panel p-4">
     <h2 class="h4">Action history</h2>
     @foreach($actions as $action)
         <p class="border-top pt-2 text-break">{{ $action->created_at }} UTC · User #{{ $action->actor_id }} · Partner #{{ $action->affiliate_id }} @if($action->referral_id) · Commission #{{ $action->referral_id }} @endif · {{ ucfirst($action->action) }} {{ $action->reason }}</p>
     @endforeach
-    {{ $actions->withQueryString()->links() }}
+    {{ $actions->withQueryString()->links('pager') }}
 </section>
 @endsection

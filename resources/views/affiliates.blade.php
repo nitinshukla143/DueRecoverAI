@@ -46,7 +46,7 @@
         @empty
             <p>No commissions yet.</p>
         @endforelse
-        {{ $entries->links() }}
+        {{ $entries->withQueryString()->links('pager') }}
     </section>
 @endif
 @endsection

@@ -20,7 +20,7 @@ class BankFeedController extends Controller
     {
         $mode = $provider->mode();
         $workspace = $ledger->workspace;
-        $feeds = DB::table('bank_feeds')->where('workspace_id', $workspace->id)->orderByDesc('id')->get(['id', 'account', 'state', 'currency', 'mode', 'starts_on', 'synced_at', 'opening', 'expected', 'current']);
+        $feeds = DB::table('bank_feeds')->where('workspace_id', $workspace->id)->orderByDesc('id')->paginate(12, ['id', 'account', 'state', 'currency', 'mode', 'starts_on', 'synced_at', 'opening', 'expected', 'current']);
         $today = min($ledger->today, now('UTC')->toDateString());
 
         $sources = DB::table('bank_sources')->where('workspace_id', $workspace->id)->get()->keyBy('provider');

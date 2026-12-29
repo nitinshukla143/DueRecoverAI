@@ -42,6 +42,7 @@
         </div>
     </article>
 @endforeach
+    {{ $feeds->withQueryString()->links('pager') }}
 <section class="panel p-4">
     <h2 class="h5">Connect a bank account</h2>
     @if(!$mode)

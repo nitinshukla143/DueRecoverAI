@@ -53,6 +53,6 @@
             </form>
         </div>
     @endforeach
-    {{ $rows->links() }}
+    {{ $rows->withQueryString()->links('pager') }}
 </section>
 @endsection

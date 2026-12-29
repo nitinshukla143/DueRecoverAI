@@ -101,7 +101,7 @@
             @if($expense->state==='planned')<a class="btn btn-sm border" href="{{ route('cash.plan',['currency'=>$currency,'edit'=>$expense->id]) }}#expenses">Manage</a>@endif
         </div>
     @empty<p class="small mb-0">Add upcoming bills and link them to posted debits when paid.</p>@endforelse
-    {{ $expenses->links() }}
+    {{ $expenses->withQueryString()->links('pager') }}
 </section>
 <section class="panel p-4">
     <h2 class="h5">Monthly budgets · {{ substr($month,0,7) }}</h2>

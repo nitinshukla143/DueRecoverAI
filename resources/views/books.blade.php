@@ -92,18 +92,20 @@
     @empty
         <a href="{{ route('inventory') }}">Receive a purchase order in Inventory</a>
     @endforelse
+    {{ $orders->withQueryString()->links('pager') }}
 </section>
 <section class="panel p-3 mb-3">
     <h2 class="h5">Journal · {{ $year }}</h2>
     <div class="table-responsive"><table class="table"><thead><tr><th>Date</th><th>Reference</th><th>Debit</th><th>Credit</th><th>Amount</th></tr></thead>
         <tbody>
-        @forelse(array_reverse($statement['journal']) as $row)
+        @forelse($journal as $row)
             <tr>@foreach(['date','reference','debit','credit'] as $key)<td>{{ $row[$key] }}</td>@endforeach<td>{{ $money($row['amount']) }}</td></tr>
         @empty
             <tr><td colspan="5">No postings this year.</td></tr>
         @endforelse
         </tbody>
     </table></div>
+    {{ $journal->withQueryString()->links('pager') }}
 </section>
 @if(!$locked && $year<$current)
 <form class="panel p-3" action="{{ route('books.store') }}" method="post">

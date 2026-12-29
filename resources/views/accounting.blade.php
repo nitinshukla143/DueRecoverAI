@@ -54,5 +54,5 @@
 @empty
     <p class="panel p-3">No accounting runs yet.</p>
 @endforelse
-{{ $history->links('pagination::simple-bootstrap-5') }}
+{{ $history->withQueryString()->links('pager') }}
 @endsection

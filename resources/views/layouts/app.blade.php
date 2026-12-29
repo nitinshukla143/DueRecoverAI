@@ -25,13 +25,17 @@
     <script src="{{ asset('theme.js') }}"></script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="{{ $site?'public-site':'' }}">
+@php($desk=View::hasSection('workspace-shell'))
+<body class="{{ $site?'public-site':'app-ui' }} {{ $desk?'desk':'' }}">
     <a href="#main" class="visually-hidden-focusable btn btn-primary position-absolute top-0 start-0 z-3">Skip to content</a>
     <header class="container d-flex justify-content-between align-items-center {{ $site?'site-header':'py-4' }}">
+        @if($desk)
+            <button class="btn d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#menu" aria-controls="menu" aria-label="{{ __('Workspace menu') }}">@include('tool-icon',['icon'=>'menu'])</button>
+        @endif
         @if($portalBrand)
             <div class="d-flex gap-2 align-items-center text-break fw-bold">@include('brand-mark')<div>{{ $portalBrand }}<div class="small fw-normal">{{ $workspace->brand?->tagline }}</div></div></div>
         @else
-        <a class="brand d-flex align-items-center gap-2" href="{{ route('home') }}">
+        <a class="brand d-flex align-items-center gap-2" href="{{ route($desk?'dashboard':'home') }}">
             <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
                 <rect width="36" height="36" rx="11" fill="#4f46e5"/>
                 <path d="M10 24V10h8a8 8 0 1 1 0 16h-2m-2-9 4 4 8-9" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/>
@@ -46,7 +50,13 @@
                 @endforeach
             </nav>
         @endif
+        @if($desk)
+            <div class="desk-path"><span>{{ __('Workspace') }}</span> @include('tool-icon',['icon'=>'next']) <strong>@yield('title')</strong></div>
+        @endif
         <nav class="d-flex gap-2 align-items-center" aria-label="Account">
+            @if($desk)
+                <a href="{{ route('support') }}" class="icon-tool d-none d-md-grid" aria-label="{{ __('Support') }}">@include('tool-icon',['icon'=>'support'])</a>
+            @endif
             <button id="theme" aria-label="Toggle dark mode" class="btn border rounded-circle" type="button">◐</button>
             @unless(request()->routeIs('portal.*'))
             @guest
@@ -59,6 +69,17 @@
             @else
                 @if($site)
                     <a class="btn btn-primary" href="{{ route('dashboard') }}">Dashboard</a>
+                @elseif($desk)
+                    <details class="profile-menu">
+                        <summary aria-label="Account menu">{{ Str::upper(Str::substr(auth()->user()->name,0,1)) }}</summary>
+                        <div class="panel">
+                            <strong>{{ auth()->user()->name }}</strong><small>{{ auth()->user()->email }}</small>
+                            <a href="{{ route('security') }}">Account security</a>
+                            <a href="{{ route('customer.index') }}">My invoices</a>
+                            <a href="{{ route('team') }}">My teams</a>
+                            <form action="{{ route('logout') }}" method="post">@csrf<button class="btn border w-100">{{ __('Sign out') }}</button></form>
+                        </div>
+                    </details>
                 @else
                     <form method="post" action="{{ route('logout') }}">@csrf<button class="btn border">{{ __('Sign out') }}</button></form>
                 @endif

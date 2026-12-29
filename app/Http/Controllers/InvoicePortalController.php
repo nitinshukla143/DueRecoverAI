@@ -67,14 +67,15 @@ class InvoicePortalController extends Controller
         return $invoice;
     }
 
-    private function details(string $token): array
+    private function details(string $token, bool $paged = false): array
     {
-        return DB::transaction(function () use ($token) {
+        return DB::transaction(function () use ($token, $paged) {
             $invoice = $this->invoice($token);
             $workspace = DB::table('workspaces')->select('id', 'name', 'brand_name', 'brand_color', 'brand_email', 'locale', 'owner_id', 'timezone', 'term_limit', 'plan_limit')->find($invoice->workspace_id);
             $workspace->brand = DB::table('agency_brands')->where('workspace_id', $workspace->id)->first();
             app()->setLocale($workspace->locale);
-            $payments = DB::table('workspace_payments')->where('invoice_id', $invoice->id)->orderByDesc('paid_on')->get(['id', 'paid_on', 'amount']);
+            $payments = DB::table('workspace_payments')->where('invoice_id', $invoice->id)->orderByDesc('paid_on')->latest('id')->select(['id', 'paid_on', 'amount']);
+            $payments = $paged ? $payments->paginate(10, ['*'], 'receipt_page') : $payments->get();
 
             $invoice->items = Inventory::invoiceLines($invoice->id);
 
@@ -84,7 +85,7 @@ class InvoicePortalController extends Controller
 
     public function show(string $token): View
     {
-        $data = $this->details($token);
+        $data = $this->details($token, true);
         $invoice = $data['invoice'];
 
         $plan = PaymentPlans::current($invoice->id);

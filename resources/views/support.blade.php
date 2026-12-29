@@ -68,7 +68,7 @@
     @empty
         <p class="mb-0 text-body-secondary">No tickets in this view.</p>
     @endforelse
-    {{ $tickets->links() }}
+    {{ $tickets->withQueryString()->links('pager') }}
 </section>
 @if(!$staff)
 <section class="panel p-4" id="new-ticket">

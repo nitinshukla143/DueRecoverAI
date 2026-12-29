@@ -19,12 +19,13 @@
 @if($base['position'] && $base['position']->as_of<now($workspace->timezone)->subDays(7)->toDateString())
     <p class="alert alert-warning">The cash snapshot is over seven days old. Confirm the balance before interpreting these results.</p>
 @endif
-@if($saved->isNotEmpty())
+@if($saved->total())
     <nav class="d-flex gap-2 flex-wrap mb-3" aria-label="Saved scenarios">
         <a class="btn btn-sm border" href="{{ route('scenarios',['currency'=>$currency]) }}">Reset</a>
         @foreach($saved as $item)
             <a class="btn btn-sm text-break {{ ($scenario->id??0)===$item->id?'btn-primary':'border' }}" href="{{ route('scenarios',['currency'=>$currency,'scenario'=>$item->id]) }}">{{ $item->name }}</a>
         @endforeach
+    {{ $saved->withQueryString()->links('pager') }}
     </nav>
 @endif
 <section class="panel p-4 mb-3">
@@ -92,8 +93,9 @@
             <button name="action" value="alerts" class="btn btn-primary">Save preferences</button>
         </div>
     </form>
-    @foreach($history as $notification)
+    @foreach($history ?? [] as $notification)
         <div class="small mt-2 border-top pt-2">{{ $notification->local_day }} · {{ $notification->channel==='email'?'Email':'WhatsApp' }} · {{ ucfirst($notification->state) }}</div>
     @endforeach
+    {{ $history?->withQueryString()->links('pager') }}
 </section>
 @endsection

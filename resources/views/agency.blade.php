@@ -17,7 +17,7 @@
 <section class="panel p-4 mb-4">
     <h2 class="h5">Business portfolio</h2>
     <p class="small text-body-secondary">Switching changes the active business across this session. Refresh other tabs before making changes.</p>
-    @foreach($businesses as $business)
+    @foreach($portfolioRows as $business)
         <div class="d-flex align-items-center flex-wrap gap-3 py-3 border-top text-break">
             <div class="me-auto">
                 <strong>{{ $business->name }}</strong>
@@ -32,6 +32,7 @@
             @endif
         </div>
     @endforeach
+    {{ $portfolioRows->withQueryString()->links('pager') }}
     @foreach($fees as $code=>$amount)
         <div class="border-top pt-3 d-flex justify-content-between gap-2 flex-wrap"><span>Monthly client fees · {{ $code }}</span><strong>{{ $code }} {{ App\Services\Regional::money($amount,$code) }}</strong></div>
     @endforeach
@@ -92,7 +93,7 @@
             <form method="post" action="{{ route('agency.revoke',$link->id) }}">@csrf @method('DELETE')<button class="btn btn-sm btn-outline-danger">Revoke</button></form>
         </div>
     @empty<p class="text-body-secondary small">No unexpired links.</p>@endforelse
-    {{ $links->links('pagination::simple-bootstrap-5') }}
+    {{ $links->withQueryString()->links('pager') }}
 </section>
 @if(!$customer && $businesses->count()<$portfolio['limit'])
 <section id="new-business" class="panel p-4 mb-4">

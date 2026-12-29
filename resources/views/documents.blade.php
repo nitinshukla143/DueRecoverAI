@@ -60,5 +60,5 @@
 @empty
     <section class="panel p-4">{{ request()->boolean('renewals')?'No renewals due within 30 days.':'No documents yet.' }}</section>
 @endforelse
-{{ $documents->links() }}
+{{ $documents->withQueryString()->links('pager') }}
 @endsection

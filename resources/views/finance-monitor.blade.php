@@ -18,7 +18,7 @@
             @if($monitor?->$channel && !$mode['active'])<span class="small text-danger">Destination or mode changed. Select again to confirm.</span>@endif
         @endforeach
     </form>
-    @forelse($reviews as $review)
+    @forelse($reviews ?? [] as $review)
         <details class="border-top py-2" @if($loop->first) open @endif>
             <summary>{{ $review->local_day }} · {{ count($review->data['signals']) }} flags · {{ $review->decision==='pending' && $review->local_day!==$today?'expired':$review->decision }}</summary>
             <p class="small mt-2">Runway · {{ $review->data['runway'] }} / Overdue actions · {{ $review->data['overdue'] }} / Comparable metrics · {{ $review->data['baselines'] }} of 2</p>
@@ -35,4 +35,5 @@
             <div class="small mt-2">Email · {{ $review->email }} / WhatsApp · {{ $review->whatsapp }}</div>
         </details>
     @empty<p class="small mb-0">The first review will appear after the scheduled check.</p>@endforelse
+    {{ $reviews?->withQueryString()->links('pager') }}
 </section>

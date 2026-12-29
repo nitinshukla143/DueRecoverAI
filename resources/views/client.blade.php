@@ -38,7 +38,7 @@
                     @endforeach
                 </div>
             @endforeach
-            {{ $invoices->links('pagination::simple-bootstrap-5') }}
+            {{ $invoices->withQueryString()->links('pager') }}
         </section>
     @endif
     @if($workspace->brand_email)<a href="mailto:{{ $workspace->brand_email }}">{{ $workspace->brand_email }}</a>@endif

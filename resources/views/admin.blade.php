@@ -66,7 +66,7 @@
             </tbody>
         </table>
     </div>
-    {{ $workspaces->links('pagination::simple-bootstrap-5') }}
+    {{ $workspaces->withQueryString()->links('pager') }}
 </section>
 <section class="panel p-4 mt-4">
 <h2 class="h4">Activation and operations</h2>
@@ -77,7 +77,7 @@
 <strong>#{{ $item->workspace_id }} {{ $item->name }} · {{ ucfirst($item->kind) }} {{ ucfirst($item->plan ?? '') }}</strong>
 <p>{{ $item->message }}</p><button class="btn btn-sm btn-outline-primary">Mark reviewed</button></form>
 @empty<p>All caught up.</p>@endforelse
-{{ $requests->withQueryString()->links() }}
+{{ $requests->withQueryString()->links('pager') }}
 </section>
 <section class="panel p-4 mt-4">
 <h2 class="h4">Prepaid credit sales</h2>
@@ -93,6 +93,6 @@
 <button class="btn btn-outline-secondary" name="decision" value="released">Rejected · return credit</button>
 </form>
 @endforeach
-{{ $holds->withQueryString()->links() }}
+{{ $holds->withQueryString()->links('pager') }}
 </section>
 @endsection

@@ -130,5 +130,5 @@
 @empty
     <p class="panel p-4 text-body-secondary">No calls in this view.</p>
 @endforelse
-{{ $calls->links('pagination::simple-bootstrap-5') }}
+{{ $calls->withQueryString()->links('pager') }}
 @endsection

@@ -55,5 +55,5 @@
 @empty
     <div class="panel p-4">No leads here yet. Prospects can request a proposal from <a href="{{ route('contact') }}">Contact</a>.</div>
 @endforelse
-{{ $leads->links() }}
+{{ $leads->withQueryString()->links('pager') }}
 @endsection

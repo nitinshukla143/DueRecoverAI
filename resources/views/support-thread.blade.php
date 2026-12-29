@@ -53,5 +53,5 @@
         <div class="text-break mt-2" style="white-space:pre-wrap">{{ $message->body }}</div>
     </article>
 @endforeach
-{{ $messages->links() }}
+{{ $messages->withQueryString()->links('pager') }}
 @endsection

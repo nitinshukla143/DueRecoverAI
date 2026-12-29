@@ -94,8 +94,8 @@ class CommandCenterController extends Controller
 
             return $back;
         }
-        $reviews = $monitor ? DB::table('finance_reviews')->where('monitor_id', $monitor->id)->orderByDesc('local_day')->limit(7)->get() : collect();
-        foreach ($reviews as $review) {
+        $reviews = $monitor ? DB::table('finance_reviews')->where('monitor_id', $monitor->id)->orderByDesc('local_day')->latest('id')->paginate(7, ['*'], 'review_page') : null;
+        foreach ($reviews ?? [] as $review) {
             $review->data = $finance->read($review);
         }
         $channels = [];

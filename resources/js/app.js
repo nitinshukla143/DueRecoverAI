@@ -17,7 +17,7 @@ for (const button of scenarios) {
     });
 }
 
-import 'bootstrap/js/dist/offcanvas';
+import Offcanvas from 'bootstrap/js/dist/offcanvas';
 
 const root = document.documentElement;
 const theme = document.querySelector('#theme');
@@ -74,18 +74,52 @@ if (reason) {
 
 const menuSearch = document.querySelector('[data-menu-search]');
 if (menuSearch) {
-    const navigation = menuSearch.nextElementSibling;
-    menuSearch.hidden = false;
-    menuSearch.addEventListener('input', () => {
+    const drawer = document.getElementById('menu');
+    const navigation = drawer.querySelector('.rail-links');
+    const sections = [...navigation.querySelectorAll('details')];
+    const shortcut = drawer.querySelector('kbd');
+    if (!/Mac|iPhone|iPad/.test(navigator.platform)) shortcut.textContent = 'Ctrl K';
+    let prior;
+    function filterMenu() {
         const query = menuSearch.value.trim().toLocaleLowerCase();
+        if (query && !prior) prior = sections.map(section => section.open);
         for (const link of navigation.querySelectorAll('a')) {
             link.hidden = !link.textContent.toLocaleLowerCase().includes(query);
         }
-        document.querySelector('[data-menu-empty]').hidden = !!navigation.querySelector('a:not([hidden])');
         for (const group of navigation.querySelectorAll('[data-menu-group]')) {
             group.hidden = !group.querySelector('a:not([hidden])');
         }
+        if (prior) sections.forEach((section, index) => section.open = query ? !section.hidden : prior[index]);
+        if (!query) prior = null;
+        shortcut.hidden = !!query;
+        navigation.querySelector('.rail-label').hidden = !!query;
+        document.querySelector('[data-menu-empty]').hidden = !!navigation.querySelector('a:not([hidden])');
+    }
+    menuSearch.addEventListener('input', filterMenu);
+    menuSearch.addEventListener('keydown', event => {
+        if (event.key === 'Enter') {
+            event.preventDefault();
+            navigation.querySelector('a:not([hidden])')?.click();
+        }
     });
+    drawer.addEventListener('shown.bs.offcanvas', () => menuSearch.focus());
+    document.addEventListener('keydown', event => {
+        if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+            event.preventDefault();
+            if (matchMedia('(max-width:991.98px)').matches) Offcanvas.getOrCreateInstance(drawer).show();
+            else menuSearch.select();
+        }
+    });
+    for (const menu of document.querySelectorAll('.profile-menu,.action-menu')) {
+        document.addEventListener('click', event => { if (!menu.contains(event.target)) menu.open = false; });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && menu.open) {
+                menu.open = false;
+                menu.querySelector('summary').focus();
+            }
+        });
+    }
+
 }
 
 const siteToggle = document.querySelector('.site-toggle');

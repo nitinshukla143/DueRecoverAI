@@ -72,9 +72,10 @@ class LedgerController extends Controller
     {
         $editing = $customer === null ? null : $ledger->customers()->find($customer);
         abort_if($customer !== null && ! $editing, 404);
-        $customers = $ledger->customers()->orderBy('name')->paginate(15);
+        $term = request()->validate(['q' => 'nullable|string|max:100'])['q'] ?? '';
+        $customers = $ledger->customers()->when($term !== '', fn ($query) => $query->where(fn ($match) => $match->where('name', 'like', "%$term%")->orWhere('email', 'like', "%$term%")))->orderBy('name')->orderBy('id')->paginate(15);
 
-        return $this->page($ledger, 'customers', compact('editing', 'customers'));
+        return $this->page($ledger, 'customers', compact('editing', 'customers', 'term'));
     }
 
     public function saveCustomer(Request $request, Ledger $ledger, ?int $customer = null): RedirectResponse
@@ -156,7 +157,24 @@ class LedgerController extends Controller
 
     public function invoices(Ledger $ledger): View
     {
-        return $this->page($ledger, 'invoices', ['invoices' => $ledger->balances()->orderByDesc('i.id')->paginate(15)]);
+        $filter = request()->validate(['q' => 'nullable|string|max:100', 'status' => 'nullable|in:open,overdue,partial,paid', 'currency' => ['nullable', Rule::in(Regional::CURRENCIES)]]);
+        $term = $filter['q'] ?? '';
+        $status = $filter['status'] ?? '';
+        $currency = $filter['currency'] ?? '';
+        $query = DB::query()->fromSub($ledger->balances(), 'balances')->when($currency, fn ($q) => $q->where('currency', $currency))
+            ->when($term !== '', fn ($query) => $query->where(fn ($match) => $match->where('number', 'like', "%$term%")->orWhere('customer', 'like', "%$term%")));
+        if ($status !== '') {
+            $query->where('balance', $status === 'paid' ? '=' : '>', 0);
+            if ($status === 'overdue') {
+                $query->where('due_on', '<', $ledger->today);
+            }
+            if ($status === 'partial') {
+                $query->where('paid', '>', 0);
+            }
+        }
+        $invoices = $query->latest('id')->paginate(15);
+
+        return $this->page($ledger, 'invoices', compact('invoices', 'term', 'status', 'currency'));
     }
 
     public function form(Ledger $ledger, ?int $invoice = null): View
@@ -179,23 +197,25 @@ class LedgerController extends Controller
         return to_route('invoices.show', $ledger->saveInvoice($request->all(), $invoice))->with('status', 'Invoice saved.');
     }
 
-    private function details(Ledger $ledger, int $invoice): array
+    private function details(Ledger $ledger, int $invoice, bool $paged = false): array
     {
         $record = $ledger->balances()->where('i.id', $invoice)->first();
         abort_unless($record, 404);
 
         $record->items = Inventory::invoiceLines($invoice);
 
-        return ['invoice' => $record, 'payments' => DB::table('workspace_payments')->where('invoice_id', $invoice)->orderByDesc('paid_on')->get()];
+        $payments = DB::table('workspace_payments')->where('invoice_id', $invoice)->orderByDesc('paid_on')->latest('id');
+
+        return ['invoice' => $record, 'payments' => $paged ? $payments->paginate(12, ['*'], 'receipt_page') : $payments->get()];
     }
 
     public function show(Ledger $ledger, int $invoice): View
     {
-        return $this->page($ledger, 'invoice', $this->details($ledger, $invoice) + [
+        return $this->page($ledger, 'invoice', $this->details($ledger, $invoice, true) + [
             'linked' => DB::table('accounting_links')->where('invoice_id', $invoice)->exists(),
             'hasRecovery' => DB::table('agency_cycles')->where('invoice_id', $invoice)->exists() || PaymentPlans::current($invoice) !== null || DB::table('workspace_recovery')->where('invoice_id', $invoice)->exists(),
             'expires' => DB::table('invoice_portals')->where('invoice_id', $invoice)->where('expires_at', '>', now())->value('expires_at'),
-            'checkouts' => DB::table('invoice_checkouts')->where('invoice_id', $invoice)->latest('id')->get(),
+            'checkouts' => DB::table('invoice_checkouts')->where('invoice_id', $invoice)->latest('id')->paginate(12, ['*'], 'checkout_page'),
         ]);
     }
 

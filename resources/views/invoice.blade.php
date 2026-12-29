@@ -2,16 +2,22 @@
 @section('title', 'Invoice '.$invoice->number)
 @section('workspace')
 @php($money = fn($value) => $invoice->currency.' '.App\Services\Regional::money($value,$invoice->currency))
-<div class="d-flex align-items-center flex-wrap gap-3 mb-4">
+<a class="small d-inline-block mb-3" href="{{ route('invoices') }}">← {{ __('Invoices') }}</a>
+<div class="d-flex align-items-center flex-wrap gap-2 mb-4">
     <h1 class="me-auto text-break">{{ $invoice->number }}</h1>
-    <a class="btn border" href="{{ route('voice',['invoice'=>$invoice->id]) }}">{{ __('Voice agent') }}</a>
-    <a class="btn border" href="{{ route('negotiations',['invoice'=>$invoice->id]) }}">Payment plan</a>
-    <a class="btn border" href="{{ route('team.board',[$workspace->id,'invoice'=>$invoice->id]) }}">Team case</a>
-    <a class="btn border" href="{{ route('documents',['invoice'=>$invoice->id]) }}">Attachments</a>
-    <a class="btn border" href="{{ route('inbox',['invoice'=>$invoice->id]) }}">Conversation</a>
-    <a class="btn btn-outline-primary" href="{{ route('recovery.invoice',$invoice->id) }}">Recovery assistant</a>
+    <details class="action-menu">
+        <summary class="btn border">More actions ⌄</summary>
+        <div class="panel">
+    <a  href="{{ route('voice',['invoice'=>$invoice->id]) }}">{{ __('Voice agent') }}</a>
+    <a  href="{{ route('negotiations',['invoice'=>$invoice->id]) }}">Payment plan</a>
+    <a  href="{{ route('team.board',[$workspace->id,'invoice'=>$invoice->id]) }}">Team case</a>
+    <a  href="{{ route('documents',['invoice'=>$invoice->id]) }}">Attachments</a>
+    <a  href="{{ route('inbox',['invoice'=>$invoice->id]) }}">Conversation</a>
+    <a  href="{{ route('recovery.invoice',$invoice->id) }}">Recovery assistant</a>
     @if($linked)<a href="{{ route('accounting') }}">Accounting linked</a>@endif
-    @if($invoice->items->isEmpty() && !$invoice->template_id && !$invoice->fee_for && !$linked && !$invoice->paid && !$hasRecovery && $checkouts->isEmpty())<a href="{{ route('invoices.edit',$invoice->id) }}">{{ __('Edit') }}</a>@endif
+        </div>
+    </details>
+    @if($invoice->items->isEmpty() && !$invoice->template_id && !$invoice->fee_for && !$linked && !$invoice->paid && !$hasRecovery && !$checkouts->total())<a href="{{ route('invoices.edit',$invoice->id) }}">{{ __('Edit') }}</a>@endif
     <a class="btn btn-primary" href="{{ route('invoices.pdf',$invoice->id) }}">{{ __('Download PDF') }} ↓</a>
 </div>
 <section class="panel p-4 mb-4 text-break">
@@ -71,7 +77,7 @@
             </form>
         @endif
     </div>
-    @if($checkouts->isNotEmpty())
+    @if($checkouts->total())
         <h3 class="h6 mt-4">Online payments</h3>
         <p class="small">Check the provider before recording a manual payment. Revoking the link leaves existing checkouts and recurring mandates in place. Manage mandates in Agency revenue.</p>
         @foreach($checkouts as $order)
@@ -87,6 +93,7 @@
                 <div class="small text-body-secondary">{{ $order->created_at }} UTC · {{ $order->provider === 'simulation' ? 'Demo-' : 'Online-' }}{{ $order->reference }} {{ $order->payment_id }}</div>
             </div>
         @endforeach
+    {{ $checkouts->withQueryString()->links('pager') }}
     @endif
 </section>
 <section class="panel p-4">
@@ -100,5 +107,6 @@
     @empty
         <p>No payments recorded.</p>
     @endforelse
+    {{ $payments->withQueryString()->links('pager') }}
 </section>
 @endsection

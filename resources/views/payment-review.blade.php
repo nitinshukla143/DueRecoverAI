@@ -59,5 +59,5 @@
 @empty
     <section class="panel p-4"><h2 class="h5">{{ request()->boolean('open')?'No open cases':'No eligible receipts yet' }}</h2>Confirmed Stripe checkout and recurring payments appear here.</section>
 @endforelse
-{{ $receipts->links() }}
+{{ $receipts->withQueryString()->links('pager') }}
 @endsection

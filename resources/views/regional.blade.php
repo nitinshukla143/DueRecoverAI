@@ -87,6 +87,6 @@
     @empty
         <p>{{ __('No consent changes yet.') }}</p>
     @endforelse
-    {{ $events->links('pagination::simple-bootstrap-5') }}
+    {{ $events->withQueryString()->links('pager') }}
 </section>
 @endsection

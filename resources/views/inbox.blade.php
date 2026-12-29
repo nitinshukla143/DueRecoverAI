@@ -61,7 +61,7 @@
         @empty
             <p class="mb-0">No opt-outs recorded yet.</p>
         @endforelse
-        {{ $blocks->links('pagination::simple-bootstrap-5') }}
+        {{ $blocks->withQueryString()->links('pager') }}
     </section>
 @endif
 @forelse($messages as $message)
@@ -113,7 +113,7 @@
 @empty
     <div class="panel p-4"><h2 class="h5">No replies in this view</h2>Check another filter or record a reply from a customer.</div>
 @endforelse
-{{ $messages->links('pagination::simple-bootstrap-5') }}
+{{ $messages->withQueryString()->links('pager') }}
 @if($invoice)
     <h2 class="h5 mt-4">Outgoing reminders</h2>
     @forelse($outbound as $item)
@@ -125,6 +125,6 @@
     @empty
         <p>No reminders for this invoice in the selected channel.</p>
     @endforelse
-    {{ $outbound->links('pagination::simple-bootstrap-5') }}
+    {{ $outbound->withQueryString()->links('pager') }}
 @endif
 @endsection

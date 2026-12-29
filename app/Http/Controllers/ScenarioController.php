@@ -35,9 +35,9 @@ class ScenarioController extends Controller
     {
         $workspace = $ledger->workspace;
         $scope = ['workspace_id' => $workspace->id, 'currency' => $currency];
-        $saved = DB::table('financial_scenarios')->where($scope)->latest('updated_at')->get();
+        $saved = DB::table('financial_scenarios')->where($scope)->latest('updated_at')->latest('id')->paginate(12, ['*'], 'scenario_page');
         $settings = DB::table('plan_subscriptions')->where($scope)->where('owner_id', $workspace->owner_id)->first();
-        $history = $settings ? DB::table('plan_notifications')->where('subscription_id', $settings->id)->latest('id')->limit(8)->get() : collect();
+        $history = $settings ? DB::table('plan_notifications')->where('subscription_id', $settings->id)->latest('id')->paginate(8, ['*'], 'notice_page') : null;
         $channels = [];
         foreach (['email', 'whatsapp'] as $channel) {
             $fingerprint = $this->alerts->fingerprint($workspace, $channel);

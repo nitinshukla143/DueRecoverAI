@@ -15,7 +15,7 @@
         <a class="btn btn-primary" href="{{ route('analytics.export',['format'=>'xlsx']+$filters) }}">↓ Excel</a>
     @endif
 </div>
-@if($customers || $exports->isNotEmpty())
+@if($customers || $exports->total())
 <section class="panel p-3 mb-3">
     <div class="d-flex flex-wrap gap-2 align-items-center">
         <h2 class="h6 fw-semibold mb-0 me-auto">Background reports</h2>
@@ -38,6 +38,7 @@
             @endif
         </div>
     @endforeach
+    {{ $exports->withQueryString()->links('pager') }}
 </section>
 @endif
 @if(!$customers)
@@ -112,7 +113,7 @@
         <table class="table align-middle score-table">
             <thead><tr><th>Customer</th><th>Open</th><th>Overdue</th><th>On time</th><th>Score</th><th>Median delay</th></tr></thead>
             <tbody>
-                @foreach($customers as $customer)
+                @foreach($scoreRows as $customer)
                     <tr>
                         <th class="text-break">{{ $customer['name'] }}</th>
                         <td data-label="Open">{{ $money($customer['balance']) }}</td><td data-label="Overdue">{{ $money($customer['overdue']) }}</td>
@@ -124,6 +125,7 @@
             </tbody>
         </table>
     </div>
+    {{ $scoreRows->withQueryString()->links('pager') }}
 </section>
 @endif
 @endsection

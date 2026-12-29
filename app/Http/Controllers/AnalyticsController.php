@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Jobs\BuildAnalyticsExport;
 use App\Services\AnalyticsFiles;
 use App\Services\Ledger;
+use App\Services\ListPages;
 use App\Services\Subscriptions;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -42,9 +43,11 @@ class AnalyticsController extends Controller
             ]);
         }
 
-        $exports = DB::table('analytics_exports')->where('workspace_id', $ledger->workspace->id)->where('owner_id', $request->user()->id)->where('expires_at', '>', now())->latest('id')->limit(10)->get();
+        $exports = DB::table('analytics_exports')->where('workspace_id', $ledger->workspace->id)->where('owner_id', $request->user()->id)->where('expires_at', '>', now())->latest('id')->paginate(10, ['*'], 'export_page');
 
-        return view('analytics', $data + compact('currencies', 'exports'));
+        $scoreRows = ListPages::slice(collect($data['customers']), 'score_page');
+
+        return view('analytics', $data + compact('currencies', 'exports', 'scoreRows'));
     }
 
     public function queue(Request $request, Ledger $ledger): RedirectResponse

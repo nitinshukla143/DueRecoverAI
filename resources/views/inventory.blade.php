@@ -95,7 +95,7 @@
     <div class="table-responsive"><table class="table align-middle">
         <thead><tr><th>Item</th><th>Price</th><th>On hand</th><th>Stock value</th><th>Sold</th><th>Gross profit</th></tr></thead>
         <tbody>
-        @forelse($items as $item)
+        @forelse($catalogRows as $item)
             @php($sale=$sales->get($item->id))
             <tr><td class="text-break">{{ $item->sku }} · {{ $item->name }}
                     @if($item->currency===$workspace->currency)
@@ -117,6 +117,7 @@
         @endforelse
         </tbody>
     </table></div>
+    {{ $catalogRows->withQueryString()->links('pager') }}
 </section>
 <section class="panel p-3 mt-4" id="orders">
     <h2 class="h5">Purchase orders</h2>
@@ -139,7 +140,7 @@
     @empty
         <p>No orders yet. Orders stay open until received or cancelled.</p>
     @endforelse
-    {{ $orders->links() }}
+    {{ $orders->withQueryString()->links('pager') }}
 </section>
 <section class="panel p-3 mt-4">
     <h2 class="h5">Sales history</h2>
@@ -149,11 +150,11 @@
     @empty
         <p>No catalog sales yet.</p>
     @endforelse
-    {{ $history->links() }}
+    {{ $history->withQueryString()->links('pager') }}
 </section>
 <section class="panel p-3 mt-4">
     <h2 class="h5">Suppliers</h2>
-    @forelse($suppliers as $supplier)
+    @forelse($supplierRows as $supplier)
         <details class="mb-2 text-break">
             <summary>{{ $supplier->name }} · {{ $supplier->email }}</summary>
             <form method="post" class="d-flex gap-2 align-items-end flex-wrap" action="{{ route('inventory.store') }}">
@@ -167,5 +168,6 @@
     @empty
         <p>Add a supplier to start purchasing.</p>
     @endforelse
+    {{ $supplierRows->withQueryString()->links('pager') }}
 </section>
 @endsection

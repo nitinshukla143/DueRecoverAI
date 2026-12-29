@@ -32,9 +32,9 @@ class InvoiceAutomationController extends Controller
         $today = $ledger->today;
         $customers = $ledger->customers()->orderBy('name')->get(['id', 'name']);
         $templates = DB::table('invoice_templates as t')->join('workspace_customers as c', 'c.id', '=', 't.customer_id')
-            ->where('t.workspace_id', $workspace->id)->where('c.workspace_id', $workspace->id)->latest('t.id')->get(['t.*', 'c.name as customer']);
+            ->where('t.workspace_id', $workspace->id)->where('c.workspace_id', $workspace->id)->latest('t.id')->paginate(10, ['t.*', 'c.name as customer'], 'template_page');
         $policies = DB::table('customer_policies as p')->join('workspace_customers as c', 'c.id', '=', 'p.customer_id')
-            ->where('c.workspace_id', $workspace->id)->get(['p.*', 'c.name']);
+            ->where('c.workspace_id', $workspace->id)->orderBy('c.id')->orderBy('p.id')->paginate(10, ['p.*', 'c.name'], 'policy_page');
         $statements = $this->statements($ledger)->latest('s.id')->paginate(12, ['s.id', 's.period', 'p.currency', 'c.name']);
         $performance = $this->performance($ledger);
         $fees = $ledger->invoices()->whereNotNull('fee_on')->whereNotIn('id', $ledger->invoices()->whereNotNull('fee_for')->select('fee_for'))->whereIn('id', DB::query()->fromSub($ledger->balances(), 'b')->where('balance', '>', 0)->select('id'))->orderBy('fee_on')->paginate(12, ['id', 'number', 'late_fee', 'currency', 'fee_on'], 'fees');

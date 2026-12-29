@@ -37,7 +37,7 @@ class WorkflowController extends Controller
         $currencies = $this->currencies($ledger);
         $rules = DB::table('collection_workflows')->where('workspace_id', $workspace->id)->orderByDesc('id')->paginate(10);
         $rows = $rule ? $engine->preview($workspace, $rule) : collect();
-        $history = DB::table('team_events as e')->join('workspace_invoices as i', 'i.id', '=', 'e.invoice_id')->where('e.workspace_id', $workspace->id)->whereNotNull('e.workflow_id')->orderByDesc('e.id')->limit(10)->get(['e.action', 'i.number', 'e.created_at']);
+        $history = DB::table('team_events as e')->join('workspace_invoices as i', 'i.id', '=', 'e.invoice_id')->where('e.workspace_id', $workspace->id)->whereNotNull('e.workflow_id')->orderByDesc('e.id')->paginate(10, ['e.action', 'i.number', 'e.created_at'], 'history_page');
 
         return view('workflows', compact('workspace', 'currencies', 'rules', 'rows', 'rule', 'history'));
     }

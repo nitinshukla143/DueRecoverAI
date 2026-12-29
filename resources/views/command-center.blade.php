@@ -73,6 +73,6 @@
             <button class="btn btn-sm border" name="action" value="{{ $task->completed_at?'reopen':'complete' }}">{{ $task->completed_at?'Reopen':'Complete' }}</button>
         </form>
     @empty<p class="small mb-0">Track a recommendation above or add your own action.</p>@endforelse
-    {{ $tasks->links() }}
+    {{ $tasks->withQueryString()->links('pager') }}
 </section>
 @endsection

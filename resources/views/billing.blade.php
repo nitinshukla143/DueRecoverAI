@@ -186,6 +186,6 @@
     @empty
         <p class="text-body-secondary mb-0">Confirmed subscription events will appear here.</p>
     @endforelse
-    {{ $history->links('pagination::simple-bootstrap-5') }}
+    {{ $history->withQueryString()->links('pager') }}
 </section>
 @endsection

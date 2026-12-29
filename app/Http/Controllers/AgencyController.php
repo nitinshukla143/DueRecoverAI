@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use App\Services\Agency;
 use App\Services\Ledger;
+use App\Services\ListPages;
 use App\Services\RecurringPayments;
 use App\Services\Regional;
 use DateTimeZone;
@@ -34,7 +35,9 @@ class AgencyController extends Controller
         $links = DB::table('client_portals as p')->leftJoin('workspace_customers as c', 'c.id', '=', 'p.customer_id')->where('p.workspace_id', $workspace->id)->where('p.expires_at', '>', now())->select('p.*', 'c.name')->orderByDesc('p.id')->simplePaginate(10)->withQueryString();
         $domain = Agency::host($workspace);
 
-        return view('agency', compact('workspace', 'businesses', 'counts', 'fees', 'links', 'domain', 'portfolio', 'customer'));
+        $portfolioRows = ListPages::slice($businesses, 'business_page');
+
+        return view('agency', compact('portfolioRows', 'workspace', 'businesses', 'counts', 'fees', 'links', 'domain', 'portfolio', 'customer'));
     }
 
     public function create(Request $request, Ledger $ledger): RedirectResponse

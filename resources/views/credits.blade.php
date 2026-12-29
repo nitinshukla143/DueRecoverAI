@@ -40,13 +40,13 @@
 <strong>{{ $order->status==='pending' && $order->expires_at<now()->toDateTimeString()?'Expired':ucfirst($order->status) }}</strong>
 <small class="d-block">{{ $order->payment_id ?? $order->reference }}</small></div>
 @empty<p>No credit purchases yet.</p>@endforelse
-{{ $orders->withQueryString()->links() }}
+{{ $orders->withQueryString()->links('pager') }}
 </section>
 <section class="panel p-4">
 <h2 class="h4">Usage history</h2>
 @forelse($usage as $entry)
 <div class="border-top py-2">{{ $entry->created_at }} UTC · {{ ucfirst($entry->channel) }} #{{ $entry->source_id }} · 1 credit <strong>{{ $entry->status }}</strong></div>
 @empty<p>No metered activity yet.</p>@endforelse
-{{ $usage->withQueryString()->links() }}
+{{ $usage->withQueryString()->links('pager') }}
 </section>
 @endsection

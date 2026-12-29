@@ -63,6 +63,7 @@
                 <a href="{{ route($prefix.'receipt',[$token,$payment->id]) }}" aria-label="Download receipt {{ $payment->id }}">Receipt PDF ↓</a>
             </div>
         @endforeach
+        {{ $payments->withQueryString()->links('pager') }}
     </section>
     @if($discount)
         <p class="alert alert-success">Pay exactly {{ $money($invoice->balance-$discount) }} by {{ $invoice->discount_until }} to earn a {{ $money($discount) }} early payment credit. Payment must be confirmed by the deadline.</p>

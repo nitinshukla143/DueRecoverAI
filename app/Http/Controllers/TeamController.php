@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Services\Ledger;
+use App\Services\ListPages;
 use App\Services\Subscriptions;
 use App\Services\WorkspaceAccess;
 use Illuminate\Database\Query\Builder;
@@ -38,7 +39,7 @@ class TeamController extends Controller
 
     public function index(): View
     {
-        $teams = DB::table('workspaces')->where('owner_id', auth()->id())->orWhereIn('id', DB::table('team_members')->where('user_id', auth()->id())->select('workspace_id'))->get();
+        $teams = DB::table('workspaces')->where('owner_id', auth()->id())->orWhereIn('id', DB::table('team_members')->where('user_id', auth()->id())->select('workspace_id'))->orderBy('name')->orderBy('id')->paginate(15);
 
         return view('team', compact('teams'));
     }
@@ -272,6 +273,8 @@ class TeamController extends Controller
             }
         }
 
-        return view('team', compact('roles', 'customRoles', 'business', 'lead', 'members', 'stats', 'cases', 'filter', 'case', 'history'));
+        $memberRows = ListPages::slice($members, 'members_page');
+
+        return view('team', compact('memberRows', 'roles', 'customRoles', 'business', 'lead', 'members', 'stats', 'cases', 'filter', 'case', 'history'));
     }
 }

@@ -8,6 +8,7 @@
     @foreach($teams as $team)
         <a class="panel p-4 mb-3 d-block text-break" href="{{ route('team.board',$team->id) }}">{{ $team->name }} →</a>
     @endforeach
+    {{ $teams->withQueryString()->links('pager') }}
     <form class="panel p-4 my-4" method="post" action="{{ route('team.join') }}">
         @csrf
         <h2 class="h5">Join a team</h2>
@@ -63,7 +64,7 @@
             </form>
         @endforeach
     </details>
-    <details class="panel p-3 mb-4" @if($errors->any()) open @endif>
+    <details class="panel p-3 mb-4" @if($errors->any() || request()->has("members_page")) open @endif>
         <summary class="fw-semibold">Manage members · {{ $agents->count() }} active</summary>
         <p class="mt-3">Managers can view all cases, assign work, review escalations and read the audit log. Agents see only assigned cases and their history.</p>
         <form method="post" action="{{ route('team.member',$id) }}" class="d-flex flex-wrap align-items-end gap-2 mb-4">
@@ -72,7 +73,7 @@
             <label>Role<select class="form-select" name="role">@foreach($roles as $value=>$label)<option value="{{ $value }}">{{ $label }}</option>@endforeach</select></label>
             <button class="btn btn-primary" name="action" value="invite">Create invitation</button>
         </form>
-        @foreach($members as $member)
+        @foreach($memberRows as $member)
             <form method="post" class="d-flex flex-wrap align-items-center gap-2 py-2 border-top" action="{{ route('team.member',$id) }}" data-confirm="Apply this membership change? Removing a member releases their assignments.">
                 @csrf
                 <input type="hidden" name="member" value="{{ $member->id }}">
@@ -86,6 +87,7 @@
                 <button class="btn btn-outline-danger" name="action" value="remove">Remove</button>
             </form>
         @endforeach
+        {{ $memberRows->withQueryString()->links('pager') }}
     </details>
 @endif
 <div class="row g-3 mb-4">
@@ -148,7 +150,7 @@
 @empty
     <p class="panel p-4">No cases in this view.</p>
 @endforelse
-@unless($case){{ $cases->links('pagination::simple-bootstrap-5') }}@endunless
+@unless($case){{ $cases->withQueryString()->links('pager') }}@endunless
 @if($history)
     <section class="panel p-4 mt-4 text-break">
         <h2 class="h5">{{ $case?'Case history':'Team audit log' }} · {{ $business->timezone }}</h2>
@@ -161,7 +163,7 @@
         @empty
             <p>No activity yet.</p>
         @endforelse
-        {{ $history->links('pagination::simple-bootstrap-5') }}
+        {{ $history->withQueryString()->links('pager') }}
     </section>
 @endif
 @endif

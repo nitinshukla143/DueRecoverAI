@@ -89,5 +89,5 @@
 @empty
     <div class="panel p-4">No matching proposals. Open an invoice and choose Payment plan to get started.</div>
 @endforelse
-{{ $plans->links('pagination::simple-bootstrap-5') }}
+{{ $plans->withQueryString()->links('pager') }}
 @endsection

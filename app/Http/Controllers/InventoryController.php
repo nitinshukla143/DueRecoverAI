@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Services\Inventory;
 use App\Services\Ledger;
+use App\Services\ListPages;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -25,7 +26,10 @@ class InventoryController extends Controller
         $lines = DB::table('inventory_lines')->whereIn('order_id', $orders->pluck('id'))->get()->groupBy('order_id');
         $sales = DB::table('inventory_lines')->whereIn('invoice_id', $ledger->invoices()->select('id'))->selectRaw('item_id, sum(quantity) as units, sum(quantity * unit_price) as billed, sum(cost) as costs')->groupBy('item_id')->get()->keyBy('item_id');
 
-        return view('inventory', compact('history', 'workspace', 'today', 'items', 'customers', 'suppliers', 'orders', 'lines', 'sales'));
+        $catalogRows = ListPages::slice($items, 'catalog_page');
+        $supplierRows = ListPages::slice($suppliers, 'supplier_page');
+
+        return view('inventory', compact('catalogRows', 'supplierRows', 'history', 'workspace', 'today', 'items', 'customers', 'suppliers', 'orders', 'lines', 'sales'));
     }
 
     public function store(Request $request, Ledger $ledger): RedirectResponse

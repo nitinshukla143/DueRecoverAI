@@ -84,6 +84,6 @@
             @endif
         </article>
     @empty<p class="small text-body-secondary">No transactions here. Import a statement or adjust the filters.</p>@endforelse
-    {{ $entries->links() }}
+    {{ $entries->withQueryString()->links('pager') }}
 </section>
 @endsection
