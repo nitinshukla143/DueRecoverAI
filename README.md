@@ -1,12 +1,14 @@
 # DueRecover AI
 
+[Download rc.5 for staging](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.5/DueRecoverAI-v1.0.0-rc.5.zip) · [Watch the 84-second tour](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.5/product-tour-rc5.mp4) · [Run the demo](docs/walkthrough.md#start-a-clean-demo)
+
 For [private staging](docs/launch-readiness.md#large-data-and-access-rehearsal), apply the listing indexes with `php artisan migrate --force --no-interaction` on the staging database and rebuild assets with `npm run build`. Use isolated test data and disable live delivery.
 
 The [workspace walkthrough](docs/walkthrough.md#workspace-navigation-and-lists) covers navigation search, filtered invoices and paginated directories in the current checkout.
 
 A payment follow-up tool for businesses working across currencies and time zones. Schedule reviewed multilingual invoice follow-ups by email or WhatsApp, track promises and disputes, and reconcile verified receipts. Select either scenario to see how a promise differs from a verified receipt. The sample is fictional and changes nothing in the database.
 
-**Security update** — This unreleased checkout updates four dependencies after the rc.4 release. Use the updated lockfile and rerun Composer audit before deploying. [Upgrade instructions](docs/production.md#commonmark-security-update)
+**Security update** — This staging release updates four dependencies after the rc.4 release. Use the updated lockfile and rerun Composer audit before deploying. [Upgrade instructions](docs/production.md#commonmark-security-update)
 
 ## Staging candidate · 29 December 2026
 
@@ -84,21 +86,21 @@ Open Billing → Communication credits for workspace balances, purchases and usa
 
 The local build supports [annual catalog setup and plan changes](docs/billing.md#annual-billing-and-plan-changes). Run the additive migrations before serving this checkout. Existing subscriptions default to monthly. Provider test-account rehearsal remains outstanding.
 
-## Unreleased audit improvements
+## Staging improvements
 
 This checkout includes Carbon 3.17.0, email verification, guided invoicing, import preview, optional trials, weekly review and billing status checks. Existing installations need the new migration and rebuilt assets. See [upgrade instructions and verification](docs/product-audit.md#local-implementation-follow-up) before using live services. The rc.4 archive predates these updates.
 
 ## Phase 35 · Public website
 
-The responsive site includes the interactive invoice homepage, /features, /demo, /plans, /help, /contact, /privacy and /terms. The narrated tour includes chapter navigation, burned-in captions and a transcript. Configure PUBLIC_BUSINESS_NAME and PUBLIC_SUPPORT_EMAIL before launch. Review the [public website checklist](docs/launch-readiness.md#public-website) before deploying. The fourth release candidate includes the updated tour and seven-slide business presentation.
+The responsive site includes the interactive invoice homepage, /features, /demo, /plans, /help, /contact, /privacy and /terms. The narrated tour includes chapter navigation, burned-in captions and a transcript. Configure PUBLIC_BUSINESS_NAME and PUBLIC_SUPPORT_EMAIL before launch. Review the [public website checklist](docs/launch-readiness.md#public-website) before deploying. The rc.5 tour shows the current workspace. The original business presentation and challenge PDF remain archived on rc.4.
 
-### Runnable challenge release
+### Runnable staging release and challenge archive
 
 [Download the Codex Evidence Pack (PDF)](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.4/DueRecover-AI-Codex-Evidence-Pack-rc4.pdf) · [Copy the rc.4 submission text](docs/submission-rc4.txt) · [Review all 35 phases](docs/challenge-entry.md)
 
-[Download the runnable ZIP](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.4/DueRecoverAI-v1.0.0-rc.4.zip) · [Release notes](https://github.com/nitinshukla143/DueRecoverAI/releases/tag/v1.0.0-rc.4) · [Narrated demo](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.4/phase-35-demo.mp4) · [Submission links](docs/submission.md)
+[Download the runnable ZIP](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.5/DueRecoverAI-v1.0.0-rc.5.zip) · [Release notes](https://github.com/nitinshukla143/DueRecoverAI/releases/tag/v1.0.0-rc.5) · [Narrated demo](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.5/product-tour-rc5.mp4) · [Submission links](docs/submission.md)
 
-Use **DueRecoverAI-v1.0.0-rc.4.zip** for the compiled frontend. The automatic GitHub source downloads require a separate Node.js build. Extract the application ZIP and run these commands from the directory containing `artisan` on macOS or Linux with [the listed prerequisites](docs/walkthrough.md#start-a-clean-demo).
+Use **DueRecoverAI-v1.0.0-rc.5.zip** for the compiled frontend. The automatic GitHub source downloads require a separate Node.js build. Extract the application ZIP and run these commands from the directory containing `artisan` on macOS or Linux with [the listed prerequisites](docs/walkthrough.md#start-a-clean-demo).
 
 ```sh
 composer install --prefer-dist --no-interaction
@@ -109,9 +111,9 @@ This demo runs locally with fictional data and simulated notifications. The appl
 
 ## Phase 35 · Product tour and challenge release
 
-[Business presentation (PDF)](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.4/phase-35-pitch.pdf) · [English captions](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.4/phase-35-demo.srt)
+[Business presentation (PDF)](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.4/phase-35-pitch.pdf) · [English captions](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.5/product-tour-rc5.srt)
 
-[Watch the narrated demo](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.4/phase-35-demo.mp4) · [Read the walkthrough](docs/walkthrough.md) · [Review the challenge entry](docs/challenge-entry.md) · [Check Codex evidence](codex-evidence/README.md)
+[Watch the narrated demo](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.5/product-tour-rc5.mp4) · [Read the walkthrough](docs/walkthrough.md) · [Review the challenge entry](docs/challenge-entry.md) · [Check Codex evidence](codex-evidence/README.md)
 
 After installing dependencies and building production assets, run `bash scripts/demo.sh --walkthrough` on a development machine. The temporary SQLite workspace supplies fictional invoices, a dated bank CSV and simulated owner summaries. The production application uses MySQL. No provider credentials are needed for the tour.
 

@@ -92,8 +92,8 @@ Phase 35 adds six public information pages and the GET /demo/video endpoint. The
 3. Build with npm ci and npm run build. Deploy public/mark.svg, public/tour-poster.jpg and resources/product-tour.mp4 with the views and routes. Refresh production configuration, view and route caches as part of deployment. Check byte-range support through any proxy by seeking to the 44-second chapter.
 4. Check public navigation, the invoice toggle, mobile menu, tour, transcript, account creation and reset email. Confirm paid plan availability against the configured providers. Keep the provider and hosting checks above in place.
 
-The walkthrough uses fictional data and shows the Phase 35 website. Verify the 2:05 runtime and the English transcript. No new database migration or package dependency is required.
+The rc.5 tour uses fictional data. Verify its 84-second runtime, open captions and transcript. Seek to Accounting at 01:10. Upgrade from rc.4 using the locked dependencies and all pending migrations.
 
-## Release candidate 2
+## Staging release candidate 5
 
-[Phase 35 distribution](https://github.com/nitinshukla143/DueRecoverAI/releases/tag/v1.0.0-rc.4) includes compiled assets and the self-hosted tour. Follow the [fresh install steps](walkthrough.md#start-a-clean-demo). Verify chapter seeking and responsive navigation, then sign in to the fictional studio. This distribution is for evaluation. The production hold remains in place.
+[Phase 35 distribution](https://github.com/nitinshukla143/DueRecoverAI/releases/tag/v1.0.0-rc.5) includes compiled assets and the self-hosted tour. Follow the [fresh install steps](walkthrough.md#start-a-clean-demo). Verify chapter seeking and responsive navigation, then sign in to the fictional studio. This distribution is for evaluation. The production hold remains in place.

@@ -1,52 +1,54 @@
 # Codex evidence pack
 
-[Large lists and role checks](phase-35.md#large-lists-and-role-checks) · 29 December 2026 · Unreleased
+[Staging release rc.5](phase-35.md#staging-release-rc5) · [Release artifacts](https://github.com/nitinshukla143/DueRecoverAI/releases/tag/v1.0.0-rc.5) · [GitHub Actions](https://github.com/nitinshukla143/DueRecoverAI/actions/workflows/release.yml)
 
-[Workspace usability and pagination](phase-35.md#workspace-usability-and-pagination) · 29 December 2026 · Unreleased
+[Large lists and role checks](phase-35.md#large-lists-and-role-checks) · 29 December 2026 · rc.5
 
-[User and access management](phase-35.md#user-and-access-management) · 29 December 2026 · Unreleased
+[Workspace usability and pagination](phase-35.md#workspace-usability-and-pagination) · 29 December 2026 · rc.5
 
-[Private staging review and public refresh](phase-35.md#private-staging-review-and-public-refresh) · 29 December 2026 · Unreleased
+[User and access management](phase-35.md#user-and-access-management) · 29 December 2026 · rc.5
 
-[General ledger and phase commits](phase-35.md#general-ledger-and-phase-commits) · 29 December 2026 · Unreleased
+[Private staging review and public refresh](phase-35.md#private-staging-review-and-public-refresh) · 29 December 2026 · rc.5
 
-[Inventory and purchasing](phase-35.md#inventory-and-purchasing) · 29 December 2026 · Unreleased
+[General ledger and phase commits](phase-35.md#general-ledger-and-phase-commits) · 29 December 2026 · rc.5
 
-[Documents and electronic signatures](phase-35.md#documents-and-electronic-signatures) · 29 December 2026 · Unreleased
+[Inventory and purchasing](phase-35.md#inventory-and-purchasing) · 29 December 2026 · rc.5
 
-[Invoice automation](phase-35.md#invoice-automation) · 29 December 2026 · Unreleased
+[Documents and electronic signatures](phase-35.md#documents-and-electronic-signatures) · 29 December 2026 · rc.5
 
-[Mobile verification and dependency updates](phase-35.md#mobile-verification-and-dependency-updates) · 29 December 2026 · Unreleased
+[Invoice automation](phase-35.md#invoice-automation) · 29 December 2026 · rc.5
+
+[Mobile verification and dependency updates](phase-35.md#mobile-verification-and-dependency-updates) · 29 December 2026 · rc.5
 
 [Passkeys and Web Push](phase-35.md#passkeys-and-web-push) · 29 December 2026 · Local
 
 [Mobile dashboard](phase-35.md#mobile-dashboard) · 29 December 2026 · Local
 
-[Customer self-service](phase-35.md#customer-self-service) · 29 December 2026 · Unreleased
+[Customer self-service](phase-35.md#customer-self-service) · 29 December 2026 · rc.5
 
-[Sales pipeline](phase-35.md#sales-pipeline) · 29 December 2026 · Unreleased
+[Sales pipeline](phase-35.md#sales-pipeline) · 29 December 2026 · rc.5
 
-[Retention and growth](phase-35.md#retention-and-growth) · 29 December 2026 · Unreleased
+[Retention and growth](phase-35.md#retention-and-growth) · 29 December 2026 · rc.5
 
-[Account security](phase-35.md#account-security) · 29 December 2026 · Unreleased
+[Account security](phase-35.md#account-security) · 29 December 2026 · rc.5
 
-[Performance and operations](phase-35.md#performance-and-operations) · 29 December 2026 · Unreleased
+[Performance and operations](phase-35.md#performance-and-operations) · 29 December 2026 · rc.5
 
-[Customer support and satisfaction](phase-35.md#customer-support-and-satisfaction) · 28 December 2026 · Unreleased
+[Customer support and satisfaction](phase-35.md#customer-support-and-satisfaction) · 28 December 2026 · rc.5
 
-[Guided onboarding and activation](phase-35.md#guided-onboarding-and-activation) · 28 December 2026 · Unreleased
+[Guided onboarding and activation](phase-35.md#guided-onboarding-and-activation) · 28 December 2026 · rc.5
 
-[Affiliate referrals and payout management](phase-35.md#affiliate-referrals-and-payout-management) · 28 December 2026 · Unreleased
+[Affiliate referrals and payout management](phase-35.md#affiliate-referrals-and-payout-management) · 28 December 2026 · rc.5
 
-[Retention campaigns and recovery](phase-35.md#retention-campaigns-and-recovery) · 28 December 2026 · Unreleased
+[Retention campaigns and recovery](phase-35.md#retention-campaigns-and-recovery) · 28 December 2026 · rc.5
 
-[Revenue and retention](phase-35.md#revenue-and-retention) · 28 December 2026 · Unreleased
+[Revenue and retention](phase-35.md#revenue-and-retention) · 28 December 2026 · rc.5
 
-[Prepaid communications](phase-35.md#prepaid-communications) · 28 December 2026 · Unreleased
+[Prepaid communications](phase-35.md#prepaid-communications) · 28 December 2026 · rc.5
 
-[Subscription renewals and annual checkout](phase-35.md#subscription-renewals-and-annual-checkout) · 28 December 2026 · Unreleased
+[Subscription renewals and annual checkout](phase-35.md#subscription-renewals-and-annual-checkout) · 28 December 2026 · rc.5
 
-[Local post-audit implementation and tests](phase-35.md#post-audit-implementation) · 28 December 2026 · Unreleased
+[Local post-audit implementation and tests](phase-35.md#post-audit-implementation) · 28 December 2026 · rc.5
 
 [Post-release product and engineering audit](phase-35.md#product-and-engineering-audit) · 28 December 2026
 

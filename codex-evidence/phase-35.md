@@ -319,3 +319,11 @@ Corrected test session isolation, deferred console execution and a rendered head
 - Final SQLite and disposable MySQL runs each passed 345 tests with 4,443 assertions. Five mobile JavaScript tests, Vite, Pint and whitespace checks passed.
 - The initial MySQL rollback revealed a supplier foreign key relying on the new index. Restored its supporting index in the rollback and repeated the rehearsal successfully in testing mode. Temporary production settings passed seven checks, cache builds, schedule listing and empty-worker startup.
 - Development mode still lacks production mode, HTTPS and secure encrypted sessions. No live integrations or deployment. Annual journal and score calculations still process full reports. See [staging checks](../docs/launch-readiness.md#large-data-and-access-rehearsal).
+
+## Staging release rc.5
+
+29 December 2026 · Codex GPT-6 · Public refresh `5e5ebe5` on `4201ca1`. Effort and token totals unavailable.
+
+- Reviewed eight public pages and the shared authentication screen. Updated role guidance, filters, plan explanations, contact guidance and the dashboard previews. Appended searchable help articles to preserve existing article IDs.
+- Captured 12 screens from the running application using fictional transactions. Reused the existing English narration and caption timings. Decoded the complete 84-second H.264/AAC file and verified seeking to 01:10 in Chrome. All eight pages fit a 390-pixel viewport. The two-workspace estimate returned USD 18 at six customers, ten invoices and ten AI actions per workspace.
+- Local SQLite passed 345 tests with 4,443 assertions. The production asset build and whitespace checks passed. Release verification and artifact digests are recorded with the GitHub prerelease. No staging deployment or live provider transactions are part of this release. The original rc.4 submission and PDF remain historical records.

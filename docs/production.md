@@ -1,5 +1,9 @@
 # Phase 8 operations and security review
 
+## Staging package rc.5
+
+Use the compiled ZIP and compare its SHA-256 digest with the release checksums before extracting into a clean directory. Follow the [demo instructions](walkthrough.md#start-a-clean-demo) for temporary SQLite data. For persistent testing, install the locked Composer dependencies, configure an isolated MySQL database and a staging-only application key, apply pending migrations and point the web root at `public/`. Keep real providers disabled. Follow the [staging checklist](launch-readiness.md#private-staging-decision) and [worker setup](environment.md). A push to main runs verification. Production deployment requires a separate manual dispatch.
+
 ## CommonMark security update
 
 The v1.0.0-rc.4 lockfile upgrades league/commonmark from 2.10.12 to 2.11.1 to address [GHSA-3jp3-hwvj-8g9p](https://github.com/thephpleague/commonmark/security/advisories/GHSA-3jp3-hwvj-8g9p). The later local security update is separate from rc.4.
