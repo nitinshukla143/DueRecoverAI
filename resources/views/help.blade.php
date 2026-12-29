@@ -2,7 +2,7 @@
 @section('title','Help center')
 @section('description','Find help with account access, invoice payments, reminders, imports and billing in DueRecover AI.')
 @section('content')
-<header class="page-intro"><p class="eyebrow">Help center</p><h1>What do you need <span>help with?</span></h1><p>Choose a question below or <a href="{{ route('demo') }}">watch the product tour</a>.</p></header>
+<header class="page-intro"><p class="eyebrow">Help center</p><h1>What do you need <span>help with?</span></h1><p>Search for team access, invoice filters or stock, or <a href="{{ route('demo') }}">watch the product tour</a>.</p></header>
 <section class="reading-column">
     <form method="get" action="{{ route('help') }}" class="d-flex gap-2 flex-wrap">
         <input class="form-control flex-grow-1 w-auto" type="search" name="q" maxlength="100" placeholder="Search help articles" aria-label="Search help articles" value="{{ $term }}">

@@ -6,7 +6,7 @@
     <section class="col-lg-6 pe-xl-5">
         <p class="eyebrow d-flex align-items-center gap-2"><span class="status-dot"></span> For small businesses and agencies</p>
         <h1>Know when to <span>follow up.</span></h1>
-        <p class="lead text-body-secondary my-4">Issue invoices, track promises and record payments. See what’s still due before you send a reminder.</p>
+        <p class="lead text-body-secondary my-4">See overdue invoices by currency, check the latest reply and assign the next follow-up. Record verified payments as they arrive.</p>
         <div class="d-flex gap-3 flex-wrap">
             <a class="btn btn-primary px-4 py-3" href="{{ auth()->check() ? route('dashboard') : route('register') }}">{{ auth()->check() ? 'Open dashboard' : 'Create free workspace' }} →</a>
             <a class="btn border bg-body px-4 py-3" href="{{ route('demo') }}"><span aria-hidden="true">▷</span> Watch the tour</a>
@@ -52,6 +52,22 @@
         @foreach([['A client promises to pay','Track the promised date separately. The invoice stays open until you record a receipt.'],['A client disputes a charge','Pause reminders while your team checks the invoice. Keep the reply with the original record.'],['A client pays part of the bill','Record the amount received and prepare the next reminder for the remaining balance.']] as [$heading,$detail])
             <div class="col-md-4"><article class="border-top pt-4"><span class="step-index">0{{ $loop->iteration }}</span><h3 class="h5 fw-bold mt-3">{{ $heading }}</h3><p class="text-body-secondary">{{ $detail }}</p></article></div>
         @endforeach
+    </div>
+</section>
+<section class="site-band">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-4">
+            <p class="eyebrow">Inside your workspace</p>
+            <h2>Which invoices need attention?</h2>
+            <p>Open a currency total in Overview to see the invoices behind it. Filter by payment status or search for a customer, then open the invoice to review receipts and promises.</p>
+            <a href="{{ route('demo') }}">Watch the 84-second tour →</a>
+        </div>
+        <div class="col-lg-8">
+            <picture>
+                <source media="(max-width: 575px)" srcset="{{ asset('overview-phone.png') }}">
+                <img class="img-fluid rounded-4 border shadow-sm" loading="lazy" src="{{ asset('overview-desktop.png') }}" alt="Sample workspace showing balances by currency and overdue invoices in Overview">
+            </picture>
+        </div>
     </div>
 </section>
 <section class="site-band">

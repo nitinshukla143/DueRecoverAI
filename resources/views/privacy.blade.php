@@ -24,6 +24,7 @@
     <p>Businesses can store files and agreement versions and share them with a matching verified customer account. Signing records your typed name, verified email, account ID, acceptance text, time and agreement fingerprint. The business can retain signed versions after a share expires. Downloaded copies remain with their recipients. Contact the business about retention or corrections.</p>
     <p>Document contents and signature records are encrypted in the database. Titles, renewal dates, access dates and record associations are stored separately. Keep sensitive information out of titles.</p>
     <h2>History and access</h2>
+    <p>Workspace owners manage invitations and permissions. Team records include member email addresses, assignments, internal notes and case activity. Managers can review the team history. Agents can review the history of cases assigned to them.</p>
     <p>Clearing chat removes its session history. It does not delete invoice, audit or report records. Workspace owners can export customer records and redact eligible communication history in Region &amp; privacy. Some transaction records remain linked to invoices for reconciliation.</p>
     <h2>Privacy questions</h2>
     <p>For an account or data enquiry, <a href="{{ route('contact') }}">find the right contact</a>. Avoid sending credentials or payment details.</p>

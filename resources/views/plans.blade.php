@@ -1,5 +1,6 @@
 @extends('layouts.app')
 @section('title','Plans and pricing')
+@section('description','Compare monthly customer, invoice and AI allowances for one business or an agency. Estimate your cost in USD or INR.')
 @section('content')
 <header class="page-intro">
     <p class="eyebrow">Plans and pricing</p>
@@ -26,7 +27,7 @@
         </div>
     </form>
 </section>
-<p class="small text-body-secondary">Customer limits count saved records. Invoice and AI allowances reset monthly in your workspace time zone. Annual billing, where enabled, charges twelve months upfront.</p>
+<p class="small text-body-secondary">Count each saved customer once, even if you send them several invoices. Invoice and AI allowances reset monthly in your workspace time zone. Annual billing, where enabled, charges twelve months upfront.</p>
 <div class="row g-3">
     @foreach($plans as $key=>$plan)
         <div class="col-md-6 col-xl-4">

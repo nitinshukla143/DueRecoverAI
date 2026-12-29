@@ -5,7 +5,7 @@
 <header class="page-intro">
     <p class="eyebrow">Product tour</p>
     <h1>From stock to sale in <span>84 seconds.</span></h1>
-    <p>Follow a fictional print sale through a $150 invoice, a $50 receipt and $90 of gross profit. No real money moves.</p>
+    <p>Start in Overview and follow a fictional print sale through Inventory, Invoices and the general ledger. See why a $150 sale leaves $100 due after a $50 receipt, while gross profit is $90.</p>
 </header>
 <section class="row g-4 align-items-start">
     <div class="col-lg-8">

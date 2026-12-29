@@ -12,8 +12,8 @@
 <div class="access-grid">
 <aside class="access-intro">
     <p class="eyebrow">DueRecover AI</p>
-    <h2>{{ $mode==='register'?'Start with one client.':'Your invoice workspace.' }}</h2>
-    <p>{{ $mode==='register'?'Add your business details next. Your free workspace includes '.config('billing.plans.free.invoices').' invoices per month.':'Review client replies, check balances and decide who needs a reminder today.' }}</p>
+    <h2>{{ $mode==='register'?'Start with one client.':'Your business workspace.' }}</h2>
+    <p>{{ $mode==='register'?'Add your business details next. Your free workspace includes '.config('billing.plans.free.invoices').' invoices per month.':'Sign in to review your invoices, open your team dashboard or check a payment.' }}</p>
     <a href="{{ route('demo') }}">Watch the product tour →</a>
 </aside>
 <section class="preview bg-body mx-auto w-100 account rounded-5 p-4 p-sm-5">

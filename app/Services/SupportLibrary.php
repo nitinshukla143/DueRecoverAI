@@ -28,6 +28,11 @@ class SupportLibrary
             'How do I get help with a failed subscription payment?' => 'Open Billing and check your existing subscription before starting another checkout. Review the unpaid Stripe invoice when available or request payment assistance.',
             'How can I reopen a support ticket?' => 'Open Support, choose an unrated resolved ticket and describe the remaining issue. Once rated, start a new ticket instead.',
         ],
+        'Workspace navigation' => [
+            'How do I find tools and use invoice filters?' => 'Press Ctrl+K or Cmd+K to search the workspace menu. On a phone, open the menu in the header. Open Invoices and filter by currency and payment status. Your filters stay in place when you change pages.',
+            'Who can change team access?' => 'Ask your workspace owner to review your membership and permissions. Managers can assign cases and review escalations. Agents see assigned cases. Sales, inventory, accounting and support specialists have separate dashboards.',
+            'Can I select products from different pages?' => 'With JavaScript enabled, use the item page buttons inside the inventory form. Earlier selections and the draft number stay in place. Check prices and quantities before issuing the invoice.',
+        ],
     ];
 
     public static function search(string $term): array

@@ -7,6 +7,7 @@
     <h1>Using DueRecover AI</h1>
     <p>These service rules cover use of {{ config('app.name') }}@if(config('app.operator')) operated by {{ config('app.operator') }}@endif. Your business remains responsible for its invoices and client relationships.</p>
     <h2>Account access</h2>
+    <p>Invite each teammate using their own account. Review access when responsibilities change and remove members who leave. Check the active business before entering a receipt, sending a reminder or sharing a document.</p>
     <p>Use an account you are authorized to manage. Keep sign-in details and payment links private. Review team access when a person changes roles or leaves your organization.</p>
     <h2>Responsible communication</h2>
     <p>Use accurate records and contact only people you have permission to reach. Respect opt-outs and disputes. Review drafts, recipients and schedules before enabling delivery. Do not use the service to harass or mislead anyone.</p>

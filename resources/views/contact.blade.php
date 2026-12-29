@@ -11,6 +11,7 @@
     <section class="col-lg-6">
         <div class="panel p-4 p-md-5 h-100">
             <h2 class="h4 fw-bold">Workspace and account support</h2>
+        <p>Missing a dashboard or an invoice? Check the selected business and ask its owner to confirm your role. Collection agents see only assigned cases.</p>
             @if(config('app.support_email'))
                 <p>Contact {{ config('app.operator') ?: config('app.name') }} about your account, billing or privacy. Include the page name and a short description of the issue.</p>
                 <a href="mailto:{{ config('app.support_email') }}" class="text-break fw-bold">{{ config('app.support_email') }}</a>
