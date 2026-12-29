@@ -1,5 +1,7 @@
 # Codex evidence pack
 
+[Large lists and role checks](phase-35.md#large-lists-and-role-checks) · 29 December 2026 · Unreleased
+
 [Workspace usability and pagination](phase-35.md#workspace-usability-and-pagination) · 29 December 2026 · Unreleased
 
 [User and access management](phase-35.md#user-and-access-management) · 29 December 2026 · Unreleased

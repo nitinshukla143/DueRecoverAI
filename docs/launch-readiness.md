@@ -12,6 +12,14 @@ See the [CommonMark upgrade steps](production.md#commonmark-security-update) bef
 
 A fresh disposable MySQL installation passed migrations and the seven production checks using temporary production-mode settings, a placeholder HTTPS origin and encrypted secure sessions. Config, routes and views cached successfully. The empty worker exited and the scheduler listed its tasks. These checks do not test real TLS, running supervisors or delivery. The developer environment itself failed production mode, HTTPS, session, SMTP, cached configuration and live Stripe and Razorpay checks. No provider verification was attempted.
 
+### Large data and access rehearsal
+
+29 December 2026 · Local commit `23d189d`. The isolated MySQL rehearsal passed migration, testing-mode rollback and reapplication, cached configuration, routes and views, all seven production checks, scheduler listing and empty-worker startup. Production rollback protection remains enabled. Index creation can take longer on populated tables. Back up staging and check lock time before rolling out to a larger database.
+
+The development configuration passes MySQL connectivity but fails production mode, HTTPS and secure encrypted sessions. Configure these independently on the isolated host. Confirm TLS and cookies in a real browser, route mail to a test inbox and verify background delivery with a canary. Use sandbox callbacks and rehearse backup recovery before production. The local checks do not establish concurrent capacity or delivery.
+
+The automated suite covers all nine demo accounts including the custom reviewer. Test owner and manager assignments, agent case restrictions, specialist dashboards, role changes, administrator access and suspension with separate sessions on staging. Compare memory and response times for the largest annual journals and customer score reports. The catalog test used 10,000 items and a deep page, without concurrent traffic.
+
 ### Acceptance checklist
 
 Record the candidate SHA, tester, host, date, result and redacted evidence for each row. All host checks are pending.

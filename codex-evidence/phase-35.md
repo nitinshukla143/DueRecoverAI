@@ -309,3 +309,13 @@ Corrected test session isolation, deferred console execution and a rendered head
 - PHPUnit passed on SQLite and isolated MySQL with 343 tests and 4,377 assertions each. Repeated SQLite after the customer menu refinement. Five mobile JavaScript tests, Vite build, Pint and Git whitespace checks passed.
 - Chrome checked 44 signed-in routes at 1440 and 390 pixels using disposable demo records. Checked menu search and customer menu bounds. See [desktop](workspace-1440.png), [phone](workspace-390.png) and [invoices](invoices-1440.png).
 - Browser checks covered layout, not every role or multi-page dataset. Some computed collections still load in memory. Staging load tests and live provider checks remain outstanding. No deployment or public release.
+
+## Large lists and role checks
+
+29 December 2026 · Codex GPT-6 · Local change `23d189d` from `985ae11`. Effort and token counts unavailable.
+
+- Reviewed list queries, permission boundaries and launch checks. Paged inventory, member administration, agency portfolios and supplier orders in SQL. Added four indexes, limited form choices and retained draft selections. Reduced duplicated reporting work.
+- Tested 10,000 same-name products, page 667, stock totals, low-stock badges, customer preselection and all nine demo accounts. Chromium at 390 and 1440 pixels retained the invoice draft, selected items and prices across picker pages.
+- Final SQLite and disposable MySQL runs each passed 345 tests with 4,443 assertions. Five mobile JavaScript tests, Vite, Pint and whitespace checks passed.
+- The initial MySQL rollback revealed a supplier foreign key relying on the new index. Restored its supporting index in the rollback and repeated the rehearsal successfully in testing mode. Temporary production settings passed seven checks, cache builds, schedule listing and empty-worker startup.
+- Development mode still lacks production mode, HTTPS and secure encrypted sessions. No live integrations or deployment. Annual journal and score calculations still process full reports. See [staging checks](../docs/launch-readiness.md#large-data-and-access-rehearsal).

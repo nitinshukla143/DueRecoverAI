@@ -8,7 +8,9 @@ In Customers, search by name or email. Choose New invoice for the selected custo
 
 Lists with totals show row ranges and numbered pages. Simple pagers offer previous and next links. Lists on the same screen use separate page parameters. Short dashboard previews, selectors and export contents remain independent of list pagination.
 
-Before staging sign-off, repeat these steps with multiple pages of records and different workspace roles. Check large inventories and journals for memory use because some lists paginate after computing the complete collection.
+Inventory and invoice forms show 50 choices per page. With JavaScript enabled, choose a line item, switch item pages and add a second item. Verify the first selection, prices and draft reference before saving. Without JavaScript these links reload the form. To invoice a specific customer, use New invoice in the searchable directory.
+
+The catalog and supplier lists show 15 rows each. Check that stock totals stay constant as pages change. Annual journals and customer scores still use full report calculations. Profile those reports with representative history before production sign-off.
 
 ## Demo setup
 
