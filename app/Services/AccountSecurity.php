@@ -13,7 +13,7 @@ class AccountSecurity
 {
     public static function allowed(User $user, Request $request): bool
     {
-        return ! $user->allowed_ips || IpUtils::checkIp((string) $request->ip(), $user->allowed_ips);
+        return ! $user->suspended_at && (! $user->allowed_ips || IpUtils::checkIp((string) $request->ip(), $user->allowed_ips));
     }
 
     public static function addresses(string $input, Request $request): array

@@ -2,12 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\Ledger;
 use App\Services\Subscriptions;
+use App\Services\WorkspaceAccess;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
@@ -23,7 +26,7 @@ class TeamController extends Controller
         $business = DB::table('workspaces')->find($workspace);
         abort_unless($business, 404);
         $business->role = $business->owner_id === auth()->id() ? 'owner' : $this->members($workspace)->where('user_id', auth()->id())->value('role');
-        abort_unless(in_array($business->role, ['owner', 'manager', 'agent'], true), 404);
+        abort_unless($business->role, 404);
 
         return $business;
     }
@@ -67,7 +70,7 @@ class TeamController extends Controller
         return DB::transaction(function () use ($workspace, $request): RedirectResponse {
             Subscriptions::lock($workspace);
             abort_unless($this->access($workspace)->role === 'owner', 403);
-            $data = $request->validate(['action' => 'required|in:invite,role,remove', 'email' => 'required_if:action,invite|email:filter|max:255', 'member' => 'required_unless:action,invite|integer', 'role' => 'required_unless:action,remove|in:agent,manager']);
+            $data = $request->validate(['action' => 'required|in:invite,role,remove', 'email' => 'required_if:action,invite|email:filter|max:255', 'member' => 'required_unless:action,invite|integer', 'role' => ['required_unless:action,remove', Rule::in(array_keys(WorkspaceAccess::roles($workspace)))]]);
             $members = $this->members($workspace);
             if ($data['action'] === 'invite') {
                 $email = strtolower($data['email']);
@@ -83,14 +86,16 @@ class TeamController extends Controller
             $person = $members->find($data['member']);
             abort_unless($person, 404);
             $target = $this->members($workspace)->where('id', $person->id);
-            if ($data['action'] === 'remove') {
+            if ($data['action'] === 'remove' || ! in_array($data['role'], ['agent', 'manager'], true)) {
                 if ($person->user_id) {
                     $released = DB::table('team_cases')->whereIn('invoice_id', DB::table('workspace_invoices')->where('workspace_id', $workspace)->select('id'))->where('agent_id', $person->user_id);
                     foreach ((clone $released)->pluck('invoice_id') as $invoice) {
-                        $this->log($workspace, 'Unassigned after member removal', $invoice);
+                        $this->log($workspace, $data['action'] === 'remove' ? 'Unassigned after member removal' : 'Unassigned after role change', $invoice);
                     }
                     $released->update(['agent_id' => null]);
                 }
+            }
+            if ($data['action'] === 'remove') {
                 $target->delete();
                 $this->log($workspace, 'Removed '.$person->email.' and released assignments');
             } else {
@@ -108,6 +113,7 @@ class TeamController extends Controller
         DB::transaction(function () use ($request, $workspace, $invoice): void {
             Subscriptions::lock($workspace);
             $role = $this->access($workspace)->role;
+            abort_unless(in_array($role, ['owner', 'manager', 'agent'], true), 403);
             abort_unless(DB::table('workspace_invoices')->where('workspace_id', $workspace)->lockForUpdate()->find($invoice), 404);
             $case = DB::table('team_cases')->where('invoice_id', $invoice)->first();
             $lead = $role !== 'agent';
@@ -119,7 +125,7 @@ class TeamController extends Controller
             $description = 'Internal note';
             if ($action === 'assign') {
                 $agent = $data['agent'] ?? null;
-                $email = $agent !== null ? $this->members($workspace)->whereNotNull('user_id')->where('user_id', $agent)->value('email') : null;
+                $email = $agent !== null ? $this->members($workspace)->whereIn('role', ['agent', 'manager'])->whereIn('user_id', DB::table('users')->whereNull('suspended_at')->select('id'))->where('user_id', $agent)->value('email') : null;
                 abort_if($agent !== null && ! $email, 422);
                 $description = $email ? 'Assigned to '.$email : 'Unassigned';
                 $changes = ['agent_id' => $agent];
@@ -148,9 +154,90 @@ class TeamController extends Controller
         return back()->with('status', 'Case updated.');
     }
 
+    public function role(Request $request, int $workspace): RedirectResponse
+    {
+        return DB::transaction(function () use ($request, $workspace): RedirectResponse {
+            Subscriptions::lock($workspace);
+            abort_unless($this->access($workspace)->role === 'owner', 403);
+            $roles = DB::table('workspace_roles')->where('workspace_id', $workspace);
+            $id = $request->validate(['id' => 'nullable|integer|min:1'])['id'] ?? null;
+            if ($id) {
+                abort_unless((clone $roles)->find($id), 404);
+            }
+            if ($request->input('action') === 'delete') {
+                abort_unless($id, 422);
+                if ($this->members($workspace)->where('role', 'r'.$id)->exists()) {
+                    throw ValidationException::withMessages(['role' => 'Reassign members and remove pending invitations first.']);
+                }
+                $roles->where('id', $id)->delete();
+                $this->log($workspace, 'Deleted custom role #'.$id);
+            } else {
+                $data = $request->validate(['name' => ['required', 'string', 'max:40', 'regex:/^[\pL\pN _-]+$/u', Rule::unique('workspace_roles')->where('workspace_id', $workspace)->ignore($id)], 'permissions' => 'required|array|min:1|max:7', 'permissions.*' => ['required', 'string', 'distinct', Rule::in(array_keys(WorkspaceAccess::PERMISSIONS))]]);
+                if (in_array(strtolower($data['name']), ['owner', 'admin', 'super admin', 'manager', 'agent', ...array_keys(WorkspaceAccess::PRESETS)], true)) {
+                    throw ValidationException::withMessages(['name' => 'Choose a distinct custom role name.']);
+                }
+                $values = ['name' => $data['name'], 'permissions' => json_encode(array_values($data['permissions']), JSON_THROW_ON_ERROR)];
+                if ($id) {
+                    $roles->where('id', $id)->update($values);
+                } else {
+                    $id = $roles->insertGetId($values + ['workspace_id' => $workspace]);
+                }
+                $this->log($workspace, 'Saved role #'.$id.' '.$data['name'], null, implode(', ', $data['permissions']));
+            }
+
+            return to_route('team.board', $workspace)->with('status', 'Role updated.');
+        });
+    }
+
+    public function customer(Request $request, int $workspace): RedirectResponse
+    {
+        return DB::transaction(function () use ($workspace, $request): RedirectResponse {
+            Subscriptions::lock($workspace);
+            $business = $this->access($workspace);
+            abort_unless(in_array('create_customer', WorkspaceAccess::permissions($workspace, $business->role), true), 403);
+            $data = $request->validate(['name' => 'required|string|max:255', 'email' => 'required|email:filter|max:255']);
+            $data['email'] = strtolower($data['email']);
+            validator($data, ['email' => Rule::unique('workspace_customers')->where('workspace_id', $workspace)])->validate();
+            Subscriptions::check($business, 'customers');
+            $id = DB::table('workspace_customers')->insertGetId($data + ['workspace_id' => $workspace, 'created_at' => now(), 'updated_at' => now()]);
+            $this->log($workspace, 'Added customer #'.$id);
+
+            return to_route('team.board', $workspace)->with('status', 'Customer added.');
+        });
+    }
+
+    private function specialist(object $business): View
+    {
+        $id = $business->id;
+        $permissions = WorkspaceAccess::permissions($id, $business->role);
+        $title = WorkspaceAccess::roles($id)[$business->role];
+        $sections = [];
+        foreach ($permissions as $permission) {
+            if ($permission === 'create_customer') {
+                continue;
+            }
+            $query = match ($permission) {
+                'customers' => DB::table('workspace_customers')->where('workspace_id', $id)->select('name', 'email')->latest('id'),
+                'invoices' => DB::query()->fromSub(Ledger::workspaceBalances($id), 'b')->select('number', 'customer', 'due_on', 'currency', 'balance')->latest('id'),
+                'receipts' => DB::table('workspace_payments as p')->join('workspace_invoices as i', 'i.id', '=', 'p.invoice_id')->where('i.workspace_id', $id)->select('i.number', 'p.paid_on', 'i.currency', 'p.amount')->latest('p.id'),
+                'stock' => DB::table('inventory_items')->where('workspace_id', $id)->where('kind', 'product')->select('sku', 'name', 'stock', 'reorder_at')->orderBy('stock')->orderBy('id'),
+                'orders' => DB::table('purchase_orders')->where('workspace_id', $id)->select('reference', 'status', 'updated_at')->latest('id'),
+                'tickets' => DB::table('support_tickets')->where('workspace_id', $id)->select('subject', 'priority', 'status', 'updated_at')->latest('id'),
+            };
+            $sections[$permission] = $query->simplePaginate(10, ['*'], $permission)->withQueryString();
+        }
+
+        return view('staff-dashboard', compact('business', 'title', 'sections', 'permissions'));
+    }
+
     public function board(Request $request, int $workspace): View
     {
         $business = $this->access($workspace);
+        if (! in_array($business->role, ['owner', 'manager', 'agent'], true)) {
+            return $this->specialist($business);
+        }
+        $roles = $business->role === 'owner' ? WorkspaceAccess::roles($workspace) : [];
+        $customRoles = $business->role === 'owner' ? DB::table('workspace_roles')->where('workspace_id', $workspace)->get() : collect();
         $lead = $business->role !== 'agent';
         $input = $request->validate(['invoice' => 'sometimes|integer', 'filter' => 'sometimes|in:all,unassigned,mine,escalated,reviewing,resolved']);
         $filter = $input['filter'] ?? 'all';
@@ -185,6 +272,6 @@ class TeamController extends Controller
             }
         }
 
-        return view('team', compact('business', 'lead', 'members', 'stats', 'cases', 'filter', 'case', 'history'));
+        return view('team', compact('roles', 'customRoles', 'business', 'lead', 'members', 'stats', 'cases', 'filter', 'case', 'history'));
     }
 }

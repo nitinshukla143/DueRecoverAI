@@ -42,13 +42,34 @@
         <div class="alert alert-warning text-break">Share privately with the invited person. This code appears once and expires in 48 hours.
             <code class="d-block user-select-all">{{ session('team_code') }}</code></div>
     @endif
+    <details class="panel p-3 mb-3">
+        <summary class="fw-semibold">Roles &amp; permissions</summary>
+        <p class="mt-2">Specialists use separate dashboards. They cannot manage collections, billing, other members or platform users.</p>
+        @foreach(App\Services\WorkspaceAccess::PRESETS as $key=>$abilities)
+            <p><strong>{{ ucfirst($key) }}</strong> · {{ collect(App\Services\WorkspaceAccess::PERMISSIONS)->only($abilities)->join(', ') }}</p>
+        @endforeach
+        @foreach($customRoles->concat([null]) as $role)
+            <form method="post" action="{{ route('team.role',$id) }}" class="border-top py-3">
+                @csrf
+                @if($role)<input type="hidden" name="id" value="{{ $role->id }}">@endif
+                <label class="mb-2">{{ $role?'Edit':'New' }} custom role<input class="form-control" name="name" required maxlength="40" value="{{ $role?->name }}"></label>
+                <div class="row g-2 mb-3">
+                    @foreach(App\Services\WorkspaceAccess::PERMISSIONS as $value=>$label)
+                        <label class="col-md-6"><input type="checkbox" name="permissions[]" value="{{ $value }}" @checked($role && in_array($value,json_decode($role->permissions,true),true))> {{ $label }}</label>
+                    @endforeach
+                </div>
+                <button class="btn btn-primary" name="action" value="save">{{ $role?'Update access for all members':'Create role' }}</button>
+                @if($role)<button class="btn btn-outline-danger" name="action" value="delete">Delete unused role</button>@endif
+            </form>
+        @endforeach
+    </details>
     <details class="panel p-3 mb-4" @if($errors->any()) open @endif>
         <summary class="fw-semibold">Manage members · {{ $agents->count() }} active</summary>
         <p class="mt-3">Managers can view all cases, assign work, review escalations and read the audit log. Agents see only assigned cases and their history.</p>
         <form method="post" action="{{ route('team.member',$id) }}" class="d-flex flex-wrap align-items-end gap-2 mb-4">
             @csrf
             <label>Email<input class="form-control" type="email" name="email" required></label>
-            <label>Role<select class="form-select" name="role"><option value="agent">Agent</option><option value="manager">Manager</option></select></label>
+            <label>Role<select class="form-select" name="role">@foreach($roles as $value=>$label)<option value="{{ $value }}">{{ $label }}</option>@endforeach</select></label>
             <button class="btn btn-primary" name="action" value="invite">Create invitation</button>
         </form>
         @foreach($members as $member)
@@ -57,10 +78,10 @@
                 <input type="hidden" name="member" value="{{ $member->id }}">
                 <span class="me-auto text-break">{{ $member->email }}</span>
                 @if($member->user_id)
-                    <select class="form-select w-auto" aria-label="Member role" name="role"><option value="agent">Agent</option><option value="manager" @selected($member->role==='manager')>Manager</option></select>
+                    <select class="form-select w-auto" aria-label="Member role" name="role">@foreach($roles as $value=>$label)<option value="{{ $value }}" @selected($member->role===$value)>{{ $label }}</option>@endforeach</select>
                     <button class="btn border" name="action" value="role">Save role</button>
                 @else
-                    <small>{{ ucfirst($member->role) }} · {{ $member->expires_at<=now()->toDateTimeString()?'Expired':'Pending' }}</small>
+                    <small>{{ $roles[$member->role] }} · {{ $member->expires_at<=now()->toDateTimeString()?'Expired':'Pending' }}</small>
                 @endif
                 <button class="btn btn-outline-danger" name="action" value="remove">Remove</button>
             </form>
@@ -108,7 +129,7 @@
                 <form method="post" action="{{ $url }}" class="d-flex flex-wrap gap-2 align-items-end my-4">
                     @csrf
                     <label class="w-100">Assigned member<select class="form-select" name="agent"><option value="">Unassigned</option>
-                        @foreach($agents as $agent)<option value="{{ $agent->user_id }}" @selected($bill->agent_id===$agent->user_id)>{{ $agent->email }}</option>@endforeach
+                        @foreach($agents->whereIn('role',['manager','agent']) as $agent)<option value="{{ $agent->user_id }}" @selected($bill->agent_id===$agent->user_id)>{{ $agent->email }}</option>@endforeach
                     </select></label>
                     <button class="btn border" name="action" value="assign">Save assignment</button>
                     @if($bill->stage==='escalated')<button class="btn btn-primary" name="action" value="acknowledge">Start review</button>@endif

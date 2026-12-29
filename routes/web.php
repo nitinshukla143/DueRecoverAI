@@ -42,6 +42,7 @@ use App\Http\Controllers\SharedDocumentController;
 use App\Http\Controllers\SuperAdminController;
 use App\Http\Controllers\SupportController;
 use App\Http\Controllers\TeamController;
+use App\Http\Controllers\UserAccessController;
 use App\Http\Controllers\VirtualCfoController;
 use App\Http\Controllers\VoiceController;
 use App\Http\Controllers\WorkflowController;
@@ -176,6 +177,8 @@ Route::middleware(['auth', 'auth.session', CheckAccountSession::class])->group(f
     Route::post('/team/join', [TeamController::class, 'join'])->middleware('throttle:8,1,team-join')->name('team.join');
     Route::prefix('team/{workspace}')->where(['workspace' => '[0-9]+'])->group(function (): void {
         Route::get('/', [TeamController::class, 'board'])->name('team.board');
+        Route::post('/roles', [TeamController::class, 'role'])->middleware('throttle:20,1,roles')->name('team.role');
+        Route::post('/customers', [TeamController::class, 'customer'])->middleware('throttle:20,1,staff-customers')->name('team.customer');
         Route::post('/members', [TeamController::class, 'member'])->middleware('throttle:30,1,team-admin')->name('team.member');
         Route::post('/cases/{invoice}', [TeamController::class, 'change'])->whereNumber('invoice')->name('team.change');
     });
@@ -185,6 +188,8 @@ Route::middleware(['auth', 'auth.session', CheckAccountSession::class])->group(f
     Route::get('/support/{ticket}', [SupportController::class, 'show'])->whereNumber('ticket')->name('support.show');
     Route::post('/support/{ticket}', [SupportController::class, 'reply'])->whereNumber('ticket')->middleware('throttle:15,1,support-reply')->name('support.reply');
     Route::middleware('can:super-admin')->group(function (): void {
+        Route::get('/admin/users', [UserAccessController::class, 'index'])->name('admin.users');
+        Route::post('/admin/users', [UserAccessController::class, 'store'])->middleware('throttle:12,1,admin-access')->name('admin.users.store');
         Route::get('/admin/support', [SupportController::class, 'index'])->name('admin.support');
         Route::get('/admin/support/{ticket}', [SupportController::class, 'show'])->whereNumber('ticket')->name('admin.support.show');
         Route::post('/admin/support/{ticket}', [SupportController::class, 'reply'])->whereNumber('ticket')->middleware('throttle:30,1,support-staff')->name('admin.support.reply');

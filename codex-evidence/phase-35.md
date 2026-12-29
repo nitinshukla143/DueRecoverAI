@@ -291,3 +291,11 @@ Reviewed provider gates, quota enforcement, agency coverage and deployment requi
 Both SQLite and disposable MySQL passed 334 tests with 4,204 assertions each. Five mobile tests passed. Vite, Pint and whitespace checks passed. Composer production audit and npm audit returned no known advisories. Rehearsed a fresh MySQL migration, route, configuration and view caches, empty worker and scheduler listing. All seven production checks passed with temporary production-like settings. The actual local environment lacks production settings and provider configuration. No live credentials, deployment, customer data or external delivery were used for the walkthrough.
 
 Decision and outstanding checks are in the [private staging review](../docs/launch-readiness.md#private-staging-decision). Video SHA-256 is `7d4985f2faa415f5e3972341ba3eef240d87b93ccf04b0876ef57e67aef495f5`.
+
+## User and access management
+
+29 December 2026 IST · Codex GPT-6 · Local main based on 0523599. Effort and token totals unavailable.
+
+Reviewed Laravel Boost schema, access gates, membership, authentication, session invalidation and automatic assignment. Built console admin creation and revocation, standard account provisioning, suspension, event monitoring and scoped dashboards. Added four specialist presets, seven permissions, editable custom roles and isolated interactive fixtures. Protected administrator actions with current-password checks. Updated the [role and staging guide](../docs/team.md).
+
+Corrected test session isolation, deferred console execution and a rendered heading. Final focused run passed 23 tests with 349 assertions. Full SQLite and disposable MySQL suites each passed 340 tests with 4,354 assertions. Five mobile tests, Vite, Pint and whitespace checks passed. Applied local MySQL batch 44. An isolated SQLite staging rehearsal provisioned nine fictional accounts with temporary passwords. Chrome verified admin, owner, inventory, sales and reviewer screens at 390 px. No permanent administrator, production credential, remote deployment or outbound email was created. Verify reset mail and host-level session behavior on staging. Suspension does not halt scheduled operations.

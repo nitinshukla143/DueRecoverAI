@@ -54,7 +54,7 @@ class WorkflowEngine
         $workspace = $business->id;
         $today = now($business->timezone)->startOfDay();
         $cutoff = $today->copy()->subDays($rule->days)->toDateString();
-        $agents = DB::table('team_members')->where('workspace_id', $workspace)->where('role', 'agent')->whereNotNull('user_id')->orderBy('user_id')->pluck('email', 'user_id');
+        $agents = DB::table('team_members')->where('workspace_id', $workspace)->where('role', 'agent')->whereIn('user_id', DB::table('users')->whereNull('suspended_at')->select('id'))->orderBy('user_id')->pluck('email', 'user_id');
         $loads = array_fill_keys($agents->keys()->all(), 0);
         $bills = Ledger::workspaceBalances($workspace)->leftJoin('team_cases as t', 'i.id', '=', 't.invoice_id')->addSelect('t.agent_id', 't.stage')->orderBy('i.due_on')->orderBy('i.id')->get();
         $reviews = DB::table('workspace_recovery')->whereIn('invoice_id', DB::table('workspace_invoices')->where('workspace_id', $workspace)->where('currency', $rule->currency)->select('id'))

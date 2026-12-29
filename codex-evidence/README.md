@@ -1,5 +1,7 @@
 # Codex evidence pack
 
+[User and access management](phase-35.md#user-and-access-management) · 29 December 2026 · Unreleased
+
 [Private staging review and public refresh](phase-35.md#private-staging-review-and-public-refresh) · 29 December 2026 · Unreleased
 
 [General ledger and phase commits](phase-35.md#general-ledger-and-phase-commits) · 29 December 2026 · Unreleased

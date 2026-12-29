@@ -27,6 +27,10 @@ Record the candidate SHA, tester, host, date, result and redacted evidence for e
 | Pricing and billing | Compare plan results to configured limits. With sandbox credentials only, test checkout, cancellation, failed renewal, delayed or repeated callbacks and reconciliation. No duplicate charges or entitlements. |
 | Operations | Run a real scheduled canary and queued job. Check worker restarts, alerting and failed jobs. Restore the database and encrypted files to a separate environment, verify access, rehearse rollback and record recovery time. |
 
+### Role acceptance
+
+Use the [isolated access fixture](team.md#isolated-staging-accounts) on a dedicated test instance. Confirm each dashboard, changing and withdrawing custom permissions, rejecting cross-business requests and ending a signed-in session through suspension. Verify reset mail for newly provisioned users. Test console revocation on a spare administrator. Recheck administrator grants against the production database separately.
+
 ### Production decision
 
 Resolve all blocking defects and repeat acceptance with representative data volumes. Require operator sign-off for domain, mail delivery, security, privacy, backup recovery, support and accounting review. Verify each enabled integration separately. Before taking paid traffic, run the live provider check documented below in the authorized target environment, confirm actual checkout prices and reconcile a controlled transaction. Keep any unverified channel disabled. No deployment or live sign-off has taken place.

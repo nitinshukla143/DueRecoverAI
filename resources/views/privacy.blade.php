@@ -9,6 +9,7 @@
     <h2>Account and workspace records</h2>
     <p>The application stores account details, business settings and records you add, including client contact details, invoices, payment references and replies. Connected financial services can add bank entries and balances. These records support payment tracking, reports and reminders.</p>
     <p>Inventory and accounting records can include supplier names and email addresses, product costs, purchase orders, returns, journal references and annual snapshots.</p>
+    <p>Platform administrators can review account status, sign-in events, IP addresses, browser details and flagged activity. Workspace owners choose which specialists can see customer details, invoice balances, receipts, stock, purchase orders and support summaries.</p>
     <h2>Cookies and preferences</h2>
     <p>Workspace owners and platform support can read stored support conversations and ratings. Keep passwords, private links and customer records out of tickets. If you choose AI article matching, the app sends your question and article titles to OpenAI. It does not include your ticket history. Use general keywords for help searches because search terms appear in the page address.</p>
     <p>Session cookies support sign-in and form security. Choosing Remember me can keep you signed in between visits. The browser saves your light or dark theme locally.</p>

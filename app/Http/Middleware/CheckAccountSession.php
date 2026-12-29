@@ -33,7 +33,7 @@ class CheckAccountSession
             }
         }
         if (! $valid) {
-            AccountSecurity::log($user, $request, $allowed ? 'Revoked session blocked' : 'Address blocked', true);
+            AccountSecurity::log($user, $request, $user->suspended_at ? 'Suspended session blocked' : ($allowed ? 'Revoked session blocked' : 'Address blocked'), true);
             Auth::logoutCurrentDevice();
             $request->session()->invalidate();
             $request->session()->regenerateToken();

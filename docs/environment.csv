@@ -66,7 +66,7 @@ WHATSAPP_PHONE_ID,ID string,WhatsApp,"Meta WhatsApp API setup phone number ID, d
 WHATSAPP_TOKEN,secret,WhatsApp,Meta business system user access token for the authorized WhatsApp account,,config/services.php
 WHATSAPP_VERSION,version string,WhatsApp,Graph API version supported by the Meta app,v27.0,config/services.php
 WHATSAPP_TEMPLATE,template name,WhatsApp,"Approved Meta template for invoice reminders, plan alerts or finance summaries respectively",invoice_reminder,config/services.php
-SUPER_ADMIN_IDS,comma-separated integers,Admin,Trusted internal users.id values only. Blank grants none.,,config/billing.php
+SUPER_ADMIN_IDS,comma-separated integers,Admin,Trusted existing users.id values only. Blank removes environment grants only. Console grants are independent.,,config/billing.php
 VAPID_PUBLIC_KEY,public key,Mobile,Generate a matching VAPID pair using the mobile guide.,,config/services.php
 VAPID_PRIVATE_KEY,secret,Mobile,Keep the matching VAPID private key in secret storage.,,config/services.php
 VAPID_SUBJECT,contact URI,Mobile,Set a monitored mailto address or public HTTPS contact URL.,,config/services.php

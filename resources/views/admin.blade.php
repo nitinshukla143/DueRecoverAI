@@ -3,6 +3,8 @@
 @section('content')
 <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
     <div><p class="eyebrow mb-1">SUPER ADMIN</p><h1>Platform overview</h1></div>
+    <a class="btn btn-primary" href="{{ route('admin.users') }}">Users & security</a>
+    <a class="btn border" href="{{ route('security') }}">My security</a>
     <a class="btn btn-outline-primary" href="{{ route('sales.index') }}">Sales pipeline</a>
     <a class="btn btn-primary" href="{{ route('admin.support') }}">Support desk</a>
     <a class="btn btn-outline-primary" href="{{ route('affiliates.admin') }}">Affiliate partners</a>

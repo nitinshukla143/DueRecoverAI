@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use App\Services\AccountSecurity;
 use App\Services\Affiliates;
+use App\Services\WorkspaceAccess;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
 use Illuminate\Http\JsonResponse;
@@ -99,7 +100,7 @@ class AuthController extends Controller
             AccountSecurity::start($user, $request);
             $request->session()->regenerate();
 
-            return redirect()->intended(route('dashboard'));
+            return redirect()->intended(WorkspaceAccess::landing($request->user()));
         }
         $credentials = $request->validate([
             'email' => ['required', 'email'],
@@ -111,7 +112,7 @@ class AuthController extends Controller
         $blocked = false;
         $loggedIn = Auth::attemptWhen($credentials, function (User $user) use (&$challenge, &$blocked, $request): bool {
             if (! AccountSecurity::allowed($user, $request)) {
-                AccountSecurity::log($user, $request, 'Address blocked', true);
+                AccountSecurity::log($user, $request, $user->suspended_at ? 'Suspended login blocked' : 'Address blocked', true);
                 $blocked = true;
 
                 return false;
@@ -137,7 +138,7 @@ class AuthController extends Controller
         $request->session()->regenerate();
         AccountSecurity::start($request->user(), $request);
 
-        return redirect()->intended(route('dashboard'));
+        return redirect()->intended(WorkspaceAccess::landing($request->user()));
     }
 
     private function challenge(Request $request, User $challenge): RedirectResponse
@@ -164,7 +165,7 @@ class AuthController extends Controller
         abort_unless(Passkeys::allowsLogin($request, $key), 403);
         $user = $key->user;
         if (! AccountSecurity::allowed($user, $request)) {
-            AccountSecurity::log($user, $request, 'Address blocked', true);
+            AccountSecurity::log($user, $request, $user->suspended_at ? 'Suspended login blocked' : 'Address blocked', true);
             abort(403);
         }
         $request->session()->forget(['challenge_key', 'challenge_app']);
@@ -178,7 +179,7 @@ class AuthController extends Controller
         $request->session()->regenerate();
         AccountSecurity::start($user, $request);
 
-        return response()->json(['next' => redirect()->intended(route('dashboard'))->getTargetUrl()]);
+        return response()->json(['next' => redirect()->intended(WorkspaceAccess::landing($request->user()))->getTargetUrl()]);
     }
 
     public function verify(EmailVerificationRequest $request): RedirectResponse

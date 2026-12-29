@@ -13,7 +13,7 @@ use Laravel\Passkeys\Contracts\PasskeyUser;
 use Laravel\Passkeys\PasskeyAuthenticatable;
 
 #[Fillable(['name', 'email', 'password'])]
-#[Hidden(['password', 'remember_token', 'authenticator_secret', 'recovery_codes', 'authenticator_counter', 'allowed_ips', 'security_version'])]
+#[Hidden(['password', 'remember_token', 'authenticator_secret', 'recovery_codes', 'authenticator_counter', 'allowed_ips', 'security_version', 'platform_admin', 'suspended_at'])]
 class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
 {
     use PasskeyAuthenticatable;

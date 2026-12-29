@@ -8,6 +8,10 @@ A payment follow-up tool for businesses working across currencies and time zones
 
 Ready for private testing with fictional data. Production remains on hold. Use this checkout for the latest [84-second product tour](resources/product-tour.mp4), the usage-based plan finder at `/plans` and the [staging checklist](docs/launch-readiness.md#private-staging-decision). The rc.4 links below refer to the older release.
 
+## User and access management
+
+Run migrations, then use `php artisan app:create-super-admin you@example.com` with a new address you control. Enter a private password at the hidden prompts. Sign in at `/login` and open **Users & security**. No default admin credentials ship with the app. Owners manage specialist and custom roles under **Team**. See [administrator setup, permissions and isolated staging accounts](docs/team.md#platform-administrators).
+
 ## Documents and electronic signatures
 
 After migrating, open **Receivables → Documents** to upload a file or create an agreement. Use **Attachments** on an invoice for an invoice-specific document. Customers review time-limited shares from **My invoices → Shared documents**. The [document guide](docs/invoice-payments.md#documents-and-electronic-signatures) explains signing, renewals, access and storage limits.
@@ -264,7 +268,7 @@ See [forecast and score definitions](docs/analytics.md) and [Phase 6 evidence](c
 
 ## Phase 7 subscriptions
 
-Run `php artisan migrate` after updating. Sign in and open **Billing** for current limits, plan options, renewal controls and payment history. Free is the default, including for existing workspaces without a verified subscription. Setting up a paid plan requires provider credentials, matching monthly catalog entries and registered webhook endpoints. The administrator dashboard at `/admin` requires a trusted user ID explicitly included in SUPER_ADMIN_IDS. No administrator is assigned by default.
+Run `php artisan migrate` after updating. Sign in and open **Billing** for current limits, plan options, renewal controls and payment history. Free is the default, including for existing workspaces without a verified subscription. Setting up a paid plan requires provider credentials, matching monthly catalog entries and registered webhook endpoints. The administrator dashboard at `/admin` requires a console-created grant or a trusted existing ID in SUPER_ADMIN_IDS. No administrator is assigned by default.
 
 See [billing and admin setup](docs/billing.md) and [Phase 7 evidence](codex-evidence/phase-07.md). The application bills businesses for DueRecover AI subscriptions. Their own customer receipts remain separate.
 

@@ -55,7 +55,7 @@ See [plan lookup](https://razorpay.com/docs/api/payments/subscriptions/fetch-a-p
 
 ## Super admin
 
-Revenue reporting is read-only. Administrators can also close support requests and reconcile held credits. An operator must verify the intended existing user's identity and database ID. Set SUPER_ADMIN_IDS in the server environment to those numeric IDs separated by commas, then refresh configuration. Never grant by registration order or reuse IDs across environments. Clear the setting to revoke all platform access. Confirm that a different account receives HTTP 403 on /admin.
+Revenue reporting is read-only. Administrators can also close support requests and reconcile held credits. An operator must verify the intended existing user's identity and database ID. Set SUPER_ADMIN_IDS in the server environment to those numeric IDs separated by commas, then refresh configuration. Never grant by registration order or reuse IDs across environments. Clearing this setting removes environment grants only. For database grants use the [administrator commands](team.md#platform-administrators). Confirm that a different account receives HTTP 403 on /admin.
 
 The dashboard displays workspace counts, plan status, owner emails, customer and invoice counts, failed payment events and gross subscription payments grouped by currency. Treat screenshots as sensitive unless they use fictional test accounts.
 
