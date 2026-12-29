@@ -1,5 +1,7 @@
 # Codex evidence pack
 
+[Workspace usability and pagination](phase-35.md#workspace-usability-and-pagination) · 29 December 2026 · Unreleased
+
 [User and access management](phase-35.md#user-and-access-management) · 29 December 2026 · Unreleased
 
 [Private staging review and public refresh](phase-35.md#private-staging-review-and-public-refresh) · 29 December 2026 · Unreleased

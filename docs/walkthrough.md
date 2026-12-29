@@ -1,5 +1,17 @@
 # DueRecover AI product walkthrough
 
+## Workspace navigation and lists
+
+Use Ctrl+K or Cmd+K to search the workspace menu. On a phone, open the menu from the header. Start on Overview and follow a currency total into Invoices. Search for a customer, filter by payment status and currency, then move to the next page. Clear filters to return to the complete list.
+
+In Customers, search by name or email. Choose New invoice for the selected customer or open the three-dot menu for portal access, consent, editing and deletion.
+
+Lists with totals show row ranges and numbered pages. Simple pagers offer previous and next links. Lists on the same screen use separate page parameters. Short dashboard previews, selectors and export contents remain independent of list pagination.
+
+Before staging sign-off, repeat these steps with multiple pages of records and different workspace roles. Check large inventories and journals for memory use because some lists paginate after computing the complete collection.
+
+## Demo setup
+
 The disposable demo uses its own launcher. For a persistent MySQL installation, follow the [environment and worker guide](environment.md).
 
 [Video with English narration and open captions](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.4/phase-35-demo.mp4) · [Timed transcript](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.4/phase-35-demo.srt) · [Desktop](../codex-evidence/overview-1440.png) · [Mobile dark mode](../codex-evidence/overview-390.png)

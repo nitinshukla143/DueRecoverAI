@@ -299,3 +299,13 @@ Decision and outstanding checks are in the [private staging review](../docs/laun
 Reviewed Laravel Boost schema, access gates, membership, authentication, session invalidation and automatic assignment. Built console admin creation and revocation, standard account provisioning, suspension, event monitoring and scoped dashboards. Added four specialist presets, seven permissions, editable custom roles and isolated interactive fixtures. Protected administrator actions with current-password checks. Updated the [role and staging guide](../docs/team.md).
 
 Corrected test session isolation, deferred console execution and a rendered heading. Final focused run passed 23 tests with 349 assertions. Full SQLite and disposable MySQL suites each passed 340 tests with 4,354 assertions. Five mobile tests, Vite, Pint and whitespace checks passed. Applied local MySQL batch 44. An isolated SQLite staging rehearsal provisioned nine fictional accounts with temporary passwords. Chrome verified admin, owner, inventory, sales and reviewer screens at 390 px. No permanent administrator, production credential, remote deployment or outbound email was created. Verify reset mail and host-level session behavior on staging. Suspension does not halt scheduled operations.
+
+## Workspace usability and pagination
+
+29 December 2026 · Local implementation `b7efd81` on `fdac6b2` · Codex GPT-6. Effort and token totals unavailable.
+
+- Reviewed Blade listing loops and controller queries. Reworked workspace navigation, dashboard, invoice filters and customer actions. Shared pagination now appears at 73 Blade call sites.
+- Added ListingTest coverage for retained filters, tenant isolation, independent inventory pages and stock totals.
+- PHPUnit passed on SQLite and isolated MySQL with 343 tests and 4,377 assertions each. Repeated SQLite after the customer menu refinement. Five mobile JavaScript tests, Vite build, Pint and Git whitespace checks passed.
+- Chrome checked 44 signed-in routes at 1440 and 390 pixels using disposable demo records. Checked menu search and customer menu bounds. See [desktop](workspace-1440.png), [phone](workspace-390.png) and [invoices](invoices-1440.png).
+- Browser checks covered layout, not every role or multi-page dataset. Some computed collections still load in memory. Staging load tests and live provider checks remain outstanding. No deployment or public release.

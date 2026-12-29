@@ -1,5 +1,7 @@
 # DueRecover AI
 
+The [workspace walkthrough](docs/walkthrough.md#workspace-navigation-and-lists) covers navigation search, filtered invoices and paginated directories in the current checkout.
+
 A payment follow-up tool for businesses working across currencies and time zones. Schedule reviewed multilingual invoice follow-ups by email or WhatsApp, track promises and disputes, and reconcile verified receipts. Select either scenario to see how a promise differs from a verified receipt. The sample is fictional and changes nothing in the database.
 
 **Security update** — This unreleased checkout updates four dependencies after the rc.4 release. Use the updated lockfile and rerun Composer audit before deploying. [Upgrade instructions](docs/production.md#commonmark-security-update)
