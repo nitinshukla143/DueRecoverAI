@@ -18,7 +18,10 @@ php artisan app:production-check
 php artisan route:cache
 php artisan event:cache
 php artisan view:cache
-php artisan migrate --force
+php artisan migrate --force --no-interaction
+if [ -n "${DUERECOVER_BILLING_PROVIDER:-}" ]; then
+    php artisan app:launch-check --provider="$DUERECOVER_BILLING_PROVIDER" --no-interaction
+fi
 ln -s "$release" "$root/next-$1"
 mv -Tf "$root/next-$1" "$root/current"
 php artisan queue:restart

@@ -50,10 +50,13 @@ jobs:
           composer validate --strict
           composer install --prefer-dist --no-interaction
           composer audit --locked
+          vendor/bin/pint --format agent app config bootstrap routes database tests
+          git diff --exit-code -- app config bootstrap routes database tests
           php artisan key:generate
           npm ci --ignore-scripts
           npm audit
           npm run build
+          node --test tests/Unit/mobile.test.mjs
           bash -n scripts/deploy.sh
           bash -n scripts/demo.sh
       - name: Feature and unit tests

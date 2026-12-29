@@ -2,23 +2,24 @@
 
 namespace App\Http\Controllers;
 
+use App\Jobs\BuildAnalyticsExport;
+use App\Services\AnalyticsFiles;
 use App\Services\Ledger;
-use App\Services\ReceivablesReport;
-use Dompdf\Dompdf;
+use App\Services\Subscriptions;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
-use PhpOffice\PhpSpreadsheet\Cell\Coordinate;
-use PhpOffice\PhpSpreadsheet\Cell\DataType;
-use PhpOffice\PhpSpreadsheet\Spreadsheet;
-use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class AnalyticsController extends Controller
 {
-    public function __invoke(Request $request, Ledger $ledger, ReceivablesReport $report, ?string $format = null): View|Response|StreamedResponse
+    public function __invoke(Request $request, Ledger $ledger, AnalyticsFiles $files, ?string $format = null): View|Response|StreamedResponse
     {
         $currencies = $ledger->invoices()->distinct()->orderBy('currency')->pluck('currency')->all();
         $default = $ledger->workspace->currency;
@@ -30,67 +31,53 @@ class AnalyticsController extends Controller
             'months' => 'sometimes|integer|in:3,6,12', 'days' => 'sometimes|integer|in:30,60,90',
         ]);
         $currency = $filters['currency'] ?? (in_array($default, $currencies, true) ? $default : $currencies[0]);
-        $data = DB::transaction(fn () => $report->build($ledger, $currency, (int) ($filters['months'] ?? 6), (int) ($filters['days'] ?? 30)));
-        $data['tables'] = $report->tables($data);
+        $data = $files->data($ledger, $currency, (int) ($filters['months'] ?? 6), (int) ($filters['days'] ?? 30));
         $filename = "receivables-$currency-$ledger->today";
         if ($format === 'pdf') {
-            $pdf = new Dompdf;
-            $pdf->loadHtml(view('reports.analytics', $data)->render(), 'UTF-8');
-            $pdf->setPaper('A4');
-            $pdf->render();
-
-            return response($pdf->output(), 200, ['Content-Type' => 'application/pdf', 'Content-Disposition' => 'attachment; filename="'.$filename.'.pdf"', 'Cache-Control' => 'private, no-store']);
+            return response($files->pdf($data), 200, ['Content-Type' => 'application/pdf', 'Content-Disposition' => 'attachment; filename="'.$filename.'.pdf"', 'Cache-Control' => 'private, no-store']);
         }
         if ($format === 'xlsx') {
-            return response()->streamDownload(fn () => $this->excel($data), $filename.'.xlsx', [
+            return response()->streamDownload(fn () => $files->excel($data), $filename.'.xlsx', [
                 'Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'Cache-Control' => 'private, no-store',
             ]);
         }
 
-        return view('analytics', $data + compact('currencies'));
+        $exports = DB::table('analytics_exports')->where('workspace_id', $ledger->workspace->id)->where('owner_id', $request->user()->id)->where('expires_at', '>', now())->latest('id')->limit(10)->get();
+
+        return view('analytics', $data + compact('currencies', 'exports'));
     }
 
-    private function excel(array $data): void
+    public function queue(Request $request, Ledger $ledger): RedirectResponse
     {
-        $book = new Spreadsheet;
-        $book->removeSheetByIndex(0);
-        $number = $data['scale'] === 1 ? '#,##0' : '#,##0.00';
-        foreach ($data['tables'] as $name => $rows) {
-            $sheet = $book->createSheet()->setTitle($name);
-            $end = Coordinate::stringFromColumnIndex(count($rows[0]));
-            $sheet->mergeCells("A1:{$end}1")->mergeCells("A2:{$end}2");
-            $sheet->setCellValueExplicit('A1', $name.' · '.$data['currency'], DataType::TYPE_STRING);
-            $sheet->setCellValueExplicit('A2', $data['workspace']->name.' · '.$data['today'].' · '.$data['workspace']->timezone, DataType::TYPE_STRING);
-            foreach ($rows as $offset => $row) {
-                foreach ($row as $index => $value) {
-                    $column = Coordinate::stringFromColumnIndex($index + 1);
-                    $address = $column.($offset + 4);
-                    if ($offset === 0) {
-                        $sheet->getColumnDimension($column)->setWidth($index === 0 ? 38 : 20);
-                    }
-                    if (is_int($value) && ReceivablesReport::moneyColumn($name, $index)) {
-                        $value = Ledger::format($value, $data['currency'], false);
-                        if (strlen(str_replace('.', '', $value)) <= 15) {
-                            $value = (float) $value;
-                        }
-                        $sheet->getStyle($address)->getNumberFormat()->setFormatCode($number);
-                    }
-                    $sheet->setCellValueExplicit($address, $value, is_string($value) ? DataType::TYPE_STRING : DataType::TYPE_NUMERIC);
-                }
+        $data = $request->validate(['format' => 'required|in:pdf,xlsx', 'currency' => ['required', 'string', Rule::in($ledger->invoices()->distinct()->pluck('currency')->all())], 'months' => 'required|integer|in:3,6,12', 'days' => 'required|integer|in:30,60,90']);
+        $id = DB::transaction(function () use ($ledger, $data, $request): int {
+            $workspace = $ledger->workspace->id;
+            Subscriptions::lock($workspace);
+            if (DB::table('analytics_exports')->where('workspace_id', $workspace)->whereIn('status', ['queued', 'building'])->where('expires_at', '>', now())->count() >= 2) {
+                throw ValidationException::withMessages(['report' => 'Two reports are already in progress.']);
             }
-            $sheet->getStyle("A1:{$end}1")->getFont()->setSize(16)->setBold(true)->getColor()->setRGB('FFFFFF');
-            $sheet->getStyle("A1:{$end}1")->getFill()->setFillType('solid')->getStartColor()->setRGB('4338CA');
-            $sheet->getRowDimension(1)->setRowHeight(28);
-            $sheet->getStyle("A4:{$end}4")->getFont()->setBold(true);
-            $sheet->getStyle("A4:{$end}4")->getFill()->setFillType('solid')->getStartColor()->setRGB('E0E7FF');
-            $sheet->getStyle('A2:A'.(count($rows) + 3))->getAlignment()->setWrapText(true);
-            $sheet->freezePane('B5');
-            if ($name === 'Customers' && count($rows) > 1) {
-                $sheet->setAutoFilter('A4:G'.(count($rows) + 3));
-            }
+
+            return DB::table('analytics_exports')->insertGetId($data + ['workspace_id' => $workspace, 'owner_id' => $request->user()->id, 'reference' => (string) Str::uuid(), 'expires_at' => now()->addDay(), 'created_at' => now(), 'updated_at' => now()]);
+        });
+        try {
+            BuildAnalyticsExport::dispatch($id);
+        } catch (\Throwable $error) {
+            DB::table('analytics_exports')->where('id', $id)->where('status', 'queued')->update(['status' => 'failed', 'updated_at' => now()]);
+            report($error);
+            throw ValidationException::withMessages(['report' => 'Report generation could not start. Check the queue before trying again.']);
         }
-        $book->setActiveSheetIndex(0);
-        (new Xlsx($book))->save('php://output');
-        $book->disconnectWorksheets();
+        unset($data['format']);
+
+        return to_route('analytics', $data)->with('status', 'Report requested. Refresh Analytics to check its status.');
+    }
+
+    public function download(Request $request, Ledger $ledger, string $reference): StreamedResponse
+    {
+        $export = DB::table('analytics_exports')->where('workspace_id', $ledger->workspace->id)->where('owner_id', $request->user()->id)->where('reference', $reference)->where('status', 'ready')->where('expires_at', '>', now())->first();
+        abort_unless($export, 404);
+        $path = BuildAnalyticsExport::path($export);
+        abort_unless(Storage::disk('local')->exists($path), 404);
+
+        return Storage::disk('local')->download($path, 'receivables-'.$export->currency.'.'.$export->format, ['Cache-Control' => 'private, no-store']);
     }
 }

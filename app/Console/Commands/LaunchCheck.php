@@ -43,17 +43,22 @@ class LaunchCheck extends Command
             if ($plan === 'free') {
                 continue;
             }
-            $ready = BillingGateway::configured($provider, $plan);
-            $price = (string) config("billing.$provider.prices.$plan");
-            $ready = $ready && preg_match($stripe ? '/^price_[A-Za-z0-9_]+$/D' : '/^plan_[A-Za-z0-9]+$/D', $price);
-            if ($verify) {
-                try {
-                    $ready = $ready && $live && $gateway->matchesPrice($provider, $plan, $price, true);
-                } catch (Throwable) {
-                    $ready = false;
+            foreach (['monthly', 'annual'] as $cycle) {
+                if ($cycle === 'annual' && ! filled(BillingGateway::price($provider, $plan, $cycle))) {
+                    continue;
                 }
+                $ready = BillingGateway::configured($provider, $plan, $cycle);
+                $price = (string) BillingGateway::price($provider, $plan, $cycle);
+                $ready = $ready && preg_match($stripe ? '/^price_[A-Za-z0-9_]+$/D' : '/^plan_[A-Za-z0-9]+$/D', $price);
+                if ($verify) {
+                    try {
+                        $ready = $ready && $live && $gateway->matchesPrice($provider, $plan, $price, true, $cycle);
+                    } catch (Throwable) {
+                        $ready = false;
+                    }
+                }
+                $checks["$provider $plan ".($cycle === 'annual' ? 'annual ' : '').($verify ? 'verified price' : 'configuration')] = $ready;
             }
-            $checks["$provider $plan ".($verify ? 'verified price' : 'configuration')] = $ready;
         }
         if ($this->option('ai')) {
             $model = config('services.openai.model');

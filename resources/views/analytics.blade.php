@@ -15,6 +15,31 @@
         <a class="btn btn-primary" href="{{ route('analytics.export',['format'=>'xlsx']+$filters) }}">↓ Excel</a>
     @endif
 </div>
+@if($customers || $exports->isNotEmpty())
+<section class="panel p-3 mb-3">
+    <div class="d-flex flex-wrap gap-2 align-items-center">
+        <h2 class="h6 fw-semibold mb-0 me-auto">Background reports</h2>
+        @if($customers)
+        <form method="post" action="{{ route('analytics.queue') }}" class="d-flex gap-2">@csrf
+            @foreach($filters as $name=>$value)<input type="hidden" name="{{ $name }}" value="{{ $value }}">@endforeach
+            <button class="btn btn-sm btn-outline-primary" name="format" value="pdf">Queue PDF</button>
+            <button class="btn btn-sm btn-outline-primary" name="format" value="xlsx">Queue Excel</button>
+        </form>
+        @endif
+    </div>
+    <p class="small text-body-secondary mt-2 mb-0">Uses the applied filters and data when the job runs. Available for 24 hours from request. <a href="{{ route('analytics',$filters) }}">Refresh</a></p>
+    @foreach($exports as $export)
+        <div class="d-flex gap-2 justify-content-between align-items-center flex-wrap small border-top mt-2 pt-2">
+            <span>{{ $export->created_at }} UTC · {{ $export->currency }} · {{ $export->months }} months · {{ $export->days }} days · {{ strtoupper($export->format) }}</span>
+            @if($export->status==='ready')
+                <a href="{{ route('analytics.download',$export->reference) }}">Download {{ strtoupper($export->format) }}</a>
+            @else
+                <span>{{ ucfirst($export->status) }}</span>
+            @endif
+        </div>
+    @endforeach
+</section>
+@endif
 @if(!$customers)
     <section class="panel p-4"><h2 class="h5">Your first report starts with an invoice</h2>
         <p>Add an invoice or import your existing receivables to see trends and expected collections.</p>
