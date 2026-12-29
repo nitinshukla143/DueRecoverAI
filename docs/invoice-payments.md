@@ -96,3 +96,14 @@ The collection performance report shows all-time billed, received, credits, open
 5. The dashboard and Documents page show current versions due in the next 30 days or already overdue, using the workspace date. Record a renewal in a new version with the next date. No email reminder or automatic contract renewal is scheduled.
 
 The typed acceptance is an application record. The PDF contains the underlying agreement fingerprint, not a certificate-based PDF signature or independent identity verification. The system has no external e-signature provider, automatic malware scanner or automatic deletion policy. Review these requirements before enabling real customer uploads.
+
+## Inventory and purchasing
+
+Run `php artisan migrate --no-interaction` before serving this version. No additional environment variables, workers or cron jobs are needed.
+
+1. As the workspace owner, open **Receivables → Inventory**. Assign each item a unique SKU and a positive selling price in the workspace currency. Products start at zero. Services use a fixed unit cost that defaults to zero and have no stock. Expand **Update** in the catalog to change future prices and reorder levels.
+2. Add a supplier. Create a purchase order with a unique reference, product quantities and unit costs. Use **Receive all stock** only when everything arrives. Cancelling an open order leaves quantities unchanged. Closed orders cannot be reopened. Supplier contact edits also change the contact shown on earlier orders. Nothing is sent to suppliers or posted as a cash expense.
+3. Select an existing customer, invoice number, due date and up to four distinct items in the form. Quantities are whole units from 1 to 9,999 per line. Review carefully before issuing. The sale is dated today in the workspace timezone and immediately deducts products. Invalid or duplicate invoices roll back stock changes. Catalog invoices are locked. Standard invoices do not move stock. The invoice page, PDF and customer payment link show quantities and sale prices without costs.
+4. Review alerts at or below reorder level on the dashboard. The catalog shows current carrying value and lifetime billed gross profit by currency. Each sale allocates the proportional share of product carrying value rounded to the nearest minor unit, leaving rounding differences in remaining stock. Gross margin divides billed sales less allocated costs by billed sales. This excludes tax adjustments, refunds, credits, overhead and cash collection timing. Payment promises are never receipts.
+
+Only current workspace currency items can be selected for new orders or sales. This version supports one stock pool per workspace. It does not handle partial deliveries, returns, stock corrections, supplier payments or separate tax lines on catalog invoices. Use a small pilot catalog because selectors load all items and sale forms submit price snapshots.

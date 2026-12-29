@@ -55,6 +55,7 @@
             <strong>{{ $invoice->customer }}</strong><span class="text-body-secondary">{{ __('Issued') }} {{ App\Services\Regional::date($invoice->issued_on) }}</span>
         </div>
         <p class="mb-0 mt-2">{{ $invoice->description }}</p>
+@include('inventory-lines')
         @include('tax-summary')
         @foreach($payments as $payment)
             <div class="d-flex flex-wrap gap-2 justify-content-between border-top pt-2 mt-3">

@@ -5,7 +5,7 @@
 
     $navigation = [
         'Overview'=>['dashboard'=>'Overview','guide'=>'Getting started','support'=>'Support','command'=>'Command Center','analytics'=>'Analytics'],
-        'Receivables'=>['customers'=>'Customers','documents'=>'Documents','invoices'=>'Invoices','invoice-automation'=>'Invoice automation','imports'=>'Import invoices','review'=>'Payment review','negotiations'=>'Payment plans'],
+        'Receivables'=>['customers'=>'Customers','documents'=>'Documents','invoices'=>'Invoices','inventory'=>'Inventory','invoice-automation'=>'Invoice automation','imports'=>'Import invoices','review'=>'Payment review','negotiations'=>'Payment plans'],
         'Collections'=>['weekly'=>'Weekly review','intelligence'=>'Collection priorities','recovery'=>'Recovery','inbox'=>'Inbox','communications'=>'Communications','voice'=>'Voice agent','workflows'=>'Workflows'],
         'Finance'=>['cfo'=>'Virtual CFO','copilot'=>'Financial copilot','cash.plan'=>'Cash plan','scenarios'=>'Scenarios','bank'=>'Bank reconciliation','feeds'=>'Bank feeds','accounting'=>'Accounting'],
         'Manage'=>['team'=>'Team','billing'=>'Billing','affiliates'=>'Affiliates','regional'=>'Region & privacy'],

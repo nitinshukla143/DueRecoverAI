@@ -139,6 +139,9 @@ class Ledger
             }
             $existing = $id === null ? null : $this->invoices()->lockForUpdate()->find($id);
             abort_if($id !== null && ! $existing, 404);
+            if ($existing && DB::table('inventory_lines')->where('invoice_id', $id)->exists()) {
+                throw ValidationException::withMessages(['invoice' => 'Catalog invoices are locked to preserve stock records.']);
+            }
             if ($existing && ($existing->template_id || $existing->fee_for)) {
                 throw ValidationException::withMessages(['invoice' => 'Generated invoices are locked. Change future billing from Invoice automation.']);
             }

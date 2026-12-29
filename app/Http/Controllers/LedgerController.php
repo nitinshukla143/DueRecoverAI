@@ -6,6 +6,7 @@ use App\Services\Agency;
 use App\Services\CashForecast;
 use App\Services\DocumentVault;
 use App\Services\Inbox;
+use App\Services\Inventory;
 use App\Services\InvoiceImport;
 use App\Services\Ledger;
 use App\Services\PaymentPlans;
@@ -61,9 +62,10 @@ class LedgerController extends Controller
         $summary = $ledger->summary();
         $progress = request()->boolean('sample') || $ledger->workspace->guide_hidden ? null : $guide->progress($ledger, $summary);
 
+        $lowStock = request()->boolean('sample') ? 0 : (new Inventory($ledger))->low()->count();
         $renewals = request()->boolean('sample') ? 0 : DocumentVault::reminders($ledger)->count();
 
-        return $this->page($ledger, 'dashboard', $summary + compact('renewals', 'progress', 'cashAlerts', 'voiceReviews', 'alerts', 'latePlans', 'requests', 'rates'));
+        return $this->page($ledger, 'dashboard', $summary + compact('lowStock', 'renewals', 'progress', 'cashAlerts', 'voiceReviews', 'alerts', 'latePlans', 'requests', 'rates'));
     }
 
     public function customers(Ledger $ledger, ?int $customer = null): View
@@ -182,6 +184,7 @@ class LedgerController extends Controller
         $record = $ledger->balances()->where('i.id', $invoice)->first();
         abort_unless($record, 404);
 
+        $record->items = Inventory::invoiceLines($invoice);
 
         return ['invoice' => $record, 'payments' => DB::table('workspace_payments')->where('invoice_id', $invoice)->orderByDesc('paid_on')->get()];
     }

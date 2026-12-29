@@ -11,7 +11,7 @@
     <a class="btn border" href="{{ route('inbox',['invoice'=>$invoice->id]) }}">Conversation</a>
     <a class="btn btn-outline-primary" href="{{ route('recovery.invoice',$invoice->id) }}">Recovery assistant</a>
     @if($linked)<a href="{{ route('accounting') }}">Accounting linked</a>@endif
-    @if(!$invoice->template_id && !$invoice->fee_for && !$linked && !$invoice->paid && !$hasRecovery && $checkouts->isEmpty())<a href="{{ route('invoices.edit',$invoice->id) }}">{{ __('Edit') }}</a>@endif
+    @if($invoice->items->isEmpty() && !$invoice->template_id && !$invoice->fee_for && !$linked && !$invoice->paid && !$hasRecovery && $checkouts->isEmpty())<a href="{{ route('invoices.edit',$invoice->id) }}">{{ __('Edit') }}</a>@endif
     <a class="btn btn-primary" href="{{ route('invoices.pdf',$invoice->id) }}">{{ __('Download PDF') }} ↓</a>
 </div>
 <section class="panel p-4 mb-4 text-break">
@@ -20,6 +20,7 @@
         <div>{{ __('Issued') }} {{ App\Services\Regional::date($invoice->issued_on) }}<br>{{ __('Due') }} {{ App\Services\Regional::date($invoice->due_on) }}</div>
     </div>
     <p>{{ $invoice->description }}</p>
+@include('inventory-lines')
 @if($invoice->early_discount ?? 0)<p>Early payment credit · {{ $money($invoice->early_discount) }} for exact discounted settlement by {{ $invoice->discount_until }} without an open plan.</p>@endif
 @if($invoice->late_fee ?? 0)<p>One-time late fee · {{ $money($invoice->late_fee) }} from {{ $invoice->fee_on }} if unpaid.</p>@endif
     @include('tax-summary')

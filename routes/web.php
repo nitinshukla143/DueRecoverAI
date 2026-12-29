@@ -22,6 +22,7 @@ use App\Http\Controllers\GrowthController;
 use App\Http\Controllers\GuideController;
 use App\Http\Controllers\InboxController;
 use App\Http\Controllers\IntelligenceController;
+use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\InvoiceAutomationController;
 use App\Http\Controllers\InvoicePortalController;
 use App\Http\Controllers\LedgerController;
@@ -226,6 +227,8 @@ Route::middleware(['auth', 'auth.session', CheckAccountSession::class])->group(f
     Route::put('/customers/{customer}', [LedgerController::class, 'saveCustomer'])->whereNumber('customer')->name('customers.update');
     Route::delete('/customers/{customer}', [LedgerController::class, 'deleteCustomer'])->whereNumber('customer')->name('customers.destroy');
     Route::get('/invoices', [LedgerController::class, 'invoices'])->name('invoices');
+    Route::get('/inventory', [InventoryController::class, 'index'])->name('inventory');
+    Route::post('/inventory', [InventoryController::class, 'store'])->middleware('throttle:60,1,inventory')->name('inventory.store');
     Route::get('/invoice-automation', [InvoiceAutomationController::class, 'index'])->name('invoice-automation');
     Route::post('/invoice-automation', [InvoiceAutomationController::class, 'store'])->middleware('throttle:30,1,invoice-automation')->name('invoice-automation.store');
     Route::get('/invoice-automation/report', [InvoiceAutomationController::class, 'report'])->middleware('throttle:8,1,collection-report')->name('invoice-automation.report');

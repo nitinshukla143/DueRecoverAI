@@ -10,6 +10,8 @@ After migrating, open **Receivables → Documents** to upload a file or create a
 
 ## Invoice automation
 
+Open **Receivables → Inventory** after running migrations to add products, services and suppliers, receive purchases, issue itemized invoices and review stock value and margins. [Inventory guide](docs/invoice-payments.md#inventory-and-purchasing)
+
 Open **Invoices → Invoice automation** to create reusable invoice templates, schedule monthly billing, set customer credit limits and review optional fees and early discounts. Download a collection performance report or a monthly customer statement as PDF. Apply migrations before enabling the [hourly automation](docs/invoice-payments.md#invoice-automation). All schedules start disabled and require owner setup.
 
 ## Passkeys and background alerts

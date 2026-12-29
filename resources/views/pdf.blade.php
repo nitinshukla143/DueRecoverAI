@@ -31,6 +31,7 @@ th { background: #eef0ff; }
 <table><tr><td>Bill to<br><strong>{{ $invoice->customer }}</strong>@isset($invoice->email)<br>{{ $invoice->email }}@endisset</td>
 <td class="right">Issued {{ $invoice->issued_on }}<br>Due {{ $invoice->due_on }}</td></tr></table>
 <p>{{ $invoice->description }}</p>
+@include('inventory-lines')
 @if($invoice->early_discount ?? 0)<p>Early payment credit · {{ $money($invoice->early_discount) }} for exact discounted settlement by {{ $invoice->discount_until }} without an open plan.</p>@endif
 @if($invoice->late_fee ?? 0)<p>One-time late fee · {{ $money($invoice->late_fee) }} from {{ $invoice->fee_on }} if unpaid.</p>@endif
 <table>

@@ -208,3 +208,7 @@ Review staffing, data retention, user-facing commitments and live AI behavior be
 ## Documents and electronic signatures
 
 29 December 2026 · Local implementation of private file storage, agreement generation, typed electronic acceptance, version history, invoice attachments, revocable time-limited access and dashboard renewal reminders. See [document controls](invoice-payments.md#documents-and-electronic-signatures). Before rollout define retention and deletion procedures, assess malware scanning and confirm whether the intended use needs an external signature provider.
+
+## Inventory and purchasing
+
+29 December 2026 · Local owner workflow covers product and service pricing, supplier contacts, full purchase receipts, low-stock warnings, itemized billing, sales history and gross margins. See the [operating guide](invoice-payments.md#inventory-and-purchasing). Before expanding beyond small pilots, add audited reversals, partial deliveries, tax handling, searchable selectors and concurrent load tests. Track time from first receipt to first itemized sale and the share of accounts returning to reorder before deciding on paid inventory tiers.

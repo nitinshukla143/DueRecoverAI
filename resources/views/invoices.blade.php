@@ -3,6 +3,7 @@
 @section('workspace')
 <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
     <h1 class="me-auto">{{ __('Invoices') }}</h1>
+    <a class="btn border" href="{{ route('inventory') }}">Catalog invoice</a>
     <a class="btn border" href="{{ route('invoice-automation') }}">Invoice automation</a>
     <a href="{{ route('imports') }}">{{ __('Import') }}</a>
     <a href="{{ route('invoices.create') }}" class="btn btn-primary">+ {{ __('New invoice') }}</a>

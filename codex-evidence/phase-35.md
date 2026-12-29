@@ -263,3 +263,11 @@ SQLite and disposable socket-only MySQL each passed 323 tests with 3,958 asserti
 Reviewed workspace ownership, customer invoice grants, file validation, encrypted storage and PDF rendering. Added encrypted file and agreement versions, customer acceptance receipts, time-limited verified sharing, invoice attachments and 30-day dashboard reminders. Updated [usage guidance](../docs/invoice-payments.md#documents-and-electronic-signatures), privacy, setup and audit notes.
 
 An upload test exposed a mismatch between simulated file type and bytes. Added byte-based type checks and extension matching. SQLite and disposable MySQL each passed 326 tests and 4,039 assertions. All five JavaScript tests, Vite, Pint and whitespace checks passed. A localhost Chrome demo saved a private agreement and checked page width at 390 and 1440 pixels. Applied only the new local MySQL migration in batch 41. No live customer data, external signing service, outbound messages or deployment. No certificate signature or malware scanning.
+
+## Inventory and purchasing
+
+29 December 2026 IST · Codex GPT-6 · Local working tree based on dea6da9. Effort and token totals unavailable. No commit, publication or deployment.
+
+Reviewed Laravel and PHPUnit conventions, workspace ownership, invoice validation, payment portal and PDF rendering. Used Laravel Boost, Artisan, Blade, Bootstrap, transactional stock updates, PHPUnit and headless Chrome. Added supplier and pricing controls, purchase receipt and cancellation, weighted cost allocation, reorder warnings, catalog invoices and owner margin reports. Tested duplicate receipts, failed sales rollback, stale pricing, isolation and customer-facing detail. Updated the operating guide and product audit.
+
+Four focused tests passed with 77 assertions. Full SQLite and disposable socket-only MySQL suites each passed 330 tests with 4,122 assertions. Five JavaScript tests passed. Vite, Pint and whitespace checks passed. Chrome saved a fictional product at 390 px and checked page width at 390 and 1440 px. Local MySQL migration batch 42 applied. No live transactions or concurrency stress tests. Full receipts only, no reversals or separate catalog tax lines. Stock changes on issuance, independently of receipts.

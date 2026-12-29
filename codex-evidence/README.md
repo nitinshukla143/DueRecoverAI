@@ -1,5 +1,7 @@
 # Codex evidence pack
 
+[Inventory and purchasing](phase-35.md#inventory-and-purchasing) · 29 December 2026 · Unreleased
+
 [Documents and electronic signatures](phase-35.md#documents-and-electronic-signatures) · 29 December 2026 · Unreleased
 
 [Invoice automation](phase-35.md#invoice-automation) · 29 December 2026 · Unreleased

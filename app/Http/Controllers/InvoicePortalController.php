@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Services\CustomerInvoices;
 use App\Services\Inbox;
+use App\Services\Inventory;
 use App\Services\InvoiceCheckout;
 use App\Services\Ledger;
 use App\Services\PaymentPlans;
@@ -75,6 +76,7 @@ class InvoicePortalController extends Controller
             app()->setLocale($workspace->locale);
             $payments = DB::table('workspace_payments')->where('invoice_id', $invoice->id)->orderByDesc('paid_on')->get(['id', 'paid_on', 'amount']);
 
+            $invoice->items = Inventory::invoiceLines($invoice->id);
 
             return compact('invoice', 'workspace', 'payments', 'token');
         });

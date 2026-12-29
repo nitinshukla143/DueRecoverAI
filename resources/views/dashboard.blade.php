@@ -11,6 +11,9 @@
 </div>
 @if($sample)<div class="alert alert-info">Fictional invoices shown in {{ $workspace->currency }}. These figures are never saved.</div>@endif
 @if(!$sample)
+    @if($lowStock)
+        <div class="alert alert-warning">{{ $lowStock }} product(s) at or below reorder level. <a href="{{ route('inventory') }}">Review inventory</a></div>
+    @endif
     @if($renewals)
         <div class="alert alert-warning">{{ $renewals }} document(s) overdue or due for renewal within 30 days. <a href="{{ route('documents',['renewals'=>1]) }}">Review renewals</a></div>
     @endif
