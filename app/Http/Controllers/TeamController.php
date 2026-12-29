@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Services\Ledger;
-use App\Services\ListPages;
 use App\Services\Subscriptions;
 use App\Services\WorkspaceAccess;
 use Illuminate\Database\Query\Builder;
@@ -242,7 +241,7 @@ class TeamController extends Controller
         $lead = $business->role !== 'agent';
         $input = $request->validate(['invoice' => 'sometimes|integer', 'filter' => 'sometimes|in:all,unassigned,mine,escalated,reviewing,resolved']);
         $filter = $input['filter'] ?? 'all';
-        $members = $lead ? $this->members($workspace)->orderBy('email')->get() : collect();
+        $members = $lead ? $this->members($workspace)->whereNotNull('user_id')->whereIn('role', ['agent', 'manager'])->orderBy('email')->get(['user_id', 'role', 'email']) : collect();
         $base = DB::table('workspace_invoices as i')->join('workspace_customers as c', 'i.customer_id', '=', 'c.id')
             ->leftJoin('team_cases as t', 't.invoice_id', '=', 'i.id')->where('i.workspace_id', $workspace)->where('c.workspace_id', $workspace);
         if (! $lead) {
@@ -273,8 +272,9 @@ class TeamController extends Controller
             }
         }
 
-        $memberRows = ListPages::slice($members, 'members_page');
+        $memberRows = $business->role === 'owner' ? $this->members($workspace)->orderBy('email')->orderBy('id')->paginate(15, ['*'], 'members_page') : null;
+        $activeCount = $memberRows ? $this->members($workspace)->whereNotNull('user_id')->count() : 0;
 
-        return view('team', compact('memberRows', 'roles', 'customRoles', 'business', 'lead', 'members', 'stats', 'cases', 'filter', 'case', 'history'));
+        return view('team', compact('activeCount', 'memberRows', 'roles', 'customRoles', 'business', 'lead', 'members', 'stats', 'cases', 'filter', 'case', 'history'));
     }
 }

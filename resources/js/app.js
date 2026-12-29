@@ -166,3 +166,52 @@ if (contactFields) {
     customer.addEventListener('change', updateContact);
     updateContact();
 }
+
+// Keep draft lines and the prices the user reviewed when paging through a large catalog.
+document.addEventListener('click', async event => {
+    const link = event.target.closest('[data-picker] a');
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const pager = link.closest('[data-picker]');
+    if (pager.hasAttribute('aria-busy')) return;
+    const form = link.closest('form');
+    const key = pager.dataset.picker;
+    const selector = `[data-options="${key}"]`;
+    pager.setAttribute('aria-busy', 'true');
+    try {
+        const response = await fetch(link.href, { cache: 'no-store' });
+        if (!response.ok || response.redirected) throw new Error();
+        const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+        const next = page.querySelector(`[data-picker="${key}"]`);
+        const source = page.querySelector(selector);
+        if (!next || !source) throw new Error();
+        const fields = [...form.querySelectorAll(selector)];
+        if (key === 'items_page') {
+            const selected = new Set(fields.map(field => `prices[${field.value}]`));
+            for (const input of form.querySelectorAll('input[name^="prices["]')) {
+                if (!selected.has(input.name)) input.remove();
+            }
+            for (const price of source.form.querySelectorAll('input[name^="prices["]')) {
+                if (!selected.has(price.name)) form.append(price.cloneNode());
+            }
+        }
+        for (const field of fields) {
+            const value = field.value;
+            const previous = field.selectedOptions[0];
+            field.replaceChildren(...Array.from(source.options, option => option.cloneNode(true)));
+            if (value && !Array.from(field.options).some(option => option.value === value)) field.add(previous);
+            field.value = value;
+        }
+        pager.replaceWith(next);
+        next.tabIndex = -1;
+        next.focus({ preventScroll: true });
+    } catch {
+        pager.removeAttribute('aria-busy');
+        if (!pager.querySelector('[role="alert"]')) {
+            const error = document.createElement('span');
+            error.setAttribute('role', 'alert');
+            error.textContent = 'Could not load options. Your draft is unchanged. Please retry.';
+            pager.append(error);
+        }
+    }
+});

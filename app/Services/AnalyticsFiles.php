@@ -11,11 +11,11 @@ use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
 class AnalyticsFiles
 {
-    public function data(Ledger $ledger, string $currency, int $months, int $days): array
+    public function data(Ledger $ledger, string $currency, int $months, int $days, bool $export = true): array
     {
         $report = app(ReceivablesReport::class);
         $data = DB::transaction(fn () => $report->build($ledger, $currency, $months, $days));
-        $data['tables'] = $report->tables($data);
+        $data['tables'] = $report->tables($export ? $data : ['customers' => []] + $data);
 
         return $data;
     }

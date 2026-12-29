@@ -189,7 +189,16 @@ class LedgerController extends Controller
         $due = $days !== null ? Carbon::parse($ledger->today, 'UTC')->addDays($days)->toDateString() : null;
         $number = $quick ? 'INV-'.str_replace('-', '', $ledger->today).'-'.strtoupper(Str::random(6)) : null;
 
-        return $this->page($ledger, 'invoice-form', ['suggestion' => $suggestion, 'useTemplate' => $useTemplate, 'quickNumber' => $number, 'suggestedDue' => $due, 'invoice' => $record, 'customers' => $ledger->customers()->orderBy('name')->get()]);
+        $selected = old('customer_id', $record?->customer_id ?? request()->integer('customer'));
+        $customers = $ledger->customers()->orderBy('name')->orderBy('id')->paginate(50, ['id', 'name', 'email'], 'customers_page');
+        if (is_numeric($selected) && ! $customers->contains('id', (int) $selected)) {
+            $pinned = $ledger->customers()->find((int) $selected, ['id', 'name', 'email']);
+            if ($pinned) {
+                $customers->getCollection()->prepend($pinned);
+            }
+        }
+
+        return $this->page($ledger, 'invoice-form', ['suggestion' => $suggestion, 'useTemplate' => $useTemplate, 'quickNumber' => $number, 'suggestedDue' => $due, 'invoice' => $record, 'customers' => $customers]);
     }
 
     public function save(Request $request, Ledger $ledger, ?int $invoice = null): RedirectResponse

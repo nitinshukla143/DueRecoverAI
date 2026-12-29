@@ -4,6 +4,7 @@ namespace App\Services;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Query\Builder;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -32,13 +33,22 @@ class Books
         return DB::table('book_entries')->where($this->scope());
     }
 
-    public function orders(): Collection
+    public function orderPage(): LengthAwarePaginator
+    {
+        $ids = DB::table('purchase_orders as p')->where('p.workspace_id', $this->ledger->workspace->id)->where('p.status', 'received')
+            ->whereIn('p.id', DB::table('inventory_lines as l')->join('inventory_items as i', 'i.id', '=', 'l.item_id')->where('i.currency', $this->currency)->where('i.workspace_id', $this->ledger->workspace->id)->select('l.order_id'))
+            ->latest('p.id')->paginate(15, ['p.id'], 'supplier_page');
+
+        return $ids->setCollection($this->orders($ids->pluck('id')->all()));
+    }
+
+    private function orders(array $ids): Collection
     {
         $orders = DB::table('purchase_orders as p')->join('inventory_suppliers as s', 's.id', '=', 'p.supplier_id')
             ->join('inventory_lines as l', 'l.order_id', '=', 'p.id')->join('inventory_items as i', 'i.id', '=', 'l.item_id')
             ->where('p.workspace_id', $this->ledger->workspace->id)->where('p.status', 'received')->where('i.currency', $this->currency)
-            ->orderByDesc('p.id')->orderBy('l.id')->get(['p.id', 'p.reference', 'p.updated_at', 's.name', 'l.id as line', 'l.quantity', 'l.cost', 'l.unit_price', 'i.sku'])->groupBy('id');
-        $posted = $this->entries()->whereNotNull('order_id')->get()->groupBy('order_id');
+            ->whereIn('p.id', $ids)->orderByDesc('p.id')->orderBy('l.id')->get(['p.id', 'p.reference', 'p.updated_at', 's.name', 'l.id as line', 'l.quantity', 'l.cost', 'l.unit_price', 'i.sku'])->groupBy('id');
+        $posted = $this->entries()->whereNotNull('order_id')->whereIn('order_id', $ids)->get()->groupBy('order_id');
 
         return $orders->map(function (Collection $lines, int $id) use ($posted): array {
             $first = $lines->first();
@@ -62,7 +72,7 @@ class Books
             if ($data['kind'] === 'journal') {
                 $entry += ['amount' => Ledger::minor($data['amount'], $this->currency), 'debit' => $data['debit'], 'credit' => $data['credit']];
             } else {
-                $order = $this->orders()->get($data['order_id']);
+                $order = $this->orders([$data['order_id']])->get($data['order_id']);
                 abort_unless($order, 404);
                 if ($data['posted_on'] < $order['date'] || $data['posted_on'] < ($order['activity']->max('posted_on') ?? $order['date'])) {
                     throw ValidationException::withMessages(['posted_on' => 'Use the receipt date or later, after any prior postings.']);
@@ -194,16 +204,20 @@ class Books
             $add($invoice->issued_on, $invoice->number, 'Receivables', $invoice->tax_type, $invoice->tax_amount);
             $add($invoice->issued_on, $invoice->number, 'Settlement credits', 'Receivables', $invoice->settlement_credit);
         }
-        foreach (DB::table('workspace_payments as p')->join('workspace_invoices as i', 'i.id', '=', 'p.invoice_id')->whereIn('i.id', (clone $invoices)->select('id'))->where('p.paid_on', '<=', $end)->orderBy('p.id')->get(['p.paid_on', 'i.number', 'p.amount']) as $payment) {
+        foreach (DB::table('workspace_payments as p')->join('workspace_invoices as i', 'i.id', '=', 'p.invoice_id')->whereIn('i.id', (clone $invoices)->select('id'))->where('p.paid_on', '<=', $end)->orderBy('p.id')->select(['p.paid_on', 'i.number', 'p.amount'])->cursor() as $payment) {
             $add($payment->paid_on, $payment->number, 'Cash', 'Receivables', $payment->amount);
         }
-        foreach (DB::table('inventory_lines as l')->join('workspace_invoices as i', 'i.id', '=', 'l.invoice_id')->join('inventory_items as t', 't.id', '=', 'l.item_id')->whereIn('i.id', $invoices->select('id'))->orderBy('l.id')->get(['i.number', 'i.issued_on', 't.kind', 'l.cost']) as $line) {
+        foreach (DB::table('inventory_lines as l')->join('workspace_invoices as i', 'i.id', '=', 'l.invoice_id')->join('inventory_items as t', 't.id', '=', 'l.item_id')->whereIn('i.id', $invoices->select('id'))->orderBy('l.id')->select(['i.number', 'i.issued_on', 't.kind', 'l.cost'])->cursor() as $line) {
             $add($line->issued_on, $line->number, 'Cost of sales', $line->kind === 'product' ? 'Inventory' : 'Service costs payable', $line->cost);
         }
-        foreach ($this->orders() as $order) {
-            $add($order['date'], $order['lines']->first()->reference, 'Inventory', 'Payables', $order['total']);
+        $receipts = DB::table('purchase_orders as p')->join('inventory_lines as l', 'l.order_id', '=', 'p.id')->join('inventory_items as i', 'i.id', '=', 'l.item_id')
+            ->where('p.workspace_id', $this->ledger->workspace->id)->whereColumn('i.workspace_id', 'p.workspace_id')->where('p.status', 'received')->where('i.currency', $this->currency)
+            ->groupBy('p.id', 'p.reference', 'p.updated_at')->orderByDesc('p.id')->selectRaw('p.reference,p.updated_at,sum(l.cost) as total');
+        foreach ($receipts->cursor() as $order) {
+            $date = CarbonImmutable::parse($order->updated_at, 'UTC')->setTimezone($this->ledger->workspace->timezone)->toDateString();
+            $add($date, $order->reference, 'Inventory', 'Payables', (int) $order->total);
         }
-        foreach (DB::table('cash_expenses as e')->join('bank_entries as b', 'b.id', '=', 'e.entry_id')->where('e.workspace_id', $this->ledger->workspace->id)->whereColumn('e.workspace_id', 'b.workspace_id')->where('e.currency', $this->currency)->where('e.state', 'posted')->where('b.posted_on', '<=', $end)->orderBy('e.id')->get(['e.id', 'e.amount', 'b.posted_on']) as $expense) {
+        foreach (DB::table('cash_expenses as e')->join('bank_entries as b', 'b.id', '=', 'e.entry_id')->where('e.workspace_id', $this->ledger->workspace->id)->whereColumn('e.workspace_id', 'b.workspace_id')->where('e.currency', $this->currency)->where('e.state', 'posted')->where('b.posted_on', '<=', $end)->orderBy('e.id')->select(['e.id', 'e.amount', 'b.posted_on'])->cursor() as $expense) {
             $add($expense->posted_on, 'Expense #'.$expense->id, 'Operating expenses', 'Cash', $expense->amount);
         }
         foreach ($this->entries()->where('posted_on', '<=', $end)->orderBy('id')->cursor() as $entry) {

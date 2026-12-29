@@ -152,4 +152,28 @@ class UserAccessTest extends TestCase
         $this->post("/team/$otherId/members", ['action' => 'invite', 'email' => 'tester@example.test', 'role' => 'r'.$id])->assertSessionHasErrors('role');
         $this->post("/team/$otherId/roles", ['action' => 'delete', 'id' => $id])->assertNotFound();
     }
+
+    public function test_all_demo_roles_respect_platform_and_team_management_boundaries(): void
+    {
+        $workspace = $this->fixtures();
+        $board = "/team/$workspace";
+        $this->get($board)->assertRedirect('/login');
+        $this->signIn('admin');
+        $this->get('/admin/users')->assertOk();
+        $this->get($board)->assertNotFound();
+        foreach (['owner', 'manager', 'agent', 'sales', 'inventory', 'accountant', 'support', 'reviewer'] as $role) {
+            $this->signIn($role);
+            $this->get('/admin/users')->assertForbidden();
+            $page = $this->get($board)->assertOk();
+            if ($role === 'owner') {
+                $page->assertSee('Manage members');
+
+                continue;
+            }
+            $page->assertDontSee('Manage members');
+            $this->post("$board/members", ['action' => 'invite', 'email' => 'extra@example.test', 'role' => 'manager'])->assertForbidden();
+            $this->post("$board/roles", ['name' => 'Extra', 'permissions' => ['receipts']])->assertForbidden();
+        }
+        $this->assertDatabaseMissing('team_members', ['email' => 'extra@example.test']);
+    }
 }

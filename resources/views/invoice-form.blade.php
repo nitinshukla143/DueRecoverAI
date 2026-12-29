@@ -20,8 +20,11 @@
 <form class="panel row g-3 mx-0 mt-4 p-3 pb-4" method="post" action="{{ $invoice ? route('invoices.update',$invoice->id) : route('invoices.store') }}">
     @csrf
     @if($invoice) @method('PUT') @endif
+    @if($customers->hasPages() || $customers->currentPage()>1)
+        <div data-picker="customers_page">Customers {{ $customers->withQueryString()->links('pager') }}</div>
+    @endif
     <label class="col-md-7">{{ __('Bill to') }}
-        <select class="form-select" name="customer_id" @required($invoice)>
+        <select data-options="customers_page" class="form-select" name="customer_id" @required($invoice)>
             <option value="">{{ $invoice ? __('Select a customer') : 'New customer · enter details below' }}</option>
             @foreach($customers as $customer)
                 <option value="{{ $customer->id }}" @selected(old('customer_id',$invoice?->customer_id ?? request('customer')) == $customer->id)>{{ $customer->name }} · {{ $customer->email }}</option>

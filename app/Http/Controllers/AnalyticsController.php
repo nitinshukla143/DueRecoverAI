@@ -32,7 +32,7 @@ class AnalyticsController extends Controller
             'months' => 'sometimes|integer|in:3,6,12', 'days' => 'sometimes|integer|in:30,60,90',
         ]);
         $currency = $filters['currency'] ?? (in_array($default, $currencies, true) ? $default : $currencies[0]);
-        $data = $files->data($ledger, $currency, (int) ($filters['months'] ?? 6), (int) ($filters['days'] ?? 30));
+        $data = $files->data($ledger, $currency, (int) ($filters['months'] ?? 6), (int) ($filters['days'] ?? 30), $format !== null);
         $filename = "receivables-$currency-$ledger->today";
         if ($format === 'pdf') {
             return response($files->pdf($data), 200, ['Content-Type' => 'application/pdf', 'Content-Disposition' => 'attachment; filename="'.$filename.'.pdf"', 'Cache-Control' => 'private, no-store']);

@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use App\Services\Agency;
 use App\Services\Ledger;
-use App\Services\ListPages;
 use App\Services\RecurringPayments;
 use App\Services\Regional;
 use DateTimeZone;
@@ -23,9 +22,10 @@ class AgencyController extends Controller
         $workspace = $ledger->workspace;
         $workspace->brand = DB::table('agency_brands')->where('workspace_id', $workspace->id)->first();
         $portfolio = Agency::portfolio($workspace->owner_id);
-        $businesses = DB::table('workspaces')->where('owner_id', $workspace->owner_id)->orderBy('id')->get();
-        $counts = DB::table('workspace_customers')->whereIn('workspace_id', $businesses->pluck('id'))->selectRaw('workspace_id,count(*) as contacts')->groupBy('workspace_id')->pluck('contacts', 'workspace_id');
-        $fees = $businesses->whereNotNull('agency_fee')->groupBy('fee_currency')->map->sum('agency_fee');
+        $businesses = DB::table('workspaces')->where('owner_id', $workspace->owner_id);
+        $portfolioRows = (clone $businesses)->orderBy('id')->paginate(15, ['*'], 'business_page');
+        $counts = DB::table('workspace_customers')->whereIn('workspace_id', $portfolioRows->pluck('id'))->selectRaw('workspace_id,count(*) as contacts')->groupBy('workspace_id')->pluck('contacts', 'workspace_id');
+        $fees = $businesses->whereNotNull('agency_fee')->groupBy('fee_currency')->selectRaw('fee_currency, sum(agency_fee) as fees')->pluck('fees', 'fee_currency');
         $customer = null;
         if ($request->has('customer')) {
             $request->validate(['customer' => 'required|integer']);
@@ -35,9 +35,7 @@ class AgencyController extends Controller
         $links = DB::table('client_portals as p')->leftJoin('workspace_customers as c', 'c.id', '=', 'p.customer_id')->where('p.workspace_id', $workspace->id)->where('p.expires_at', '>', now())->select('p.*', 'c.name')->orderByDesc('p.id')->simplePaginate(10)->withQueryString();
         $domain = Agency::host($workspace);
 
-        $portfolioRows = ListPages::slice($businesses, 'business_page');
-
-        return view('agency', compact('portfolioRows', 'workspace', 'businesses', 'counts', 'fees', 'links', 'domain', 'portfolio', 'customer'));
+        return view('agency', compact('portfolioRows', 'workspace', 'counts', 'fees', 'links', 'domain', 'portfolio', 'customer'));
     }
 
     public function create(Request $request, Ledger $ledger): RedirectResponse

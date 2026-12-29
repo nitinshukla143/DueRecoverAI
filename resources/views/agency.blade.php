@@ -7,11 +7,11 @@
 @endphp
 <div class="d-flex flex-wrap gap-3 align-items-center mb-4">
     <div class="me-auto">
-        <p class="eyebrow mb-2">{{ ucfirst($portfolio['plan']) }} · {{ $businesses->count() }} / {{ $portfolio['limit'] }} workspaces</p>
+        <p class="eyebrow mb-2">{{ ucfirst($portfolio['plan']) }} · {{ $portfolioRows->total() }} / {{ $portfolio['limit'] }} workspaces</p>
         <h1 class="mb-0">{{ __('Agency & workspaces') }}</h1>
     </div>
     @if($portfolio['primary']===$workspace->id)<a class="btn btn-outline-primary" href="{{ route('agency.revenue') }}">Agency revenue</a><a href="{{ route('billing') }}" class="btn border">Reseller plans →</a>@endif
-    @if(!$customer && $businesses->count()<$portfolio['limit'])<a class="btn btn-primary" href="#new-business">+ New business</a>@endif
+    @if(!$customer && $portfolioRows->total()<$portfolio['limit'])<a class="btn btn-primary" href="#new-business">+ New business</a>@endif
 </div>
 @if(!$customer)
 <section class="panel p-4 mb-4">
@@ -36,7 +36,7 @@
     @foreach($fees as $code=>$amount)
         <div class="border-top pt-3 d-flex justify-content-between gap-2 flex-wrap"><span>Monthly client fees · {{ $code }}</span><strong>{{ $code }} {{ App\Services\Regional::money($amount,$code) }}</strong></div>
     @endforeach
-    @if($businesses->count()>=$portfolio['limit'])<p class="small mt-3 mb-0">Workspace limit reached. Open Billing in the billing home to review plan options.</p>@endif
+    @if($portfolioRows->total()>=$portfolio['limit'])<p class="small mt-3 mb-0">Workspace limit reached. Open Billing in the billing home to review plan options.</p>@endif
 </section>
 <section class="panel p-4 mb-4 text-break">
     <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
@@ -95,7 +95,7 @@
     @empty<p class="text-body-secondary small">No unexpired links.</p>@endforelse
     {{ $links->withQueryString()->links('pager') }}
 </section>
-@if(!$customer && $businesses->count()<$portfolio['limit'])
+@if(!$customer && $portfolioRows->total()<$portfolio['limit'])
 <section id="new-business" class="panel p-4 mb-4">
     <h2 class="h5">New business</h2>
     <p class="small text-body-secondary">Starts with an empty ledger, external AI disabled and explicit email consent required.</p>

@@ -3,10 +3,6 @@
 @section('workspace')
 @php
     $money = fn($value,$currency) => ($value<0?'−':'').$currency.' '.App\Services\Ledger::format(abs($value),$currency);
-    $catalog = $items->where('currency',$workspace->currency);
-    $products = $catalog->where('kind','product');
-    $low = $items->filter(fn($item)=>$item->kind==='product' && $item->stock <= $item->reorder_at);
-    $byId = $items->keyBy('id');
 @endphp
 <header class="d-flex align-items-center gap-3 flex-wrap mb-4">
     <div class="me-auto"><div class="eyebrow">Purchasing & sales · {{ $workspace->currency }}</div><h1>Inventory</h1></div>
@@ -14,17 +10,16 @@
     <a href="{{ route('books') }}" class="btn border">Supplier payments</a>
     <a href="#orders" class="btn border">Purchase orders</a>
 </header>
-@if($low->count())
-    <div class="alert alert-warning text-break"><strong>Reorder soon</strong> · {{ $low->pluck('sku')->join(', ') }}</div>
+@if($low->total())
+    <div class="alert alert-warning text-break"><strong>Reorder soon</strong> · {{ $low->pluck('sku')->join(', ') }} {{ $low->withQueryString()->links('pager') }}</div>
 @endif
-@foreach($items->groupBy('currency') as $currency=>$group)
+@foreach($stock as $currency=>$value)
     @php
-        $sold = $sales->only($group->pluck('id')->all());
-        $billed = $sold->sum('billed');
-        $profit = $billed-$sold->sum('costs');
+        $billed = $totals->get($currency)?->billed ?? 0;
+        $profit = $billed-($totals->get($currency)?->costs ?? 0);
     @endphp
     <div class="row g-2 mb-3">
-        @foreach(['Stock value'=>$money($group->sum('stock_value'),$currency),'Billed to date'=>$money($billed,$currency),'Gross profit'=>$money($profit,$currency),'Gross margin'=>$billed?number_format($profit*100/$billed,1).'%':'—'] as $label=>$figure)
+        @foreach(['Stock value'=>$money($value,$currency),'Billed to date'=>$money($billed,$currency),'Gross profit'=>$money($profit,$currency),'Gross margin'=>$billed?number_format($profit*100/$billed,1).'%':'—'] as $label=>$figure)
             <div class="col-6 col-xl-3"><div class="panel p-3 h-100 text-break"><small>{{ $label }}</small><strong class="d-block fs-5">{{ $figure }}</strong></div></div>
         @endforeach
     </div>
@@ -33,7 +28,7 @@
 <div class="row g-3">
     @foreach(['item'=>'Add product or service','supplier'=>'Add supplier','purchase'=>'New purchase order','invoice'=>'Issue catalog invoice'] as $action=>$title)
         <div class="col-xl-6">
-            <details class="panel p-3" @if(old('action')===$action || (!$items->count() && $action==='item')) open @endif>
+            <details class="panel p-3" @if(old('action')===$action || (!$catalogRows->total() && $action==='item') || ($action==='purchase' && request()->hasAny(['products_page','suppliers_page'])) || ($action==='invoice' && request()->hasAny(['items_page','customers_page']))) open @endif>
                 <summary class="fw-semibold">{{ $title }}</summary>
                 <form class="mt-3 d-grid gap-2" method="post" action="{{ route('inventory.store') }}">
                     @csrf
@@ -53,14 +48,19 @@
                     @else
                         @php
                             $buy = $action==='purchase';
-                            $choices = $buy?$products:$catalog;
-                            $contacts = $buy?$suppliers:$customers;
+                            $choices = $options[$buy?'products':'items'];
+                            $contacts = $options[$buy?'suppliers':'customers'];
                         @endphp
+                        @foreach(['Contacts'=>$contacts,'Items'=>$choices] as $label=>$picker)
+                            @if($picker->hasPages() || $picker->currentPage()>1)
+                                <div data-picker="{{ $picker->getPageName() }}">{{ $label }} {{ $picker->withQueryString()->links('pager') }}</div>
+                            @endif
+                        @endforeach
                         @if(!$choices->count() || !$contacts->count())
                             <p>{{ $buy?'Add a product and a supplier first.':'Add an item and a customer first.' }}</p>
                             @unless($buy)<a href="{{ route('customers') }}">Manage customers</a>@endunless
                         @else
-                            <label>{{ $buy?'Supplier':'Customer' }}<select required class="form-select" name="{{ $buy?'supplier_id':'customer_id' }}">
+                            <label>{{ $buy?'Supplier':'Customer' }}<select data-options="{{ $contacts->getPageName() }}" required class="form-select" name="{{ $buy?'supplier_id':'customer_id' }}">
                                 <option value="">Choose contact</option>
                                 @foreach($contacts as $contact)<option value="{{ $contact->id }}">{{ $contact->name }} · {{ $contact->email ?? '' }}</option>@endforeach
                             </select></label>
@@ -74,7 +74,7 @@
                             @endunless
                             @for($i=0;$i<4;$i++)
                                 <div class="row g-1">
-                                    <div class="col-{{ $buy?5:8 }}"><select aria-label="Item {{ $i+1 }}" class="form-select" name="lines[{{ $i }}][item_id]" @required(!$i)>
+                                    <div class="col-{{ $buy?5:8 }}"><select data-options="{{ $choices->getPageName() }}" aria-label="Item {{ $i+1 }}" class="form-select" name="lines[{{ $i }}][item_id]" @required(!$i)>
                                         <option value="">Item {{ $i+1 }}</option>
                                         @foreach($choices as $item)<option value="{{ $item->id }}">{{ $item->sku }} · {{ $item->name }} {{ $buy?'':$money($item->price,$item->currency) }}</option>@endforeach
                                     </select></div>
@@ -110,7 +110,7 @@
                         </details>
                     @endif
                 </td><td>{{ $money($item->price,$item->currency) }}</td>
-                <td>{{ $item->kind==='service'?'Service':$item->stock }} @if($low->contains('id',$item->id))<span class="badge text-bg-warning">Low</span>@endif</td>
+                <td>{{ $item->kind==='service'?'Service':$item->stock }} @if($item->kind==='product' && $item->stock <= $item->reorder_at)<span class="badge text-bg-warning">Low</span>@endif</td>
                 <td>{{ $money($item->stock_value,$item->currency) }}</td><td>{{ $sale->units ?? 0 }}</td><td>{{ $money(($sale->billed??0)-($sale->costs??0),$item->currency) }}</td></tr>
         @empty
             <tr><td colspan="6">Add your first item above. Receive a purchase order to bring products into stock.</td></tr>
@@ -123,7 +123,7 @@
     <h2 class="h5">Purchase orders</h2>
     @forelse($orders as $order)
         <article class="border-top py-3 text-break">
-            <strong>{{ $order->reference }} · {{ $suppliers[$order->supplier_id]->name }}</strong> · {{ $order->status }} · {{ $order->updated_at }} UTC
+            <strong>{{ $order->reference }} · {{ $orderSuppliers[$order->supplier_id] }}</strong> · {{ $order->status }} · {{ $order->updated_at }} UTC
             @foreach($lines[$order->id] as $line)
                 @php($product=$byId[$line->item_id])
                 <div>{{ $product->sku }} × {{ $line->quantity }} at {{ $money($line->unit_price,$product->currency) }}</div>

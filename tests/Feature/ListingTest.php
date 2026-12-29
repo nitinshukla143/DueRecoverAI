@@ -56,4 +56,26 @@ class ListingTest extends TestCase
             ->assertViewHas('supplierRows', fn ($rows) => $rows->count() === 15)
             ->assertSee('catalog_page=2&amp;supplier_page=2', false)->assertSee('USD 18.00');
     }
+
+    public function test_large_catalog_keeps_drafts_bounded_and_customer_selection_available(): void
+    {
+        $scope = ['workspace_id' => DB::table('workspaces')->value('id')];
+        foreach (array_chunk(range(1, 10000), 100) as $batch) {
+            $items = [];
+            foreach ($batch as $id) {
+                $items[] = $scope + ['name' => 'Same name', 'sku' => 'SKU-'.$id, 'kind' => 'product', 'currency' => 'USD', 'price' => 100, 'stock' => 1, 'stock_value' => 100, 'reorder_at' => 1];
+            }
+            DB::table('inventory_items')->insert($items);
+        }
+        $this->get('/inventory?catalog_page=667&items_page=200')->assertOk()
+            ->assertViewHas('catalogRows', fn ($rows) => $rows->count() === 10 && $rows->first()->sku === 'SKU-9991')
+            ->assertViewHas('options', fn ($options) => $options['items']->count() === 50 && $options['items']->first()->sku === 'SKU-9951')
+            ->assertSee('>Low</span>', false)->assertSee('USD 10,000.00')->assertDontSee('SKU-5000');
+        foreach (range(1, 75) as $id) {
+            $last = DB::table('workspace_customers')->insertGetId($scope + ['name' => 'Zed', 'email' => "zed$id@example.test"]);
+        }
+        $this->get('/invoices/create?customer='.$last)->assertOk()->assertSee('zed75@example.test')->assertDontSee('zed65@example.test')
+            ->assertSee('value="'.$last.'" selected', false);
+        $this->get('/invoices/create?customers_page=2')->assertOk()->assertSee('zed65@example.test')->assertDontSee('zed1@example.test');
+    }
 }

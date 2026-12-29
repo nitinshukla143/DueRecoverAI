@@ -65,7 +65,7 @@
         @endforeach
     </details>
     <details class="panel p-3 mb-4" @if($errors->any() || request()->has("members_page")) open @endif>
-        <summary class="fw-semibold">Manage members · {{ $agents->count() }} active</summary>
+        <summary class="fw-semibold">Manage members · {{ $activeCount }} active</summary>
         <p class="mt-3">Managers can view all cases, assign work, review escalations and read the audit log. Agents see only assigned cases and their history.</p>
         <form method="post" action="{{ route('team.member',$id) }}" class="d-flex flex-wrap align-items-end gap-2 mb-4">
             @csrf

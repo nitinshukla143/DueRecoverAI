@@ -22,9 +22,9 @@ class BooksController extends Controller
         $year = (int) ($input['year'] ?? $current);
         $currency = $input['currency'] ?? $workspace->currency;
         $books = new Books($ledger, $currency);
-        $orders = ListPages::slice($books->orders(), 'supplier_page');
+        $orders = $books->orderPage();
         $report = $books->report($year);
-        $journal = ListPages::slice(collect($report['statement']['journal'])->reverse(), 'journal_page', 25);
+        $journal = ListPages::slice(collect($report['statement']['journal']), 'journal_page', 25, true);
         $manual = Books::MANUAL;
         $currencies = Regional::CURRENCIES;
 
