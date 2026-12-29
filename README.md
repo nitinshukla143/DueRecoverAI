@@ -2,7 +2,9 @@
 
 [Download rc.5 for staging](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.5/DueRecoverAI-v1.0.0-rc.5.zip) · [Watch the 84-second tour](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.5/product-tour-rc5.mp4) · [Run the demo](docs/walkthrough.md#start-a-clean-demo)
 
-For [private staging](docs/launch-readiness.md#large-data-and-access-rehearsal), apply the listing indexes with `php artisan migrate --force --no-interaction` on the staging database and rebuild assets with `npm run build`. Use isolated test data and disable live delivery.
+**Private MySQL staging** · [Step-by-step rc.5 deployment](docs/staging-rc5.md) · [Staging kit](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.5/DueRecoverAI-rc.5-staging-kit.zip) · [Kit checksum](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.5/staging-kit.sha256) · [Nine testing accounts](docs/staging-rc5.md#6-create-the-nine-role-accounts)
+
+Download both the compiled application and the separate staging kit. The kit contains the [environment template](.env.staging.example), [cron entry](scripts/duerecover-staging.cron), [Supervisor configuration](scripts/duerecover-staging.conf) and guide. Start with a fresh private database ending in `_access_demo`. Choose passwords interactively before registering users. The application ZIP already includes compiled assets.
 
 The [workspace walkthrough](docs/walkthrough.md#workspace-navigation-and-lists) covers navigation search, filtered invoices and paginated directories in the current checkout.
 

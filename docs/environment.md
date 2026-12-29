@@ -1,5 +1,7 @@
 # DueRecover AI environment, cron and queues
 
+[Deploy rc.5 to private staging](staging-rc5.md) · [Nine test logins](staging-rc5.md#6-create-the-nine-role-accounts) · [Cron and worker setup](staging-rc5.md#8-install-the-queue-worker)
+
 [Variable inventory](environment.csv) · [Example settings](../.env.example) · [Launch checks](launch-readiness.md)
 
 The CSV lists 172 example settings including commented options, followed by 83 additional overrides referenced in config/*.php. Filter by Area for a particular service. The example column shows template values only. Keep advanced overrides unset unless the host requires them. A blank field does not mean a required credential is available.

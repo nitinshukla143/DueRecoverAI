@@ -1,0 +1,4 @@
+# Install as /etc/cron.d/duerecover-staging (root:root, 0644). One scheduler host.
+SHELL=/bin/sh
+PATH=/usr/local/bin:/usr/bin:/bin
+* * * * * www-data cd /var/www/duerecover-staging && /usr/bin/php8.4 artisan schedule:run --no-interaction >> storage/logs/scheduler.log 2>&1

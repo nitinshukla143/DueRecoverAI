@@ -1,5 +1,7 @@
 # Team collections
 
+[Deploy rc.5 to private staging](staging-rc5.md) · [Nine test logins](staging-rc5.md#6-create-the-nine-role-accounts) · [Cron and worker setup](staging-rc5.md#8-install-the-queue-worker)
+
 Run `php artisan migrate --no-interaction` after reviewing the additive migration. No new credentials, packages or queue processes are needed. Choose **Team** in the workspace menu or **Join or open a team** on onboarding. An account can own a business and join several teams. Open the desired business under **My teams**. A teammate can join without creating a business.
 
 ## Platform administrators

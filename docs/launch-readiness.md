@@ -1,5 +1,7 @@
 # Phase 32 · Commercial launch review
 
+[Deploy rc.5 to private staging](staging-rc5.md) · [Nine test logins](staging-rc5.md#6-create-the-nine-role-accounts) · [Cron and worker setup](staging-rc5.md#8-install-the-queue-worker)
+
 Before deploying, review the [production settings](environment.md#production-changes), [variable inventory](environment.csv) and [cron and worker setup](environment.md#one-scheduler-and-one-worker).
 
 **Decision on 21 December 2026 — hold public release.** The local build and disposable production rehearsal passed. The development environment intentionally lacks production configuration. No live provider requests, deployments, customer messages or payment operations were authorized for this phase.

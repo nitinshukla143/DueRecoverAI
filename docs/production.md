@@ -1,5 +1,7 @@
 # Phase 8 operations and security review
 
+[Deploy rc.5 to private staging](staging-rc5.md) · [Nine test logins](staging-rc5.md#6-create-the-nine-role-accounts) · [Cron and worker setup](staging-rc5.md#8-install-the-queue-worker)
+
 ## Staging package rc.5
 
 Use the compiled ZIP and compare its SHA-256 digest with the release checksums before extracting into a clean directory. Follow the [demo instructions](walkthrough.md#start-a-clean-demo) for temporary SQLite data. For persistent testing, install the locked Composer dependencies, configure an isolated MySQL database and a staging-only application key, apply pending migrations and point the web root at `public/`. Keep real providers disabled. Follow the [staging checklist](launch-readiness.md#private-staging-decision) and [worker setup](environment.md). A push to main runs verification. Production deployment requires a separate manual dispatch.

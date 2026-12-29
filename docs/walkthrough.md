@@ -1,5 +1,7 @@
 # DueRecover AI product walkthrough
 
+[Deploy rc.5 to private staging](staging-rc5.md) · [Nine test logins](staging-rc5.md#6-create-the-nine-role-accounts) · [Cron and worker setup](staging-rc5.md#8-install-the-queue-worker)
+
 ## Workspace navigation and lists
 
 Use Ctrl+K or Cmd+K to search the workspace menu. On a phone, open the menu from the header. Start on Overview and follow a currency total into Invoices. Search for a customer, filter by payment status and currency, then move to the next page. Clear filters to return to the complete list.
