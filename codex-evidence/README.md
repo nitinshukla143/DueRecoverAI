@@ -1,5 +1,7 @@
 # Codex evidence pack
 
+[General ledger and phase commits](phase-35.md#general-ledger-and-phase-commits) · 29 December 2026 · Unreleased
+
 [Inventory and purchasing](phase-35.md#inventory-and-purchasing) · 29 December 2026 · Unreleased
 
 [Documents and electronic signatures](phase-35.md#documents-and-electronic-signatures) · 29 December 2026 · Unreleased

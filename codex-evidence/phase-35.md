@@ -271,3 +271,13 @@ An upload test exposed a mismatch between simulated file type and bytes. Added b
 Reviewed Laravel and PHPUnit conventions, workspace ownership, invoice validation, payment portal and PDF rendering. Used Laravel Boost, Artisan, Blade, Bootstrap, transactional stock updates, PHPUnit and headless Chrome. Added supplier and pricing controls, purchase receipt and cancellation, weighted cost allocation, reorder warnings, catalog invoices and owner margin reports. Tested duplicate receipts, failed sales rollback, stale pricing, isolation and customer-facing detail. Updated the operating guide and product audit.
 
 Four focused tests passed with 77 assertions. Full SQLite and disposable socket-only MySQL suites each passed 330 tests with 4,122 assertions. Five JavaScript tests passed. Vite, Pint and whitespace checks passed. Chrome saved a fictional product at 390 px and checked page width at 390 and 1440 px. Local MySQL migration batch 42 applied. No live transactions or concurrency stress tests. Full receipts only, no reversals or separate catalog tax lines. Stock changes on issuance, independently of receipts.
+
+## General ledger and phase commits
+
+29 December 2026 IST · Codex GPT-6 · Local main based on dea6da9. Effort and token totals unavailable. No publication or deployment.
+
+Reviewed Laravel Boost schema and docs, inventory allocation, receipts, invoice taxes and posted expenses. Added fixed accounts, double-entry journal and trial balance, per-currency statements, GST/VAT review, supplier payment records, returns with variance and annual snapshots. Feature tests cover partial receipts, retained earnings, duplicate references, stale source warnings, overpayments, stock rollback and workspace isolation.
+
+Seven focused accounting and inventory tests passed with 141 assertions. Full SQLite and disposable socket-only MySQL suites each passed 333 tests with 4,192 assertions. Five JavaScript tests passed. Verified Pint, Vite, whitespace, routes and local MySQL migration batch 43. Isolated Chrome posted a fictional journal entry and checked widths at 390 and 1440 pixels. No statutory filing, live payments or stress tests.
+
+The earlier uncommitted work was grouped retrospectively by feature from 9dd1d29 through e955f8a, followed by shared integration c48ffd0 and inventory 97ca04c. Those intermediate feature commits depend on shared integration. Verification covers the combined tree. These commits record the grouping date, not the original work dates.

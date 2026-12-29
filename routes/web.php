@@ -10,6 +10,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BankController;
 use App\Http\Controllers\BankFeedController;
 use App\Http\Controllers\BillingController;
+use App\Http\Controllers\BooksController;
 use App\Http\Controllers\CashFlowController;
 use App\Http\Controllers\CashPlanController;
 use App\Http\Controllers\CommandCenterController;
@@ -227,6 +228,8 @@ Route::middleware(['auth', 'auth.session', CheckAccountSession::class])->group(f
     Route::put('/customers/{customer}', [LedgerController::class, 'saveCustomer'])->whereNumber('customer')->name('customers.update');
     Route::delete('/customers/{customer}', [LedgerController::class, 'deleteCustomer'])->whereNumber('customer')->name('customers.destroy');
     Route::get('/invoices', [LedgerController::class, 'invoices'])->name('invoices');
+    Route::get('/books', [BooksController::class, 'index'])->name('books');
+    Route::post('/books', [BooksController::class, 'store'])->middleware('throttle:40,1,books')->name('books.store');
     Route::get('/inventory', [InventoryController::class, 'index'])->name('inventory');
     Route::post('/inventory', [InventoryController::class, 'store'])->middleware('throttle:60,1,inventory')->name('inventory.store');
     Route::get('/invoice-automation', [InvoiceAutomationController::class, 'index'])->name('invoice-automation');

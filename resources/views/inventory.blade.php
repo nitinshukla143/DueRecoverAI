@@ -11,6 +11,7 @@
 <header class="d-flex align-items-center gap-3 flex-wrap mb-4">
     <div class="me-auto"><div class="eyebrow">Purchasing & sales · {{ $workspace->currency }}</div><h1>Inventory</h1></div>
     <a href="#catalog" class="btn border">View catalog</a>
+    <a href="{{ route('books') }}" class="btn border">Supplier payments</a>
     <a href="#orders" class="btn border">Purchase orders</a>
 </header>
 @if($low->count())

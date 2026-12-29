@@ -212,3 +212,7 @@ Review staffing, data retention, user-facing commitments and live AI behavior be
 ## Inventory and purchasing
 
 29 December 2026 · Local owner workflow covers product and service pricing, supplier contacts, full purchase receipts, low-stock warnings, itemized billing, sales history and gross margins. See the [operating guide](invoice-payments.md#inventory-and-purchasing). Before expanding beyond small pilots, add audited reversals, partial deliveries, tax handling, searchable selectors and concurrent load tests. Track time from first receipt to first itemized sale and the share of accounts returning to reorder before deciding on paid inventory tiers.
+
+## General ledger
+
+29 December 2026 · Owner pilot includes double-entry reports, supplier credits, partial payments and per-currency calendar-year snapshots. See the [operating guide](invoice-payments.md#general-ledger). Before wider use, validate tax treatment with a local accountant, benchmark full-history report generation, add reviewed restatements and integrate refunds and chargebacks. Monitor time to reconcile a first order and unresolved closed-period differences.
