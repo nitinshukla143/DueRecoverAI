@@ -66,7 +66,7 @@ class VoiceController extends Controller
                 throw ValidationException::withMessages(['start' => 'Choose 09:00–17:59 workspace time.']);
             }
             $bill = $ledger->balances()->where('i.id', $invoice)->first();
-            $fields = ['workspace_id' => $workspace->id, 'invoice_id' => $invoice, 'customer_id' => $contact->id, 'phone' => $contact->phone, 'balance' => $bill->balance, 'language' => $input['language'], 'scheduled_at' => $time, 'timezone' => $workspace->timezone, 'live' => $live, 'created_at' => now(), 'updated_at' => now()];
+            $fields = ['workspace_id' => $workspace->id, 'invoice_id' => $invoice, 'customer_id' => $contact->id, 'phone' => $contact->phone, 'balance' => $bill->balance, 'language' => $input['language'], 'scheduled_at' => $time, 'timezone' => $workspace->timezone, 'live' => $live, 'metered' => $live && config('billing.credits.enabled'), 'created_at' => now(), 'updated_at' => now()];
             if ($reason = VoiceAgent::blocked((object) $fields)) {
                 throw ValidationException::withMessages(['start' => $reason]);
             }

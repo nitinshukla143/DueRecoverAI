@@ -1,5 +1,15 @@
 # Customer portal and invoice payments
 
+## My invoices
+
+Apply migrations before serving the application. Set up SMTP and the canonical HTTPS application URL for signed email verification. No additional queue, scheduled task or environment variable is required.
+
+1. From Contact choose **create a customer account** or sign in to **My invoices** at /my-invoices. Customer registration skips business setup. Use the exact billing email address, including capitalization. Verify in the same browser. Existing verified users can use their current credentials.
+2. Paste each complete private invoice link and choose **Add invoice**. The app stores a fingerprint and associations with the account, customer and invoice. Matching an email alone does not grant invoice access.
+3. Review outstanding balances by currency and confirmed receipts. Download the PDF statement for all currently linked active invoices across businesses. Credits appear separately. Promises and proposed installments do not count as receipts. Download and store records securely before links expire.
+4. Open a saved invoice to pay where enabled, request installments, respond to an offer, submit a dispute or stop email, WhatsApp or voice reminders for that business. A pending dispute awaits business review. To resume a stopped channel, contact the business.
+5. Remove a saved invoice to unlink it from the account. This does not revoke the private link. The business can revoke it immediately. Expiry, replacement and loss of a matching verified address also block saved access. Ask for a new link after expiry or replacement. Inaccessible saved associations can remain until replaced or their related records are deleted.
+
 ## Try the customer flow
 
 Use the [disposable demo](../README.md#phase-9-walkthrough) for a rehearsal. Open Invoices, select DR-105, click **Create 14-day link** and choose **Preview invoice**. Copy the link into a private browser window to experience the guest view. A loopback URL works on the same computer only.
@@ -53,3 +63,36 @@ On a dedicated staging database, bind a fictional workspace and test merchant. U
 ## Payment plans
 
 Portal links allow installment requests and acceptance of approved offers. Treat them as private credentials. Active plans prefill the earliest remaining installment. Credits reduce the amount available for checkout. See [negotiation controls](negotiations.md).
+
+## Invoice automation
+
+Run `php artisan migrate --no-interaction` before serving this version. Keep APP_KEY available for archived statements. The existing Laravel scheduler runs `invoices:automate` hourly with overlap protection. This command writes invoices across enabled workspaces. The owner’s **Run due items** button runs only the active workspace. No new worker, service or environment key is required. Neither action emails customers or initiates payment.
+
+### Start with a template
+
+Open **Invoices → Invoice automation**. Choose an existing customer and currency, name the template, and enter a description, amount and payment terms. Templates use fixed amounts without a separate GST or VAT calculation. Continue using the standard form if a tax breakdown is required.
+
+Manual issuance creates one invoice per template per workspace-local date. Monthly scheduling requires confirmation of the agreed terms. A January 31 anchor produces February 28 or 29 and then March 31. If runs were missed, the next run issues only the latest eligible cycle on the actual run date. It does not backfill every missed month. Check overdue schedules before restarting. The next date returns to the original anchor. Generated invoices are locked. Stop monthly issuance to switch to manual use, or create a new template with revised future terms.
+
+### Adjustments and limits
+
+- A fixed early credit applies when confirmed receipts sum exactly to the discounted amount by the deadline, with no open payment plan or previous settlement credit. For a 100 invoice with a 10 discount, a qualifying 90 payment produces 90 in receipts and 10 in credits. Full payments do not trigger cash refunds. A payment promise cannot earn credit.
+- The one-time fixed late fee is a separate invoice due on issuance. It becomes eligible the day after the due date plus any grace days. Open disputes, active checkouts, automatic payments in flight and open plans defer issuance. Owners can permanently waive a pending fee. Existing terms survive stopping monthly billing. Confirm applicable customer agreements before enabling fees.
+- A credit limit applies per customer and currency to outstanding invoice balances, including credits and confirmed receipts. It covers standard invoice creation, edits increasing exposure, combined CSV or Excel imports, template invoices and fee invoices. External accounting sync and agency rebilling remain separate flows. Saving the customer policy replaces both the credit limit and statement preference. Blank removes the limit. Lowering a limit leaves existing invoices intact.
+- Blocked templates show their reason and retry on a later run. Generated invoices and fees count toward the monthly plan quota. Review pending fees when a run reports blocked items.
+
+### Statements and reports
+
+Enable statements per customer and currency. The first eligible run each local month captures one encrypted snapshot of all invoices in that currency, provided invoices exist. It represents the capture time, not a previous-month closing balance. Later receipts will appear on the next snapshot. The owner can download a PDF from the archive. Disabling future capture leaves existing statements intact.
+
+The collection performance report shows all-time billed, received, credits, open and overdue totals per currency. Collection rate divides confirmed receipts by gross billed value. Currencies are never added together. Use **Report PDF** to download the current report.
+
+## Documents and electronic signatures
+
+1. In **Receivables → Documents**, select a customer, enter a title and optionally set a renewal date. Upload a PDF, JPEG or PNG up to 2 MiB or enter complete agreement terms to generate a PDF. For invoice-specific records start at **Invoices → Open invoice → Attachments**. Keep sensitive data out of titles.
+2. Download and check the private version before sharing. The customer needs a verified account with the exact billing email. Attachments also require an active invoice link saved in that account. Select 1–30 days and share. The customer can open **My invoices → Shared documents**. No public document URL or email is generated.
+3. The customer can review generated agreements, download them or enter a name, confirm their password and accept the displayed terms. The acceptance record binds the version ID, SHA-256 fingerprint of the agreement record, typed name, account ID, verified email, acceptance text and UTC time. A second signature on that version is rejected. Uploaded files are download-only.
+4. **History** keeps prior versions and their signed PDFs for the owner. Saving a new version requires complete replacement content. It ends the previous share and starts a private, unsigned version. Revoking access stops future downloads through that share. Previously downloaded copies remain outside the application. Changing the customer's email blocks access while the addresses differ. Revoke the share before changing contacts.
+5. The dashboard and Documents page show current versions due in the next 30 days or already overdue, using the workspace date. Record a renewal in a new version with the next date. No email reminder or automatic contract renewal is scheduled.
+
+The typed acceptance is an application record. The PDF contains the underlying agreement fingerprint, not a certificate-based PDF signature or independent identity verification. The system has no external e-signature provider, automatic malware scanner or automatic deletion policy. Review these requirements before enabling real customer uploads.

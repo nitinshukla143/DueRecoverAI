@@ -105,6 +105,6 @@ class CommandCenterTest extends TestCase
         $this->post('/onboarding', ['name' => 'Other', 'locale' => 'en', 'timezone' => 'UTC', 'currency' => 'USD'])->assertSessionHasNoErrors();
         $this->get('/command-center')->assertOk()->assertDontSee('Private review');
         $this->post('/command-center', ['currency' => 'USD', 'action' => 'complete', 'task' => DB::table('executive_actions')->value('id')])->assertNotFound();
-        $this->assertDatabaseHas('executive_actions',['title' => 'Private review', 'completed_at' => null]);
+        $this->assertDatabaseHas('executive_actions', ['title' => 'Private review', 'completed_at' => null]);
     }
 }

@@ -7,6 +7,17 @@
     <h1>From the first invoice to the <span>last payment.</span></h1>
     <p>Keep the conversation, payment history and next action with the invoice your team is working on.</p>
 </header>
+@php
+    $sectors=['bookkeepers'=>['Bookkeepers','Review each business separately, match statement entries and share a weekly review with the owner.'],'agencies'=>['Agencies','Track retainers across clients, assign overdue invoices and review disputes before following up.'],'freelancers'=>['Freelancers','Add your first customer while creating an invoice. Record partial receipts and follow up on the remaining balance.']];
+    $sector=request()->string('industry')->toString();
+@endphp
+<section class="panel p-4 mb-4">
+    <nav class="d-flex flex-wrap gap-3" aria-label="Industry examples">@foreach($sectors as $key=>$item)<a href="{{ route('features',['industry'=>$key]) }}">{{ $item[0] }}</a>@endforeach</nav>
+    @if(isset($sectors[$sector]))
+    <h2 class="mt-3">{{ $sectors[$sector][0] }}</h2><p>{{ $sectors[$sector][1] }}</p>
+    <a class="btn btn-primary" href="{{ auth()->check()?route('dashboard'):route('register',['ref'=>'industry_'.$sector]) }}">Get started</a>
+    @endif
+</section>
 @foreach([
     ['Invoice management','See what each client owes','Create a PDF invoice or import a CSV or Excel file. Record partial payments with a date and reference, then check the balance in the invoice currency.','A client pays $250 against a $750 balance. The next reminder shows $500.'],
     ['Follow-up','Give each reply the right response','Draft multilingual reminders and review replies in the inbox. Track promises separately and pause reminders when a client disputes a charge.','A client questions a duplicate fee. Put the invoice on hold while a teammate reviews it.'],

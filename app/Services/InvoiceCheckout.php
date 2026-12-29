@@ -2,9 +2,7 @@
 
 namespace App\Services;
 
-use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
@@ -74,43 +72,7 @@ class InvoiceCheckout
         if (isset($order->checkout_url)) {
             return $order->checkout_url;
         }
-        $stripe = $order->provider === 'stripe';
-        $http = Http::acceptJson()->connectTimeout(5)->timeout(15)->withoutRedirecting();
-        $return = rtrim(config('app.url'), '/').route('portal.return', [], false);
-        try {
-            $response = $stripe
-                ? $http->asForm()->withToken(config('collections.stripe.secret'))->withHeaders(['Idempotency-Key' => $order->reference])
-                    ->post('https://api.stripe.com/v1/checkout/sessions', [
-                        'mode' => 'payment', 'payment_method_types' => ['card'], 'client_reference_id' => $order->reference,
-                        'success_url' => $return, 'cancel_url' => $return, 'expires_at' => $order->expires_at->timestamp,
-                        'adaptive_pricing' => ['enabled' => 'false'],
-                        'line_items' => [['quantity' => 1, 'price_data' => ['product_data' => ['name' => 'Invoice payment'],
-                            'unit_amount' => $order->amount, 'currency' => strtolower($order->currency)]]],
-                    ])
-                : $http->withBasicAuth(config('collections.razorpay.key'), config('collections.razorpay.secret'))
-                    ->post('https://api.razorpay.com/v1/payment_links', [
-                        'amount' => $order->amount, 'currency' => 'INR', 'accept_partial' => false, 'reference_id' => $order->reference,
-                        'expire_by' => $order->expires_at->timestamp, 'description' => 'Invoice payment',
-                        'callback_url' => $return, 'callback_method' => 'get', 'notify' => ['sms' => false, 'email' => false], 'reminder_enable' => false,
-                    ]);
-        } catch (ConnectionException) {
-            $response = null;
-        }
-        $id = $response?->json('id');
-        $url = $response?->json($stripe ? 'url' : 'short_url');
-        $query = DB::table('invoice_checkouts')->where('reference', $order->reference)->where('status', 'opening');
-        if (! $response?->successful() || ! is_string($id) || ! is_string($url)
-            || ! preg_match($stripe ? '~^https://checkout\.stripe\.com/~' : '~^https://(rzp\.io|rzp\.me|razorpay\.com)/~', $url)
-            || ! preg_match($stripe ? '/^cs_[A-Za-z0-9_]+$/D' : '/^plink_[A-Za-z0-9]+$/D', $id)
-            || $response->json($stripe ? 'amount_total' : 'amount') !== $order->amount
-            || $response->json('currency') !== ($stripe ? strtolower($order->currency) : 'INR')
-            || $response->json($stripe ? 'client_reference_id' : 'reference_id') !== $order->reference) {
-            $rejected = in_array($response?->status(), [400, 401, 403, 422], true);
-            $query->update(['status' => $rejected ? 'rejected' : 'unknown', 'updated_at' => now()]);
-            throw ValidationException::withMessages(['provider' => $rejected ? 'The provider declined this checkout. Check the amount or contact the business.' : 'Checkout could not be confirmed. Refresh the invoice and check your payment before retrying.']);
-        }
-        abort_unless($query->update(['provider_id' => $id, 'checkout_url' => $url, 'status' => 'pending', 'updated_at' => now()]), 409);
 
-        return $url;
+        return HostedPayment::open($order, false);
     }
 }

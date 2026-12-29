@@ -43,7 +43,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->append(SecurityHeaders::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        $exceptions->dontFlash(['token', 'signature', 'invite', 'note', 'question']);
+        $exceptions->dontFlash(['terms', 'signer', 'digest', 'credential', 'subscription', 'invoice_link', 'login_code', 'factor', 'recovery_code', 'setup_code', 'secret', 'allowed_ips', 'token', 'signature', 'invite', 'note', 'question']);
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );

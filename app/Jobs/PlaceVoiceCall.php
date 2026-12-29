@@ -2,6 +2,7 @@
 
 namespace App\Jobs;
 
+use App\Services\CommunicationCredits;
 use App\Services\VoiceAgent;
 use Illuminate\Contracts\Queue\ShouldBeUnique;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -18,7 +19,12 @@ class PlaceVoiceCall implements ShouldBeUnique, ShouldQueue
 
     public int $uniqueFor = 600;
 
-    public function __construct(public int $callId) {}
+    public function __construct(public int $callId)
+    {
+        if (config('operations.priority')) {
+            $this->onQueue('urgent');
+        }
+    }
 
     public function uniqueId(): string
     {
@@ -38,6 +44,11 @@ class PlaceVoiceCall implements ShouldBeUnique, ShouldQueue
 
                 return null;
             }
+            if ($row->metered && $row->live && ! CommunicationCredits::reserve($row->workspace_id, 'voice', $row->id)) {
+                VoiceAgent::change($row->id, 'cancelled', 'Insufficient voice credits');
+
+                return null;
+            }
             VoiceAgent::change($row->id, $row->live ? 'dialing' : 'practice');
 
             return $row;
@@ -48,6 +59,8 @@ class PlaceVoiceCall implements ShouldBeUnique, ShouldQueue
         $sid = config('services.voice.sid');
         $query = DB::table('voice_calls')->where('id', $call->id)->where('state', 'dialing');
         if (! (clone $query)->exists()) {
+            CommunicationCredits::settle('voice', $call->id, false);
+
             return;
         }
         try {
@@ -55,7 +68,14 @@ class PlaceVoiceCall implements ShouldBeUnique, ShouldQueue
                 'To' => $call->phone, 'From' => config('services.voice.from'), 'Url' => VoiceAgent::url($call->id, 'answer'), 'StatusCallback' => VoiceAgent::url($call->id, 'status'), 'Timeout' => 25, 'TimeLimit' => 120,
             ]);
             if ($response->successful() && preg_match('/^CA[a-f0-9]{32}$/iD', (string) $response->json('sid'))) {
+                CommunicationCredits::settle('voice', $call->id, true);
                 $query->update(['sid' => $response->json('sid'), 'updated_at' => now()]);
+
+                return;
+            }
+            if ($response->clientError() && $response->status() !== 408) {
+                CommunicationCredits::settle('voice', $call->id, false);
+                $query->update(['state' => 'escalated', 'reason' => 'Provider rejected call', 'updated_at' => now()]);
 
                 return;
             }

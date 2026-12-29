@@ -8,7 +8,7 @@
             <p>The offer has expired. Please request new terms.</p>
         @elseif($plan->state==='offered')
             <p class="mt-3">Accept by {{ $plan->first_due }} ({{ $workspace->timezone }}). Acceptance applies any credit immediately. You pay each installment manually. No automatic charges.</p>
-            <form method="post" class="d-flex gap-2 flex-wrap" action="{{ route('portal.plan',$token) }}" data-confirm="Confirm your response to this payment schedule?">
+            <form method="post" class="d-flex gap-2 flex-wrap" action="{{ route($prefix.'plan',$token) }}" data-confirm="Confirm your response to this payment schedule?">
                 @csrf<input type="hidden" name="previous" value="{{ $plan->id }}">
                 <button class="btn btn-primary" name="action" value="accept">Accept plan</button>
                 <button class="btn border" name="action" value="decline">Decline</button>
@@ -20,7 +20,7 @@
     @if(auth()->id()!==$workspace->owner_id && (!$plan || $plan->state==='offered'))
         <details class="mt-2">
             <summary>{{ $plan?'Request different terms':'Request installments' }}</summary>
-            <form method="post" class="row g-3 mt-1" action="{{ route('portal.plan',$token) }}">
+            <form method="post" class="row g-3 mt-1" action="{{ route($prefix.'plan',$token) }}">
                 @csrf<input type="hidden" name="previous" value="{{ $plan?->id??0 }}">
                 <label class="col-sm-4">Payments<input name="parts" type="number" class="form-control" required min="1" max="{{ $workspace->plan_limit }}" value="{{ min(3,$workspace->plan_limit) }}"></label>
                 <label class="col-sm-4">Frequency<select name="cadence" class="form-select">

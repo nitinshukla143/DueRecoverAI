@@ -1,6 +1,11 @@
 <?php
 
 return [
+    'push' => [
+        'public' => env('VAPID_PUBLIC_KEY'),
+        'private' => env('VAPID_PRIVATE_KEY'),
+        'subject' => env('VAPID_SUBJECT'),
+    ],
     'plan_alerts' => [
         'email' => env('PLAN_EMAIL_LIVE', false),
         'whatsapp' => env('PLAN_WHATSAPP_LIVE', false),

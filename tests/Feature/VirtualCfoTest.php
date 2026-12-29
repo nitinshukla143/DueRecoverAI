@@ -159,7 +159,7 @@ class VirtualCfoTest extends TestCase
         $this->post('/cfo', $input + ['consent' => 1])->assertOk()->assertSee('Sales exceed costs.');
         Http::assertSent(fn (Request $request): bool => ! str_contains($request['input'], 'Private') && json_decode($request['input'], true)['cash_sales'] === 12000);
         DB::table('workspaces')->update(['private_ai' => true]);
-        $this->post('/cfo',$input + ['consent' => 1])->assertForbidden();
+        $this->post('/cfo', $input + ['consent' => 1])->assertForbidden();
         Http::assertSentCount(1);
     }
 }

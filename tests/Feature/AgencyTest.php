@@ -182,6 +182,6 @@ class AgencyTest extends TestCase
         $this->get($business)->assertOk();
         $this->put('/agency/settings', self::Brand + ['portal_domain' => 'clients.example.test'])->assertSessionHasNoErrors();
         $this->get($business)->assertNotFound();
-        $this->assertDatabaseCount('client_portals',0);
+        $this->assertDatabaseCount('client_portals', 0);
     }
 }

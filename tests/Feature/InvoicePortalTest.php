@@ -83,6 +83,74 @@ class InvoicePortalTest extends TestCase
             'amount_total' => $order->amount, 'currency' => 'usd', 'payment_intent' => 'pi_'.$order->id]]];
     }
 
+    public function test_customer_registration_skips_business_setup_and_requires_matching_verification(): void
+    {
+        $this->get('/my-invoices')->assertRedirectToRoute('login');
+        $this->get('/register?customer=1')->assertSee('Use the email address on your invoice');
+        $this->post('/register', ['customer' => 1, 'email' => 'accounts0@example.test', 'name' => 'Buyer', 'password' => 'example-password', 'password_confirmation' => 'example-password'])->assertRedirectToRoute('customer.index');
+        $this->get('/my-invoices')->assertSee('Verify your billing email');
+        $this->post('/my-invoices', ['invoice_link' => $this->link])->assertForbidden();
+        $this->flushSession();
+        $this->actingAs(User::factory()->create())->post('/my-invoices', ['invoice_link' => $this->link])->assertSessionHasErrors('invoice_link')->assertSessionMissing('_old_input.invoice_link');
+        $this->assertDatabaseCount('customer_invoice_links', 0);
+    }
+
+    public function test_account_shows_only_linked_invoices_and_uses_existing_receipt_and_dispute_paths(): void
+    {
+        $buyer = User::factory()->create(['email' => 'accounts0@example.test']);
+        $this->flushSession();
+        $this->actingAs($buyer)->post('/my-invoices', ['invoice_link' => $this->link])->assertRedirectToRoute('customer.index');
+        $path = '/my-invoices/'.$this->id;
+        $this->get('/my-invoices')->assertOk()->assertSee('DR-105')->assertDontSee('DR-104')->assertSee('750.00')->assertSee('400.00')->assertDontSee($this->link);
+        $this->get('/my-invoices/statement')->assertOk()->assertHeader('Content-Type', 'application/pdf');
+        $this->get($path)->assertOk()->assertSee($path.'/plan')->assertDontSee($this->link);
+        $receipt = DB::table('workspace_payments')->where('invoice_id', $this->id)->value('id');
+        $this->get($path.'/receipts/'.$receipt)->assertOk()->assertHeader('Content-Type', 'application/pdf');
+        $this->get($path.'/receipts/99999')->assertNotFound();
+        $this->post($path.'/reply', ['kind' => 'dispute', 'body' => 'Review the quantity'])->assertRedirect($path);
+        $this->get('/my-invoices')->assertSee('Dispute · pending')->assertSee('750.00');
+        $this->post($path.'/unsubscribe', ['channel' => 'email'])->assertRedirect($path);
+        $this->assertDatabaseHas('workspace_contact_blocks', ['recipient' => $buyer->email]);
+        $this->flushSession();
+        $this->actingAs(User::factory()->create())->get($path)->assertNotFound();
+        $this->get('/my-invoices/statement')->assertNotFound();
+        $this->post($path.'/reply', ['kind' => 'dispute', 'body' => 'Wrong account'])->assertNotFound();
+        $this->flushSession();
+        $this->actingAs($buyer)->delete($path)->assertRedirectToRoute('customer.index');
+        $this->get($path)->assertNotFound();
+        $this->get($this->link)->assertOk();
+    }
+
+    public function test_customer_can_request_installments_without_creating_a_receipt(): void
+    {
+        $this->flushSession();
+        $buyer = User::factory()->create(['email' => 'accounts0@example.test']);
+        $this->actingAs($buyer)->post('/my-invoices', ['invoice_link' => $this->link])->assertSessionHasNoErrors();
+        $path = '/my-invoices/'.$this->id;
+        $this->post($path.'/plan', ['action' => 'request', 'previous' => 0, 'parts' => 2, 'cadence' => 'monthly', 'first_due' => now()->addDays(3)->toDateString()])->assertSessionHasNoErrors()->assertRedirect($path);
+        $this->assertDatabaseHas('payment_plans', ['invoice_id' => $this->id, 'state' => 'requested', 'parts' => 2]);
+        $this->assertSame(1, DB::table('workspace_payments')->where('invoice_id', $this->id)->count());
+    }
+
+    public function test_saved_invoice_access_ends_on_reissue_change_of_billing_email_or_expiry(): void
+    {
+        $buyer = User::factory()->create(['email' => 'accounts0@example.test']);
+        $this->flushSession();
+        $this->actingAs($buyer)->post('/my-invoices', ['invoice_link' => $this->link])->assertSessionHasNoErrors();
+        $this->flushSession();
+        $url = $this->issue();
+        $this->flushSession();
+        $this->actingAs($buyer)->get('/my-invoices/'.$this->id)->assertNotFound();
+        $this->post('/my-invoices', ['invoice_link' => $url])->assertSessionHasNoErrors();
+        $this->get('/my-invoices/'.$this->id)->assertOk();
+        DB::table('workspace_customers')->where('email', $buyer->email)->update(['email' => 'changed@example.test']);
+        $this->get('/my-invoices')->assertDontSee('DR-105');
+        DB::table('workspace_customers')->where('email', 'changed@example.test')->update(['email' => $buyer->email]);
+        $this->travel(15)->days();
+        $this->get('/my-invoices/'.$this->id)->assertNotFound();
+        $this->get('/my-invoices/statement')->assertNotFound();
+    }
+
     public function test_guest_can_only_read_the_shared_invoice_until_rotated_revoked_or_expired(): void
     {
         $this->get($this->link)->assertOk()->assertSee('DR-105')->assertSee('USD 750.00')->assertDontSee('DR-106')

@@ -3,6 +3,7 @@
 namespace App\Jobs;
 
 use App\Mail\InvoiceReminder;
+use App\Services\CommunicationCredits;
 use App\Services\FollowUps;
 use Illuminate\Contracts\Queue\ShouldBeUnique;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -22,7 +23,12 @@ class DeliverReminder implements ShouldBeUnique, ShouldQueue
 
     public int $timeout = 60;
 
-    public function __construct(public int $deliveryId) {}
+    public function __construct(public int $deliveryId)
+    {
+        if (config('operations.priority')) {
+            $this->onQueue('urgent');
+        }
+    }
 
     public function uniqueId(): string
     {
@@ -63,6 +69,11 @@ class DeliverReminder implements ShouldBeUnique, ShouldQueue
 
                 return null;
             }
+            if ($delivery->metered && $delivery->channel === 'whatsapp' && ! CommunicationCredits::reserve($workspace, 'whatsapp', $delivery->id)) {
+                $this->update('skipped', 'Insufficient WhatsApp credits');
+
+                return null;
+            }
             $this->update('sending');
 
             return [$delivery, $row];
@@ -95,6 +106,7 @@ class DeliverReminder implements ShouldBeUnique, ShouldQueue
             }
             $config = config('services.reminders');
             if (! $config['token'] || ! ctype_digit((string) $config['phone_id']) || ! preg_match('/^v\d+\.\d+$/D', $config['version']) || ! $delivery->template) {
+                CommunicationCredits::settle('whatsapp', $delivery->id, false);
                 $this->update('failed', 'Incomplete WhatsApp configuration');
 
                 return;
@@ -107,8 +119,10 @@ class DeliverReminder implements ShouldBeUnique, ShouldQueue
                 ]);
             $id = $response->json('messages.0.id');
             if ($response->successful() && is_string($id) && $id !== '') {
+                CommunicationCredits::settle('whatsapp', $delivery->id, true);
                 $this->update('accepted', null, $id);
-            } elseif ($response->clientError()) {
+            } elseif ($response->clientError() && $response->status() !== 408) {
+                CommunicationCredits::settle('whatsapp', $delivery->id, false);
                 $this->update('failed', 'WhatsApp rejected the request (HTTP '.$response->status().')');
             } else {
                 $this->update('unknown', 'Verify the WhatsApp provider record');

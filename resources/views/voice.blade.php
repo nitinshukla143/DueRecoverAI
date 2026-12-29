@@ -56,7 +56,8 @@
                 <label class="col-md-5">Start · {{ $workspace->timezone }}<input type="datetime-local" name="start" class="form-control" required value="{{ old('start',now($workspace->timezone)->addMinutes(5)->format('Y-m-d\TH:i')) }}"></label>
                 <label class="col-md-3">Mode<select name="mode" class="form-select"><option value="practice">Practice</option>@if($live)<option value="live">Live call</option>@endif</select></label>
                 @if($live)
-                    <label><input class="form-check-input" type="checkbox" name="confirm" value="1"> For live calls I verified the recipient’s local calling window and authorize a chargeable Twilio call. Schedule between 09:00 and 17:59 workspace time.</label>
+                    @if(config('billing.credits.enabled'))<p>Each live call accepted by Twilio uses one voice credit, even if unanswered. <a href="{{ route('credits') }}">Check balance</a></p>@endif
+                    <label><input class="form-check-input" type="checkbox" name="confirm"  value="1"> For live calls I verified the recipient’s local calling window and authorize a chargeable Twilio call. Schedule between 09:00 and 17:59 workspace time.</label>
                 @endif
                 <div class="d-flex gap-3 align-items-center flex-wrap"><button class="btn btn-primary">Schedule call</button><small class="text-body-secondary">Practice uses typed replies. No phone call or external analysis.</small></div>
             </form>

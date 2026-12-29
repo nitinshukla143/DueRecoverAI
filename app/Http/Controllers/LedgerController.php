@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\Agency;
 use App\Services\CashForecast;
+use App\Services\DocumentVault;
 use App\Services\Inbox;
 use App\Services\InvoiceImport;
 use App\Services\Ledger;
@@ -11,12 +13,19 @@ use App\Services\RecurringPayments;
 use App\Services\Regional;
 use App\Services\Subscriptions;
 use App\Services\VoiceAgent;
+use App\Services\WorkspaceGuide;
 use Dompdf\Dompdf;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class LedgerController extends Controller
@@ -26,7 +35,18 @@ class LedgerController extends Controller
         return view($view, $data + ['workspace' => $ledger->workspace, 'today' => $ledger->today]);
     }
 
-    public function dashboard(Ledger $ledger, CashForecast $forecast): View
+    public function activity(Request $request, Ledger $ledger): JsonResponse
+    {
+        abort_unless($request->integer('workspace') === $ledger->workspace->id, 409);
+        $counts = DB::query()->fromSub($ledger->balances(), 'b')->selectRaw(
+            'sum(case when balance > 0 then 1 else 0 end) as unpaid,
+            sum(case when balance > 0 and due_on < ? then 1 else 0 end) as late,
+            sum(receipts) as receipts', [$ledger->today])->first();
+
+        return response()->json(['open' => (int) $counts->unpaid, 'late' => (int) $counts->late, 'receipts' => (int) $counts->receipts]);
+    }
+
+    public function dashboard(Ledger $ledger, CashForecast $forecast, WorkspaceGuide $guide): View
     {
         $alerts = DB::table('team_cases')->whereIn('invoice_id', $ledger->invoices()->select('id'))->where('stage', 'escalated')->selectRaw('count(*) as waiting, sum(case when review_by < ? then 1 else 0 end) as late', [now()])->first();
 
@@ -38,7 +58,12 @@ class LedgerController extends Controller
 
         $cashAlerts = request()->boolean('sample') ? [] : $forecast->build($ledger, $ledger->workspace->currency)['alerts'];
 
-        return $this->page($ledger, 'dashboard', $ledger->summary() + compact('cashAlerts', 'voiceReviews', 'alerts', 'latePlans', 'requests', 'rates'));
+        $summary = $ledger->summary();
+        $progress = request()->boolean('sample') || $ledger->workspace->guide_hidden ? null : $guide->progress($ledger, $summary);
+
+        $renewals = request()->boolean('sample') ? 0 : DocumentVault::reminders($ledger)->count();
+
+        return $this->page($ledger, 'dashboard', $summary + compact('renewals', 'progress', 'cashAlerts', 'voiceReviews', 'alerts', 'latePlans', 'requests', 'rates'));
     }
 
     public function customers(Ledger $ledger, ?int $customer = null): View
@@ -116,6 +141,9 @@ class LedgerController extends Controller
         if (DB::table('agency_contracts')->where('home_id', $ledger->workspace->id)->where('customer_id', $customer)->exists()) {
             return back()->withErrors(['customer' => 'Keep customers linked to agency agreements.']);
         }
+        if (DocumentVault::owned($ledger)->where('customer_id', $customer)->exists()) {
+            return back()->withErrors(['customer' => 'Keep customers with document history.']);
+        }
         if ($ledger->invoices()->where('customer_id', $customer)->exists()) {
             return back()->withErrors(['customer' => 'Keep customers with invoice history.']);
         }
@@ -134,7 +162,14 @@ class LedgerController extends Controller
         $record = $invoice === null ? null : $ledger->invoices()->find($invoice);
         abort_if($invoice !== null && ! $record, 404);
 
-        return $this->page($ledger, 'invoice-form', ['invoice' => $record, 'customers' => $ledger->customers()->orderBy('name')->get()]);
+        $suggestion = $record ? null : WorkspaceGuide::template($ledger->workspace->industry);
+        $useTemplate = $suggestion && request()->boolean('template');
+        $quick = ! $record && request()->boolean('quick');
+        $days = $useTemplate ? $suggestion['days'] : ($quick ? 14 : null);
+        $due = $days !== null ? Carbon::parse($ledger->today, 'UTC')->addDays($days)->toDateString() : null;
+        $number = $quick ? 'INV-'.str_replace('-', '', $ledger->today).'-'.strtoupper(Str::random(6)) : null;
+
+        return $this->page($ledger, 'invoice-form', ['suggestion' => $suggestion, 'useTemplate' => $useTemplate, 'quickNumber' => $number, 'suggestedDue' => $due, 'invoice' => $record, 'customers' => $ledger->customers()->orderBy('name')->get()]);
     }
 
     public function save(Request $request, Ledger $ledger, ?int $invoice = null): RedirectResponse
@@ -146,6 +181,7 @@ class LedgerController extends Controller
     {
         $record = $ledger->balances()->where('i.id', $invoice)->first();
         abort_unless($record, 404);
+
 
         return ['invoice' => $record, 'payments' => DB::table('workspace_payments')->where('invoice_id', $invoice)->orderByDesc('paid_on')->get()];
     }
@@ -180,7 +216,13 @@ class LedgerController extends Controller
 
     public function imports(Ledger $ledger): View
     {
-        return $this->page($ledger, 'imports');
+        $limits = config('billing.plans.'.Agency::effectivePlan($ledger->workspace));
+        $remaining = [];
+        foreach (['customers', 'invoices'] as $type) {
+            $remaining[$type] = max(0, $limits[$type] - Subscriptions::usage($ledger->workspace, $type));
+        }
+
+        return $this->page($ledger, 'imports', compact('remaining'));
     }
 
     public function template(): Response
@@ -188,9 +230,28 @@ class LedgerController extends Controller
         return response(implode(',', InvoiceImport::HEADER)."\r\n", 200, ['Content-Type' => 'text/csv', 'Content-Disposition' => 'attachment; filename="invoices.csv"']);
     }
 
-    public function upload(Request $request, Ledger $ledger, InvoiceImport $import): RedirectResponse
+    public function upload(Request $request, Ledger $ledger, InvoiceImport $import): RedirectResponse|View
     {
+        $prefix = 'invoice-preview:'.$request->user()->id.':'.$ledger->workspace->id.':'.$ledger->workspace->currency.':';
+        if ($request->filled('confirmation')) {
+            $key = $prefix.$request->validate(['confirmation' => 'required|uuid'])['confirmation'];
+            $payload = Cache::pull($key);
+            if (! $payload) {
+                throw ValidationException::withMessages(['file' => 'Preview expired. Upload the file again.']);
+            }
+            $count = $import->process(Crypt::decrypt($payload), $ledger, false)['count'];
+
+            return to_route('invoices')->with('status', "Imported $count invoices.");
+        }
         $request->validate(['file' => 'required|file|extensions:csv,xlsx|max:2048']);
+        if ($request->boolean('preview')) {
+            $rows = $import->read($request->file('file'));
+            $summary = $import->process($rows, $ledger, true);
+            $token = (string) Str::uuid();
+            Cache::put($prefix.$token, Crypt::encrypt($rows), 600);
+
+            return $this->page($ledger, 'imports', compact('summary', 'token'));
+        }
         $count = $import->run($request->file('file'), $ledger);
 
         return to_route('invoices')->with('status', "Imported $count invoices.");

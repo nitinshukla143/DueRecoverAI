@@ -2,7 +2,75 @@
 
 A payment follow-up tool for businesses working across currencies and time zones. Schedule reviewed multilingual invoice follow-ups by email or WhatsApp, track promises and disputes, and reconcile verified receipts. Select either scenario to see how a promise differs from a verified receipt. The sample is fictional and changes nothing in the database.
 
-**Security update** — Use v1.0.0-rc.4 or newer. The previous ZIP pins an affected CommonMark version. [Upgrade instructions](docs/production.md#commonmark-security-update)
+**Security update** — This unreleased checkout updates four dependencies after the rc.4 release. Use the updated lockfile and rerun Composer audit before deploying. [Upgrade instructions](docs/production.md#commonmark-security-update)
+
+## Documents and electronic signatures
+
+After migrating, open **Receivables → Documents** to upload a file or create an agreement. Use **Attachments** on an invoice for an invoice-specific document. Customers review time-limited shares from **My invoices → Shared documents**. The [document guide](docs/invoice-payments.md#documents-and-electronic-signatures) explains signing, renewals, access and storage limits.
+
+## Invoice automation
+
+Open **Invoices → Invoice automation** to create reusable invoice templates, schedule monthly billing, set customer credit limits and review optional fees and early discounts. Download a collection performance report or a monthly customer statement as PDF. Apply migrations before enabling the [hourly automation](docs/invoice-payments.md#invoice-automation). All schedules start disabled and require owner setup.
+
+## Passkeys and background alerts
+
+After Composer installation, migrations and an asset build, open **Account security → Passkeys** at the exact APP_URL origin. Enable optional background notifications under **Mobile alerts & offline access** once the VAPID pair, contact URI, scheduler and default worker are configured. See [device setup and verification](docs/environment.md#passkeys-and-web-push).
+
+## Mobile dashboard
+
+Open a real workspace dashboard over HTTPS or localhost. **Quick invoice** suggests an editable number and a 14-day due date. **Mobile alerts & offline access** offers optional foreground notifications and a read-only snapshot of invoice counts. [Mobile setup and limits](docs/environment.md#mobile-dashboard)
+
+## Customer self-service
+
+From Contact, create a customer account or sign in to **My invoices**. Verify the billing email and paste an active private link for each invoice. Review balances by currency, download statements and receipts, or open an invoice to manage payments, disputes, installments and reminder opt-outs. See the [customer account guide](docs/invoice-payments.md#my-invoices).
+
+## Sales pipeline
+
+After migrating, use Contact → Request a proposal to submit a signed-in plan enquiry. Super admin → Sales pipeline lets staff qualify requests, publish printable quotes and track first subscription payments. [Sales operations and scoring](docs/billing.md#sales-pipeline) covers the optional email worker and conversion rules.
+
+## Customer retention and revenue growth
+
+Billing compares usage with plan limits and offers alternatives before cancellation. Super admin shows lifetime subscription revenue, group churn estimates and 30-day MRR scenarios by currency. See [retention operations](docs/environment.md#retention-and-growth) for campaign timing and forecast assumptions.
+
+## Account security
+
+Run migrations before serving this checkout. Open **Account security** from the workspace to set up an authenticator, save recovery codes, restrict networks and review or revoke sessions. Read the [setup and recovery guide](docs/environment.md#account-security) before limiting access.
+
+## Background reports and operations
+
+Run migrations before serving this checkout. Analytics supports immediate and private queued PDF and Excel downloads. Super admin shows worker and scheduler checks. See [operations setup](docs/environment.md#performance-and-operations) for optional Redis caching, queue priorities, monitoring and encrypted database backups.
+
+## Customer support
+
+Search the public Help center, open a ticket under Overview → Support or review the queue under Super admin → Support desk. Apply the new migration before serving this checkout. See [support operations and response targets](docs/product-audit.md#customer-support).
+
+## Guided onboarding
+
+Open Overview → Getting started for the setup checklist, recommended action and four-step fictional practice tour. Select an optional industry in Business settings and choose the template when creating a new invoice. Existing installations need the workspace migration. See [setup and activation measurement](docs/product-audit.md#guided-onboarding).
+
+## Affiliate partners
+
+Verified owners can apply under Manage → Affiliates. Super admin → Affiliate partners handles rates, commission reviews and manual payout records. Run the new migration before using this checkout. See the [affiliate operating guide](docs/billing.md#affiliate-partners).
+
+## Automated retention
+
+Workspace owners can opt in under Billing → Subscription emails. [Setup and recovery](docs/billing.md#retention-campaigns) covers the hourly scheduler, consent, cancellation feedback, failed payments and bonus coupons. Email delivery and coupons default to disabled. Run the new migration before serving the updated application.
+
+## Revenue and retention
+
+Super admin → Revenue and retention shows USD and INR recurring revenue, trial conversion, estimated churn, six monthly payment cohorts and upcoming renewal risks. See [definitions and limitations](docs/billing.md#revenue-and-retention). This read-only addition requires no new migration or scheduled job.
+
+## Prepaid communications
+
+Open Billing → Communication credits for workspace balances, purchases and usage. [Credit setup and pricing](docs/billing.md#prepaid-communications) are opt-in. The new migration must run before serving this checkout.
+
+## Subscription renewals and annual checkout
+
+The local build supports [annual catalog setup and plan changes](docs/billing.md#annual-billing-and-plan-changes). Run the additive migrations before serving this checkout. Existing subscriptions default to monthly. Provider test-account rehearsal remains outstanding.
+
+## Unreleased audit improvements
+
+This checkout includes Carbon 3.17.0, email verification, guided invoicing, import preview, optional trials, weekly review and billing status checks. Existing installations need the new migration and rebuilt assets. See [upgrade instructions and verification](docs/product-audit.md#local-implementation-follow-up) before using live services. The rc.4 archive predates these updates.
 
 ## Phase 35 · Public website
 
@@ -199,6 +267,8 @@ After building assets, stop Vite and run `bash scripts/demo.sh`. Use the tempora
 See [security review and release guide](docs/production.md), [GitHub Actions](.github/workflows/release.yml) and [Phase 8 evidence](codex-evidence/phase-08.md). Production deployment requires manual dispatch and a configured host.
 
 ## Verify
+
+[Product and engineering audit](docs/product-audit.md) · 28 December 2026. Review the Carbon dependency finding, production gates and 90-day roadmap before launching.
 
 Run `php artisan test --compact` with the default in-memory SQLite test settings. Keep test databases separate from development and production. Check MySQL with `php artisan migrate:status`. Run `composer audit` and `npm audit` when updating dependencies.
 

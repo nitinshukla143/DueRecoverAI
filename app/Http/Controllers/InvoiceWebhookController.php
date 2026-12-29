@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\HostedPayment;
 use App\Services\InvoiceCheckout;
 use App\Services\Ledger;
 use App\Services\PaymentReview;
@@ -19,7 +20,7 @@ class InvoiceWebhookController extends Controller
         WebhookSignature::verify($request, $provider, config("collections.$provider.webhook"));
         $event = json_decode($request->getContent(), true);
         abort_unless(is_array($event), 400);
-        $data = $provider === 'stripe' ? $this->stripe($event) : $this->razorpay($event);
+        $data = HostedPayment::parse($event, $provider, false);
         if (! $data) {
             return response()->noContent();
         }
@@ -61,38 +62,5 @@ class InvoiceWebhookController extends Controller
         }, 3);
 
         return response()->noContent();
-    }
-
-    private function stripe(array $event): ?array
-    {
-        if (! in_array($event['type'] ?? null, ['checkout.session.completed', 'checkout.session.async_payment_succeeded'], true)) {
-            return null;
-        }
-        $session = $event['data']['object'] ?? [];
-        if (($session['mode'] ?? null) !== 'payment' || ($session['payment_status'] ?? null) !== 'paid') {
-            return null;
-        }
-        $key = config('collections.stripe.secret');
-        abort_unless(filled($key) && ($event['livemode'] ?? null) === Str::startsWith($key, ['sk_live_', 'rk_live_'])
-            && Str::startsWith($session['id'] ?? '', 'cs_') && Str::startsWith($session['payment_intent'] ?? '', 'pi_'), 400);
-
-        return ['reference' => $session['client_reference_id'] ?? null, 'id' => $session['id'], 'payment' => $session['payment_intent'],
-            'amount' => $session['amount_total'] ?? null, 'currency' => strtoupper($session['currency'] ?? '')];
-    }
-
-    private function razorpay(array $event): ?array
-    {
-        if (($event['event'] ?? null) !== 'payment_link.paid') {
-            return null;
-        }
-        $link = $event['payload']['payment_link']['entity'] ?? [];
-        $payment = $event['payload']['payment']['entity'] ?? [];
-        abort_unless(filled(config('collections.razorpay.account')) && ($event['account_id'] ?? null) === config('collections.razorpay.account')
-            && ($link['status'] ?? null) === 'paid' && ($payment['status'] ?? null) === 'captured' && ($payment['captured'] ?? false) === true
-            && ($payment['amount_refunded'] ?? 0) === 0 && ($link['currency'] ?? null) === 'INR' && ($payment['currency'] ?? null) === 'INR'
-            && ($link['amount_paid'] ?? null) === ($payment['amount'] ?? null) && ($link['amount'] ?? null) === ($payment['amount'] ?? null)
-            && Str::startsWith($link['id'] ?? '', 'plink_') && Str::startsWith($payment['id'] ?? '', 'pay_'), 400);
-
-        return ['reference' => $link['reference_id'] ?? null, 'id' => $link['id'], 'payment' => $payment['id'], 'amount' => $payment['amount'], 'currency' => 'INR'];
     }
 }

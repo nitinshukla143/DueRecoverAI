@@ -13,15 +13,24 @@ class InvoiceImport
 
     public function run(UploadedFile $file, Ledger $ledger): int
     {
+        return $this->process($this->read($file), $ledger, false)['count'];
+    }
+
+    public function read(UploadedFile $file): array
+    {
         try {
-            $rows = iterator_to_array($this->limited($file));
+            return iterator_to_array($this->limited($file));
         } catch (ValidationException $e) {
             throw $e;
         } catch (\Throwable) {
             throw ValidationException::withMessages(['file' => 'Unable to read this file. Use UTF-8 CSV or XLSX.']);
         }
 
-        return DB::transaction(function () use ($rows, $ledger) {
+    }
+
+    public function process(array $rows, Ledger $ledger, bool $preview): array
+    {
+        return DB::transaction(function () use ($rows, $ledger, $preview) {
             $workspace = $ledger->workspace;
             Subscriptions::lock($workspace->id);
             Subscriptions::check($workspace, 'invoices', count($rows));
@@ -53,12 +62,29 @@ class InvoiceImport
                     throw ValidationException::withMessages(['file' => "Row $line: ".$e->validator->errors()->first().' Nothing imported.']);
                 }
             }
+            $limits = DB::table('customer_policies as p')->join('workspace_customers as c', 'p.customer_id', '=', 'c.id')->where('c.workspace_id', $workspace->id)->where('p.currency', $workspace->currency)->whereNotNull('p.credit_limit')->pluck('p.customer_id', 'c.email');
+            $batch = [];
+            foreach ($bills as $line => $bill) {
+                $customer = $limits->get(strtolower($rows[$line]['email']));
+                if ($customer) {
+                    $batch[$customer] = ($batch[$customer] ?? 0) + $bill['total'];
+                }
+            }
+            foreach ($batch as $customer => $amount) {
+                InvoiceAutomation::capacity($ledger, $customer, $workspace->currency, $amount);
+            }
             if ($new) {
                 try {
                     Subscriptions::check($workspace, 'customers', count($new));
                 } catch (ValidationException $e) {
                     throw ValidationException::withMessages(['file' => $e->validator->errors()->first().' Nothing imported.']);
                 }
+            }
+            $summary = ['count' => count($rows), 'contacts' => count($new), 'sample' => array_slice($rows, 0, 5)];
+            if ($preview) {
+                return $summary;
+            }
+            if ($new) {
                 foreach (array_chunk($new, 100) as $chunk) {
                     DB::table('workspace_customers')->insert($chunk);
                 }
@@ -71,7 +97,7 @@ class InvoiceImport
                 DB::table('workspace_invoices')->insert($chunk);
             }
 
-            return count($rows);
+            return $summary;
         });
     }
 
@@ -79,12 +105,15 @@ class InvoiceImport
     {
         $line = 0;
         $count = 0;
-        foreach (SpreadsheetRows::rows($file, ['E', 'F']) as $row) {
+        foreach (SpreadsheetRows::rows($file, ['E', 'F'], true) as $row) {
             $line++;
             $row = array_map(fn ($value) => trim((string) $value), $row);
             if ($line === 1) {
                 $row[0] = preg_replace('/^\xEF\xBB\xBF/', '', $row[0]);
-                if ($row !== self::HEADER) {
+                $row = array_map('strtolower', $row);
+                $row = array_map(fn (string $key): string => ['customer name' => 'customer', 'invoice number' => 'number', 'due date' => 'due_on', 'issue date' => 'issued_on', 'email address' => 'email'][$key] ?? $key, $row);
+                $header = $row;
+                if (count($row) !== 7 || array_diff(self::HEADER, $row)) {
                     throw ValidationException::withMessages(['file' => 'Use the exact column headers from the template.']);
                 }
 
@@ -96,7 +125,7 @@ class InvoiceImport
             if (++$count > 500 || count($row) !== 7 || ! mb_check_encoding($row, 'UTF-8')) {
                 throw ValidationException::withMessages(['file' => "Check row $line. Use seven UTF-8 columns and at most 500 invoices."]);
             }
-            yield $line => array_combine(self::HEADER, $row);
+            yield $line => array_combine($header, $row);
         }
         if (! $count) {
             throw ValidationException::withMessages(['file' => 'Include at least one invoice.']);

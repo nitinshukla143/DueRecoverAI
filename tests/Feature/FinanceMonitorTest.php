@@ -30,6 +30,7 @@ class FinanceMonitorTest extends TestCase
         $this->travelTo(now('UTC')->setDate(2026, 5, 12)->setTime(12, 0));
         $this->seed(ChallengeDemoSeeder::class);
         $this->actingAs(User::firstOrFail());
+        auth()->user()->markEmailAsVerified();
         $this->workspace = DB::table('workspaces')->value('id');
         config(['services.plan_alerts' => ['email' => false, 'whatsapp' => false, 'workspace' => $this->workspace, 'owner' => auth()->id(), 'number' => '+12025550123', 'template' => 'cash_alert'], 'services.reminders.phone_id' => '12345', 'services.reminders.token' => 'mock', 'mail.default' => 'smtp']);
         Http::preventStrayRequests();
@@ -135,7 +136,7 @@ class FinanceMonitorTest extends TestCase
         Http::fake(['api.openai.com/*' => Http::response(['status' => 'completed', 'output' => [['type' => 'message', 'content' => [['type' => 'output_text', 'text' => '{"intent":"explain"}']]]]])]);
         $this->post('/command-center', ['currency' => 'USD', 'action' => 'ask', 'question' => 'private overdue details']);
         $this->post('/command-center', ['currency' => 'USD', 'action' => 'interpret', 'question' => 'Can you unpack this?', 'consent' => 1])->assertRedirect();
-        Http::assertSent(fn (Request $r): bool => ! str_contains($r['input'], 'private overdue details') && str_contains($r['input'],'How much is overdue?'));
+        Http::assertSent(fn (Request $r): bool => ! str_contains($r['input'], 'private overdue details') && str_contains($r['input'], 'How much is overdue?'));
         $this->get('/command-center')->assertSee('Balances deduct receipts');
     }
 }

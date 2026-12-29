@@ -78,6 +78,6 @@ class Regional
 
     public static function record(int $workspace, string $channel, string $recipient, bool $granted, string $evidence, ?int $customer = null, ?int $actor = null): void
     {
-        DB::table('consent_events')->insert(['workspace_id' => $workspace, 'customer_id' => $customer, 'actor_id' => $actor, 'channel' => $channel, 'destination' => hash_hmac('sha256',strtolower($recipient),config('app.key')), 'granted' => $granted, 'evidence' => $evidence, 'created_at' => now()]);
+        DB::table('consent_events')->insert(['workspace_id' => $workspace, 'customer_id' => $customer, 'actor_id' => $actor, 'channel' => $channel, 'destination' => hash_hmac('sha256', strtolower($recipient), config('app.key')), 'granted' => $granted, 'evidence' => $evidence, 'created_at' => now()]);
     }
 }

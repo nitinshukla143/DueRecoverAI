@@ -58,6 +58,18 @@ class VoiceTest extends TestCase
         return $id;
     }
 
+    public function test_live_call_uses_one_voice_credit_even_when_job_repeats(): void
+    {
+        config(['billing.credits.enabled' => true]);
+        DB::table('credit_wallets')->insert(['workspace_id' => DB::table('workspaces')->value('id'), 'channel' => 'voice', 'balance' => 1]);
+        Http::fake(['api.twilio.com/*' => Http::response(['sid' => 'CA'.str_repeat('2', 32)], 201)]);
+        $id = $this->dial();
+        PlaceVoiceCall::dispatchSync($id);
+        Http::assertSentCount(1);
+        $this->assertDatabaseHas('credit_wallets', ['balance' => 0]);
+        $this->assertDatabaseHas('credit_usage', ['source_id' => $id, 'status' => 'used']);
+    }
+
     private function voiceCallback(int $id, string $step, array $fields = []): TestResponse
     {
         $fields += ['AccountSid' => config('services.voice.sid'), 'CallSid' => 'CA'.str_repeat('2', 32), 'Empty' => ''];

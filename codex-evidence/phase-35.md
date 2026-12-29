@@ -115,3 +115,151 @@ The owner requested a public copy of the reviewed [Codex Evidence Pack PDF](http
 A signed-out download returned HTTP 200. The 579,367-byte file matched the local original and GitHub upload digest. Parsing the download confirmed 127 pages and 383 numbered messages. The eight stage names now follow the participant’s form. No form submission or hosting change occurred.
 
 SHA-256 `f240ab0d19d0c17b3cb883e78fb5466e4089dd2b307eb54b836791bcfe955708`
+
+### Product and engineering audit
+
+28 December 2026 IST · Codex with GPT-6 · Effort setting unavailable · Reviewed dea6da9
+
+The owner requested a functional, standards, security and performance review plus onboarding and revenue recommendations. Codex traced account, import, billing, notification and reporting flows. The [audit and roadmap](../docs/product-audit.md) records the checks, scope, proposed metrics and limitations. The earlier evidence PDF remains a snapshot of the challenge work.
+
+Full local PHPUnit runs passed on SQLite and disposable socket-only MySQL with 249 tests and 3,002 assertions each. Vite and strict Composer validation passed. Pint reformatted ten files only in a temporary checkout. The npm audit was clean. The current locked Composer audit flagged nesbot/carbon 3.15.2 under GHSA-5cvh-686p-h46c and GHSA-3hfg-7jjg-93f8. A dry run resolved only Carbon to 3.17.0. The lockfile and installed packages were left unchanged.
+
+A synthetic 10,000-invoice SQLite run measured 730.8 ms median for priority scoring and 11.3 ms for the overview summary. No production load, customer research, live integration, deployment or provider transaction was performed. Revenue examples are hypotheses.
+
+## Post-audit implementation
+
+28 December 2026 IST · Codex GPT-6 · Local working tree based on dea6da9. No new commit, release or PDF. Effort and token totals unavailable.
+
+Implemented account verification and optional email codes, guided invoice entry, import preview, trial and billing review, support requests, weekly reporting, owner JSON totals, AI outcomes, operations indicators, formatting checks and faster priority scoring. Updated Carbon to 3.17.0. Applied the additive migration to local MySQL. An initial trial rendering failure was fixed by refreshing the authenticated owner. Both disposable suites passed 255 tests and 3,088 assertions each. Composer validation, dependency audits, Vite, Pint, shell syntax and whitespace checks passed. The [implementation record](../docs/product-audit.md#local-implementation-follow-up) covers synthetic performance, restore retry, provider limitations and incomplete roadmap items. No customer data, credentials or live provider actions were used for the rehearsals.
+
+## Subscription renewals and annual checkout
+
+28 December 2026 IST · Codex GPT-6 · Working tree based on dea6da9. Effort and token totals unavailable. No publication.
+
+Added opt-in annual provider catalogs, same-cycle plan changes, pending-change protection, payment validation, historical tier labels, billing controls and launch checks. Updated ten optional environment entries and applied the additive migration on local MySQL. SQLite and disposable MySQL each passed 258 tests with 3,122 assertions. Pint passed after formatting. Provider HTTP responses and signed events were simulated. No real checkout, provider mutation or deployment. See [billing limitations and rehearsal](../docs/billing.md#annual-billing-and-plan-changes).
+
+## Prepaid communications
+
+28 December 2026 IST · Codex GPT-6 · Local working tree based on dea6da9. Effort and token totals unavailable.
+
+Built channel-specific wallets, one-time Stripe and Razorpay checkout, verified payment handling, reservations, usage history, low-balance warnings, reviewer attribution and gross sales reporting. Shared hosted payment validation with invoice checkout while retaining separate credentials and accounting. Added configuration and [operating notes](../docs/billing.md#prepaid-communications). Applied the additive migration to local MySQL.
+
+SQLite and disposable MySQL each passed 265 tests with 3,187 assertions. Pint, credit route listing and whitespace checks passed. Tests used simulated provider responses including rejection, duplicate callbacks, account mismatch, uncertain outcomes, repeated dispatch and prior authorizations. Metering defaults off. No live provider rehearsal, payment, customer contact, release or deployment. Pricing is provisional.
+
+## Revenue and retention
+
+28 December 2026 IST · Codex GPT-6 · Local working tree based on dea6da9. Effort and token totals unavailable.
+
+Added read-only Super admin metrics for recurring revenue, lifetime revenue to date, trial conversion, estimated churn, six first-payment cohorts and a 30-day renewal watchlist. Added tests for access control, empty cohorts, annual billing, separate currencies, payment recovery, reactivation, plan changes and trial timing. SQLite and disposable MySQL each passed 269 tests with 3,212 assertions. Pint and whitespace checks passed. No provider calls, production data, deployment or publication. [Definitions](../docs/billing.md#revenue-and-retention) distinguish rules-based indicators from calibrated predictions and document historical coverage limitations.
+
+## Retention campaigns and recovery
+
+28 December 2026 IST · Codex GPT-6 · Local working tree based on dea6da9. Effort and token totals unavailable.
+
+Implemented verified owner opt-ins, hourly eligibility checks, queued mail, cross-workspace review protection, unsubscribe, failed Stripe invoice recovery, Razorpay support requests, cancellation feedback, verified-payment WhatsApp bonus coupons and admin engagement counts. Updated [billing instructions](../docs/billing.md#retention-campaigns), environment inventory and worker guide.
+
+SQLite and disposable MySQL each passed 274 tests with 3,279 assertions. Pint and whitespace checks passed. Confirmed the hourly schedule and applied the additive migration to local MySQL. Preview reported zero eligible notices. Tests used array mail and simulated payment providers. No live messages, charges, deployment or publication. Promotional credits preserve the full subscription price. Live rehearsal remains pending.
+
+## Affiliate referrals and payout management
+
+28 December 2026 IST · Codex GPT-6 · Local working tree based on dea6da9. Effort and token totals unavailable. No new release or publication.
+
+Added partner applications, independent administrator activation, session-bound links, signup rate snapshots, first-payment commissions, separate currency balances, a 30-day hold, manual payout review, transfer references and an action log. Preserved the agency reseller ledger. Updated [operating guidance](../docs/billing.md#affiliate-partners).
+
+Two initial account-switching test failures were resolved by ending the buyer session before acting as another account. Added payment evidence checks before payout transitions. SQLite and disposable socket-only MySQL each passed 279 tests with 3,366 assertions. Pint and whitespace checks passed. Applied the affiliate migration to local MySQL and verified batch 32. No external transfers, real provider payments, customer messages or deployment. Fraud review, refunds and external settlement remain manual.
+
+## Guided onboarding and activation
+
+28 December 2026 IST · Codex GPT-6 · Local working tree based on dea6da9. Effort and token totals unavailable.
+
+Added a workspace checklist, four-step Blade practice tour with feedback, five optional industry templates, rules-based recommendations and seven-day activation reporting. SQLite and disposable MySQL each passed 283 tests with 3,434 assertions. Verified sample isolation, practice replay, no practice mail or ledger writes, local dates, unchanged edit forms, workspace isolation and cohort eligibility. Vite, Pint and whitespace checks passed. Applied the local migration and confirmed batch 33. [Setup and metric definitions](../docs/product-audit.md#guided-onboarding). No live customer sessions, browser walkthrough, deployment or publication.
+
+## Customer support and satisfaction
+
+28 December 2026 IST · Codex GPT-6 · Local working tree based on dea6da9. Effort and token totals unavailable.
+
+Implemented owner-scoped tickets, threaded staff replies, reopening, final ratings, continuous-hour response targets, support analytics, local article search and opt-in AI article matching. Updated the privacy page and [operating notes](../docs/product-audit.md#customer-support). Four focused support tests covered 62 assertions. Full suites passed on SQLite and disposable MySQL with 287 tests and 3,520 assertions each. Vite, Pint, support route listing and whitespace checks passed. Applied the support migration locally and confirmed batch 34. Provider tests used simulated responses. No live OpenAI call, customer message, public release or deployment.
+
+## Performance and operations
+
+29 December 2026 IST · Codex GPT-6 · Local working tree based on dea6da9. Effort and token totals unavailable.
+
+Added opt-in admin aggregate caching, queue lanes, worker probes, status checks, reporting indexes, shared immediate and queued export rendering, private download expiry and certificate-encrypted MySQL backups. Applied local migration batch 35. See [operations guide](../docs/environment.md#performance-and-operations).
+
+SQLite and disposable MySQL each passed 293 tests and 3,576 assertions. Vite, Pint and whitespace checks passed. A database worker generated a queued PDF. A separate socket-only MySQL rehearsal ran the scheduler and urgent/default/reports probes successfully. An encrypted demo snapshot restored nine invoices into a separate database. Invoice and payment table checksums matched. The configured local installation reported stale or missing scheduler and default worker probes with no failed jobs. Its customer queue was not processed. Redis binaries and PhpRedis were absent. No live data backup, external alert setup, publication or deployment.
+
+## Account security
+
+29 December 2026 IST · Codex GPT-6 · Local working tree based on dea6da9. No new commit. Effort and token totals unavailable.
+
+Reviewed Laravel authentication, email challenges, session handling and password resets. Implemented manual authenticator enrollment with PHP built-ins, encrypted secrets, atomic counter and recovery consumption, per-account IP checks, revocable sessions, sign-in flags and daily retention. Updated Blade views, [operations guidance](../docs/environment.md#account-security) and the product audit. No dependency change.
+
+Verified RFC 6238 SHA-1 samples, enrollment, replay rejection, recovery, network restrictions, session ownership and retention in AccountSecurityTest. SQLite and disposable socket-only MySQL each passed 298 tests and 3,632 assertions. Pint, Vite and git diff --check passed. Applied the scoped local MySQL migration in batch 36 and verified security:prune appears at midnight. Schedule registration does not demonstrate a running cron daemon. No physical authenticator, production proxy, live mail, external audit, deployment or publication tested.
+
+## Retention and growth
+
+29 December 2026 IST · Codex GPT-6 · Local changes based on dea6da9. No new commit. Effort and token totals unavailable.
+
+Reviewed existing revenue reporting, campaign eligibility, consent and billing controls. Extended the hourly campaign, owner plan comparison, cancellation alternatives and admin renewal table. Added a local statistical cohort model with minimum sample sizes and separate USD and INR forecasts. See [operations and limitations](../docs/environment.md#retention-and-growth).
+
+Focused tests covered reminder timing, opt-out, duplicate suppression, usage thresholds, lifetime gross, small cohorts and forecast calculations. SQLite and disposable socket-only MySQL each passed 302 tests and 3,660 assertions. Vite, Pint and git diff --check passed. Mail used the test transport. No live email, billing action, external model, deployment or publication. No individual churn model or measured business uplift.
+
+## Sales pipeline
+
+29 December 2026 IST · Codex GPT-6 · Local working tree based on dea6da9. No commit or publication. Effort and token totals unavailable.
+
+Reviewed account access, subscription events and consent handling. Built signed-in proposal requests, super-admin qualification and stage filters, price snapshots, local Naive Bayes scoring, payment-based conversion analytics and one optional queued follow-up. Updated privacy, environment inventory and [operator instructions](../docs/billing.md#sales-pipeline).
+
+SQLite and temporary socket-only MySQL each passed 306 tests with 3,717 assertions. Included duplicate capture, access control, quote snapshots, stage restrictions, scoring thresholds, prior payer exclusion, opt-out and duplicate delivery. Vite, Pint and whitespace checks passed. Applied local migration batch 37, confirmed hourly schedule registration and previewed zero pending checks. Mail used the test transport. No live sends, production accuracy evaluation, browser print verification or deployment.
+
+## Customer self-service
+
+29 December 2026 IST · Codex GPT-6 · Uncommitted local work based on dea6da9. Effort and token totals unavailable.
+
+Reviewed authentication, invoice grants, payments and consent. Added customer registration, verified link saving, per-currency balances, payment history and statement PDFs. Reused invoice actions for payment, installment requests, disputes and reminder opt-outs. Updated privacy and the [customer guide](../docs/invoice-payments.md#my-invoices).
+
+The first feature run exposed a reused owner session in tests. Isolated simulated users without changing session checks. All 14 invoice portal tests passed. SQLite and disposable socket-only MySQL each passed 310 tests with 3,814 assertions. Checked access isolation, expiry, replacement, email changes, receipts, disputes and installment requests. Vite, Pint and whitespace checks passed. Local MySQL migration batch 38 applied. No live email, payment, browser-device checks, deployment or publication.
+
+## Mobile dashboard
+
+29 December 2026 IST · Codex GPT-6 · Local uncommitted work based on dea6da9. Effort and token totals unavailable.
+
+Reviewed ledger balances, workspace scoping, authentication and installed dependencies. Added manifest, icons, static-only service worker, opt-in offline counts, quick invoice defaults and visible dashboard notifications. Added mobile tests to the local CI workflow and updated [mobile operations](../docs/environment.md#mobile-dashboard).
+
+SQLite and isolated socket-only MySQL each passed 312 tests and 3,837 assertions. Four Node tests passed for manifest icons, cache scope, snapshot expiry and foreground notifications in simulated browser contexts. Vite, Pint and whitespace checks passed. No physical device, hosted CI, deployment or publication tested. Background push and passkey libraries require approval and were not installed.
+
+## Passkeys and Web Push
+
+29 December 2026 IST · Codex GPT-6 · Local uncommitted changes based on dea6da9. Effort and token totals unavailable.
+
+Installed the approved laravel/passkeys 0.3.1 and minishlink/web-push 11.0.1 packages. Disabled package default routes and connected registration, deletion and sign-in to account security, IP restrictions and existing second-factor checks. Added encrypted, session-scoped push subscriptions, one-minute dispatch, default queue jobs and generic service-worker notifications. Updated privacy, the environment inventory and the [device guide](../docs/environment.md#passkeys-and-web-push).
+
+A fresh Chrome profile at 390 pixels and an isolated localhost SQLite demo passed virtual authenticator registration, logout and passkey login. Browser-only offline emulation still reached the server. Repeating with the temporary server stopped verified offline saved counts. The encrypted Web Push test used an in-memory HTTP receiver with an expired-subscription response. Corrected the MySQL test to use its actual receipt ID. SQLite and socket-only MySQL each passed 317 tests with 3,883 assertions. All five Node tests, Vite build, Composer validation, Pint and git diff --check passed. Local MySQL batch 39 applied both migrations. Verified mobile:dispatch appears every minute.
+
+No physical device was available for verification. No external push was sent. VAPID environment settings remain unset. Composer audit flagged seven advisories in existing egulias/email-validator, league/commonmark, masterminds/html5 and nette/utils versions. A targeted dry run found compatible updates. Separate approval for those updates is pending. No deployment, public release or hosted CI run.
+
+## Mobile verification and dependency updates
+
+29 December 2026 IST · Codex GPT-6 · Uncommitted local working tree based on dea6da9. Effort and token totals unavailable.
+
+With approval, updated only egulias/email-validator 4.0.7, league/commonmark 2.12.0, masterminds/html5 2.15.1 and nette/utils 4.1.7 in the targeted Composer run. Locked audit went from seven advisories to zero. Composer strict validation and git diff --check passed.
+
+Generated a local VAPID pair in the owner-only, Git-ignored environment file and validated its format. Confirmed live dispatch disabled with the contact unset as requested. No key material is included in evidence. No connected phone was available. An isolated localhost Chrome demo at 390 pixels passed virtual passkey enrollment and login, simulated push notification display and offline reopening with the server stopped. SQLite and temporary MySQL each passed 317 tests and 3,883 assertions. Five JavaScript tests and Vite build passed.
+
+No live push, physical device verification, deployment, hosted CI or publication. Existing release archives remain unchanged.
+
+## Invoice automation
+
+29 December 2026 IST · Codex GPT-6 · Local working tree based on dea6da9. Effort and token totals unavailable. No new commit.
+
+Reviewed ledger posting, payment plans, checkouts, import validation and portal access. Implemented owner-managed templates, timezone-aware monthly generation, one-time fees and waivers, early settlement credits, per-currency customer limits, encrypted monthly statement snapshots and a collection performance PDF. Updated [invoice guidance](../docs/invoice-payments.md#invoice-automation), privacy, scheduler inventory and audit notes.
+
+SQLite and disposable socket-only MySQL each passed 323 tests with 3,958 assertions. Five JavaScript tests passed. Vite, Pint and whitespace checks passed. Applied local MySQL migration batch 40 and verified the hourly schedule. Isolated Chrome checked page width at 390 and 1440 pixels and saved a monthly template. Two runs against fictional SQLite data generated exactly one invoice. No production automation, live billing, outbound messaging, publication or deployment. Scheduled statements require owner review. Templates exclude separate tax calculation.
+
+## Documents and electronic signatures
+
+29 December 2026 IST · Codex GPT-6 · Local working tree based on dea6da9. Effort and token totals unavailable. No commit or publication.
+
+Reviewed workspace ownership, customer invoice grants, file validation, encrypted storage and PDF rendering. Added encrypted file and agreement versions, customer acceptance receipts, time-limited verified sharing, invoice attachments and 30-day dashboard reminders. Updated [usage guidance](../docs/invoice-payments.md#documents-and-electronic-signatures), privacy, setup and audit notes.
+
+An upload test exposed a mismatch between simulated file type and bytes. Added byte-based type checks and extension matching. SQLite and disposable MySQL each passed 326 tests and 4,039 assertions. All five JavaScript tests, Vite, Pint and whitespace checks passed. A localhost Chrome demo saved a private agreement and checked page width at 390 and 1440 pixels. Applied only the new local MySQL migration in batch 41. No live customer data, external signing service, outbound messages or deployment. No certificate signature or malware scanning.

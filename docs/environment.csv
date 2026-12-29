@@ -30,6 +30,12 @@ SESSION_PATH,host or path,Defaults,Cookie scope. Keep domain null for host-only 
 SESSION_DOMAIN,host or path,Defaults,Cookie scope. Keep domain null for host-only cookies.,null,config/session.php
 BROADCAST_CONNECTION,driver,Defaults,Keep example defaults. No external broadcasting needed.,log,Template or framework setting
 FILESYSTEM_DISK,driver,Defaults,Keep example defaults. No external broadcasting needed.,local,config/filesystems.php
+PRIORITY_QUEUES,boolean,Operations,Route reminders and calls to urgent and exports to reports.,false,config/operations.php
+ADMIN_INSIGHTS_CACHE_SECONDS,seconds,Operations,Cache aggregate activation and revenue reports for up to 300 seconds.,0,config/operations.php
+DATABASE_BACKUPS_ENABLED,boolean,Operations,Enable the daily MySQL snapshot task.,false,config/operations.php
+BACKUP_MYSQL_OPTIONS,file path,Operations,Private MySQL client options file on the scheduler host.,,config/operations.php
+BACKUP_PUBLIC_CERTIFICATE,file path,Operations,PEM public recipient certificate for encrypted snapshots.,,config/operations.php
+BACKUP_DIRECTORY,directory,Operations,Private existing output directory outside the public tree.,,config/operations.php
 QUEUE_CONNECTION,driver,Core,Use database with migrations or provision Redis.,database,config/queue.php
 CACHE_STORE,driver,Core,Use database with migrations or provision Redis.,database,config/cache.php
 CACHE_PREFIX,text,Defaults,Choose an app-specific prefix when sharing cache infrastructure.,,config/cache.php
@@ -61,17 +67,32 @@ WHATSAPP_TOKEN,secret,WhatsApp,Meta business system user access token for the au
 WHATSAPP_VERSION,version string,WhatsApp,Graph API version supported by the Meta app,v27.0,config/services.php
 WHATSAPP_TEMPLATE,template name,WhatsApp,"Approved Meta template for invoice reminders, plan alerts or finance summaries respectively",invoice_reminder,config/services.php
 SUPER_ADMIN_IDS,comma-separated integers,Admin,Trusted internal users.id values only. Blank grants none.,,config/billing.php
+VAPID_PUBLIC_KEY,public key,Mobile,Generate a matching VAPID pair using the mobile guide.,,config/services.php
+VAPID_PRIVATE_KEY,secret,Mobile,Keep the matching VAPID private key in secret storage.,,config/services.php
+VAPID_SUBJECT,contact URI,Mobile,Set a monitored mailto address or public HTTPS contact URL.,,config/services.php
+SALES_EMAIL_ENABLED,boolean,Operator,Allow one verified opt-in sales follow-up via production SMTP.,false,config/billing.php
+RETENTION_EMAIL_ENABLED,boolean,Operator,Enable verified opt-in owner campaigns via SMTP.,false,config/billing.php
+RETENTION_COUPON_CODE,text,Operator,Optional promotional code for subscription checkout.,,config/billing.php
+RETENTION_WHATSAPP_BONUS,integer,Operator,WhatsApp credits per qualifying workspace.,0,config/billing.php
+COMMUNICATION_CREDITS_ENABLED,boolean,Operator,Enable prepaid voice calls and WhatsApp reminders.,false,config/billing.php
+CREDIT_RAZORPAY_ACCOUNT_ID,account ID,Razorpay,Merchant account for credit payment link webhooks.,,config/billing.php
 STRIPE_SECRET,secret,Stripe,Stripe API secret for SaaS subscriptions or the designated invoice merchant respectively,,config/billing.php
 STRIPE_WEBHOOK_SECRET,secret,Stripe,"Stripe signing secret for the matching billing, invoice or agency webhook endpoint",,config/billing.php
 STRIPE_STARTER_PRICE,price ID,Stripe,Create matching recurring prices in Stripe catalog and copy each price ID.,,config/billing.php
+STRIPE_STARTER_ANNUAL_PRICE,price ID,Stripe,Create matching annual recurring prices in Stripe catalog and copy each price ID.,,config/billing.php
 STRIPE_PROFESSIONAL_PRICE,price ID,Stripe,Create matching recurring prices in Stripe catalog and copy each price ID.,,config/billing.php
+STRIPE_PROFESSIONAL_ANNUAL_PRICE,price ID,Stripe,Create matching annual recurring prices in Stripe catalog and copy each price ID.,,config/billing.php
 STRIPE_BUSINESS_PRICE,price ID,Stripe,Create matching recurring prices in Stripe catalog and copy each price ID.,,config/billing.php
+STRIPE_BUSINESS_ANNUAL_PRICE,price ID,Stripe,Create matching annual recurring prices in Stripe catalog and copy each price ID.,,config/billing.php
 RAZORPAY_KEY_ID,ID string,Razorpay,"API key ID from subscription, merchant or RazorpayX dashboard respectively",,config/billing.php
 RAZORPAY_KEY_SECRET,secret,Razorpay,Secret paired with the matching API key ID,,config/billing.php
 RAZORPAY_WEBHOOK_SECRET,secret,Razorpay,Choose a distinct random secret per endpoint and configure the same value in its provider webhook settings.,,config/billing.php
 RAZORPAY_STARTER_PLAN,plan ID,Razorpay,Create matching subscription plans and copy each plan ID.,,config/billing.php
+RAZORPAY_STARTER_ANNUAL_PLAN,plan ID,Razorpay,Create matching annual subscription plans and copy each plan ID.,,config/billing.php
 RAZORPAY_PROFESSIONAL_PLAN,plan ID,Razorpay,Create matching subscription plans and copy each plan ID.,,config/billing.php
+RAZORPAY_PROFESSIONAL_ANNUAL_PLAN,plan ID,Razorpay,Create matching annual subscription plans and copy each plan ID.,,config/billing.php
 RAZORPAY_BUSINESS_PLAN,plan ID,Razorpay,Create matching subscription plans and copy each plan ID.,,config/billing.php
+RAZORPAY_BUSINESS_ANNUAL_PLAN,plan ID,Razorpay,Create matching annual subscription plans and copy each plan ID.,,config/billing.php
 INVOICE_WORKSPACE_ID,integer,Workspace binding,Internal workspaces.id for the corresponding feature. Use the authorized billing home for payouts. Leave unbound features blank.,,config/collections.php
 INVOICE_STRIPE_SECRET,secret,Stripe,Stripe API secret for SaaS subscriptions or the designated invoice merchant respectively,,config/collections.php
 INVOICE_STRIPE_WEBHOOK_SECRET,secret,Stripe,"Stripe signing secret for the matching billing, invoice or agency webhook endpoint",,config/collections.php
@@ -109,9 +130,13 @@ TWILIO_AUTH_TOKEN,ID and secret,Voice,Twilio Console account credentials,,config
 TWILIO_VOICE_FROM,E.164 phone,Voice,Twilio voice-enabled outbound number,,config/services.php
 CLIENT_PORTAL_DOMAINS,mapping,Portals,"Verified DNS and TLS hostnames mapped to internal workspace IDs as host:123,other-host:456",,config/billing.php
 STRIPE_RESELLER_PRICE,price ID,Stripe,Create matching recurring prices in Stripe catalog and copy each price ID.,,config/billing.php
+STRIPE_RESELLER_ANNUAL_PRICE,price ID,Stripe,Create matching annual recurring prices in Stripe catalog and copy each price ID.,,config/billing.php
 STRIPE_ENTERPRISE_PRICE,price ID,Stripe,Create matching recurring prices in Stripe catalog and copy each price ID.,,config/billing.php
+STRIPE_ENTERPRISE_ANNUAL_PRICE,price ID,Stripe,Create matching annual recurring prices in Stripe catalog and copy each price ID.,,config/billing.php
 RAZORPAY_RESELLER_PLAN,plan ID,Razorpay,Create matching subscription plans and copy each plan ID.,,config/billing.php
+RAZORPAY_RESELLER_ANNUAL_PLAN,plan ID,Razorpay,Create matching annual subscription plans and copy each plan ID.,,config/billing.php
 RAZORPAY_ENTERPRISE_PLAN,plan ID,Razorpay,Create matching subscription plans and copy each plan ID.,,config/billing.php
+RAZORPAY_ENTERPRISE_ANNUAL_PLAN,plan ID,Razorpay,Create matching annual subscription plans and copy each plan ID.,,config/billing.php
 AGENCY_PAYOUT_WORKSPACE_ID,integer,Workspace binding,Internal workspaces.id for the corresponding feature. Use the authorized billing home for payouts. Leave unbound features blank.,,config/billing.php
 RAZORPAYX_KEY_ID,ID string,Razorpay,"API key ID from subscription, merchant or RazorpayX dashboard respectively",,config/billing.php
 RAZORPAYX_KEY_SECRET,secret,Razorpay,Secret paired with the matching API key ID,,config/billing.php

@@ -16,12 +16,16 @@ class Ledger
 
     public readonly string $today;
 
-    public function __construct(Request $request)
+    public function __construct(Request $request, ?int $exportWorkspace = null)
     {
         $owned = DB::table('workspaces')->where('owner_id', $request->user()->id);
-        $active = $request->session()->get('active_workspace');
-        $this->workspace = ($active ? (clone $owned)->find($active) : null) ?? $owned->orderBy('id')->first()
-            ?? throw new HttpResponseException(to_route('onboarding'));
+        if ($exportWorkspace !== null) {
+            $this->workspace = $owned->find($exportWorkspace) ?? throw new \RuntimeException('Workspace access changed.');
+        } else {
+            $active = $request->session()->get('active_workspace');
+            $this->workspace = ($active ? (clone $owned)->find($active) : null) ?? $owned->orderBy('id')->first()
+                ?? throw new HttpResponseException(to_route('onboarding'));
+        }
         app()->setLocale($this->workspace->locale);
         $this->today = now($this->workspace->timezone)->toDateString();
     }
@@ -129,12 +133,15 @@ class Ledger
     public function saveInvoice(array $input, ?int $id = null): int
     {
         return DB::transaction(function () use ($input, $id) {
+            Subscriptions::lock($this->workspace->id);
             if ($id === null) {
-                Subscriptions::lock($this->workspace->id);
                 Subscriptions::check($this->workspace, 'invoices');
             }
             $existing = $id === null ? null : $this->invoices()->lockForUpdate()->find($id);
             abort_if($id !== null && ! $existing, 404);
+            if ($existing && ($existing->template_id || $existing->fee_for)) {
+                throw ValidationException::withMessages(['invoice' => 'Generated invoices are locked. Change future billing from Invoice automation.']);
+            }
             if ($existing && DB::table('agency_cycles')->where('invoice_id', $id)->exists()) {
                 throw ValidationException::withMessages(['invoice' => 'Issued agency invoices are locked. Update the agreement for future cycles.']);
             }
@@ -158,11 +165,23 @@ class Ledger
             $values = $this->invoiceFields($input, $currency);
             $values = Regional::tax($input, $values['total']) + $values;
             self::minor(self::format($values['total'], $currency, false), $currency);
+            if (! $existing && empty($input['customer_id']) && isset($input['new_name'])) {
+                $new = Validator::make($input, ['new_name' => 'required|string|max:255', 'new_email' => 'required|email|max:255'])->validate();
+                $email = strtolower($new['new_email']);
+                if ($this->customers()->where('email', $email)->exists()) {
+                    throw ValidationException::withMessages(['new_email' => 'This email already belongs to a customer. Select the existing contact.']);
+                }
+                Subscriptions::check($this->workspace, 'customers');
+                $input['customer_id'] = DB::table('workspace_customers')->insertGetId(['workspace_id' => $scope, 'email' => $email, 'name' => $new['new_name'], 'created_at' => now(), 'updated_at' => now()]);
+            }
             $links = Validator::make($input, [
                 'customer_id' => ['required', 'integer', Rule::exists('workspace_customers', 'id')->where('workspace_id', $scope)],
                 'number' => [Rule::unique('workspace_invoices', 'number')->where('workspace_id', $scope)->ignore($id)],
             ])->validate();
             $values['customer_id'] = $links['customer_id'];
+            if (! $existing || $existing->customer_id != $links['customer_id'] || $values['total'] > $existing->total) {
+                InvoiceAutomation::capacity($this, (int) $links['customer_id'], $currency, $values['total'], $id);
+            }
             if ($existing) {
                 DB::table('invoice_portals')->where('invoice_id', $id)->delete();
                 if ($existing->customer_id != $links['customer_id'] && DB::table('team_events')->where('invoice_id', $id)->exists()) {
@@ -203,6 +222,13 @@ class Ledger
     public static function postReceipt(object $invoice, array $values, int $paid): void
     {
         $id = $invoice->id;
+        if (($invoice->early_discount ?? 0) > 0 && ! $invoice->settlement_credit && $values['paid_on'] <= $invoice->discount_until
+            && $paid + $values['amount'] === $invoice->total - $invoice->early_discount
+            && ! PaymentPlans::current($id)
+            && ! DB::table('workspace_payments')->where('invoice_id', $id)->where('paid_on', '>', $invoice->discount_until)->exists()) {
+            $invoice->settlement_credit = $invoice->early_discount;
+            DB::table('workspace_invoices')->where('id', $id)->update(['settlement_credit' => $invoice->early_discount, 'updated_at' => now()]);
+        }
         DB::table('workspace_payments')->insert($values + ['invoice_id' => $id, 'created_at' => now(), 'updated_at' => now()]);
         PaymentPlans::receipt($invoice, $invoice->total - $invoice->settlement_credit - $paid - $values['amount']);
         DB::table('workspace_communications')

@@ -87,6 +87,6 @@ class ScenarioController extends Controller
         DB::table('financial_scenarios')->upsert([$values + $scope + ['created_at' => now(), 'updated_at' => now()]], ['workspace_id', 'currency', 'name'], ['growth', 'delay', 'category', 'cut', 'week', 'adjustment', 'updated_at']);
         $id = DB::table('financial_scenarios')->where($scope)->where('name', $values['name'])->value('id');
 
-        return to_route('scenarios',['currency' => $currency, 'scenario' => $id])->with('status','Assumptions saved. Your cash plan is unchanged.');
+        return to_route('scenarios', ['currency' => $currency, 'scenario' => $id])->with('status', 'Assumptions saved. Your cash plan is unchanged.');
     }
 }

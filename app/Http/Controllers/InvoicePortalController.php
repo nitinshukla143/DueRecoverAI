@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\CustomerInvoices;
 use App\Services\Inbox;
 use App\Services\InvoiceCheckout;
 use App\Services\Ledger;
@@ -38,10 +39,17 @@ class InvoicePortalController extends Controller
         return to_route('invoices.show', $invoice)->with('status', 'Portal link revoked. Existing provider checkouts may still complete.');
     }
 
+    private function backToInvoice(string $token): RedirectResponse
+    {
+        return to_route(request()->routeIs('customer.invoice.*') ? 'customer.invoice.show' : 'portal.show', $token);
+    }
+
     private function invoice(string $token, bool $lock = false): object
     {
-        $portal = DB::table('invoice_portals')->where('token_hash', hash('sha256', $token))->where('expires_at', '>', now());
-        $query = DB::table('workspace_invoices')->where('id', (clone $portal)->select('invoice_id'));
+        $portal = request()->routeIs('customer.invoice.*')
+            ? CustomerInvoices::accessible(request()->user())->where('i.id', $token)->select('l.invoice_id')
+            : DB::table('invoice_portals')->where('token_hash', hash('sha256', $token))->where('expires_at', '>', now())->select('invoice_id');
+        $query = DB::table('workspace_invoices')->where('id', clone $portal);
         if ($lock) {
             $query->lockForUpdate();
         }
@@ -67,6 +75,7 @@ class InvoicePortalController extends Controller
             app()->setLocale($workspace->locale);
             $payments = DB::table('workspace_payments')->where('invoice_id', $invoice->id)->orderByDesc('paid_on')->get(['id', 'paid_on', 'amount']);
 
+
             return compact('invoice', 'workspace', 'payments', 'token');
         });
     }
@@ -84,6 +93,8 @@ class InvoicePortalController extends Controller
         $today = now($data['workspace']->timezone)->toDateString();
         $timeline = $plan ? PaymentPlans::timeline($plan, $invoice->balance, $today) : collect();
 
+        $discount = ! $privateDraft && ! $plan && $invoice->discount_until >= $today && ! $invoice->settlement_credit && $invoice->balance > $invoice->early_discount ? $invoice->early_discount : 0;
+        $data['discount'] = $discount;
         $agreement = RecurringPayments::agreement($invoice);
         $data['agreement'] = $agreement;
         $data['mandate'] = $agreement ? RecurringPayments::current($agreement->id) : null;
@@ -116,7 +127,7 @@ class InvoicePortalController extends Controller
         $order = DB::transaction(fn (): object => $checkout->reserve($this->invoice($token, true), $input['provider'], $input['amount']));
 
         if ($order->provider === 'simulation') {
-            return to_route('portal.show', $token)->with('status', 'Demo receipt recorded. No money moved.');
+            return $this->backToInvoice($token)->with('status', 'Demo receipt recorded. No money moved.');
         }
 
         return redirect()->away($checkout->redirectUrl($order), 303);
@@ -141,7 +152,7 @@ class InvoicePortalController extends Controller
             return redirect()->away($payments->setup($mandate));
         }
 
-        return to_route('portal.show', $token)->with('status', $mandate ? 'Simulation enabled. No real funds will move.' : 'Automatic payments stopped. Submitted payments may still settle.');
+        return $this->backToInvoice($token)->with('status', $mandate ? 'Simulation enabled. No real funds will move.' : 'Automatic payments stopped. Submitted payments may still settle.');
     }
 
     public function unsubscribe(Request $request, string $token): RedirectResponse
@@ -163,7 +174,7 @@ class InvoicePortalController extends Controller
             }
         }, 3);
 
-        return to_route('portal.show', $token)->with('status', __('Preference saved'));
+        return $this->backToInvoice($token)->with('status', __('Preference saved'));
     }
 
     public function plan(Request $request, string $token): RedirectResponse
@@ -180,7 +191,7 @@ class InvoicePortalController extends Controller
             }
         }, 3);
 
-        return to_route('portal.show', $token)->with('status', 'Response saved. No payment was taken.');
+        return $this->backToInvoice($token)->with('status', 'Response saved. No payment was taken.');
     }
 
     public function reply(Request $request, string $token): RedirectResponse
@@ -203,6 +214,6 @@ class InvoicePortalController extends Controller
                 'received_on' => $today, 'created_at' => now(), 'updated_at' => now()]);
         });
 
-        return to_route('portal.show', $token)->with('status', 'Your message is ready for the business to review. Your balance has not changed.');
+        return $this->backToInvoice($token)->with('status', 'Your message is ready for the business to review. Your balance has not changed.');
     }
 }

@@ -39,6 +39,33 @@ class LedgerTest extends TestCase
         return DB::table('workspace_invoices')->value('id');
     }
 
+    public function test_mobile_counts_include_confirmed_receipts_only_and_reject_stale_workspaces(): void
+    {
+        $id = $this->createInvoice();
+        $workspace = DB::table('workspaces')->value('id');
+        $url = route('dashboard.activity', compact('workspace'));
+        $this->getJson($url)->assertExactJson(['open' => 1, 'late' => 1, 'receipts' => 0])->assertHeader('Cache-Control', 'no-store, private');
+        $this->post("/invoices/$id/payments", self::PAYMENT)->assertSessionHasNoErrors();
+        $this->getJson($url)->assertExactJson(['open' => 1, 'late' => 1, 'receipts' => 1]);
+        $this->post("/invoices/$id/payments", ['amount' => '1000.01', 'reference' => 'TR-2'] + self::PAYMENT)->assertSessionHasNoErrors();
+        $this->getJson($url)->assertExactJson(['open' => 0, 'late' => 0, 'receipts' => 2]);
+        $this->getJson('/dashboard/activity?workspace=9999')->assertConflict();
+        $this->post('/logout');
+        $this->getJson($url)->assertUnauthorized();
+    }
+
+    public function test_quick_invoice_uses_workspace_dates_and_standard_validation(): void
+    {
+        $this->freezeTime();
+        $this->get('/dashboard')->assertSee('Mobile alerts')->assertSee('manifest.webmanifest');
+        $this->get('/dashboard?sample=1')->assertDontSee('Mobile alerts');
+        $form = $this->get('/invoices/create?quick=1')->assertOk()->assertSee(now('UTC')->addDays(14)->toDateString());
+        $number = $form->viewData('quickNumber');
+        $this->assertStringStartsWith('INV-'.now('UTC')->format('Ymd').'-', $number);
+        $this->post('/invoices', ['number' => $number, 'new_name' => 'Buyer', 'new_email' => 'buyer@example.test', 'amount' => '0'] + self::BILL)->assertSessionHasErrors('amount');
+        $this->assertDatabaseCount('workspace_invoices', 0);
+    }
+
     public function test_partial_payment_and_settlement_reconcile_with_dashboard_and_pdf(): void
     {
         $id = $this->createInvoice();

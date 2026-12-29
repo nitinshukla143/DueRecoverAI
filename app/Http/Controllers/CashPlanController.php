@@ -107,6 +107,6 @@ class CashPlanController extends Controller
             $expense->update(['state' => 'posted', 'entry_id' => $debit->id, 'updated_at' => now()]);
         }, 3);
 
-        return to_route('cash.plan',['currency' => $currency])->with('status','Cash plan updated.');
+        return to_route('cash.plan', ['currency' => $currency])->with('status', 'Cash plan updated.');
     }
 }

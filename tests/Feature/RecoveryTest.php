@@ -103,6 +103,7 @@ class RecoveryTest extends TestCase
     {
         $this->fakeResponse(['summary' => 'bad', 'amount' => '500', 'promised_on' => '2025-02-02', 'disputed' => false]);
         $this->post($this->url, self::REPLY)->assertSessionHasErrors('assistant');
+        $this->assertDatabaseHas('workspace_ai_usage', ['outcome' => 'invalid']);
         $this->assertDatabaseCount('workspace_recovery', 0);
         $this->post($this->url, ['manual' => '1'] + self::REPLY)->assertSessionHasNoErrors();
         Http::assertSentCount(1);

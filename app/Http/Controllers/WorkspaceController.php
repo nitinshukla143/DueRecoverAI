@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use App\Services\Regional;
+use App\Services\WorkspaceGuide;
 use DateTimeZone;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Http\RedirectResponse;
@@ -43,6 +44,7 @@ class WorkspaceController extends Controller
         return view('workspace', [
             'workspace' => $workspace,
             'currencies' => Regional::CURRENCIES,
+            'industries' => WorkspaceGuide::Templates,
             'locales' => self::LOCALES,
             'zones' => DateTimeZone::listIdentifiers(),
         ]);
@@ -51,6 +53,7 @@ class WorkspaceController extends Controller
     private function validated(Request $request): array
     {
         return $request->validate([
+            'industry' => ['nullable', 'string', Rule::in(array_keys(WorkspaceGuide::Templates))],
             'name' => ['required', 'string', 'max:255'],
             'currency' => ['required', 'string', Rule::in(Regional::CURRENCIES)],
             'locale' => ['required', 'string', Rule::in(array_keys(self::LOCALES))],

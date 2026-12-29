@@ -34,6 +34,7 @@ class ScenarioTest extends TestCase
         $this->travelTo(now('UTC')->setDate(2026, 5, 12)->setTime(12, 0));
         $this->seed(ChallengeDemoSeeder::class);
         $this->actingAs(User::firstOrFail());
+        auth()->user()->markEmailAsVerified();
         $this->workspace = DB::table('workspaces')->value('id');
         config(['services.plan_alerts' => ['email' => false, 'whatsapp' => false, 'workspace' => $this->workspace, 'owner' => auth()->id(), 'number' => '+12025550123', 'template' => 'cash_alert'], 'services.reminders.phone_id' => '12345', 'services.reminders.token' => 'mock', 'mail.default' => 'smtp']);
         Http::preventStrayRequests();

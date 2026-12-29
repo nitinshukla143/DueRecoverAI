@@ -17,7 +17,7 @@
         <div><small>Invoice {{ $invoice->number }}</small><div class="fs-5 fw-bold">{{ $invoice->customer }}</div></div>
         <div><small>Balance due · {{ $invoice->due_on }}</small><div class="fs-5 fw-bold">{{ $invoice->currency }} {{ App\Services\Ledger::format($invoice->balance,$invoice->currency) }}</div></div>
     </div>
-    <p class="small text-body-secondary">{{ $online ? 'Analyze reply sends the pasted text, currency, balance, date and time zone to OpenAI. Remove sensitive details first.' : 'Local templates and basic dispute keywords are active. Enter promises manually during review.' }} Saving a draft or reply locks invoice edits. Delivery requires separate scheduling.</p>
+    <p class="small text-body-secondary">{{ $online ? 'Each OpenAI attempt counts toward your monthly limit even if no draft is saved. Manual review is free. Analyze reply sends the pasted text, currency, balance, date and time zone to OpenAI. Remove sensitive details first.' : 'Local templates and basic dispute keywords are active. Enter promises manually during review.' }} Saving a draft or reply locks invoice edits. Delivery requires separate scheduling.</p>
     <div class="row g-3 mb-4">
         <div class="col-md-5">
             <form class="panel p-4 h-100" method="post" action="{{ route('recovery.store',$invoice->id) }}">

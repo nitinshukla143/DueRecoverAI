@@ -1,6 +1,12 @@
 @extends('layouts.app')
 @section('title', 'Invoice '.$invoice->number)
 @section('content')
+@php($prefix=request()->routeIs('customer.invoice.*')?'customer.invoice.':'portal.')
+@if($prefix==='customer.invoice.')
+    <a class="d-inline-block mb-3" href="{{ route('customer.index') }}">← My invoices</a>
+@else
+    <div class="small mb-3"><a href="{{ route('customer.index') }}">My invoices</a> · Save this invoice by copying its private link into your verified account.</div>
+@endif
 @php($money = fn($value) => $invoice->currency.' '.App\Services\Regional::money($value,$invoice->currency))
 <div class="portal mx-auto text-break">
     @if($workspace->brand_email)<a class="d-block mb-3" href="mailto:{{ $workspace->brand_email }}">{{ $workspace->brand_email }}</a>@endif
@@ -9,7 +15,7 @@
             <p class="eyebrow mb-2">{{ $workspace->name }}</p>
             <h1 class="mb-0">{{ __('Invoice') }} {{ $invoice->number }}</h1>
         </div>
-        <a class="btn btn-outline-primary" href="{{ route('portal.pdf',$token) }}">{{ __('Download PDF') }} ↓</a>
+        <a class="btn btn-outline-primary" href="{{ route($prefix.'pdf',$token) }}">{{ __('Download PDF') }} ↓</a>
     </div>
     @if($agreement && ($autopay || $mandate))
         <section class="panel p-4 mb-3">
@@ -18,7 +24,7 @@
                 <span class="badge text-bg-light">{{ ucfirst($mandate?->state??'Optional') }}</span>
             </div>
             <p>{{ $agreement->currency }} {{ App\Services\Regional::money($agreement->fee,$agreement->currency) }} monthly for new service invoices only. Billing day {{ $agreement->billing_day }} or the last day of shorter months. Charge on the due date, {{ $agreement->terms }} days after issue, in {{ $workspace->timezone }}.</p>
-            <form method="post" action="{{ route('portal.mandate',$token) }}">
+            <form method="post" action="{{ route($prefix.'mandate',$token) }}">
                 @csrf
                 @if($mandate)
                     <label class="d-block mb-2"><input type="checkbox" required name="confirm" value="1"> Stop future automatic payments for this agreement. Submitted charges may still settle.</label>
@@ -53,10 +59,16 @@
         @foreach($payments as $payment)
             <div class="d-flex flex-wrap gap-2 justify-content-between border-top pt-2 mt-3">
                 <span>{{ __('Received') }} {{ $payment->paid_on }}</span><strong class="text-success">{{ $money($payment->amount) }}</strong>
-                <a href="{{ route('portal.receipt',[$token,$payment->id]) }}" aria-label="Download receipt {{ $payment->id }}">Receipt PDF ↓</a>
+                <a href="{{ route($prefix.'receipt',[$token,$payment->id]) }}" aria-label="Download receipt {{ $payment->id }}">Receipt PDF ↓</a>
             </div>
         @endforeach
     </section>
+    @if($discount)
+        <p class="alert alert-success">Pay exactly {{ $money($invoice->balance-$discount) }} by {{ $invoice->discount_until }} to earn a {{ $money($discount) }} early payment credit. Payment must be confirmed by the deadline.</p>
+    @endif
+    @if($invoice->late_fee && $invoice->balance)
+        <p class="small">A separate one-time late fee of {{ $money($invoice->late_fee) }} may apply from {{ $invoice->fee_on }}.</p>
+    @endif
     @if($invoice->balance)
         @unless($privateDraft) @include('portal-plan') @endunless
         <section class="panel p-4 mb-3">
@@ -68,19 +80,19 @@
             @elseif($active)
                 <p>Checkout started for {{ $money($active->amount) }}. If you already paid, wait for confirmation and refresh before trying again.</p>
                 @if($active->checkout_url && isset($providers[$active->provider]) && $active->amount <= $invoice->balance)
-                    <form method="post" action="{{ route('portal.checkout',$token) }}">
+                    <form method="post" action="{{ route($prefix.'checkout',$token) }}">
                         @csrf
                         <input type="hidden" name="amount" value="{{ App\Services\Ledger::format($active->amount,$invoice->currency,false) }}">
                         <button class="btn btn-primary" name="provider" value="{{ $active->provider }}">Resume {{ $providers[$active->provider] }} checkout</button>
                     </form>
                 @endif
-                <a class="d-inline-block mt-2" href="{{ route('portal.show',$token) }}">Refresh payment status</a>
+                <a class="d-inline-block mt-2" href="{{ route($prefix.'show',$token) }}">Refresh payment status</a>
                 <div class="small text-body-secondary">Checkout window ends {{ $active->expires_at }} UTC.</div>
             @else
-                <form method="post" action="{{ route('portal.checkout',$token) }}">
+                <form method="post" action="{{ route($prefix.'checkout',$token) }}">
                     @csrf
                     <label class="w-100">Amount in {{ $invoice->currency }}
-                        <input class="form-control" name="amount" inputmode="decimal" maxlength="16" required value="{{ App\Services\Ledger::format($plan?->state==='active' ? $timeline->firstWhere('remaining','>',0)['remaining'] : $invoice->balance,$invoice->currency,false) }}">
+                        <input class="form-control" name="amount" inputmode="decimal" maxlength="16" required value="{{ App\Services\Ledger::format($plan?->state==='active' ? $timeline->firstWhere('remaining','>',0)['remaining'] : $invoice->balance-$discount,$invoice->currency,false) }}">
                     </label>
                     <p class="small text-body-secondary mt-2">Pay in full or enter a smaller amount.
                         @if(isset($providers['simulation'])) Demo only. No money will move.
@@ -97,7 +109,7 @@
         </section>
         <details class="panel p-4">
             <summary class="fw-bold">Promise a payment, request more time or dispute a charge</summary>
-            <form method="post" action="{{ route('portal.reply',$token) }}" class="mt-3">
+            <form method="post" action="{{ route($prefix.'reply',$token) }}" class="mt-3">
                 @csrf
                 <label class="w-100">Reason
                     <select class="form-select" name="kind" id="portal-kind">
@@ -120,7 +132,7 @@
     @endif
     <details class="panel p-3 mt-3">
         <summary>{{ __('Reminder preferences') }}</summary>
-        <form class="d-flex gap-2 flex-wrap mt-3" method="post" action="{{ route('portal.unsubscribe',$token) }}" data-confirm="{{ __('Stop reminders for this channel across this business?') }}">
+        <form class="d-flex gap-2 flex-wrap mt-3" method="post" action="{{ route($prefix.'unsubscribe',$token) }}" data-confirm="{{ __('Stop reminders for this channel across this business?') }}">
             @csrf
             <button name="channel" value="voice" class="btn border">{{ __('Stop voice calls') }}</button>
             <button name="channel" value="email" class="btn border">{{ __('Stop email reminders') }}</button>

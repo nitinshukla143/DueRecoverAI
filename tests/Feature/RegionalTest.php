@@ -120,7 +120,7 @@ class RegionalTest extends TestCase
         $this->post('/regional/redact', $data)->assertSessionHasNoErrors();
         $this->assertDatabaseHas('workspace_inbox', ['body' => 'Sensitive']);
         DB::table('workspace_inbox')->where('body', 'Sensitive')->update(['read_at' => now()]);
-        $this->post('/regional/redact',$data)->assertSessionHasNoErrors();
-        $this->assertDatabaseHas('workspace_inbox',['body' => '[Redacted]']);
+        $this->post('/regional/redact', $data)->assertSessionHasNoErrors();
+        $this->assertDatabaseHas('workspace_inbox', ['body' => '[Redacted]']);
     }
 }

@@ -21,15 +21,15 @@ class CollectionIntelligence
 
     public function __construct(private ReceivablesReport $report) {}
 
-    public function queue(Ledger $ledger, string $currency): Collection
+    public function queue(Ledger $ledger, string $currency, ?int $onlyInvoice = null): Collection
     {
-        return DB::transaction(function () use ($ledger, $currency) {
+        return DB::transaction(function () use ($ledger, $currency, $onlyInvoice) {
             $data = $this->report->snapshot($ledger, $currency);
             $signals = $this->signals($ledger, $currency);
             $today = CarbonImmutable::parse($ledger->today, 'UTC');
             $history = [];
             foreach ($data['invoices'] as $bill) {
-                if ($bill->balance || isset($data['holds'][$bill->id]) || isset($signals[$bill->id]['payment_review'])) {
+                if ($bill->balance || ! isset($data['last'][$bill->id]) || isset($data['holds'][$bill->id]) || isset($signals[$bill->id]['payment_review'])) {
                     continue;
                 }
                 $history[$bill->customer_id][] = max(0, (int) CarbonImmutable::parse($bill->due_on, 'UTC')->diffInDays($data['last'][$bill->id], false));
@@ -38,17 +38,16 @@ class CollectionIntelligence
             foreach ($history as $customer => $lags) {
                 $profiles[$customer] = ['count' => count($lags), 'delay' => ReceivablesReport::typicalDelay($lags)];
             }
-            $rows = [];
+            $rows = $days = $predictions = [];
             foreach ($data['invoices'] as $bill) {
-                if (! $bill->balance) {
+                if (! $bill->balance || ($onlyInvoice !== null && $bill->id !== $onlyInvoice)) {
                     continue;
                 }
                 $id = $bill->id;
-                $due = CarbonImmutable::parse($bill->due_on, 'UTC');
-                $late = (int) $due->diffInDays($today, false);
+                $late = $days[$bill->due_on] ??= (int) CarbonImmutable::parse($bill->due_on, 'UTC')->diffInDays($today, false);
                 $profile = $profiles[$bill->customer_id] ?? ['count' => 0, 'delay' => null];
                 $delay = $profile['delay'];
-                $expected = $delay === null ? null : $due->addDays($delay)->toDateString();
+                $expected = $delay === null ? null : ($predictions[$late][$delay] ??= $today->addDays($delay - $late)->toDateString());
                 $promise = $data['promises'][$id] ?? null;
                 $promised = $promise ? ReceivablesReport::outstandingPromise($promise, (int) $bill->balance) : 0;
                 $signal = $signals[$id] ?? [];
@@ -80,7 +79,9 @@ class CollectionIntelligence
                 ];
             }
 
-            return collect($rows)->sortBy([['rank', 'asc'], ['days', 'desc'], ['balance', 'desc'], ['id', 'asc']]);
+            uasort($rows, static fn (array $a, array $b): int => ($a['rank'] <=> $b['rank']) ?: ($b['days'] <=> $a['days']) ?: ($b['balance'] <=> $a['balance']) ?: ($a['id'] <=> $b['id']));
+
+            return collect($rows);
         });
     }
 

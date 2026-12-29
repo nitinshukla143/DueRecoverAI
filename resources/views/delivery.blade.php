@@ -47,6 +47,7 @@
                         <input name="interval" class="form-control" type="number" min="1" max="30" required value="{{ old('interval',3) }}">
                     </label>
                 </div>
+                @if($item['metered'])<p>Each reminder accepted by WhatsApp uses one credit. Dates without credit will be skipped. <a href="{{ route('credits') }}">Check balance</a></p>@endif
                 <label class="mt-auto"><input type="checkbox" class="form-check-input" name="authorize" value="1" required> {{ $item['live'] ? 'I authorize sending these reminders to this recipient.' : 'I understand this is a simulation. No message will be sent.' }}</label>
                 <button class="btn btn-primary">{{ $item['live'] ? 'Schedule delivery' : 'Schedule simulation' }}</button>
             @endif

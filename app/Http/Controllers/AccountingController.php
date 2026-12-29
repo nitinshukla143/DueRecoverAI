@@ -31,6 +31,6 @@ class AccountingController extends Controller
         }
         $finished = $sync->sync($ledger->workspace, $provider, $rows);
 
-        return to_route('accounting')->with('status',$finished ? 'Batch processed. Check the run history for exceptions.' : 'Sync busy or interrupted. Check history before retrying.');
+        return to_route('accounting')->with('status', $finished ? 'Batch processed. Check the run history for exceptions.' : 'Sync busy or interrupted. Check history before retrying.');
     }
 }

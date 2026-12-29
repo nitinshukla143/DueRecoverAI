@@ -1,3 +1,6 @@
+import './mobile.js';
+import './devices.js';
+
 const scenarios = document.querySelectorAll('[data-scenario]');
 
 for (const button of scenarios) {
@@ -117,4 +120,15 @@ if (tour) {
             tour.play().catch(() => tour.focus());
         });
     }
+}
+
+const contactFields = document.querySelector('#new-contact');
+if (contactFields) {
+    const customer = contactFields.closest('form').elements.customer_id;
+    const updateContact = () => {
+        contactFields.disabled = contactFields.hidden = Boolean(customer.value);
+        contactFields.querySelectorAll('input').forEach(input => input.required = !customer.value);
+    };
+    customer.addEventListener('change', updateContact);
+    updateContact();
 }

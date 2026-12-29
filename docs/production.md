@@ -2,7 +2,9 @@
 
 ## CommonMark security update
 
-The v1.0.0-rc.4 lockfile upgrades league/commonmark from 2.10.12 to 2.11.1 to address [GHSA-3jp3-hwvj-8g9p](https://github.com/thephpleague/commonmark/security/advisories/GHSA-3jp3-hwvj-8g9p). Use the patched release or current main. Installing from the old rc.3 lockfile restores the affected package.
+The v1.0.0-rc.4 lockfile upgrades league/commonmark from 2.10.12 to 2.11.1 to address [GHSA-3jp3-hwvj-8g9p](https://github.com/thephpleague/commonmark/security/advisories/GHSA-3jp3-hwvj-8g9p). The later local security update is separate from rc.4.
+
+On 29 December 2026 the local lockfile moved to egulias/email-validator 4.0.7, league/commonmark 2.12.0, masterminds/html5 2.15.1 and nette/utils 4.1.7. Composer reported no known advisories after those updates. Previously published archives remain unchanged.
 
 Deploy the updated composer.lock with the application. Run `composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader` for production, then `composer audit --locked` and `composer show league/commonmark`. Confirm the installed patch, restart long-running workers and reload persistent PHP processes through your deployment manager. This dependency change requires no schema or environment edits.
 

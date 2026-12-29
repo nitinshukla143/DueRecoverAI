@@ -104,6 +104,59 @@ class CommunicationTest extends TestCase
         $this->assertDatabaseHas('workspace_communications', ['status' => 'accepted']);
     }
 
+    public function test_enabling_metering_does_not_charge_previously_authorized_dates(): void
+    {
+        config(['services.reminders.whatsapp' => true]);
+        Http::fake(['*' => Http::response(['messages' => [['id' => 'wamid.before']]])]);
+        $this->post($this->url, $this->plan('whatsapp'))->assertSessionHasNoErrors();
+        config(['billing.credits.enabled' => true]);
+        $this->deliver();
+        Http::assertSentCount(1);
+        $this->assertDatabaseCount('credit_usage', 0);
+    }
+
+    public function test_missing_whatsapp_credit_prevents_dispatch(): void
+    {
+        config(['billing.credits.enabled' => true, 'services.reminders.whatsapp' => true]);
+        Http::fake();
+        $this->post($this->url, $this->plan('whatsapp'))->assertSessionHasNoErrors();
+        $this->deliver();
+        Http::assertNothingSent();
+        $this->assertDatabaseHas('workspace_communications', ['status' => 'skipped']);
+    }
+
+    public function test_rejected_message_restores_one_credit(): void
+    {
+        config(['billing.credits.enabled' => true, 'services.reminders.whatsapp' => true]);
+        DB::table('credit_wallets')->insert(['workspace_id' => DB::table('workspaces')->value('id'), 'channel' => 'whatsapp', 'balance' => 1]);
+        Http::fake(['*' => Http::response([], 400)]);
+        $this->post($this->url, $this->plan('whatsapp'))->assertSessionHasNoErrors();
+        $this->deliver();
+        Http::assertSentCount(1);
+        $this->assertDatabaseHas('credit_usage', ['status' => 'released']);
+        $this->assertDatabaseHas('credit_wallets', ['balance' => 1]);
+    }
+
+    public function test_uncertain_credit_can_only_be_reviewed_once_by_admin(): void
+    {
+        config(['billing.credits.enabled' => true, 'services.reminders.whatsapp' => true, 'billing.admins' => []]);
+        DB::table('credit_wallets')->insert(['workspace_id' => DB::table('workspaces')->value('id'), 'channel' => 'whatsapp', 'balance' => 1]);
+        Http::fake(['*' => Http::response([], 503)]);
+        $this->post($this->url, $this->plan('whatsapp'));
+        $this->deliver();
+        $this->assertDatabaseHas('credit_usage', ['status' => 'held']);
+        $this->assertDatabaseHas('credit_wallets', ['balance' => 0]);
+        $url = '/admin/credits/'.DB::table('credit_usage')->value('id');
+        $data = ['confirm' => 1, 'decision' => 'released'];
+        $this->post($url, $data)->assertForbidden();
+        config(['billing.admins' => [(string) auth()->id()]]);
+        $this->post($url, $data)->assertNotFound();
+        $this->travel(11)->minutes();
+        $this->post($url, $data)->assertRedirect();
+        $this->post($url, $data)->assertNotFound();
+        $this->assertDatabaseHas('credit_wallets', ['balance' => 1]);
+    }
+
     public function test_whatsapp_template_is_sent_once_and_retains_provider_reference(): void
     {
         Http::fake(['graph.facebook.com/*' => Http::response(['messages' => [['id' => 'wamid.example']]])]);

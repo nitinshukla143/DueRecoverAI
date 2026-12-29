@@ -44,7 +44,7 @@ class IntelligenceController extends Controller
         $bill = $ledger->invoices()->find($invoice);
         abort_unless($bill, 404);
         $input = $request->validate(['fingerprint' => 'required|string|size:64', 'page' => 'required|integer|min:1|max:100000', 'group' => 'required|in:all,follow']);
-        $row = $service->queue($ledger, $bill->currency)->get($invoice);
+        $row = $service->queue($ledger, $bill->currency, $invoice)->get($invoice);
         if (! $row || $row['group'] !== 'follow' || $row['fingerprint'] !== $input['fingerprint']) {
             throw ValidationException::withMessages(['strategy' => 'The invoice changed or requires review. Refresh your priorities.']);
         }

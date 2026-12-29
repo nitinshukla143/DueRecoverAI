@@ -63,12 +63,13 @@ class Subscriptions
         DB::table('workspaces')->where('id', $workspace)->lockForUpdate()->first();
     }
 
-    public static function reserveAI(object $workspace): void
+    public static function reserveAI(object $workspace): int
     {
-        DB::transaction(function () use ($workspace) {
+        return DB::transaction(function () use ($workspace): int {
             self::lock($workspace->id);
             self::check($workspace, 'ai');
-            DB::table('workspace_ai_usage')->insert(['workspace_id' => $workspace->id, 'created_at' => now()]);
+
+            return DB::table('workspace_ai_usage')->insertGetId(['workspace_id' => $workspace->id, 'created_at' => now()]);
         });
     }
 }

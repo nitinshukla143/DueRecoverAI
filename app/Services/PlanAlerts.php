@@ -21,7 +21,7 @@ class PlanAlerts
     public function recipient(object $workspace, string $channel): ?string
     {
         if ($channel === 'email') {
-            return DB::table('users')->where('id', $workspace->owner_id)->value('email');
+            return DB::table('users')->where('id', $workspace->owner_id)->when($this->live('email'), fn ($query) => $query->whereNotNull('email_verified_at'))->value('email');
         }
         $settings = config('services.plan_alerts');
         if ((string) $settings['workspace'] === (string) $workspace->id && (string) $settings['owner'] === (string) $workspace->owner_id && preg_match('/^\+[1-9]\d{7,14}$/D', (string) $settings['number'])) {

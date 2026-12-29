@@ -11,7 +11,7 @@ use ZipArchive;
 class SpreadsheetRows
 {
     /** @param list<string> $dates */
-    public static function rows(UploadedFile $file, array $dates): iterable
+    public static function rows(UploadedFile $file, array $dates, bool $mapDates = false): iterable
     {
         $path = $file->getPathname();
         if (strtolower($file->getClientOriginalExtension()) === 'csv') {
@@ -56,6 +56,14 @@ class SpreadsheetRows
                     $value = Date::excelToDateTimeObject($value)->format('Y-m-d');
                 }
                 $values[] = (string) $value;
+            }
+            if ($mapDates && $row->getRowIndex() === 1) {
+                $dates = [];
+                foreach ($values as $index => $heading) {
+                    if (in_array(strtolower(trim($heading)), ['issued_on', 'due_on', 'issue date', 'due date'], true)) {
+                        $dates[] = chr(65 + $index);
+                    }
+                }
             }
             yield $values;
         }

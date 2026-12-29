@@ -220,3 +220,10 @@ progress::-webkit-progress-value { background: #178569; border-radius: 1rem; }
 .public-site .site-header .btn-link { color: var(--accent); }
 .public-site .btn-outline-primary { --bs-btn-hover-bg: #4338ca; --bs-btn-hover-border-color: #4338ca; }
 .public-site .site-toggle[hidden] { display: none; }
+
+@media (max-width: 575.98px) {
+    [data-mobile-tools] .btn { min-height: 44px; flex: 1 1 auto; padding-block: .65rem; }
+    [data-mobile-tools] summary { padding-block: .6rem; }
+    #workspace .form-control, #workspace .form-select { font-size: 1rem; min-height: 44px; }
+    #workspace { padding-bottom: calc(1rem + env(safe-area-inset-bottom)); }
+}

@@ -6,7 +6,13 @@ Before deploying, review the [production settings](environment.md#production-cha
 
 See the [CommonMark upgrade steps](production.md#commonmark-security-update) before using an existing installation.
 
+## Local follow-up
+
+The updated working tree addresses the Carbon advisories and verification gate. Review [local checks and outstanding gates](product-audit.md#local-implementation-follow-up). Live provider approval remains pending. The historical counts below describe earlier builds.
+
 ## Application audit
+
+**28 December 2026 update.** The [current audit](product-audit.md) found two Carbon advisories after the earlier release checks. Keep live launch on hold until the affected gates pass.
 
 | Area | Evidence and result | Remaining acceptance work |
 | --- | --- | --- |

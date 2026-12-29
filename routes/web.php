@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\AccountingController;
+use App\Http\Controllers\AccountSecurityController;
+use App\Http\Controllers\AffiliateController;
 use App\Http\Controllers\AgencyController;
 use App\Http\Controllers\AgencyRevenueController;
 use App\Http\Controllers\AnalyticsController;
@@ -13,24 +15,39 @@ use App\Http\Controllers\CashPlanController;
 use App\Http\Controllers\CommandCenterController;
 use App\Http\Controllers\CommunicationController;
 use App\Http\Controllers\CopilotController;
+use App\Http\Controllers\CreditController;
+use App\Http\Controllers\CustomerAccountController;
+use App\Http\Controllers\DocumentController;
+use App\Http\Controllers\GrowthController;
+use App\Http\Controllers\GuideController;
 use App\Http\Controllers\InboxController;
 use App\Http\Controllers\IntelligenceController;
+use App\Http\Controllers\InvoiceAutomationController;
 use App\Http\Controllers\InvoicePortalController;
 use App\Http\Controllers\LedgerController;
+use App\Http\Controllers\MobileController;
 use App\Http\Controllers\NegotiationController;
 use App\Http\Controllers\PaymentReviewController;
 use App\Http\Controllers\ProductTourController;
 use App\Http\Controllers\RecoveryController;
 use App\Http\Controllers\RecurringPaymentController;
 use App\Http\Controllers\RegionalController;
+use App\Http\Controllers\RetentionController;
+use App\Http\Controllers\SalesController;
 use App\Http\Controllers\ScenarioController;
+use App\Http\Controllers\SharedDocumentController;
 use App\Http\Controllers\SuperAdminController;
+use App\Http\Controllers\SupportController;
 use App\Http\Controllers\TeamController;
 use App\Http\Controllers\VirtualCfoController;
 use App\Http\Controllers\VoiceController;
 use App\Http\Controllers\WorkflowController;
 use App\Http\Controllers\WorkspaceController;
+use App\Http\Middleware\CheckAccountSession;
+use App\Http\Middleware\ConfirmDevice;
 use Illuminate\Support\Facades\Route;
+use Laravel\Passkeys\Http\Controllers\PasskeyLoginController;
+use Laravel\Passkeys\Http\Controllers\PasskeyRegistrationController;
 
 Route::view('/', 'welcome')->name('home');
 Route::view('/plans', 'plans')->name('plans');
@@ -38,26 +55,29 @@ Route::view('/plans', 'plans')->name('plans');
 Route::view('/features', 'features')->name('features');
 Route::view('/demo', 'demo')->name('demo');
 Route::get('/demo/video', ProductTourController::class)->name('demo.video');
-Route::view('/help', 'help')->name('help');
+Route::get('/help', [SupportController::class, 'help'])->name('help');
 Route::view('/contact', 'contact')->name('contact');
 Route::view('/privacy', 'privacy')->name('privacy');
 Route::view('/terms', 'terms')->name('terms');
 
 Route::view('/payment-return', 'payment-return')->name('portal.return');
-Route::prefix('pay/{token}')->where(['token' => '[a-f0-9]{64}'])->middleware('throttle:40,1,portal')->group(function (): void {
-    Route::get('/', [InvoicePortalController::class, 'show'])->name('portal.show');
-    Route::get('/pdf', [InvoicePortalController::class, 'pdf'])->name('portal.pdf');
-    Route::get('/receipts/{receipt}', [InvoicePortalController::class, 'pdf'])->whereNumber('receipt')->name('portal.receipt');
-    Route::post('/checkout', [InvoicePortalController::class, 'checkout'])->middleware('throttle:8,1,checkout')->name('portal.checkout');
-    Route::post('/unsubscribe', [InvoicePortalController::class, 'unsubscribe'])->middleware('throttle:6,1,unsubscribe')->name('portal.unsubscribe');
-    Route::post('/plan', [InvoicePortalController::class, 'plan'])->middleware('throttle:8,1,plan-response')->name('portal.plan');
-    Route::post('/mandate', [InvoicePortalController::class, 'mandate'])->middleware('throttle:5,1,mandate')->name('portal.mandate');
-    Route::post('/reply', [InvoicePortalController::class, 'reply'])->middleware('throttle:5,1,portal-reply')->name('portal.reply');
-});
+$invoiceActions = static function (): void {
+    Route::get('/', [InvoicePortalController::class, 'show'])->name('show');
+    Route::get('/pdf', [InvoicePortalController::class, 'pdf'])->name('pdf');
+    Route::get('/receipts/{receipt}', [InvoicePortalController::class, 'pdf'])->whereNumber('receipt')->name('receipt');
+    Route::post('/checkout', [InvoicePortalController::class, 'checkout'])->middleware('throttle:8,1,checkout')->name('checkout');
+    Route::post('/unsubscribe', [InvoicePortalController::class, 'unsubscribe'])->middleware('throttle:6,1,unsubscribe')->name('unsubscribe');
+    Route::post('/plan', [InvoicePortalController::class, 'plan'])->middleware('throttle:8,1,plan-response')->name('plan');
+    Route::post('/mandate', [InvoicePortalController::class, 'mandate'])->middleware('throttle:5,1,mandate')->name('mandate');
+    Route::post('/reply', [InvoicePortalController::class, 'reply'])->middleware('throttle:5,1,portal-reply')->name('reply');
+};
+Route::prefix('pay/{token}')->name('portal.')->where(['token' => '[a-f0-9]{64}'])->middleware('throttle:40,1,portal')->group($invoiceActions);
 
 Route::middleware('guest')->group(function () {
+    Route::post('/login/passkey/options', [PasskeyLoginController::class, 'index'])->middleware('throttle:8,1,passkey-options')->name('device.options');
+    Route::post('/login/passkey', [AuthController::class, 'passkey'])->middleware('throttle:8,1,passkey-login')->name('device.login');
     Route::view('/login', 'auth', ['mode' => 'login'])->name('login');
-    Route::view('/register', 'auth', ['mode' => 'register'])->name('register');
+    Route::get('/register', [AffiliateController::class, 'landing'])->name('register');
     Route::view('/forgot-password', 'auth', ['mode' => 'forgot'])->name('password.request');
     Route::view('/reset-password/{token}', 'auth', ['mode' => 'reset'])->name('password.reset');
 
@@ -67,7 +87,35 @@ Route::middleware('guest')->group(function () {
     Route::post('/reset-password', [AuthController::class, 'reset'])->middleware('throttle:6,1,reset')->name('password.update');
 });
 
-Route::middleware(['auth', 'auth.session'])->group(function () {
+Route::middleware(['auth', 'auth.session', CheckAccountSession::class])->group(function () use ($invoiceActions) {
+    Route::get('/documents', [DocumentController::class, 'index'])->name('documents');
+    Route::post('/documents', [DocumentController::class, 'store'])->middleware('throttle:12,1,documents')->name('documents.store');
+    Route::post('/documents/{version}/access', [DocumentController::class, 'share'])->whereNumber('version')->middleware('throttle:20,1,doc-access')->name('documents.access');
+    Route::get('/documents/{version}/download', [DocumentController::class, 'download'])->whereNumber('version')->middleware('throttle:20,1,doc-files')->name('documents.download');
+    Route::get('/my-documents', [SharedDocumentController::class, 'index'])->name('shared-documents');
+    Route::get('/my-documents/{version}', [SharedDocumentController::class, 'review'])->whereNumber('version')->name('shared-documents.review');
+    Route::get('/my-documents/{version}/download', [SharedDocumentController::class, 'download'])->whereNumber('version')->middleware('throttle:20,1,shared-files')->name('shared-documents.download');
+    Route::post('/my-documents/{version}/sign', [SharedDocumentController::class, 'sign'])->whereNumber('version')->middleware('throttle:5,1,doc-sign')->name('shared-documents.sign');
+    Route::get('/my-invoices', [CustomerAccountController::class, 'index'])->name('customer.index');
+    Route::post('/my-invoices', [CustomerAccountController::class, 'link'])->middleware('throttle:10,1,customer-link')->name('customer.link');
+    Route::delete('/my-invoices/{invoice}', [CustomerAccountController::class, 'forget'])->whereNumber('invoice')->name('customer.forget');
+    Route::get('/my-invoices/statement', [CustomerAccountController::class, 'statement'])->middleware('throttle:5,1,statement-pdf')->name('customer.statement');
+    Route::prefix('my-invoices/{token}')->name('customer.invoice.')->where(['token' => '[0-9]+'])->middleware('throttle:40,1,customer-invoices')->group($invoiceActions);
+    Route::get('/sales/request', [SalesController::class, 'show'])->name('sales');
+    Route::post('/sales/request', [SalesController::class, 'store'])->middleware('throttle:8,1,sales')->name('sales.store');
+    Route::get('/admin/sales', [SalesController::class, 'index'])->middleware('can:super-admin')->name('sales.index');
+    Route::post('/admin/sales/{lead}', [SalesController::class, 'update'])->whereNumber('lead')->middleware(['can:super-admin', 'throttle:60,1,sales-admin'])->name('sales.update');
+    Route::middleware(['throttle:8,1,passkeys', ConfirmDevice::class])->group(function (): void {
+        Route::post('/account/passkeys/options', [PasskeyRegistrationController::class, 'index'])->name('device.enroll');
+        Route::post('/account/passkeys', [PasskeyRegistrationController::class, 'store'])->name('device.store');
+        Route::delete('/account/passkeys/{passkey}', [PasskeyRegistrationController::class, 'destroy'])->whereNumber('passkey')->name('device.delete');
+    });
+    Route::post('/dashboard/push', [MobileController::class, 'store'])->middleware('throttle:8,1,push')->name('mobile.store');
+    Route::delete('/dashboard/push', [MobileController::class, 'destroy'])->middleware('throttle:8,1,push-delete')->name('mobile.delete');
+    Route::get('/account/protection', [AccountSecurityController::class, 'index'])->name('security');
+    Route::post('/account/protection', [AccountSecurityController::class, 'update'])->middleware('throttle:8,1,protection')->name('security.update');
+    Route::get('/verify-email/{id}/{hash}', [AuthController::class, 'verify'])->middleware(['signed', 'throttle:6,1,verify'])->name('verification.verify');
+    Route::post('/account/security', [AuthController::class, 'security'])->middleware('throttle:4,1,security')->name('security.save');
     Route::get('/bank/feeds', [BankFeedController::class, 'index'])->name('feeds');
     Route::post('/bank/feeds/connect', [BankFeedController::class, 'connect'])->middleware('throttle:8,1')->name('feeds.connect');
     Route::get('/bank/feeds/callback', [BankFeedController::class, 'callback'])->middleware('throttle:12,1')->name('feeds.callback');
@@ -128,11 +176,45 @@ Route::middleware(['auth', 'auth.session'])->group(function () {
         Route::post('/members', [TeamController::class, 'member'])->middleware('throttle:30,1,team-admin')->name('team.member');
         Route::post('/cases/{invoice}', [TeamController::class, 'change'])->whereNumber('invoice')->name('team.change');
     });
+    Route::get('/support', [SupportController::class, 'index'])->name('support');
+    Route::post('/support', [SupportController::class, 'store'])->middleware('throttle:6,1,support-new')->name('support.store');
+    Route::post('/support/assist', [SupportController::class, 'assist'])->middleware('throttle:5,1,support-ai')->name('support.assist');
+    Route::get('/support/{ticket}', [SupportController::class, 'show'])->whereNumber('ticket')->name('support.show');
+    Route::post('/support/{ticket}', [SupportController::class, 'reply'])->whereNumber('ticket')->middleware('throttle:15,1,support-reply')->name('support.reply');
+    Route::middleware('can:super-admin')->group(function (): void {
+        Route::get('/admin/support', [SupportController::class, 'index'])->name('admin.support');
+        Route::get('/admin/support/{ticket}', [SupportController::class, 'show'])->whereNumber('ticket')->name('admin.support.show');
+        Route::post('/admin/support/{ticket}', [SupportController::class, 'reply'])->whereNumber('ticket')->middleware('throttle:30,1,support-staff')->name('admin.support.reply');
+    });
+    Route::get('/affiliates', [AffiliateController::class, 'index'])->name('affiliates');
+    Route::post('/affiliates/apply', [AffiliateController::class, 'apply'])->middleware('throttle:4,1,affiliate')->name('affiliates.apply');
+    Route::post('/affiliates/{referral}/request', [AffiliateController::class, 'requestPayment'])->whereNumber('referral')->middleware('throttle:30,1,request-payout')->name('affiliates.request');
+    Route::middleware('can:super-admin')->group(function (): void {
+        Route::get('/admin/affiliates', [AffiliateController::class, 'admin'])->name('affiliates.admin');
+        Route::post('/admin/affiliates/{affiliate}', [AffiliateController::class, 'manage'])->whereNumber('affiliate')->name('affiliates.manage');
+        Route::post('/admin/commissions/{referral}', [AffiliateController::class, 'settle'])->whereNumber('referral')->name('affiliates.settle');
+    });
     Route::get('/admin', SuperAdminController::class)->middleware('can:super-admin')->name('admin');
+    Route::get('/api/v1/receivables', [GrowthController::class, 'receivables'])->middleware('throttle:30,1,receivables')->name('receivables.summary');
+    Route::get('/weekly', [GrowthController::class, 'weekly'])->name('weekly');
+    Route::post('/billing/trial', [GrowthController::class, 'trial'])->middleware('throttle:4,1,trial')->name('billing.trial');
+    Route::post('/billing/review', [GrowthController::class, 'review'])->middleware('throttle:4,1,review')->name('billing.review');
+    Route::post('/requests', [GrowthController::class, 'store'])->middleware('throttle:6,1,requests')->name('growth.store');
+    Route::post('/admin/requests/{ticket}', [GrowthController::class, 'close'])->whereNumber('ticket')->middleware('can:super-admin')->name('admin.close');
+    Route::get('/billing/credits', [CreditController::class, 'index'])->name('credits');
+    Route::post('/billing/credits', [CreditController::class, 'buy'])->middleware('throttle:5,1,credits')->name('credits.buy');
+    Route::post('/admin/credits/{usage}', [CreditController::class, 'reconcile'])->whereNumber('usage')->middleware('can:super-admin')->name('credits.reconcile');
+    Route::post('/billing/recover', [RetentionController::class, 'recover'])->middleware('throttle:5,1,recover')->name('retention.recover');
+    Route::post('/billing/preferences', [RetentionController::class, 'preferences'])->middleware('throttle:8,1,preferences')->name('retention.preferences');
+    Route::match(['get', 'post'], '/billing/notices/{reference}', [RetentionController::class, 'open'])->whereUuid('reference')->name('retention.open');
     Route::get('/billing', [BillingController::class, 'index'])->name('billing');
     Route::post('/billing/checkout', [BillingController::class, 'checkout'])->middleware('throttle:5,1,billing')->name('billing.checkout');
+    Route::post('/billing/change', [BillingController::class, 'change'])->middleware('throttle:3,1,change-plan')->name('billing.change');
     Route::post('/billing/cancel', [BillingController::class, 'cancel'])->middleware('throttle:3,1,cancel')->name('billing.cancel');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+    Route::get('/getting-started', [GuideController::class, 'index'])->name('guide');
+    Route::post('/getting-started', [GuideController::class, 'update'])->name('guide.update');
+    Route::get('/dashboard/activity', [LedgerController::class, 'activity'])->middleware('throttle:10,1,mobile-activity')->name('dashboard.activity');
     Route::get('/dashboard', [LedgerController::class, 'dashboard'])->name('dashboard');
     Route::get('/onboarding', [WorkspaceController::class, 'create'])->name('onboarding');
     Route::post('/onboarding', [WorkspaceController::class, 'store'])->name('workspaces.store');
@@ -144,6 +226,10 @@ Route::middleware(['auth', 'auth.session'])->group(function () {
     Route::put('/customers/{customer}', [LedgerController::class, 'saveCustomer'])->whereNumber('customer')->name('customers.update');
     Route::delete('/customers/{customer}', [LedgerController::class, 'deleteCustomer'])->whereNumber('customer')->name('customers.destroy');
     Route::get('/invoices', [LedgerController::class, 'invoices'])->name('invoices');
+    Route::get('/invoice-automation', [InvoiceAutomationController::class, 'index'])->name('invoice-automation');
+    Route::post('/invoice-automation', [InvoiceAutomationController::class, 'store'])->middleware('throttle:30,1,invoice-automation')->name('invoice-automation.store');
+    Route::get('/invoice-automation/report', [InvoiceAutomationController::class, 'report'])->middleware('throttle:8,1,collection-report')->name('invoice-automation.report');
+    Route::get('/invoice-automation/statements/{statement}', [InvoiceAutomationController::class, 'statement'])->whereNumber('statement')->name('invoice-automation.statement');
     Route::get('/invoices/create', [LedgerController::class, 'form'])->name('invoices.create');
     Route::post('/invoices', [LedgerController::class, 'save'])->name('invoices.store');
     Route::get('/invoices/{invoice}', [LedgerController::class, 'show'])->whereNumber('invoice')->name('invoices.show');
@@ -175,6 +261,8 @@ Route::middleware(['auth', 'auth.session'])->group(function () {
     Route::post('/intelligence/{invoice}/strategy', [IntelligenceController::class, 'strategy'])->whereNumber('invoice')->middleware('throttle:6,1,strategy')->name('intelligence.strategy');
     Route::get('/copilot', CopilotController::class)->name('copilot');
     Route::post('/copilot', CopilotController::class)->middleware('throttle:12,1,copilot')->name('copilot.run');
+    Route::post('/analytics/reports', [AnalyticsController::class, 'queue'])->middleware('throttle:4,1,report-build')->name('analytics.queue');
+    Route::get('/analytics/reports/{reference}', [AnalyticsController::class, 'download'])->whereUuid('reference')->name('analytics.download');
     Route::get('/analytics', AnalyticsController::class)->name('analytics');
     Route::get('/analytics/export/{format}', AnalyticsController::class)->whereIn('format', ['pdf', 'xlsx'])->middleware('throttle:10,1,analytics')->name('analytics.export');
 });

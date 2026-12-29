@@ -5,11 +5,20 @@
     <p class="eyebrow">{{ $workspace ? 'WORKSPACE' : 'STEP 2 OF 2 · BUSINESS' }}</p>
     <h1>{{ $workspace ? 'Business settings' : 'Set up your business' }}</h1>
     <p class="text-body-secondary">Choose the defaults for your workspace. You can change them later.</p>
-    @unless($workspace)<a class="btn border mb-3" href="{{ route('team') }}">Join or open a team</a>@endunless
+    @unless($workspace)<a class="btn btn-outline-primary mb-3" href="{{ route('customer.index') }}">My invoices</a> <a class="btn border mb-3" href="{{ route('team') }}">Join or open a team</a>@endunless
     <form method="post" action="{{ $workspace ? route('workspaces.update', $workspace->id) : route('workspaces.store') }}" class="row g-3">
         @csrf
         @if($workspace) @method('PUT') @endif
         <label class="col-12">{{ __('Business name') }}<input class="form-control" name="name" maxlength="255" required autocomplete="organization" value="{{ old('name', $workspace?->name) }}"></label>
+        <label class="col-12">Industry template (optional)
+            <select class="form-select" name="industry">
+                <option value="">Other · start with a blank invoice</option>
+                @foreach($industries as $key=>$item)
+                    <option value="{{ $key }}" @selected(old('industry',$workspace?->industry)===$key)>{{ $item['label'] }} · {{ $item['days'] }} days</option>
+                @endforeach
+            </select>
+            <small class="text-body-secondary">Suggests a description and payment terms. You decide whether to use them.</small>
+        </label>
         <label class="col-sm-6">{{ __('Base currency') }}
             <select class="form-select" name="currency" required>
                 <option value="">Choose currency</option>

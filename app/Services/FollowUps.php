@@ -34,6 +34,7 @@ class FollowUps
         $wa = $channel === 'whatsapp';
 
         return [
+            'metered' => $wa && config('billing.credits.enabled') && config('services.reminders.whatsapp'),
             'channel' => $channel, 'live' => config("services.reminders.$channel") === true,
             'recipient' => $wa ? $row->phone : $row->email,
             'body' => $wa ? str_replace([':id', ':sum', ':due'], $this->parameters($row), RecoveryAssistant::TEMPLATES[$row->locale]) : $row->body,

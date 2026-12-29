@@ -4,11 +4,11 @@
 @php
 
     $navigation = [
-        'Overview'=>['dashboard'=>'Overview','command'=>'Command Center','analytics'=>'Analytics'],
-        'Receivables'=>['customers'=>'Customers','invoices'=>'Invoices','imports'=>'Import invoices','review'=>'Payment review','negotiations'=>'Payment plans'],
-        'Collections'=>['intelligence'=>'Collection priorities','recovery'=>'Recovery','inbox'=>'Inbox','communications'=>'Communications','voice'=>'Voice agent','workflows'=>'Workflows'],
+        'Overview'=>['dashboard'=>'Overview','guide'=>'Getting started','support'=>'Support','command'=>'Command Center','analytics'=>'Analytics'],
+        'Receivables'=>['customers'=>'Customers','documents'=>'Documents','invoices'=>'Invoices','invoice-automation'=>'Invoice automation','imports'=>'Import invoices','review'=>'Payment review','negotiations'=>'Payment plans'],
+        'Collections'=>['weekly'=>'Weekly review','intelligence'=>'Collection priorities','recovery'=>'Recovery','inbox'=>'Inbox','communications'=>'Communications','voice'=>'Voice agent','workflows'=>'Workflows'],
         'Finance'=>['cfo'=>'Virtual CFO','copilot'=>'Financial copilot','cash.plan'=>'Cash plan','scenarios'=>'Scenarios','bank'=>'Bank reconciliation','feeds'=>'Bank feeds','accounting'=>'Accounting'],
-        'Manage'=>['team'=>'Team','billing'=>'Billing','regional'=>'Region & privacy'],
+        'Manage'=>['team'=>'Team','billing'=>'Billing','affiliates'=>'Affiliates','regional'=>'Region & privacy'],
     ];
     $settings = route('workspaces.edit', $workspace->id);
 @endphp
@@ -39,11 +39,37 @@
                     <p class="small text-body-secondary mt-3" data-menu-empty role="status" hidden>{{ __('No matching tools. Try another name.') }}</p>
                     <hr>
                     <span class="small text-break">{{ auth()->user()->email }}</span>
+                    <a class="d-block mt-2" href="{{ route('customer.index') }}">My invoices</a>
+                    <a class="d-block mt-2" href="{{ route('security') }}">Account security</a>
+                    <details class="mt-2 small"><summary>Email verification and codes</summary>
+                        <form action="{{ route('security.save') }}" method="post" class="vstack gap-2 mt-2">
+                            @csrf
+                            @if(!auth()->user()->hasVerifiedEmail())
+                                <p>Verify your address before receiving live financial alerts.</p>
+                                <button class="btn btn-outline-primary btn-sm">Send verification link</button>
+                            @elseif(auth()->user()->authenticator_secret)
+                                <a href="{{ route('security') }}">Manage your authenticator</a>
+                            @else
+                                <label>Current password<input type="password" name="current_password" autocomplete="current-password" class="form-control" required></label>
+                                <input type="hidden" name="enable" value="{{ auth()->user()->login_code ? 0 : 1 }}">
+                                <button class="btn btn-outline-primary btn-sm">{{ auth()->user()->login_code ? 'Disable' : 'Enable' }} email sign-in codes</button>
+                            @endif
+                        </form>
+                    </details>
                 </div>
             </div>
         </aside>
     </div>
     <div class="col-lg-9" id="workspace">
+        @if(config('billing.credits.enabled') && request()->routeIs('dashboard','communications*','voice*','billing'))
+            @php($wallets=Illuminate\Support\Facades\DB::table('credit_wallets')->where('workspace_id',$workspace->id)->pluck('balance','channel'))
+            <div class="d-flex flex-wrap gap-2 mb-3">
+                @foreach(config('billing.credits.packs') as $channel=>$pack)
+                    @php($remaining=$wallets[$channel]??0)
+                    <a href="{{ route('credits') }}" class="btn btn-sm {{ $remaining<=$pack['low']?'btn-warning':'btn-outline-primary' }}">{{ $channel==='voice'?'Voice':'WhatsApp' }} · {{ $remaining }} credits {{ $remaining<=$pack['low']?'· Low balance':'' }}</a>
+                @endforeach
+            </div>
+        @endif
         @yield('workspace')
     </div>
 </div>

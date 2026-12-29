@@ -11,6 +11,71 @@
 </div>
 @if($sample)<div class="alert alert-info">Fictional invoices shown in {{ $workspace->currency }}. These figures are never saved.</div>@endif
 @if(!$sample)
+    @if($renewals)
+        <div class="alert alert-warning">{{ $renewals }} document(s) overdue or due for renewal within 30 days. <a href="{{ route('documents',['renewals'=>1]) }}">Review renewals</a></div>
+    @endif
+    <section class="panel p-3 mb-3" data-mobile-tools data-activity="{{ route('dashboard.activity',['workspace'=>$workspace->id],false) }}" data-key="{{ hash('sha256',auth()->id().':'.$workspace->id.':'.session('account_session.fingerprint')) }}">
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+            <a class="btn btn-primary" href="{{ route('invoices.create',['quick'=>1]) }}">+ Quick invoice</a>
+            <a class="btn border" href="{{ route('invoices') }}">Invoices</a>
+            <button type="button" class="btn btn-outline-primary ms-auto" data-install hidden>Install app</button>
+        </div>
+        <details class="mt-3">
+            <summary class="fw-semibold">Mobile alerts &amp; offline access</summary>
+            <p class="small mt-2">Install from your browser menu or choose Share → Add to Home Screen. While this dashboard is visible, alerts check for new receipts and increases in overdue invoices every 30 seconds.</p>
+            @if(App\Services\MobileAlerts::enabled())
+                <button class="btn btn-outline-primary" type="button" data-push="{{ config('services.push.public') }}" data-workspace="{{ $workspace->id }}" disabled>Enable background alerts</button>
+                <p class="small mt-2">Background alerts follow this workspace until your session expires or is revoked. Choose one alert mode to avoid duplicates.</p>
+            @endif
+            <button class="btn border" type="button" data-alerts disabled>Enable alerts</button>
+            <p class="small mt-3">Save open, overdue and receipt counts for 24 hours on this device. Anyone using this browser can see them offline. Saving replaces the previous snapshot.</p>
+            <div class="d-flex flex-wrap gap-2">
+                <button class="btn border" type="button" data-save-counts disabled>Save counts offline</button>
+                <button class="btn border" type="button" data-clear-counts>Clear saved counts</button>
+            </div>
+        </details>
+        <div role="status" class="small mt-2" data-mobile-status></div>
+    </section>
+    @if($progress && $progress['done']<count($progress['checks']))
+    <section class="panel p-3 mb-3 d-flex flex-wrap align-items-center gap-3">
+        <div class="me-auto">
+            <a href="{{ route('guide') }}" class="fw-semibold">Setup checklist · {{ $progress['done'] }} of {{ count($progress['checks']) }} complete</a>
+            <div class="progress mt-2" role="progressbar" aria-label="Workspace setup" aria-valuenow="{{ $progress['done'] }}" aria-valuemin="0" aria-valuemax="{{ count($progress['checks']) }}" style="height:6px">
+                <div class="progress-bar" style="width:{{ 100*$progress['done']/count($progress['checks']) }}%"></div>
+            </div>
+        </div>
+        @if($stats->isEmpty())
+            <a class="btn btn-outline-primary" href="{{ route('guide',['step'=>1]) }}">Try the practice tour</a>
+        @else
+            <a class="btn btn-outline-primary" href="{{ $progress['next'][1] }}">{{ $progress['next'][0] }}</a>
+        @endif
+        <form action="{{ route('guide.update') }}" method="post">@csrf
+            <input type="hidden" name="workspace" value="{{ $workspace->id }}">
+            <button name="action" value="hide" class="btn btn-link btn-sm">Hide checklist</button>
+        </form>
+    </section>
+    @endif
+    @if($stats->isEmpty())
+    <section class="panel p-4 mb-4">
+        <p class="eyebrow">Get started · Workspace ready</p>
+        <h2 class="h3">Who still owes you money?</h2>
+        <p>Add one invoice and its customer together. Then review the balance and prepare a reminder before deciding whether to send it.</p>
+        <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-primary" href="{{ route('invoices.create') }}">Add my first invoice</a>
+            <a class="btn btn-outline-primary" href="{{ route('imports') }}">Import invoices</a>
+        </div>
+    </section>
+    @else
+    <section class="panel p-3 mb-3">
+        <h2 class="h5">Today’s collections</h2>
+        @foreach($stats as $stat)
+        <div class="d-flex flex-wrap justify-content-between gap-2 py-1">
+            <span>{{ $stat->currency }} · {{ $stat->late_count }} past due · {{ $stat->open_count }} open</span>
+            <a href="{{ route('intelligence',['currency'=>$stat->currency]) }}">Review priorities →</a>
+        </div>
+        @endforeach
+        <a class="small" href="{{ route('weekly') }}">Review this week’s receipts and reminders</a>
+    </section>
     <div class="overview-tools mb-4">
         <a class="btn btn-primary" href="{{ route('invoices.create') }}">+ {{ __('New invoice') }}</a>
         <a class="btn border" href="{{ route('customers') }}">{{ __('Add customer') }}</a>
@@ -19,6 +84,7 @@
         <a class="btn border" href="{{ route('command') }}">{{ __('Command Center') }}</a>
         <a class="btn border" href="{{ route('analytics') }}">{{ __('View analytics') }} →</a>
     </div>
+    @endif
     @foreach($stats as $stat)
         <div class="row g-3 mb-4">
             @foreach([['Outstanding',$stat->outstanding,$stat->open_count.' '.__('open')],['Overdue',$stat->overdue,$stat->late_count.' '.__('past due')],['Verified receipts',$stat->paid,$stat->receipts.' '.__(Str::plural('payment',(int)$stat->receipts))]] as [$label,$amount,$note])
@@ -128,8 +194,7 @@
             <p>All invoices have been paid.</p>
         @endforelse
     @else
-        <p class="mt-3">Create your first customer and invoice, or import your existing invoices.</p>
-        <a href="{{ route('imports') }}">Import CSV or Excel →</a>
+        <p class="mt-3">Your open invoices will appear here, ordered by due date.</p>
     @endif
 </section>
 @endsection

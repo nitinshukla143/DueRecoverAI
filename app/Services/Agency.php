@@ -26,6 +26,9 @@ class Agency
         if ($direct) {
             return $direct->plan;
         }
+        if (DB::table('users')->where('id', $workspace->owner_id)->where('trial_ends_at', '>', now())->exists() && self::primary($workspace->owner_id) === $workspace->id && ! DB::table('workspace_subscriptions')->where('workspace_id', $workspace->id)->whereNotNull('paid_until')->exists()) {
+            return 'professional';
+        }
         $portfolio = self::portfolio($workspace->owner_id);
         if ($portfolio['limit'] <= 2 || DB::table('workspaces')->where('owner_id', $workspace->owner_id)->where('id', '<=', $workspace->id)->count() > $portfolio['limit']) {
             return 'free';

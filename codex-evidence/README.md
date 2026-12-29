@@ -1,5 +1,43 @@
 # Codex evidence pack
 
+[Documents and electronic signatures](phase-35.md#documents-and-electronic-signatures) · 29 December 2026 · Unreleased
+
+[Invoice automation](phase-35.md#invoice-automation) · 29 December 2026 · Unreleased
+
+[Mobile verification and dependency updates](phase-35.md#mobile-verification-and-dependency-updates) · 29 December 2026 · Unreleased
+
+[Passkeys and Web Push](phase-35.md#passkeys-and-web-push) · 29 December 2026 · Local
+
+[Mobile dashboard](phase-35.md#mobile-dashboard) · 29 December 2026 · Local
+
+[Customer self-service](phase-35.md#customer-self-service) · 29 December 2026 · Unreleased
+
+[Sales pipeline](phase-35.md#sales-pipeline) · 29 December 2026 · Unreleased
+
+[Retention and growth](phase-35.md#retention-and-growth) · 29 December 2026 · Unreleased
+
+[Account security](phase-35.md#account-security) · 29 December 2026 · Unreleased
+
+[Performance and operations](phase-35.md#performance-and-operations) · 29 December 2026 · Unreleased
+
+[Customer support and satisfaction](phase-35.md#customer-support-and-satisfaction) · 28 December 2026 · Unreleased
+
+[Guided onboarding and activation](phase-35.md#guided-onboarding-and-activation) · 28 December 2026 · Unreleased
+
+[Affiliate referrals and payout management](phase-35.md#affiliate-referrals-and-payout-management) · 28 December 2026 · Unreleased
+
+[Retention campaigns and recovery](phase-35.md#retention-campaigns-and-recovery) · 28 December 2026 · Unreleased
+
+[Revenue and retention](phase-35.md#revenue-and-retention) · 28 December 2026 · Unreleased
+
+[Prepaid communications](phase-35.md#prepaid-communications) · 28 December 2026 · Unreleased
+
+[Subscription renewals and annual checkout](phase-35.md#subscription-renewals-and-annual-checkout) · 28 December 2026 · Unreleased
+
+[Local post-audit implementation and tests](phase-35.md#post-audit-implementation) · 28 December 2026 · Unreleased
+
+[Post-release product and engineering audit](phase-35.md#product-and-engineering-audit) · 28 December 2026
+
 [Download the Codex Evidence Pack (PDF)](https://github.com/nitinshukla143/DueRecoverAI/releases/download/v1.0.0-rc.4/DueRecover-AI-Codex-Evidence-Pack-rc4.pdf) · [Checksum and publication record](phase-35.md#evidence-pack-publication)
 
 Upload the PDF in the challenge file field. The first three pages introduce the project, eight stages and usage methodology. Bookmarks lead to the 35 phases, per-turn usage, commits and redacted conversation. The export covers the build through 8e6a1b8 and excludes the later packaging and publication requests.

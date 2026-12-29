@@ -8,6 +8,10 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/icon-192.png">
+    <meta name="theme-color" content="#4f46e5">
     <title>{{ $portalBrand??config('app.name') }} · @yield('title')</title>
     @if($site)
         <link rel="icon" type="image/svg+xml" href="{{ asset('mark.svg') }}">
@@ -70,6 +74,9 @@
     <main id="main" tabindex="-1" class="container pb-5">
         @if(session('status'))
             <div class="alert alert-success" role="status">{{ session('status') }}</div>
+        @endif
+        @if(session('security_alert'))
+            <div class="alert alert-warning" role="alert">{{ session('security_alert') }} <a href="{{ route('security') }}">Review activity</a></div>
         @endif
         @if($errors->any())
             <div class="alert alert-danger" role="alert">
